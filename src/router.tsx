@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, createMemoryRouter } from 'react-router'
 import Layout from './components/Layout'
 import { MODULOS } from './data/modulos'
 import Home from './pages/Home'
@@ -6,8 +6,7 @@ import ModulePlaceholder from './pages/ModulePlaceholder'
 import NeedlesPage from './pages/NeedlesPage'
 import NotFound from './pages/NotFound'
 
-export const router = createBrowserRouter(
-  [
+const rutas = [
     {
       path: '/',
       element: <Layout />,
@@ -21,7 +20,15 @@ export const router = createBrowserRouter(
         { path: '*', element: <NotFound /> },
       ],
     },
-  ],
-  // En GitHub Pages la web vive en /<repositorio>/; en local, en la raíz.
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
-)
+]
+
+// En una vista previa incrustada (por ejemplo dentro de Claude) la dirección
+// de la página no se puede cambiar: la navegación vive en memoria.
+export const router =
+  import.meta.env.VITE_ROUTER === 'memoria'
+    ? createMemoryRouter(rutas)
+    : createBrowserRouter(
+        rutas,
+        // En GitHub Pages la web vive en /<repositorio>/; en local, en la raíz.
+        { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
+      )
