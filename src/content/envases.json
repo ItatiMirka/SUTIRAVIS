@@ -1,0 +1,824 @@
+[
+  {
+    "id": "vicryl-plus-3-0",
+    "titulo": "Poliglactina 910 3-0 con aguja cónica de 1/2 círculo",
+    "resumen": "Sobre interior de un hilo absorbible trenzado (Coated VICRYL Plus, Ethicon). Es un buen primer ejemplo: todos los datos de la aguja están en la columna de la izquierda.",
+    "imagen": {
+      "archivo": "Vicryl surgical suture.JPG",
+      "ancho": 2592,
+      "alto": 1936,
+      "autoria": "Saltanat ebli",
+      "licencia": "CC0 1.0",
+      "licenciaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Vicryl_surgical_suture.JPG"
+    },
+    "marcas": [
+      {
+        "x": 16.2,
+        "y": 37.7,
+        "campo": "Calibre USP",
+        "texto": "3-0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 16.2,
+        "y": 44.0,
+        "campo": "Calibre métrico",
+        "texto": "2 Ph. Eur.",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 16.2,
+        "y": 49.4,
+        "campo": "Código de la aguja",
+        "texto": "MH-1",
+        "explicacion": "Nombre que el fabricante da a ese modelo de aguja. Cada marca usa sus propios códigos: no sirven para comparar marcas entre sí."
+      },
+      {
+        "x": 15.6,
+        "y": 54.4,
+        "campo": "Largo y curvatura de la aguja",
+        "texto": "31 mm 1/2c",
+        "explicacion": "Largo de la aguja medido sobre la curva y fracción de círculo (1/2 círculo)."
+      },
+      {
+        "x": 14.4,
+        "y": 64.4,
+        "campo": "Punta y dibujo de la aguja",
+        "texto": "Taperpoint ○",
+        "explicacion": "«Taperpoint» es punta cónica. El círculo con un punto es el símbolo de sección redonda, y la curva dibujada muestra la forma de la aguja."
+      },
+      {
+        "x": 15.6,
+        "y": 73.6,
+        "campo": "Largo del hilo",
+        "texto": "70 cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 62.5,
+        "y": 38.2,
+        "campo": "Referencia del producto",
+        "texto": "VCP319",
+        "explicacion": "Código de catálogo (REF): identifica la combinación exacta de hilo, calibre, aguja y largo. Sirve para pedir el mismo producto."
+      },
+      {
+        "x": 42.5,
+        "y": 44.9,
+        "campo": "Hilo (nombre comercial)",
+        "texto": "Coated VICRYL Plus Antibacterial",
+        "explicacion": "Nombre comercial. «Plus Antibacterial» indica que el hilo lleva un antiséptico (triclosán)."
+      },
+      {
+        "x": 41.2,
+        "y": 53.9,
+        "campo": "Material",
+        "texto": "Polyglactin 910",
+        "explicacion": "Nombre genérico: poliglactina 910, un hilo sintético absorbible y trenzado."
+      },
+      {
+        "x": 35.6,
+        "y": 64.8,
+        "campo": "Esterilización",
+        "texto": "STERILE EO",
+        "explicacion": "Producto estéril, esterilizado con óxido de etileno (EO)."
+      },
+      {
+        "x": 45.2,
+        "y": 64.9,
+        "campo": "Un solo uso",
+        "texto": "② tachado",
+        "explicacion": "El número 2 tachado significa «no reutilizar»: el producto es de un solo uso."
+      },
+      {
+        "x": 68.5,
+        "y": 47.7,
+        "campo": "Lote",
+        "texto": "AG8HLQP0",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 70.0,
+        "y": 57.7,
+        "campo": "Fecha de caducidad",
+        "texto": "2011-06",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      }
+    ],
+    "aguja": {
+      "forma": "1/2",
+      "largoMm": 31,
+      "diametroMm": 0.6,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "prolene-6-0",
+    "titulo": "Polipropileno 6-0 con aguja de 3/8 y acabado negro",
+    "resumen": "Hilo no absorbible monofilamento muy fino (PROLENE, Ethicon), visto a través del sobre exterior transparente. La aguja tiene acabado negro (VISI-BLACK).",
+    "imagen": {
+      "archivo": "Atraumatisches Nahtmaterial 01.JPG",
+      "ancho": 2272,
+      "alto": 1704,
+      "autoria": "Werneuchen",
+      "licencia": "Dominio público",
+      "licenciaUrl": null,
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Atraumatisches_Nahtmaterial_01.JPG"
+    },
+    "marcas": [
+      {
+        "x": 42.5,
+        "y": 35.3,
+        "campo": "Calibre USP",
+        "texto": "6-0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 42.8,
+        "y": 40.0,
+        "campo": "Calibre métrico",
+        "texto": "0.7 Ph. Eur.",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 42.8,
+        "y": 43.7,
+        "campo": "Código de la aguja",
+        "texto": "M-3",
+        "explicacion": "Nombre que el fabricante da a ese modelo de aguja. Cada marca usa sus propios códigos: no sirven para comparar marcas entre sí."
+      },
+      {
+        "x": 42.8,
+        "y": 47.0,
+        "campo": "Largo y curvatura de la aguja",
+        "texto": "15.5 mm 3/8c",
+        "explicacion": "Largo de la aguja medido sobre la curva y fracción de círculo (3/8 de círculo)."
+      },
+      {
+        "x": 42.5,
+        "y": 50.3,
+        "campo": "Símbolo de la punta",
+        "texto": "▼",
+        "explicacion": "El triángulo indica una punta cortante (de sección triangular). Que sea convencional o reversa no siempre se deduce del dibujo: búscalo escrito en el envase o en el catálogo del fabricante."
+      },
+      {
+        "x": 41.9,
+        "y": 53.7,
+        "campo": "Acabado de la aguja",
+        "texto": "VISI-BLACK",
+        "explicacion": "Aguja de color negro, para verla mejor sobre el tejido."
+      },
+      {
+        "x": 42.5,
+        "y": 57.2,
+        "campo": "Largo del hilo",
+        "texto": "45 cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 74.8,
+        "y": 38.7,
+        "campo": "Referencia del producto",
+        "texto": "8750",
+        "explicacion": "Código de catálogo (REF): identifica la combinación exacta de hilo, calibre, aguja y largo. Sirve para pedir el mismo producto."
+      },
+      {
+        "x": 58.8,
+        "y": 46.7,
+        "campo": "Hilo y material",
+        "texto": "PROLENE · Polypropylen",
+        "explicacion": "Nombre comercial y material: polipropileno, un hilo sintético monofilamento no absorbible."
+      },
+      {
+        "x": 56.2,
+        "y": 57.2,
+        "campo": "Esterilización",
+        "texto": "STERILE EO",
+        "explicacion": "Producto estéril, esterilizado con óxido de etileno (EO)."
+      },
+      {
+        "x": 32.8,
+        "y": 40.8,
+        "campo": "Lote",
+        "texto": "TL8CDBM0",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 32.8,
+        "y": 48.7,
+        "campo": "Fecha de caducidad",
+        "texto": "2009-12",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      }
+    ],
+    "aguja": {
+      "forma": "3/8",
+      "largoMm": 15.5,
+      "diametroMm": 0.3,
+      "punta": "cortante_reversa"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "seda-4-0",
+    "titulo": "Seda 4-0 con aguja de 1/2 círculo, envase multilingüe",
+    "resumen": "Envase actual de seda trenzada (Ethicon). El nombre aparece en varios idiomas porque el mismo producto se vende en varios países, con símbolos de la norma ISO 15223-1.",
+    "imagen": {
+      "archivo": "Perma-Hand Nadel-Fadenkombination.jpg",
+      "ancho": 3192,
+      "alto": 2192,
+      "autoria": "Dentina54",
+      "licencia": "CC BY 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Perma-Hand_Nadel-Fadenkombination.jpg"
+    },
+    "marcas": [
+      {
+        "x": 29.0,
+        "y": 37.7,
+        "campo": "Calibre USP",
+        "texto": "4-0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 29.0,
+        "y": 41.3,
+        "campo": "Calibre métrico",
+        "texto": "1.5 Ph. Eur.",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 29.6,
+        "y": 47.7,
+        "campo": "Código de la aguja",
+        "texto": "J-1",
+        "explicacion": "Nombre que el fabricante da a ese modelo de aguja. Cada marca usa sus propios códigos: no sirven para comparar marcas entre sí."
+      },
+      {
+        "x": 29.6,
+        "y": 50.4,
+        "campo": "Largo y curvatura de la aguja",
+        "texto": "17 mm 1/2c",
+        "explicacion": "Largo de la aguja medido sobre la curva y fracción de círculo (1/2 círculo)."
+      },
+      {
+        "x": 30.0,
+        "y": 53.9,
+        "campo": "Símbolo de la punta",
+        "texto": "▼",
+        "explicacion": "El triángulo indica una punta cortante (de sección triangular). Que sea convencional o reversa no siempre se deduce del dibujo: búscalo escrito en el envase o en el catálogo del fabricante."
+      },
+      {
+        "x": 30.0,
+        "y": 61.5,
+        "campo": "Largo del hilo",
+        "texto": "45 cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 57.9,
+        "y": 34.6,
+        "campo": "Referencia del producto",
+        "texto": "18501",
+        "explicacion": "Código de catálogo (REF): identifica la combinación exacta de hilo, calibre, aguja y largo. Sirve para pedir el mismo producto."
+      },
+      {
+        "x": 50.0,
+        "y": 43.1,
+        "campo": "Hilo en varios idiomas",
+        "texto": "PERMA-HAND SEIDE · SETA · MERSILK · SOIE",
+        "explicacion": "El mismo hilo, seda trenzada, con su nombre en alemán, italiano, inglés, francés y neerlandés."
+      },
+      {
+        "x": 43.1,
+        "y": 52.8,
+        "campo": "Fabricante",
+        "texto": "🏭 ETHICON, LLC",
+        "explicacion": "El símbolo de la fábrica identifica al fabricante."
+      },
+      {
+        "x": 42.2,
+        "y": 56.4,
+        "campo": "Esterilización",
+        "texto": "STERILE R",
+        "explicacion": "Producto estéril, esterilizado por radiación (R)."
+      },
+      {
+        "x": 57.5,
+        "y": 52.8,
+        "campo": "Marcado CE",
+        "texto": "CE 2797",
+        "explicacion": "Conformidad con la normativa europea de productos sanitarios. El número identifica al organismo que lo certificó."
+      },
+      {
+        "x": 45.6,
+        "y": 58.8,
+        "campo": "Lote",
+        "texto": "TGBHML",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 45.6,
+        "y": 61.5,
+        "campo": "Fecha de caducidad",
+        "texto": "2028-05",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      }
+    ],
+    "aguja": {
+      "forma": "1/2",
+      "largoMm": 17,
+      "diametroMm": 0.45,
+      "punta": "cortante_reversa"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "poliamida-3-0",
+    "titulo": "Poliamida 3/0 con aguja cortante de 3/8",
+    "resumen": "Hilo de nailon (poliamida) monofilamento azul, no absorbible, de otro fabricante (Peters Surgical). Los mismos datos aparecen en otro orden, y la fecha de fabricación figura junto a la de caducidad.",
+    "imagen": {
+      "archivo": "Emballage de fil de suture monobrin en polyamide bleu.png",
+      "ancho": 3736,
+      "alto": 2120,
+      "autoria": "Vileriooo",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Emballage_de_fil_de_suture_monobrin_en_polyamide_bleu.png"
+    },
+    "marcas": [
+      {
+        "x": 26.2,
+        "y": 34.8,
+        "campo": "Hilo (nombre comercial)",
+        "texto": "FILAPEAU",
+        "explicacion": "Nombre comercial del hilo."
+      },
+      {
+        "x": 38.1,
+        "y": 34.8,
+        "campo": "Calibre USP",
+        "texto": "3/0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 20.0,
+        "y": 39.6,
+        "campo": "Largo del hilo",
+        "texto": "90 cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 38.1,
+        "y": 39.6,
+        "campo": "Calibre métrico",
+        "texto": "2 Déc/Met",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 30.0,
+        "y": 47.1,
+        "campo": "Dibujo y símbolo de la punta",
+        "texto": "▼",
+        "explicacion": "Este fabricante usa el triángulo con la palabra «Cutting» (cortante). En el envase de seda de entrenamiento, un triángulo parecido acompaña a «reverse cutting»: por eso hay que leer siempre el texto, no solo el dibujo."
+      },
+      {
+        "x": 30.0,
+        "y": 63.8,
+        "campo": "Tipo de punta",
+        "texto": "Cutting",
+        "explicacion": "Punta cortante."
+      },
+      {
+        "x": 20.6,
+        "y": 68.3,
+        "campo": "Largo de la aguja",
+        "texto": "25 mm",
+        "explicacion": "Largo de la aguja medido sobre la curva."
+      },
+      {
+        "x": 37.5,
+        "y": 68.3,
+        "campo": "Curvatura",
+        "texto": "3/8",
+        "explicacion": "Aguja de 3/8 de círculo."
+      },
+      {
+        "x": 45.8,
+        "y": 34.1,
+        "campo": "Producto sanitario",
+        "texto": "MD",
+        "explicacion": "Símbolo de «medical device»: indica que es un producto sanitario."
+      },
+      {
+        "x": 51.2,
+        "y": 34.1,
+        "campo": "Referencia del producto",
+        "texto": "87305B",
+        "explicacion": "Código de catálogo (REF): identifica la combinación exacta de hilo, calibre, aguja y largo. Sirve para pedir el mismo producto."
+      },
+      {
+        "x": 55.0,
+        "y": 44.7,
+        "campo": "Material",
+        "texto": "Monofil polyamide bleu",
+        "explicacion": "Poliamida (nailon) monofilamento azul, no absorbible."
+      },
+      {
+        "x": 47.5,
+        "y": 51.1,
+        "campo": "Lote",
+        "texto": "90644",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 56.9,
+        "y": 51.1,
+        "campo": "Fecha de fabricación",
+        "texto": "2022-09-01",
+        "explicacion": "El símbolo de la fábrica con una fecha indica cuándo se fabricó."
+      },
+      {
+        "x": 66.9,
+        "y": 51.1,
+        "campo": "Fecha de caducidad",
+        "texto": "2027-08-01",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      },
+      {
+        "x": 44.4,
+        "y": 56.1,
+        "campo": "Esterilización",
+        "texto": "STERILE EO",
+        "explicacion": "Producto estéril, esterilizado con óxido de etileno (EO)."
+      },
+      {
+        "x": 58.1,
+        "y": 56.1,
+        "campo": "Conservación",
+        "texto": "40 °C · paraguas · sol",
+        "explicacion": "Temperatura máxima de almacenamiento, mantener seco y proteger de la luz solar."
+      }
+    ],
+    "aguja": {
+      "forma": "3/8",
+      "largoMm": 25,
+      "diametroMm": 0.6,
+      "punta": "cortante_convencional"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "seda-entrenamiento-2-0",
+    "titulo": "Seda 2/0 para entrenamiento, con aguja cortante reversa",
+    "resumen": "Envase de un hilo para practicar, no apto para pacientes. Escribe los datos con palabras completas, por eso es fácil de leer.",
+    "imagen": {
+      "archivo": "Emballage de fil de suture d'entraînement \"silk braided\"..png",
+      "ancho": 3453,
+      "alto": 1996,
+      "autoria": "Vileriooo",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Emballage_de_fil_de_suture_d'entraînement_\"silk_braided\"..png"
+    },
+    "marcas": [
+      {
+        "x": 30.0,
+        "y": 28.8,
+        "campo": "Hilo",
+        "texto": "SILK BRAIDED",
+        "explicacion": "Seda trenzada."
+      },
+      {
+        "x": 26.9,
+        "y": 36.3,
+        "campo": "Absorción",
+        "texto": "Non Absorbable Suture",
+        "explicacion": "Hilo no absorbible."
+      },
+      {
+        "x": 21.9,
+        "y": 43.2,
+        "campo": "Largo del hilo",
+        "texto": "Length: 75cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 20.0,
+        "y": 49.3,
+        "campo": "Esterilización",
+        "texto": "STERILE R",
+        "explicacion": "Producto estéril, esterilizado por radiación (R)."
+      },
+      {
+        "x": 26.9,
+        "y": 49.3,
+        "campo": "Un solo uso",
+        "texto": "② tachado",
+        "explicacion": "El número 2 tachado significa «no reutilizar»: el producto es de un solo uso."
+      },
+      {
+        "x": 20.0,
+        "y": 55.6,
+        "campo": "Lote",
+        "texto": "230726",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 20.6,
+        "y": 60.5,
+        "campo": "Fecha de fabricación",
+        "texto": "Mfg: 07 2023",
+        "explicacion": "Mes y año de fabricación."
+      },
+      {
+        "x": 20.6,
+        "y": 65.3,
+        "campo": "Fecha de caducidad",
+        "texto": "Exp: 07 2028",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      },
+      {
+        "x": 20.0,
+        "y": 69.6,
+        "campo": "Uso",
+        "texto": "For Training Only",
+        "explicacion": "Solo para entrenamiento: no se debe usar en pacientes."
+      },
+      {
+        "x": 60.0,
+        "y": 36.8,
+        "campo": "Calibre USP",
+        "texto": "USP: 2/0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 60.0,
+        "y": 42.2,
+        "campo": "Calibre métrico",
+        "texto": "METRIC: 3",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 60.0,
+        "y": 49.3,
+        "campo": "Largo y curvatura de la aguja",
+        "texto": "30mm 3/8",
+        "explicacion": "Largo de la aguja medido sobre la curva y fracción de círculo (3/8 de círculo)."
+      },
+      {
+        "x": 60.0,
+        "y": 55.6,
+        "campo": "Tipo de punta",
+        "texto": "reverse cutting",
+        "explicacion": "Punta cortante reversa: el tercer filo está en la curvatura externa."
+      },
+      {
+        "x": 60.0,
+        "y": 64.9,
+        "campo": "Dibujo de la aguja",
+        "texto": "curva con ▽",
+        "explicacion": "Silueta de la aguja de 3/8 con el triángulo de punta cortante."
+      }
+    ],
+    "aguja": {
+      "forma": "3/8",
+      "largoMm": 30,
+      "diametroMm": 0.8,
+      "punta": "cortante_reversa"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "poliester-recta-5-0",
+    "titulo": "Poliéster 5-0 con aguja recta",
+    "resumen": "Hilo trenzado no absorbible (ETHIBOND EXCEL, Ethicon) con aguja recta, usado por el autor de la foto en cirugía periodontal. La silueta de la aguja es una línea recta.",
+    "imagen": {
+      "archivo": "ZM Nahtmaterial (79).jpg",
+      "ancho": 3123,
+      "alto": 2249,
+      "autoria": "Dentina54",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:ZM_Nahtmaterial_(79).jpg"
+    },
+    "marcas": [
+      {
+        "x": 33.1,
+        "y": 40.3,
+        "campo": "Calibre USP",
+        "texto": "5-0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 33.1,
+        "y": 42.9,
+        "campo": "Calibre métrico",
+        "texto": "1 Ph. Eur.",
+        "explicacion": "Grosor según la Farmacopea Europea: el número es el diámetro mínimo del hilo en décimas de milímetro (por ejemplo, 2 = 0,20 mm)."
+      },
+      {
+        "x": 33.1,
+        "y": 46.0,
+        "campo": "Código de la aguja",
+        "texto": "ST-4",
+        "explicacion": "Nombre que el fabricante da a ese modelo de aguja. Cada marca usa sus propios códigos: no sirven para comparar marcas entre sí."
+      },
+      {
+        "x": 33.1,
+        "y": 48.9,
+        "campo": "Largo de la aguja",
+        "texto": "19 mm",
+        "explicacion": "Largo de la aguja. En las rectas no se indica curvatura."
+      },
+      {
+        "x": 33.1,
+        "y": 51.4,
+        "campo": "Símbolo de la punta",
+        "texto": "○ con punto",
+        "explicacion": "El círculo con un punto representa una aguja de sección redonda con punta cónica."
+      },
+      {
+        "x": 33.1,
+        "y": 54.1,
+        "campo": "Dibujo de la aguja",
+        "texto": "línea recta",
+        "explicacion": "La silueta es recta: aguja recta."
+      },
+      {
+        "x": 33.1,
+        "y": 57.8,
+        "campo": "Largo del hilo",
+        "texto": "45cm",
+        "explicacion": "Largo total del hilo, sin contar la aguja."
+      },
+      {
+        "x": 59.4,
+        "y": 36.4,
+        "campo": "Referencia del producto",
+        "texto": "18540",
+        "explicacion": "Código de catálogo (REF): identifica la combinación exacta de hilo, calibre, aguja y largo. Sirve para pedir el mismo producto."
+      },
+      {
+        "x": 50.0,
+        "y": 41.1,
+        "campo": "Hilo y material",
+        "texto": "ETHIBOND EXCEL · Polyester beschichtet",
+        "explicacion": "Nombre comercial y material: poliéster recubierto, trenzado, no absorbible."
+      },
+      {
+        "x": 46.9,
+        "y": 52.1,
+        "campo": "Esterilización",
+        "texto": "STERILE R",
+        "explicacion": "Producto estéril, esterilizado por radiación (R)."
+      },
+      {
+        "x": 71.2,
+        "y": 47.7,
+        "campo": "Marcado CE",
+        "texto": "CE 0086",
+        "explicacion": "Conformidad con la normativa europea de productos sanitarios. El número identifica al organismo que lo certificó."
+      },
+      {
+        "x": 70.6,
+        "y": 54.1,
+        "campo": "Lote",
+        "texto": "AL8HQBM0",
+        "explicacion": "Número de lote de fabricación (LOT). Permite rastrear el producto si hay un problema o un retiro del mercado."
+      },
+      {
+        "x": 70.6,
+        "y": 56.9,
+        "campo": "Fecha de caducidad",
+        "texto": "2013-12",
+        "explicacion": "El reloj de arena es el símbolo de «usar antes de». No se debe usar después de esa fecha."
+      }
+    ],
+    "aguja": {
+      "forma": "recta",
+      "largoMm": 19,
+      "diametroMm": 0.3,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "doble-armado-5-0",
+    "titulo": "Por dentro: sutura de doble armado",
+    "resumen": "Carpeta interior de un hilo de poliglactina 5-0 con aguja espatulada, abierta para mostrar las dos agujas, una en cada extremo del hilo.",
+    "imagen": {
+      "archivo": "Coated VICRYL.45cm.(SPATULA) 02.JPG",
+      "ancho": 1600,
+      "alto": 1200,
+      "autoria": "Saltanat ebli",
+      "licencia": "CC0 1.0",
+      "licenciaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Coated_VICRYL.45cm.(SPATULA)_02.JPG"
+    },
+    "marcas": [
+      {
+        "x": 30.0,
+        "y": 54.2,
+        "campo": "Calibre USP",
+        "texto": "5/0",
+        "explicacion": "Grosor del hilo según la Farmacopea de los Estados Unidos (USP). Cuantos más ceros, más fino: 3-0 es más fino que 2-0. Algunas marcas lo escriben con barra (3/0)."
+      },
+      {
+        "x": 71.9,
+        "y": 48.3,
+        "campo": "Dos agujas",
+        "texto": "doble armado",
+        "explicacion": "Una aguja en cada extremo del hilo: sutura de doble armado. Permite suturar desde el centro hacia los dos lados."
+      },
+      {
+        "x": 51.2,
+        "y": 53.7,
+        "campo": "Hilo",
+        "texto": "violeta, trenzado",
+        "explicacion": "El hilo viene doblado y guardado en la carpeta para que salga sin enredarse."
+      },
+      {
+        "x": 37.5,
+        "y": 18.3,
+        "campo": "Carpeta interna",
+        "texto": "solapa",
+        "explicacion": "La solapa se abre para sacar la aguja con el portaagujas sin tocar el hilo."
+      }
+    ],
+    "aguja": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  },
+  {
+    "id": "seda-1-por-dentro",
+    "titulo": "Por dentro: aguja y seda trenzada",
+    "resumen": "Carpeta interior abierta de una seda trenzada calibre 1 (4 métrico, según el autor de la foto). Se ve la curvatura de la aguja y la textura del trenzado.",
+    "imagen": {
+      "archivo": "Sterilized surgical suture (Silk).1USP.4 METRIC.JPG",
+      "ancho": 2188,
+      "alto": 1520,
+      "autoria": "Saltanat ebli",
+      "licencia": "CC0 1.0",
+      "licenciaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Sterilized_surgical_suture_(Silk).1USP.4_METRIC.JPG"
+    },
+    "marcas": [
+      {
+        "x": 42.5,
+        "y": 57.9,
+        "campo": "Aguja",
+        "texto": "curva, cerca de 1/2 círculo",
+        "explicacion": "La curvatura se aprecia a simple vista; el dato exacto está en el sobre exterior."
+      },
+      {
+        "x": 16.2,
+        "y": 77.4,
+        "campo": "Hilo",
+        "texto": "seda negra trenzada",
+        "explicacion": "Se ve la textura del trenzado: los hilos multifilamento son más flexibles y anudan mejor que los monofilamento."
+      },
+      {
+        "x": 75.0,
+        "y": 84.6,
+        "campo": "Carpeta interna",
+        "texto": "cartón plegado",
+        "explicacion": "Mantiene el hilo enrollado y la aguja fija hasta el momento de usarla."
+      }
+    ],
+    "aguja": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    }
+  }
+]

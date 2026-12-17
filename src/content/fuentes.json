@@ -1,0 +1,82 @@
+[
+  {
+    "id": "acs-objetos-punzantes",
+    "titulo": "Statement on Needlestick and Sharps Safety",
+    "autoria": "American College of Surgeons (Board of Governors Best Practices Workgroup)",
+    "tipo": "asociacion",
+    "fecha": "2026-06 (revisión)",
+    "url": "https://www.facs.org/about-acs/statements/statement-on-needlestick-and-sharps-safety/"
+  },
+  {
+    "id": "rcog-habilidades",
+    "titulo": "Basic Practical Skills in Obstetrics and Gynaecology, 3.ª ed. (curso del Royal College of Obstetricians and Gynaecologists)",
+    "autoria": "Royal College of Obstetricians and Gynaecologists; Cambridge University Press",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-17 (extracto de muestra)",
+    "url": "https://assets.cambridge.org/97811084/07038/excerpt/9781108407038_excerpt.pdf"
+  },
+  {
+    "id": "aao-eyewiki-suturas",
+    "titulo": "Comprehensive Suture Guide (EyeWiki)",
+    "autoria": "American Academy of Ophthalmology; Bakhsh S. y cols.",
+    "tipo": "asociacion",
+    "fecha": "2026-10-08 (última revisión)",
+    "url": "https://eyewiki.aao.org/Comprehensive_Suture_Guide"
+  },
+  {
+    "id": "aorn-agujas",
+    "titulo": "Suture Needle Basics",
+    "autoria": "Association of periOperative Registered Nurses (AORN); Brilliant N.",
+    "tipo": "asociacion",
+    "fecha": "2024-03-13",
+    "url": "https://www.aorn.org/article/suture-needle-basics"
+  },
+  {
+    "id": "statpearls-suturas-agujas",
+    "titulo": "Sutures and Needles. StatPearls (NCBI Bookshelf)",
+    "autoria": "Rose J, Tuma F.",
+    "tipo": "revision",
+    "fecha": "2023-08-28",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK539891/"
+  },
+  {
+    "id": "kudur-suturas-piel",
+    "titulo": "Sutures and suturing techniques in skin closure. Indian J Dermatol Venereol Leprol. 2009;75(4):425-34",
+    "autoria": "Kudur MH, Pai SB, Sripathi H, Prabhu S.",
+    "tipo": "revision",
+    "fecha": "2009",
+    "url": "https://ijdvl.com/content/126/2009/75/4/Images/ijdvl_2009_75_4_425_53155.pdf"
+  },
+  {
+    "id": "msf-catalogo-agujas",
+    "titulo": "Catálogo de artículos médicos (UniCat): agujas con ojo de resorte",
+    "autoria": "Médecins Sans Frontières",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-17",
+    "url": "https://unicat.msf.org/cat/product/14161"
+  },
+  {
+    "id": "ethicon-catalogo-2024",
+    "titulo": "Ethicon Wound Closure Catalog 2024",
+    "autoria": "Ethicon (Johnson & Johnson MedTech)",
+    "tipo": "fabricante",
+    "fecha": "2024",
+    "url": "https://www.henryschein.com/assets/Medical/Ethicon%20Wound%20Closure%20Catalog-2024.pdf"
+  },
+  {
+    "id": "medtronic-agujas",
+    "titulo": "Needles tech sheet (familias y geometrías de aguja)",
+    "autoria": "Medtronic (Covidien)",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-17",
+    "url": "https://www.medtronic.com/content/dam/medtronic-wide/public/western-europe/products/wound-closure/needles-tech-sheet.pdf"
+  },
+  {
+    "id": "iso-15223-1",
+    "titulo": "ISO 15223-1:2021 Productos sanitarios. Símbolos a utilizar con la información a suministrar por el fabricante",
+    "autoria": "Organización Internacional de Normalización (ISO)",
+    "tipo": "norma",
+    "fecha": "2021",
+    "url": "https://www.iso.org/standard/77326.html"
+  }
+]

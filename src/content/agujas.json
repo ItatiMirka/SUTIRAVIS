@@ -1,15 +1,605 @@
 [
   {
-    "id": "3-8-cortante-reversa-19mm",
-    "nombre": "Aguja 3/8 de círculo, cortante reversa, 19 mm",
-    "resumen": "Aguja de prueba de la fase 0, generada por código a partir de sus medidas. El texto clínico de cada aguja se redactará en la fase 1 y se publicará solo después de tu revisión.",
+    "id": "forma-recta",
+    "categoria": "forma",
+    "nombre": "Aguja recta",
+    "resumen": "No tiene curvatura. Se usa donde el tejido es accesible y se puede pasar la aguja en línea recta; muchas se manejan con los dedos en lugar del portaagujas.",
+    "usos": [
+      "Superficies planas y accesibles, como la piel.",
+      "Algunas suturas en cirugía oral y periodontal (ver el envase de ejemplo con aguja recta)."
+    ],
+    "notas": [
+      "Las agujas curvas son mucho más frecuentes que las rectas.",
+      "Manipular la aguja con los dedos aumenta el riesgo de pinchazo: las agujas de sutura son la primera causa de lesiones por objetos punzantes en el quirófano."
+    ],
     "parametros": {
-      "fraccion": "3/8",
-      "cuerdaMm": 19,
+      "forma": "recta",
+      "largoMm": 30,
       "diametroMm": 0.6,
       "punta": "cortante_reversa"
     },
-    "revision": { "estado": "borrador", "revisadoPor": null, "fecha": null },
-    "fuentes": []
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "aao-eyewiki-suturas",
+      "acs-objetos-punzantes"
+    ]
+  },
+  {
+    "id": "forma-esqui",
+    "categoria": "forma",
+    "nombre": "Aguja semicurva (esquí)",
+    "resumen": "Cuerpo recto y solo la parte de la punta curvada, como la punta de un esquí. Combina el avance en línea recta con un final que sale del tejido.",
+    "usos": [
+      "Los catálogos la ofrecen sobre todo para cirugía endoscópica y laparoscópica, donde la aguja debe pasar por un trocar."
+    ],
+    "notas": [
+      "Solo encontramos esta forma descrita en catálogos de fabricantes: falta una fuente académica.",
+      "La proporción entre la parte recta y la curva cambia según el fabricante; el modelo 3D usa una proporción aproximada."
+    ],
+    "parametros": {
+      "forma": "esqui",
+      "largoMm": 26,
+      "diametroMm": 0.6,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ethicon-catalogo-2024",
+      "medtronic-agujas"
+    ]
+  },
+  {
+    "id": "forma-1-4",
+    "categoria": "forma",
+    "nombre": "Aguja de 1/4 de círculo",
+    "resumen": "La curvatura más abierta: el cuerpo recorre un cuarto de circunferencia. Permite pases poco profundos y amplios.",
+    "usos": [
+      "Pases superficiales en tejidos finos, por ejemplo en oftalmología y microcirugía."
+    ],
+    "notas": [
+      "Las curvaturas pequeñas sirven para pases poco profundos.",
+      "Suele combinarse con puntas espatuladas en cirugía oftálmica."
+    ],
+    "parametros": {
+      "forma": "1/4",
+      "largoMm": 8,
+      "diametroMm": 0.2,
+      "punta": "espatulada"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "aao-eyewiki-suturas"
+    ]
+  },
+  {
+    "id": "forma-3-8",
+    "categoria": "forma",
+    "nombre": "Aguja de 3/8 de círculo",
+    "resumen": "La curvatura más usada. Recorre tres octavos de circunferencia y se pasa con un giro amplio de la muñeca, en planos accesibles.",
+    "usos": [
+      "Cierre de piel: la mayoría de las suturas de piel usan agujas curvas de 3/8.",
+      "Planos superficiales donde hay espacio para girar la muñeca."
+    ],
+    "notas": [
+      "Se toma con el portaagujas en el tercio medio del cuerpo, no cerca de la punta ni del engarce.",
+      "Se introduce a 90° de la superficie y se avanza girando la muñeca, siguiendo la curva: empujarla en línea recta puede doblarla o romperla."
+    ],
+    "parametros": {
+      "forma": "3/8",
+      "largoMm": 24,
+      "diametroMm": 0.6,
+      "punta": "cortante_reversa"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "kudur-suturas-piel"
+    ]
+  },
+  {
+    "id": "forma-1-2",
+    "categoria": "forma",
+    "nombre": "Aguja de 1/2 círculo",
+    "resumen": "Media circunferencia. Su curva más cerrada permite entrar y salir del tejido en espacios reducidos, con menos giro del instrumento fuera de la herida.",
+    "usos": [
+      "Campos operatorios estrechos o profundos, por ejemplo en cavidades."
+    ],
+    "notas": [
+      "Las curvaturas mayores son útiles en campos estrechos, donde hay que proteger estructuras vecinas.",
+      "Exige más rotación de la muñeca que una aguja de 3/8 del mismo largo."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 31,
+      "diametroMm": 0.8,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "aao-eyewiki-suturas",
+      "kudur-suturas-piel"
+    ]
+  },
+  {
+    "id": "forma-5-8",
+    "categoria": "forma",
+    "nombre": "Aguja de 5/8 de círculo",
+    "resumen": "La curvatura más cerrada de las curvas simples: más de media circunferencia. Entra y sale casi en el mismo punto.",
+    "usos": [
+      "Espacios muy profundos y estrechos, donde una aguja más abierta no tiene lugar para girar."
+    ],
+    "notas": [
+      "A igual largo, es la que menos distancia hay entre el extremo de unión y la punta (cuerda más corta)."
+    ],
+    "parametros": {
+      "forma": "5/8",
+      "largoMm": 27,
+      "diametroMm": 0.8,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "kudur-suturas-piel",
+      "aao-eyewiki-suturas"
+    ]
+  },
+  {
+    "id": "forma-compuesta",
+    "categoria": "forma",
+    "nombre": "Aguja de curva compuesta",
+    "resumen": "Tiene dos curvaturas: una suave en el cuerpo y otra más cerrada cerca de la punta. Así la punta entra y sale en poco espacio mientras el cuerpo sigue un pase largo y superficial.",
+    "usos": [
+      "Cirugía oftálmica del segmento anterior, donde se necesitan pases precisos y poco profundos.",
+      "Algunas agujas para esternón (bicurvas)."
+    ],
+    "notas": [
+      "Las medidas de las dos curvaturas cambian según el fabricante; el modelo 3D usa valores aproximados (45° y 80°)."
+    ],
+    "parametros": {
+      "forma": "compuesta",
+      "largoMm": 8,
+      "diametroMm": 0.2,
+      "punta": "espatulada"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ethicon-catalogo-2024",
+      "medtronic-agujas",
+      "aao-eyewiki-suturas"
+    ]
+  },
+  {
+    "id": "punta-conica",
+    "categoria": "punta",
+    "nombre": "Punta cónica (redonda)",
+    "resumen": "El cuerpo redondo se afina hasta una punta aguda, sin filos. Perfora y separa las fibras del tejido en lugar de cortarlas, y deja un orificio del tamaño del alambre.",
+    "usos": [
+      "Tejidos blandos y delicados que se atraviesan con facilidad, por ejemplo vísceras y vasos.",
+      "Cierres que deben quedar herméticos, porque separa las fibras en lugar de cortarlas."
+    ],
+    "notas": [
+      "No conviene en tejidos duros o fibrosos (piel, tendón, cicatriz): cuesta atravesarlos y la aguja se puede doblar.",
+      "Algunas tienen el acabado negro para verlas mejor en el campo operatorio."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 26,
+      "diametroMm": 0.7,
+      "punta": "conica"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "rcog-habilidades",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "id": "punta-roma",
+    "categoria": "punta",
+    "nombre": "Punta roma",
+    "resumen": "Cuerpo cónico que termina en una punta redondeada, sin filo. Atraviesa tejidos friables disecándolos sin cortar, y perfora con dificultad los guantes y la piel.",
+    "usos": [
+      "Cierre de aponeurosis y músculo: el American College of Surgeons recomienda la aguja roma en estos planos, cuando sea clínicamente adecuado, para reducir pinchazos.",
+      "Tejidos friables, como el hígado o el riñón.",
+      "En obstetricia se usa en todos los planos de la cesárea excepto la piel."
+    ],
+    "notas": [
+      "Con agujas romas el riesgo de perforar el guante bajó 54 % y el de autolesión, 69 %.",
+      "Atraviesa la piel con dificultad: no sirve para suturar piel."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 36,
+      "diametroMm": 0.9,
+      "punta": "roma"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-objetos-punzantes",
+      "rcog-habilidades",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "id": "punta-cortante-convencional",
+    "categoria": "punta",
+    "nombre": "Punta cortante convencional",
+    "resumen": "Sección triangular con tres filos: dos a los lados y el tercero en la curvatura interna (cóncava) de la aguja.",
+    "usos": [
+      "Tejidos duros o densos: piel, tendón, tejido cicatrizal."
+    ],
+    "notas": [
+      "Como el tercer filo mira hacia el borde de la herida, el corte que deja apunta hacia ese borde y el hilo puede desgarrarlo al traccionar."
+    ],
+    "parametros": {
+      "forma": "3/8",
+      "largoMm": 24,
+      "diametroMm": 0.6,
+      "punta": "cortante_convencional"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "kudur-suturas-piel",
+      "rcog-habilidades"
+    ]
+  },
+  {
+    "id": "punta-cortante-reversa",
+    "categoria": "punta",
+    "nombre": "Punta cortante reversa",
+    "resumen": "Sección triangular con el tercer filo en la curvatura externa (convexa). El corte queda del lado opuesto al borde de la herida.",
+    "usos": [
+      "Piel: es la punta más usada para suturarla.",
+      "Otros tejidos duros: tendón, mucosa oral, cicatriz."
+    ],
+    "notas": [
+      "Al quedar el corte lejos del borde de la herida, el hilo tiene menos riesgo de desgarrarla.",
+      "Existen versiones con un afilado más fino para cirugía plástica y estética (llamadas de precisión o cosméticas)."
+    ],
+    "parametros": {
+      "forma": "3/8",
+      "largoMm": 19,
+      "diametroMm": 0.6,
+      "punta": "cortante_reversa"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "kudur-suturas-piel",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "id": "punta-conica-cortante",
+    "categoria": "punta",
+    "nombre": "Punta cónica-cortante (taper-cut)",
+    "resumen": "Cuerpo redondo como la cónica, pero con una punta pequeña de tres filos. La punta corta para entrar y el cuerpo redondo dilata el tejido sin agrandar el corte.",
+    "usos": [
+      "Tejidos duros o fibrosos (aponeurosis, tendón, cicatriz) cuando se quiere un orificio pequeño."
+    ],
+    "notas": [
+      "Es un modelo intermedio: entra mejor que la cónica en tejido duro y corta menos que la cortante."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 26,
+      "diametroMm": 0.7,
+      "punta": "conica_cortante"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "rcog-habilidades",
+      "aao-eyewiki-suturas",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "id": "punta-espatulada",
+    "categoria": "punta",
+    "nombre": "Punta espatulada (corte lateral)",
+    "resumen": "Punta plana por arriba y por abajo, con los filos a los costados, como una espátula. Avanza por un mismo plano del tejido sin profundizar ni salir a la superficie.",
+    "usos": [
+      "Cirugía oftálmica: córnea, esclera y otros tejidos que se separan en láminas.",
+      "Microcirugía."
+    ],
+    "notas": [
+      "Ayuda a disecar y a mantener el plano del tejido.",
+      "Hay variantes muy finas (micropunta) y con filos invertidos según el fabricante."
+    ],
+    "parametros": {
+      "forma": "1/4",
+      "largoMm": 8,
+      "diametroMm": 0.2,
+      "punta": "espatulada"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "aao-eyewiki-suturas",
+      "ethicon-catalogo-2024",
+      "medtronic-agujas"
+    ]
+  },
+  {
+    "id": "punta-diamante",
+    "categoria": "punta",
+    "nombre": "Punta de diamante",
+    "resumen": "Punta de cuatro filos, con sección en forma de rombo. Penetra tejidos muy duros.",
+    "usos": [
+      "Los catálogos la ofrecen para tejidos muy resistentes; falta una fuente académica que indique usos concretos."
+    ],
+    "notas": [
+      "Solo encontramos esta punta en catálogos de fabricantes."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 30,
+      "diametroMm": 0.9,
+      "punta": "diamante"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "medtronic-agujas"
+    ]
+  },
+  {
+    "id": "cuerpo-redondo",
+    "categoria": "cuerpo",
+    "nombre": "Cuerpo redondo",
+    "resumen": "Sección circular en todo el cuerpo. Es el cuerpo de las agujas cónicas y romas: separa las fibras sin cortarlas.",
+    "usos": [
+      "Tejidos blandos, cuando se busca un cierre hermético."
+    ],
+    "notas": [
+      "Al ser redondo, puede girar dentro de las mandíbulas del portaagujas si no se toma bien."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 26,
+      "diametroMm": 0.7,
+      "punta": "conica",
+      "cuerpo": "redondo"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "rcog-habilidades",
+      "aorn-agujas"
+    ]
+  },
+  {
+    "id": "cuerpo-aplanado",
+    "categoria": "cuerpo",
+    "nombre": "Cuerpo aplanado",
+    "resumen": "El cuerpo tiene caras planas donde apoyan las mandíbulas del portaagujas, para que la aguja no gire ni se incline al pasar.",
+    "usos": [
+      "Agujas que necesitan quedar firmes en el portaagujas, como las de tejidos resistentes."
+    ],
+    "notas": [
+      "Algunas agujas tienen además estrías longitudinales en el cuerpo con el mismo fin.",
+      "Si no hay zona aplanada, se toma la aguja a unos dos tercios de distancia desde la punta."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 26,
+      "diametroMm": 0.8,
+      "punta": "conica",
+      "cuerpo": "aplanado"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "rcog-habilidades",
+      "aorn-agujas"
+    ]
+  },
+  {
+    "id": "cuerpo-triangular",
+    "categoria": "cuerpo",
+    "nombre": "Cuerpo triangular",
+    "resumen": "Sección con ángulos en el cuerpo, propia de las agujas cortantes. Corta el tejido a lo largo de su recorrido.",
+    "usos": [
+      "Tejidos duros o densos: piel, tendón, cicatriz."
+    ],
+    "notas": [
+      "Corta las fibras del tejido en lugar de separarlas."
+    ],
+    "parametros": {
+      "forma": "3/8",
+      "largoMm": 24,
+      "diametroMm": 0.6,
+      "punta": "cortante_reversa",
+      "cuerpo": "triangular"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "rcog-habilidades",
+      "aorn-agujas"
+    ]
+  },
+  {
+    "id": "union-engarzada",
+    "categoria": "union",
+    "nombre": "Unión engarzada (atraumática)",
+    "resumen": "El hilo viene fijado de fábrica dentro del extremo hueco de la aguja. No hay ojo: aguja e hilo pasan por el tejido como una sola pieza, con un solo cabo.",
+    "usos": [
+      "Es la forma habitual hoy en casi todas las suturas."
+    ],
+    "notas": [
+      "Menos manipulación y menos trauma que una aguja con ojo, que arrastra el hilo doble.",
+      "Puede venir con una aguja (simple armado) o con una en cada extremo del hilo (doble armado)."
+    ],
+    "parametros": {
+      "forma": "3/8",
+      "largoMm": 24,
+      "diametroMm": 0.6,
+      "punta": "cortante_reversa",
+      "union": "engarzada"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "rcog-habilidades",
+      "aao-eyewiki-suturas"
+    ]
+  },
+  {
+    "id": "union-liberacion-controlada",
+    "categoria": "union",
+    "nombre": "Unión de liberación controlada",
+    "resumen": "Aguja engarzada que se separa del hilo con un tirón firme y recto, sin usar tijera.",
+    "usos": [
+      "Suturas de puntos separados, donde se coloca muchas veces un punto y se suelta la aguja."
+    ],
+    "notas": [
+      "El envase la identifica con una indicación propia; en Ethicon, por ejemplo, con las letras CR."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 26,
+      "diametroMm": 0.7,
+      "punta": "conica",
+      "union": "liberacion_controlada"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "aorn-agujas",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "id": "union-ojo-cerrado",
+    "categoria": "union",
+    "nombre": "Aguja de ojo cerrado",
+    "resumen": "Aguja suelta, a menudo reutilizable, con un ojo como el de una aguja de coser, por donde se pasa el hilo a mano.",
+    "usos": [
+      "Hoy se usa poco, porque la aguja engarzada la reemplazó en casi todas las suturas."
+    ],
+    "notas": [
+      "El hilo pasa doble por el tejido y el ojo es más ancho que el cuerpo: el orificio es mayor y el paso, más traumático."
+    ],
+    "parametros": {
+      "forma": "1/2",
+      "largoMm": 30,
+      "diametroMm": 0.8,
+      "punta": "conica",
+      "union": "ojo_cerrado"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-suturas-agujas",
+      "rcog-habilidades"
+    ]
+  },
+  {
+    "id": "union-ojo-frances",
+    "categoria": "union",
+    "nombre": "Aguja de ojo francés (de resorte)",
+    "resumen": "Aguja con ojo que tiene una ranura en el extremo: el hilo se enhebra presionándolo desde arriba, y el resorte del ojo lo retiene.",
+    "usos": [
+      "Se enhebra más rápido que un ojo cerrado. Sigue en catálogos de material para contextos humanitarios."
+    ],
+    "notas": [
+      "Comparte las desventajas del ojo cerrado: hilo doble y orificio más grande."
+    ],
+    "parametros": {
+      "forma": "5/8",
+      "largoMm": 30,
+      "diametroMm": 0.9,
+      "punta": "cortante_reversa",
+      "union": "ojo_frances"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msf-catalogo-agujas",
+      "statpearls-suturas-agujas"
+    ]
   }
 ]

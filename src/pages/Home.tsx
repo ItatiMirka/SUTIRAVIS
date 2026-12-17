@@ -14,7 +14,7 @@ export default function Home() {
           to="/agujas"
           className="mt-6 inline-block rounded-full bg-white px-5 py-2.5 text-sm font-medium text-quirofano-900 hover:bg-quirofano-100"
         >
-          Ver la primera aguja en 3D
+          Ver los tipos de agujas en 3D
         </Link>
       </section>
 

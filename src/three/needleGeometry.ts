@@ -1,99 +1,172 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three'
-import type { ParametrosAguja, Punta } from '../content/schema'
+import type { Cuerpo, ParametrosAguja, Punta, Union } from '../content/schema'
+import { colocar, lineaCentral, medidasAguja, tramosDe, type MedidasAguja } from './arco'
 
 /**
  * Generador de agujas quirúrgicas en 3D a partir de sus medidas.
  *
- * Unidades: milímetros. La aguja es un arco de circunferencia en el plano XY,
- * con la cuerda sobre el eje X y centrada en el origen; el extremo de unión
- * (donde se engarza el hilo) queda a la izquierda y la punta a la derecha.
- * La parte convexa de la curva mira hacia +Y.
+ * Unidades: milímetros. La aguja está en el plano XY; el extremo de unión
+ * (donde va el hilo) queda a la izquierda y la punta a la derecha, con el lado
+ * convexo de la curva hacia +Y.
  *
- * El cuerpo se construye barriendo una sección transversal a lo largo del
- * arco. La sección cambia según el tramo: redonda en el cuerpo, triangular
- * en una punta cortante, y se afina hasta cero en la punta.
+ * El cuerpo se construye barriendo una sección transversal a lo largo de la
+ * línea central. En cada punto de la sección, `u` mide hacia afuera de la
+ * curva (en el plano) y `v` sale del plano (eje Z).
  */
 
-import { medidasArco, type MedidasArco } from './arco'
+export { medidasAguja, type MedidasAguja }
 
-export { medidasArco, type MedidasArco }
+/** Fracción del largo que ocupa la zona de la punta. */
+export const LARGO_PUNTA = 0.22
+/** Fracción del largo que ocupa el extremo de unión (engarce u ojo). */
+export const LARGO_UNION = 0.07
 
-/** Fracción de la longitud total que ocupa la zona de la punta. */
-const LARGO_PUNTA = 0.22
-/** Fracción de la longitud que ocupa el engarce (swage) del hilo. */
-const LARGO_ENGARCE = 0.07
+type Poligono = 'triangulo_afuera' | 'triangulo_adentro' | 'espatula' | 'rombo' | 'rectangulo'
 
-export interface Seccion {
-  /** Radio de la sección (mm). */
-  radio: number
-  /** 0 = círculo, 1 = triángulo. */
-  triangulo: number
-  /** Orientación del vértice del triángulo: +1 hacia afuera de la curva, -1 hacia adentro. */
-  vertice: 1 | -1
+/** Vértices de cada sección, con circunradio ≈ 1, en coordenadas (u, v). */
+const VERTICES: Record<Poligono, [number, number][]> = {
+  // Reversa: un filo hacia la curvatura externa (u+).
+  triangulo_afuera: [0, 120, 240].map((g) => polar(g)),
+  // Convencional: un filo hacia la curvatura interna (u−).
+  triangulo_adentro: [180, 300, 60].map((g) => polar(g)),
+  // Espátula: caras planas arriba y abajo, filos a los costados (v±).
+  espatula: [[0, 1], [0.32, 0.55], [0.32, -0.55], [0, -1], [-0.32, -0.55], [-0.32, 0.55]],
+  // Diamante: cuatro filos.
+  rombo: [[1, 0], [0, 1], [-1, 0], [0, -1]],
+  // Cuerpo aplanado: caras planas en la curvatura interna y externa,
+  // que es donde apoyan las mandíbulas del portaagujas.
+  rectangulo: [[0.62, 0.9], [-0.62, 0.9], [-0.62, -0.9], [0.62, -0.9]],
 }
 
-/**
- * Sección transversal en la posición t (0 = extremo de unión, 1 = punta).
- */
-export function seccionEn(t: number, punta: Punta, radioCuerpo: number): Seccion {
-  // Engarce: un poco más grueso y con el extremo redondeado.
-  let radio = radioCuerpo
-  if (t < LARGO_ENGARCE) {
-    const u = Math.min(1, (t / LARGO_ENGARCE) * 6)
-    radio = radioCuerpo * 1.12 * Math.sqrt(Math.max(0, 1 - (1 - u) ** 2))
-  }
+function polar(g: number): [number, number] {
+  const a = (g * Math.PI) / 180
+  return [Math.cos(a), Math.sin(a)]
+}
 
-  const inicioPunta = 1 - LARGO_PUNTA
-  if (t <= inicioPunta) {
-    return { radio, triangulo: 0, vertice: 1 }
+/** Distancia del centro al borde del polígono en la dirección `a`. */
+export function radioPoligono(a: number, p: Poligono): number {
+  const dx = Math.cos(a)
+  const dy = Math.sin(a)
+  const v = VERTICES[p]
+  let mejor = Infinity
+  for (let i = 0; i < v.length; i++) {
+    const [x1, y1] = v[i]
+    const [x2, y2] = v[(i + 1) % v.length]
+    const ex = x2 - x1
+    const ey = y2 - y1
+    const den = dx * ey - dy * ex
+    if (Math.abs(den) < 1e-12) continue
+    const t = (x1 * ey - y1 * ex) / den
+    const s = (x1 * dy - y1 * dx) / den
+    if (t > 0 && s >= -1e-9 && s <= 1 + 1e-9) mejor = Math.min(mejor, t)
   }
+  return mejor === Infinity ? 1 : mejor
+}
 
-  const u = (t - inicioPunta) / LARGO_PUNTA // 0 → 1 dentro de la punta
+export interface Seccion {
+  /** Radio de referencia (mm). */
+  radio: number
+  /** Forma hacia la que se mezcla el círculo; null = círculo. */
+  poligono: Poligono | null
+  /** 0 = círculo, 1 = polígono. */
+  mezcla: number
+}
+
+/** Punto (u, v) del contorno de la sección en el ángulo `a` (0 = hacia afuera). */
+export function puntoSeccion(a: number, s: Seccion): [number, number] {
+  let r = s.radio
+  if (s.poligono && s.mezcla > 0) {
+    r = s.radio * (1 - s.mezcla + s.mezcla * radioPoligono(a, s.poligono))
+  }
+  return [Math.cos(a) * r, Math.sin(a) * r]
+}
+
+function seccionCuerpo(cuerpo: Cuerpo, punta: Punta, radio: number): Seccion {
+  switch (cuerpo) {
+    case 'redondo':
+      return { radio, poligono: null, mezcla: 0 }
+    case 'aplanado':
+      return { radio, poligono: 'rectangulo', mezcla: 0.75 }
+    case 'triangular':
+      return {
+        radio: radio * 1.15,
+        poligono: punta === 'cortante_convencional' ? 'triangulo_adentro' : 'triangulo_afuera',
+        mezcla: 0.85,
+      }
+  }
+}
+
+function seccionPunta(punta: Punta, radio: number, u: number): Seccion {
+  // u: 0 al empezar la zona de la punta, 1 en el extremo.
   const afinado = (1 - u) ** 0.85
-
   switch (punta) {
     case 'conica':
-      return { radio: radioCuerpo * afinado, triangulo: 0, vertice: 1 }
+      return { radio: radio * afinado, poligono: null, mezcla: 0 }
     case 'roma': {
       // Se afina poco y termina en una cúpula redondeada.
-      const base = radioCuerpo * (1 - 0.45 * Math.min(1, u * 1.3))
+      const base = radio * (1 - 0.45 * Math.min(1, u * 1.3))
       const cupula = u > 0.85 ? Math.sqrt(Math.max(0, 1 - ((u - 0.85) / 0.15) ** 2)) : 1
-      return { radio: base * cupula, triangulo: 0, vertice: 1 }
+      return { radio: base * cupula, poligono: null, mezcla: 0 }
     }
     case 'cortante_reversa':
     case 'cortante_convencional':
       return {
-        radio: radioCuerpo * afinado,
-        triangulo: Math.min(1, u * 2.5),
-        // Reversa: el filo cortante está en la curvatura externa.
-        // Convencional: el filo está en la curvatura interna.
-        vertice: punta === 'cortante_reversa' ? 1 : -1,
+        radio: radio * afinado,
+        poligono: punta === 'cortante_reversa' ? 'triangulo_afuera' : 'triangulo_adentro',
+        mezcla: Math.min(1, u * 2.5),
       }
     case 'conica_cortante':
       // Cuerpo cónico con un pequeño trocar triangular solo en el extremo.
       return {
-        radio: radioCuerpo * afinado,
-        triangulo: u > 0.75 ? Math.min(1, (u - 0.75) * 6) : 0,
-        vertice: 1,
+        radio: radio * afinado,
+        poligono: 'triangulo_afuera',
+        mezcla: u > 0.75 ? Math.min(1, (u - 0.75) * 6) : 0,
       }
+    case 'espatulada':
+      return {
+        radio: radio * 1.25 * (1 - u) ** 0.7,
+        poligono: 'espatula',
+        mezcla: Math.min(1, u * 3),
+      }
+    case 'diamante':
+      return { radio: radio * afinado, poligono: 'rombo', mezcla: Math.min(1, u * 2.5) }
   }
 }
 
 /**
- * Distancia desde el centro al borde de la sección para el ángulo `a`.
- * `a = 0` apunta hacia afuera de la curva.
+ * Punto del contorno en la posición t (0 = extremo de unión, 1 = punta)
+ * y el ángulo a de la sección.
  */
-export function radioPolar(a: number, s: Seccion): number {
-  if (s.triangulo === 0) return s.radio
-  const giro = s.vertice === 1 ? 0 : Math.PI
-  const tercio = (2 * Math.PI) / 3
-  let rel = (a - giro) % tercio
-  if (rel < 0) rel += tercio
-  // Triángulo equilátero con vértices en giro + k·120° y circunradio = radio.
-  const inradio = s.radio * 0.5
-  const tri = inradio / Math.cos(rel - tercio / 2)
-  const triRedondeado = Math.min(tri, s.radio * 0.96)
-  return s.radio * (1 - s.triangulo) + triRedondeado * s.triangulo
+export function contornoEn(
+  t: number,
+  a: number,
+  p: Pick<ParametrosAguja, 'punta' | 'cuerpo' | 'union'>,
+  radio: number,
+): [number, number] {
+  // Extremo de unión: engarce algo más grueso o extremo del ojo, redondeado.
+  let escala = 1
+  let cuerpo: Cuerpo = p.cuerpo
+  if (t < LARGO_UNION) {
+    const engrosado = esEngarce(p.union) ? 1.12 : 1
+    const w = Math.min(1, (t / LARGO_UNION) * 6)
+    escala = engrosado * Math.sqrt(Math.max(0, 1 - (1 - w) ** 2))
+    if (esEngarce(p.union)) cuerpo = 'redondo' // el engarce es un tubito redondo
+  }
+
+  const base = seccionCuerpo(cuerpo, p.punta, radio * escala)
+  const inicioPunta = 1 - LARGO_PUNTA
+  if (t <= inicioPunta) return puntoSeccion(a, base)
+
+  const u = (t - inicioPunta) / LARGO_PUNTA
+  const pc = puntoSeccion(a, seccionPunta(p.punta, radio, u))
+  // Transición suave del cuerpo a la punta durante el primer tercio.
+  const w = Math.min(1, u / 0.3)
+  const pb = puntoSeccion(a, { ...base, radio: base.radio * (1 - u) ** 0.85 })
+  return [pb[0] * (1 - w) + pc[0] * w, pb[1] * (1 - w) + pc[1] * w]
+}
+
+export function esEngarce(union: Union): boolean {
+  return union === 'engarzada' || union === 'liberacion_controlada'
 }
 
 export interface OpcionesMalla {
@@ -104,43 +177,33 @@ export interface OpcionesMalla {
 export interface MallaAguja {
   posiciones: Float32Array
   indices: Uint32Array
-  medidas: MedidasArco
+  medidas: MedidasAguja
+  /** Extremo de unión: posición y dirección hacia afuera de la aguja (para el hilo o el ojo). */
+  union: { x: number; y: number; dx: number; dy: number }
 }
 
 /** Construye los vértices y triángulos de la aguja (sin depender de WebGL). */
 export function mallaAguja(p: ParametrosAguja, op: OpcionesMalla = {}): MallaAguja {
-  const nL = op.segmentosLargo ?? 160
+  const nL = op.segmentosLargo ?? 200
   const nC = op.segmentosContorno ?? 36
-  const medidas = medidasArco(p.fraccion, p.cuerdaMm)
-  const { anguloRad, radioMm } = medidas
-  const radioCuerpo = p.diametroMm / 2
-
-  // Ángulos del arco: del extremo de unión (izquierda) a la punta (derecha).
-  const phiInicio = Math.PI / 2 + anguloRad / 2
-  // Desplaza el arco para que la cuerda quede sobre y = 0.
-  const yCuerda = radioMm * Math.cos(anguloRad / 2)
+  const tramos = tramosDe(p.forma, p.largoMm)
+  const linea = colocar(lineaCentral(tramos, nL), tramos)
+  const radio = p.diametroMm / 2
 
   const posiciones: number[] = []
   const indices: number[] = []
 
-  for (let i = 0; i <= nL; i++) {
+  linea.forEach((c, i) => {
     const t = i / nL
-    const phi = phiInicio - t * anguloRad
-    const cx = radioMm * Math.cos(phi)
-    const cy = radioMm * Math.sin(phi) - yCuerda
-    // Normal hacia afuera de la curva (en el plano); el eje Z sale del plano.
-    const nx = Math.cos(phi)
-    const ny = Math.sin(phi)
-    const s = seccionEn(t, p.punta, radioCuerpo)
-
+    // Normal hacia afuera de la curva: la tangente girada 90° a la izquierda.
+    const nx = -Math.sin(c.rumbo)
+    const ny = Math.cos(c.rumbo)
     for (let j = 0; j < nC; j++) {
       const a = (j / nC) * Math.PI * 2
-      const r = radioPolar(a, s)
-      const u = Math.cos(a) * r // hacia afuera de la curva
-      const v = Math.sin(a) * r // perpendicular al plano
-      posiciones.push(cx + nx * u, cy + ny * u, v)
+      const [u, v] = contornoEn(t, a, p, radio)
+      posiciones.push(c.x + nx * u, c.y + ny * u, v)
     }
-  }
+  })
 
   for (let i = 0; i < nL; i++) {
     for (let j = 0; j < nC; j++) {
@@ -152,10 +215,12 @@ export function mallaAguja(p: ParametrosAguja, op: OpcionesMalla = {}): MallaAgu
     }
   }
 
+  const inicio = linea[0]
   return {
     posiciones: new Float32Array(posiciones),
     indices: new Uint32Array(indices),
-    medidas,
+    medidas: medidasAguja(p.forma, p.largoMm),
+    union: { x: inicio.x, y: inicio.y, dx: -Math.cos(inicio.rumbo), dy: -Math.sin(inicio.rumbo) },
   }
 }
 
