@@ -21,7 +21,17 @@ export function fuentesDe(ids: string[]): Fuente[] {
   })
 }
 
-/** Dirección de una imagen de Wikimedia Commons, al ancho pedido. */
+/**
+ * Dirección de una imagen de Wikimedia Commons, al ancho pedido.
+ * En la vista previa dentro de Claude no se pueden cargar imágenes de otros
+ * sitios: con VITE_FOTOS_LOCALES=1 se usan copias que viajan con la página.
+ */
 export function urlCommons(archivo: string, ancho: number): string {
+  if (import.meta.env.VITE_FOTOS_LOCALES === '1') return `${import.meta.env.BASE_URL}fotos/${nombreLocal(archivo)}.jpg`
   return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(archivo)}?width=${ancho}`
+}
+
+/** Nombre de archivo seguro para la copia local de una foto. */
+export function nombreLocal(archivo: string): string {
+  return archivo.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase()
 }
