@@ -1,0 +1,83 @@
+import { Canvas } from '@react-three/fiber'
+import { Bounds, Environment, Grid, Lightformer, OrbitControls } from '@react-three/drei'
+import type { ReactNode } from 'react'
+import { useMemo } from 'react'
+
+/** ¿El navegador puede dibujar 3D? Si no, se muestra un aviso en lugar del visor. */
+function soportaWebGL(): boolean {
+  try {
+    const c = document.createElement('canvas')
+    return Boolean(c.getContext('webgl2') ?? c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+interface Props {
+  children: ReactNode
+  /** Texto para lectores de pantalla. */
+  etiqueta: string
+  /** Muestra una cuadrícula de 1 mm con líneas fuertes cada 10 mm. */
+  cuadricula?: boolean
+}
+
+/**
+ * Visor 3D genérico: luz de estudio, cámara orbital (girar con un dedo,
+ * acercar con dos) y encuadre automático del objeto. Las unidades son mm.
+ * Lo reutilizan las agujas, el instrumental y las animaciones de nudos.
+ */
+export default function Viewer3D({ children, etiqueta, cuadricula = true }: Props) {
+  const webgl = useMemo(() => soportaWebGL(), [])
+
+  if (!webgl) {
+    return (
+      <div className="flex h-full items-center justify-center p-6 text-center text-sm text-acero">
+        Este dispositivo no puede mostrar 3D. Más adelante aquí verás imágenes o un video de la pieza.
+      </div>
+    )
+  }
+
+  return (
+    <Canvas
+      aria-label={etiqueta}
+      role="img"
+      dpr={[1, 2]}
+      camera={{ position: [0, 18, 30], fov: 35, near: 0.1, far: 1000 }}
+      gl={{ antialias: true }}
+    >
+      <color attach="background" args={['#eef3f1']} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[10, 20, 10]} intensity={1.6} />
+
+      {/* Reflejos de estudio generados en el navegador (sin descargar imágenes). */}
+      <Environment resolution={256}>
+        <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
+        <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[-8, 2, -4]} scale={[6, 6, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[8, 2, -4]} scale={[6, 6, 1]} />
+        <Lightformer form="ring" intensity={0.8} position={[0, -6, 0]} scale={8} />
+      </Environment>
+
+      <Bounds fit clip observe margin={1.25}>
+        {children}
+      </Bounds>
+
+      {cuadricula && (
+        <Grid
+          position={[0, -0.01, 0]}
+          args={[60, 60]}
+          cellSize={1}
+          cellThickness={0.5}
+          cellColor="#c7d6d1"
+          sectionSize={10}
+          sectionThickness={1}
+          sectionColor="#8fb3a8"
+          fadeDistance={80}
+          infiniteGrid
+        />
+      )}
+
+      <OrbitControls makeDefault enableDamping minDistance={3} maxDistance={150} />
+    </Canvas>
+  )
+}

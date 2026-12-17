@@ -1,0 +1,15 @@
+[
+  {
+    "id": "3-8-cortante-reversa-19mm",
+    "nombre": "Aguja 3/8 de círculo, cortante reversa, 19 mm",
+    "resumen": "Aguja de prueba de la fase 0, generada por código a partir de sus medidas. El texto clínico de cada aguja se redactará en la fase 1 y se publicará solo después de tu revisión.",
+    "parametros": {
+      "fraccion": "3/8",
+      "cuerdaMm": 19,
+      "diametroMm": 0.6,
+      "punta": "cortante_reversa"
+    },
+    "revision": { "estado": "borrador", "revisadoPor": null, "fecha": null },
+    "fuentes": []
+  }
+]

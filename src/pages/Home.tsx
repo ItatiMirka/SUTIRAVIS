@@ -1,0 +1,52 @@
+import { Link } from 'react-router'
+import { MODULOS } from '../data/modulos'
+
+export default function Home() {
+  return (
+    <div className="space-y-8">
+      <section className="rounded-2xl bg-quirofano-900 px-6 py-8 text-white sm:px-10 sm:py-12">
+        <h1 className="text-2xl font-semibold sm:text-4xl">Suturas en 3D, de la aguja al nudo</h1>
+        <p className="mt-3 max-w-2xl text-quirofano-100 sm:text-lg">
+          Agujas, hilos, instrumental, nudos y suturas que puedes girar y recorrer paso a paso,
+          para estudiantes de toda el área de salud.
+        </p>
+        <Link
+          to="/agujas"
+          className="mt-6 inline-block rounded-full bg-white px-5 py-2.5 text-sm font-medium text-quirofano-900 hover:bg-quirofano-100"
+        >
+          Ver la primera aguja en 3D
+        </Link>
+      </section>
+
+      <section aria-labelledby="titulo-modulos">
+        <h2 id="titulo-modulos" className="mb-4 text-lg font-semibold text-quirofano-900">
+          Módulos
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {MODULOS.map((m) => (
+            <li key={m.ruta}>
+              <Link
+                to={`/${m.ruta}`}
+                className="flex h-full flex-col rounded-xl border border-quirofano-100 bg-white p-5 transition-shadow hover:shadow-md"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-quirofano-600">Módulo {m.numero}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs ${
+                      m.disponible ? 'bg-quirofano-100 text-quirofano-800' : 'bg-slate-100 text-acero'
+                    }`}
+                  >
+                    {m.disponible ? 'Vista previa' : m.fase}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-semibold text-quirofano-900">{m.titulo}</h3>
+                <p className="mt-1 text-sm text-slate-600">{m.descripcion}</p>
+                <p className="mt-3 text-xs text-acero">3D: {m.pieza3d}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
