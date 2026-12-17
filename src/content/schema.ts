@@ -90,7 +90,7 @@ export const Fuente = z.object({
   titulo: z.string().min(1),
   autoria: z.string().min(1),
   /** Qué tipo de fuente es, para que el lector sepa cuánto pesa. */
-  tipo: z.enum(['asociacion', 'revision', 'libro', 'norma', 'fabricante']),
+  tipo: z.enum(['asociacion', 'guia', 'revision', 'libro', 'norma', 'fabricante']),
   fecha: z.string().min(4),
   url: z.url(),
 })
@@ -98,6 +98,7 @@ export type Fuente = z.infer<typeof Fuente>
 
 export const NOMBRE_TIPO_FUENTE: Record<Fuente['tipo'], string> = {
   asociacion: 'Colegio o asociación profesional',
+  guia: 'Guía de práctica clínica',
   revision: 'Revisión científica',
   libro: 'Libro de texto',
   norma: 'Norma técnica',
@@ -162,3 +163,188 @@ export const Envase = z.object({
   revision: Revision,
 })
 export type Envase = z.infer<typeof Envase>
+
+// ─── Módulo 2: hilos ────────────────────────────────────────────────────────
+
+export const ESTRUCTURAS = ['monofilamento', 'trenzado', 'torcido'] as const
+export const Estructura = z.enum(ESTRUCTURAS)
+export type Estructura = z.infer<typeof Estructura>
+
+export const NOMBRE_ESTRUCTURA: Record<Estructura, string> = {
+  monofilamento: 'Monofilamento',
+  trenzado: 'Multifilamento trenzado',
+  torcido: 'Torcido (hebras de colágeno)',
+}
+
+/** Escala cualitativa, tal como la describen las fuentes. */
+export const Nivel = z.enum(['minima', 'baja', 'media', 'alta'])
+export type Nivel = z.infer<typeof Nivel>
+export const NOMBRE_NIVEL: Record<Nivel, string> = { minima: 'Mínima', baja: 'Baja', media: 'Media', alta: 'Alta' }
+
+/** Un intervalo de días; un solo valor se escribe con min = max. */
+export const Dias = z
+  .object({ min: z.number().positive(), max: z.number().positive() })
+  .refine((d) => d.min <= d.max, { message: 'min debe ser menor o igual que max' })
+export type Dias = z.infer<typeof Dias>
+
+export const FichaHilo = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    nombre: z.string().min(1),
+    /** Marcas de ejemplo, para reconocerlo en el envase. */
+    marcas: z.array(z.string()),
+    resumen: z.string().min(1),
+    composicion: z.string().min(1),
+    origen: z.enum(['natural', 'sintetico']),
+    absorbible: z.boolean(),
+    estructura: Estructura,
+    /** Color habitual del hilo, para el 3D. */
+    color: z.object({ nombre: z.string().min(1), hex: z.string().regex(/^#[0-9a-f]{6}$/) }),
+    /** Cómo desaparece del tejido (o qué le pasa si no se absorbe). */
+    degradacion: z.enum(['proteolisis', 'hidrolisis', 'encapsulacion']),
+    /** Días hasta perder la mitad de la resistencia; null si se expresa en años. */
+    mitadFuerzaDias: Dias.nullable(),
+    /** Días hasta perder toda la resistencia (absorbibles). */
+    sinFuerzaDias: Dias.nullable(),
+    /** Días hasta que la masa se absorbe por completo (absorbibles). */
+    absorcionDias: Dias.nullable(),
+    /** Texto de resistencia cuando no cabe en días, p. ej. «más de 10 años». */
+    resistenciaTexto: z.string().nullable(),
+    reaccionTisular: Nivel,
+    seguridadNudo: Nivel.nullable(),
+    memoria: Nivel.nullable(),
+    manejo: z.string().min(1),
+    usos: z.array(z.string().min(1)).min(1),
+    notas: z.array(z.string().min(1)),
+    revision: Revision,
+    fuentes: z.array(z.string()).min(1),
+  })
+  .refine((h) => h.absorbible === (h.absorcionDias !== null), {
+    message: 'Un hilo absorbible necesita tiempo de absorción, y uno no absorbible no lo tiene.',
+  })
+  .refine((h) => h.mitadFuerzaDias !== null || h.resistenciaTexto !== null, {
+    message: 'Falta la resistencia: en días o en texto.',
+  })
+export type FichaHilo = z.infer<typeof FichaHilo>
+
+// ─── Módulo 3: evaluador ────────────────────────────────────────────────────
+
+export const CAPAS = ['piel', 'dermis_profunda', 'galea', 'aponeurosis', 'musculo', 'mucosa'] as const
+export const Capa = z.enum(CAPAS)
+export type Capa = z.infer<typeof Capa>
+export const NOMBRE_CAPA: Record<Capa, string> = {
+  piel: 'Piel',
+  dermis_profunda: 'Dermis profunda (plano subcutáneo)',
+  galea: 'Galea aponeurótica',
+  aponeurosis: 'Aponeurosis (fascia)',
+  musculo: 'Músculo',
+  mucosa: 'Mucosa',
+}
+
+export const ESTADOS = ['limpia', 'contaminada'] as const
+export const EstadoHerida = z.enum(ESTADOS)
+export type EstadoHerida = z.infer<typeof EstadoHerida>
+export const NOMBRE_ESTADO: Record<EstadoHerida, string> = {
+  limpia: 'Limpia',
+  contaminada: 'Contaminada o con alto riesgo de infección',
+}
+
+export const TENSIONES = ['baja', 'alta'] as const
+export const Tension = z.enum(TENSIONES)
+export type Tension = z.infer<typeof Tension>
+export const NOMBRE_TENSION: Record<Tension, string> = {
+  baja: 'Sin tensión importante',
+  alta: 'Con tensión (bordes que se separan, zona de movimiento)',
+}
+
+export const Region = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  nombre: z.string().min(1),
+  grupo: z.string().min(1),
+})
+export type Region = z.infer<typeof Region>
+
+/** Una opción de sutura que devuelve el evaluador. */
+export const OpcionSutura = z.object({
+  hilo: z.string(),
+  calibres: z.array(z.string().regex(/^(\d-0|\d)$/)).min(1),
+  tecnica: z.string().min(1),
+  aguja: ParametrosAguja,
+  /** Ficha de aguja (módulo 1) que explica esta aguja. */
+  fichaAguja: z.string(),
+  motivo: z.string().min(1),
+})
+export type OpcionSutura = z.infer<typeof OpcionSutura>
+
+/** Un material que no conviene en este plano, con el porqué. */
+export const Evitar = z.object({
+  hilo: z.string(),
+  motivo: z.string().min(1),
+})
+
+export const Escenario = z.object({
+  region: z.string(),
+  capa: Capa,
+  opciones: z.array(OpcionSutura).min(1),
+  evitar: z.array(Evitar),
+  /** Cuándo se retiran los puntos (solo piel con hilo no absorbible). */
+  retiro: z.string().nullable(),
+  notas: z.array(z.string().min(1)),
+  revision: Revision,
+  fuentes: z.array(z.string()).min(1),
+})
+export type Escenario = z.infer<typeof Escenario>
+
+/** Qué hilos alcanza una regla, por sus propiedades o por su id. */
+export const FiltroHilo = z.object({
+  absorbible: z.boolean().optional(),
+  estructura: z.array(Estructura).optional(),
+  /** Hilos que pierden la mitad de su fuerza en esta cantidad de días o menos. */
+  mitadFuerzaHastaDias: z.number().optional(),
+  ids: z.array(z.string()).optional(),
+})
+export type FiltroHilo = z.infer<typeof FiltroHilo>
+
+export const Regla = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(1),
+  si: z.object({
+    estado: z.array(EstadoHerida).optional(),
+    tension: z.array(Tension).optional(),
+    capa: z.array(Capa).optional(),
+    region: z.array(z.string()).optional(),
+  }),
+  /**
+   * descartar: la opción sale de la lista (una contraindicación no resta puntos, descarta).
+   * advertir: la opción queda, al final y con la advertencia.
+   * aviso: un consejo general para la herida, sin tocar las opciones.
+   */
+  efecto: z.enum(['descartar', 'advertir', 'aviso']),
+  filtro: FiltroHilo.nullable(),
+  texto: z.string().min(1),
+  revision: Revision,
+  fuentes: z.array(z.string()).min(1),
+}).refine((r) => (r.efecto === 'aviso') === (r.filtro === null), {
+  message: 'Las reglas que descartan o advierten necesitan un filtro; los avisos no.',
+})
+export type Regla = z.infer<typeof Regla>
+
+export const Evaluador = z.object({
+  regiones: z.array(Region).min(1),
+  escenarios: z.array(Escenario).min(1),
+  reglas: z.array(Regla),
+})
+export type Evaluador = z.infer<typeof Evaluador>
+
+/** Un caso de prueba: entrada y lo que el evaluador debe responder. */
+export const CasoPrueba = z.object({
+  id: z.string(),
+  entrada: z.object({ region: z.string(), capa: Capa, estado: EstadoHerida, tension: Tension }),
+  esperado: z.object({
+    incluye: z.array(z.string()),
+    excluye: z.array(z.string()),
+    advertidos: z.array(z.string()).optional(),
+    reglas: z.array(z.string()),
+  }),
+})
+export type CasoPrueba = z.infer<typeof CasoPrueba>

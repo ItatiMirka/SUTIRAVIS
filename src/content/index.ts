@@ -1,14 +1,21 @@
 import { z } from 'zod'
-import { Envase, FichaAguja, Fuente } from './schema'
+import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, Fuente } from './schema'
 import agujasJson from './agujas.json'
 import envasesJson from './envases.json'
 import fuentesJson from './fuentes.json'
+import hilosJson from './hilos.json'
+import evaluadorJson from './evaluador.json'
+import casosJson from './evaluador-casos.json'
 
 // El contenido se valida al cargar: un dato mal escrito rompe la
 // compilación y las pruebas, en vez de llegar a los estudiantes.
 export const agujas = z.array(FichaAguja).parse(agujasJson)
 export const envases = z.array(Envase).parse(envasesJson)
 export const fuentes = z.array(Fuente).parse(fuentesJson)
+export const hilos = z.array(FichaHilo).parse(hilosJson)
+export const evaluador = Evaluador.parse(evaluadorJson)
+/** Casos de prueba del evaluador: también se muestran en la web para revisarlos. */
+export const casosEvaluador = z.array(CasoPrueba).parse(casosJson)
 
 const porId = new Map(fuentes.map((f) => [f.id, f]))
 

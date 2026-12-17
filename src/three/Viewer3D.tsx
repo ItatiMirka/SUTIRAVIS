@@ -19,6 +19,8 @@ interface Props {
   etiqueta: string
   /** Muestra una cuadrícula de 1 mm con líneas fuertes cada 10 mm. */
   cuadricula?: boolean
+  /** Espacio alrededor del objeto al encuadrarlo (1 = justo). */
+  margen?: number
 }
 
 /**
@@ -26,7 +28,7 @@ interface Props {
  * acercar con dos) y encuadre automático del objeto. Las unidades son mm.
  * Lo reutilizan las agujas, el instrumental y las animaciones de nudos.
  */
-export default function Viewer3D({ children, etiqueta, cuadricula = true }: Props) {
+export default function Viewer3D({ children, etiqueta, cuadricula = true, margen = 1.25 }: Props) {
   const webgl = useMemo(() => soportaWebGL(), [])
 
   if (!webgl) {
@@ -58,7 +60,7 @@ export default function Viewer3D({ children, etiqueta, cuadricula = true }: Prop
         <Lightformer form="ring" intensity={0.8} position={[0, -6, 0]} scale={8} />
       </Environment>
 
-      <Bounds fit clip observe margin={1.25}>
+      <Bounds fit clip observe margin={margen}>
         {children}
       </Bounds>
 

@@ -1,0 +1,16 @@
+import { NavLink } from 'react-router'
+
+/** Pestañas de las secciones de un módulo. */
+export default function Pestanas({ items }: { items: { a: string; texto: string }[] }) {
+  const clase = ({ isActive }: { isActive: boolean }) =>
+    `rounded-full px-4 py-1.5 text-sm transition-colors ${
+      isActive ? 'bg-quirofano-600 text-white' : 'bg-white text-quirofano-800 ring-1 ring-quirofano-200 hover:bg-quirofano-50'
+    }`
+  return (
+    <nav aria-label="Secciones del módulo" className="flex flex-wrap gap-2">
+      {items.map((i) => (
+        <NavLink key={i.a} to={i.a} end className={clase}>{i.texto}</NavLink>
+      ))}
+    </nav>
+  )
+}

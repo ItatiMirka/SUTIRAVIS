@@ -6,6 +6,10 @@ import ModulePlaceholder from './pages/ModulePlaceholder'
 import EnvasesPage from './pages/EnvasesPage'
 import NeedlesPage from './pages/NeedlesPage'
 import NotFound from './pages/NotFound'
+import HilosPage from './pages/HilosPage'
+import ComparadorHilosPage from './pages/ComparadorHilosPage'
+import EvaluadorPage from './pages/EvaluadorPage'
+import ReglasEvaluadorPage from './pages/ReglasEvaluadorPage'
 
 const rutas = [
     {
@@ -15,7 +19,11 @@ const rutas = [
         { index: true, element: <Home /> },
         { path: 'agujas', element: <NeedlesPage /> },
         { path: 'agujas/envases', element: <EnvasesPage /> },
-        ...MODULOS.filter((m) => m.ruta !== 'agujas').map((m) => ({
+        { path: 'hilos', element: <HilosPage /> },
+        { path: 'hilos/comparar', element: <ComparadorHilosPage /> },
+        { path: 'evaluador', element: <EvaluadorPage /> },
+        { path: 'evaluador/reglas', element: <ReglasEvaluadorPage /> },
+        ...MODULOS.filter((m) => !m.disponible).map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,
         })),
