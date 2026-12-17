@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import { MODULOS } from './data/modulos'
 import Home from './pages/Home'
 import ModulePlaceholder from './pages/ModulePlaceholder'
+import EnvasesPage from './pages/EnvasesPage'
 import NeedlesPage from './pages/NeedlesPage'
 import NotFound from './pages/NotFound'
 
@@ -13,6 +14,7 @@ const rutas = [
       children: [
         { index: true, element: <Home /> },
         { path: 'agujas', element: <NeedlesPage /> },
+        { path: 'agujas/envases', element: <EnvasesPage /> },
         ...MODULOS.filter((m) => m.ruta !== 'agujas').map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,

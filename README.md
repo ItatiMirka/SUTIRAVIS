@@ -4,16 +4,27 @@ Web educativa en español para estudiantes de toda el área de salud: agujas, hi
 instrumental, nudos y suturas en 3D, que se pueden girar y recorrer paso a paso.
 Funciona en el navegador del celular o la laptop, sin instalar nada.
 
-## Estado: fase 0 (base)
+## Estado: fase 1 (agujas y envases)
 
-- Navegación por los 5 módulos: agujas y envases, hilos, evaluador, instrumental, nudos y suturas.
-- Visor 3D genérico (`src/three/Viewer3D.tsx`): cámara orbital, luz de estudio, cuadrícula en milímetros
-  y aviso si el dispositivo no soporta 3D. Lo reutilizarán las agujas, el instrumental y las animaciones.
-- Generador de agujas (`src/three/needleGeometry.ts`): construye la aguja en 3D a partir de su curvatura
-  (1/4, 3/8, 1/2, 5/8), cuerda, diámetro del alambre y tipo de punta (cónica, cortante reversa,
-  cortante convencional, cónica-cortante, roma).
-- Contenido en JSON validado con Zod (`src/content/`). Cada ficha tiene estado `borrador` o `revisado`;
-  una ficha revisada exige nombre de quien revisa y fecha.
+- **Tipos de agujas** (`/agujas`): 21 fichas en cuatro grupos (forma, punta, cuerpo y unión con el hilo),
+  cada una con su aguja en 3D, usos, cuidados y fuentes. Las fichas están en `src/content/agujas.json`
+  y las fuentes en `src/content/fuentes.json`; las pruebas exigen que cada fuente citada exista.
+- **Generador de agujas** (`src/three/needleGeometry.ts` y `src/three/arco.ts`): 7 formas (recta,
+  semicurva, 1/4, 3/8, 1/2, 5/8 y curva compuesta), 7 puntas (cónica, roma, cortante convencional,
+  cortante reversa, cónico-cortante, espatulada y diamante), 3 cuerpos (redondo, aplanado, triangular)
+  y 4 uniones (engarzada, liberación controlada, ojo cerrado y ojo francés). El largo es el que indica
+  el envase, medido sobre la curva.
+- **Leer el envase** (`/agujas/envases`): 8 fotos reales de envases con números sobre cada dato, una lupa
+  y un enlace para ver en 3D la aguja leída. Los datos están en `src/content/envases.json`.
+- Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
+
+### Fotos de envases
+
+Las fotos vienen de Wikimedia Commons, con licencias libres (CC0, dominio público, CC BY 4.0 y
+CC BY-SA 4.0). La web las carga desde Commons (`Special:FilePath`), no se copian al repositorio, y
+cada foto muestra su autoría y licencia. Los números se dibujan encima, sin modificar la foto.
+Para agregar un envase: buscar una foto con licencia libre en Commons, anotar ancho y alto del
+original y ubicar cada dato en porcentaje del ancho y del alto.
 
 ## Tecnologías
 
