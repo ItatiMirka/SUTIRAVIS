@@ -102,7 +102,7 @@ export const NOMBRE_TIPO_FUENTE: Record<Fuente['tipo'], string> = {
   revision: 'Artículo o revisión científica',
   libro: 'Libro de texto',
   norma: 'Norma técnica',
-  docencia: 'Material docente universitario',
+  docencia: 'Material docente (universidad o plataforma educativa)',
   fabricante: 'Catálogo de fabricante',
 }
 
@@ -144,20 +144,24 @@ export const MarcaEnvase = z.object({
 })
 export type MarcaEnvase = z.infer<typeof MarcaEnvase>
 
+/** Una foto con licencia libre de Wikimedia Commons, con su atribución. */
+export const ImagenCommons = z.object({
+  /** Nombre del archivo en Wikimedia Commons. */
+  archivo: z.string().min(1),
+  ancho: z.number().int().positive(),
+  alto: z.number().int().positive(),
+  autoria: z.string().min(1),
+  licencia: z.string().min(1),
+  licenciaUrl: z.url().nullable(),
+  paginaUrl: z.url(),
+})
+export type ImagenCommons = z.infer<typeof ImagenCommons>
+
 export const Envase = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   titulo: z.string().min(1),
   resumen: z.string().min(1),
-  imagen: z.object({
-    /** Nombre del archivo en Wikimedia Commons. */
-    archivo: z.string().min(1),
-    ancho: z.number().int().positive(),
-    alto: z.number().int().positive(),
-    autoria: z.string().min(1),
-    licencia: z.string().min(1),
-    licenciaUrl: z.url().nullable(),
-    paginaUrl: z.url(),
-  }),
+  imagen: ImagenCommons,
   marcas: z.array(MarcaEnvase).min(1),
   /** La aguja que se lee en el envase, para verla en 3D. */
   aguja: ParametrosAguja.nullable(),
@@ -352,7 +356,7 @@ export type CasoPrueba = z.infer<typeof CasoPrueba>
 
 // ─── Módulo 4: instrumental ─────────────────────────────────────────────────
 
-export const GRUPOS_INSTRUMENTO = ['portaagujas', 'pinza_diseccion', 'tijera', 'bisturi', 'hemostatica', 'separador'] as const
+export const GRUPOS_INSTRUMENTO = ['portaagujas', 'pinza_diseccion', 'tijera', 'bisturi', 'hemostatica', 'pinza_prension', 'pinza_campo', 'separador', 'autoestatico'] as const
 export const GrupoInstrumento = z.enum(GRUPOS_INSTRUMENTO)
 export type GrupoInstrumento = z.infer<typeof GrupoInstrumento>
 export const NOMBRE_GRUPO_INSTRUMENTO: Record<GrupoInstrumento, string> = {
@@ -361,12 +365,73 @@ export const NOMBRE_GRUPO_INSTRUMENTO: Record<GrupoInstrumento, string> = {
   tijera: 'Tijeras',
   bisturi: 'Bisturí',
   hemostatica: 'Pinzas hemostáticas',
-  separador: 'Separadores',
+  pinza_prension: 'Pinzas de prensión',
+  pinza_campo: 'Pinzas de campo y de gasa',
+  separador: 'Separadores manuales',
+  autoestatico: 'Separadores autoestáticos',
+}
+
+/** Clasificación clásica del instrumental por su función en el tiempo quirúrgico. */
+export const FUNCIONES = ['dieresis', 'hemostasia', 'prension', 'separacion', 'sintesis', 'auxiliar'] as const
+export const Funcion = z.enum(FUNCIONES)
+export type Funcion = z.infer<typeof Funcion>
+export const NOMBRE_FUNCION: Record<Funcion, string> = {
+  dieresis: 'Diéresis (corte)',
+  hemostasia: 'Hemostasia',
+  prension: 'Prensión (sujeción)',
+  separacion: 'Separación',
+  sintesis: 'Síntesis (sutura)',
+  auxiliar: 'Auxiliares (campo y gasas)',
+}
+export const TEXTO_FUNCION: Record<Funcion, string> = {
+  dieresis: 'Cortan o dividen los tejidos: bisturí y tijeras.',
+  hemostasia: 'Detienen el sangrado: pinzan el vaso antes de ligarlo o coagularlo.',
+  prension: 'Toman y sostienen tejidos sin cortarlos.',
+  separacion: 'Apartan los bordes y los órganos para ver el campo.',
+  sintesis: 'Unen los tejidos: portaagujas y lo que ayuda a suturar.',
+  auxiliar: 'Fijan los campos o sostienen gasas.',
+}
+
+export const ESPECIALIDADES = [
+  'basico',
+  'cirugia_general',
+  'ginecologia',
+  'traumatologia',
+  'neurocirugia',
+  'oftalmologia',
+  'plastica',
+  'odontologia',
+] as const
+export const Especialidad = z.enum(ESPECIALIDADES)
+export type Especialidad = z.infer<typeof Especialidad>
+export const NOMBRE_ESPECIALIDAD: Record<Especialidad, string> = {
+  basico: 'Caja básica (todas las carreras)',
+  cirugia_general: 'Cirugía general',
+  ginecologia: 'Ginecología y obstetricia',
+  traumatologia: 'Traumatología y ortopedia',
+  neurocirugia: 'Neurocirugía',
+  oftalmologia: 'Oftalmología y oculoplástica',
+  plastica: 'Cirugía plástica',
+  odontologia: 'Odontología y cirugía maxilofacial',
 }
 
 export const HOJAS_BISTURI = ['10', '11', '12', '15', '20', '21', '22', '23', '24'] as const
 export const HojaBisturi = z.enum(HOJAS_BISTURI)
 export type HojaBisturi = z.infer<typeof HojaBisturi>
+
+/** Formas de mandíbula de los instrumentos con anillas. */
+export const MANDIBULAS = [
+  'portaagujas',
+  'hemostatica',
+  'tijera',
+  'allis',
+  'babcock',
+  'campo',
+  'esponja',
+  'intestinal',
+  'rastrillo',
+  'gelpi',
+] as const
 
 /**
  * Medidas y rasgos con los que el generador construye cada instrumento en 3D.
@@ -378,7 +443,7 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     /** Dos ramas con anillas que se cruzan en una articulación (portaagujas, tijeras, hemostáticas). */
     tipo: z.literal('anillas'),
     largoMm: z.number().min(80).max(300),
-    mandibula: z.enum(['portaagujas', 'hemostatica', 'tijera']),
+    mandibula: z.enum(MANDIBULAS),
     largoMandibulaMm: z.number().min(8).max(80),
     curva: z.boolean(),
     cremallera: z.boolean(),
@@ -388,6 +453,8 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     puntas: z.enum(['roma-roma', 'aguda-roma', 'aguda-aguda']).nullable().default(null),
     /** Hemostáticas: estrías en toda la mandíbula o solo en la parte distal. */
     estrias: z.enum(['completas', 'distales']).nullable().default(null),
+    /** Diente 1 × 2 en la punta de las mandíbulas (Kocher). */
+    dientePunta: z.boolean().default(false),
   }),
   z.object({
     /** Dos hojas de resorte unidas atrás, con traba y mandíbulas finas (Castroviejo). */
@@ -401,7 +468,7 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     /** Pinza de disección: dos ramas unidas atrás que se cierran al apretarlas. */
     tipo: z.literal('pinza'),
     largoMm: z.number().min(80).max(300),
-    puntas: z.enum(['lisas', 'dientes']),
+    puntas: z.enum(['lisas', 'dientes', 'atraumaticas', 'multidientes']),
     estilo: z.enum(['estandar', 'adson']),
   }),
   z.object({
@@ -414,12 +481,19 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     hojasCompatibles: z.array(HojaBisturi).min(1),
   }).refine((m) => m.hojasCompatibles.includes(m.hoja), { message: 'La hoja mostrada debe ser compatible con el mango.' }),
   z.object({
-    /** Separador manual de doble extremo (Farabeuf). */
+    /**
+     * Separador manual. doble: lámina con una valva en cada extremo (Farabeuf, Army-Navy, Senn);
+     * mango: mango con una valva en ángulo (Langenbeck, Richardson); curva: cinta curvada (Deaver);
+     * cinta: lámina recta que se dobla a mano (maleable).
+     */
     tipo: z.literal('separador'),
-    largoMm: z.number().min(60).max(300),
-    anchoMm: z.number().min(5).max(40),
+    forma: z.enum(['doble', 'mango', 'curva', 'cinta']).default('doble'),
+    largoMm: z.number().min(60).max(350),
+    anchoMm: z.number().min(5).max(80),
     valvaCortaMm: z.number().min(5).max(60),
-    valvaLargaMm: z.number().min(5).max(60),
+    valvaLargaMm: z.number().min(5).max(90),
+    /** El extremo corto es un rastrillo de tres puntas (Senn). */
+    rastrillo: z.boolean().default(false),
   }),
 ])
 export type ModeloInstrumento = z.infer<typeof ModeloInstrumento>
@@ -456,6 +530,8 @@ export type Toma = z.infer<typeof Toma>
 export const FichaInstrumento = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   grupo: GrupoInstrumento,
+  funcion: Funcion,
+  especialidades: z.array(Especialidad).min(1),
   nombre: z.string().min(1),
   otrosNombres: z.array(z.string()),
   resumen: z.string().min(1),
@@ -467,6 +543,8 @@ export const FichaInstrumento = z.object({
   errores: z.array(z.string().min(1)),
   notas: z.array(z.string().min(1)),
   modelo: ModeloInstrumento,
+  /** Fotografía real del instrumento, para verla al lado del 3D. */
+  foto: ImagenCommons.nullable().default(null),
   revision: Revision,
   fuentes: z.array(z.string()).min(1),
 })

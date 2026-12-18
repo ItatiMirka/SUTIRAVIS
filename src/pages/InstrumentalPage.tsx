@@ -3,11 +3,14 @@ import { useSearchParams } from 'react-router'
 import EstadoRevision from '../components/EstadoRevision'
 import ListaFuentes from '../components/ListaFuentes'
 import Pestanas from '../components/Pestanas'
-import { instrumentos } from '../content'
+import { instrumentos, urlCommons } from '../content'
 import {
-  GRUPOS_INSTRUMENTO,
+  ESPECIALIDADES,
+  FUNCIONES,
   NOMBRE_DEDO,
-  NOMBRE_GRUPO_INSTRUMENTO,
+  NOMBRE_ESPECIALIDAD,
+  NOMBRE_FUNCION,
+  TEXTO_FUNCION,
   type FichaInstrumento,
   type HojaBisturi,
 } from '../content/schema'
@@ -22,7 +25,7 @@ const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number
   bisturi: [0, 42, 26],
   pinza: [0, 16, 32],
   resorte: [0, 16, 32],
-  separador: [0, 14, 32],
+  separador: [10, 26, 30],
 }
 
 // El motor 3D se descarga solo al abrir un visor.
@@ -68,6 +71,7 @@ export function VisorInstrumento({ ficha, partes = false, parteActiva = null, on
 export default function InstrumentalPage() {
   const [q, setQ] = useSearchParams()
   const ficha = instrumentos.find((i) => i.id === q.get('instrumento')) ?? instrumentos[0]
+  const vista: Vista = q.get('vista') === 'especialidad' ? 'especialidad' : 'categoria'
 
   return (
     <div className="space-y-6">
@@ -79,36 +83,116 @@ export default function InstrumentalPage() {
       </CabeceraInstrumental>
 
       <div className="grid gap-6 lg:grid-cols-[250px_1fr]">
-        <nav aria-label="Instrumentos" className="space-y-4 lg:sticky lg:top-28 lg:self-start">
-          {GRUPOS_INSTRUMENTO.map((g) => (
-            <section key={g}>
-              <h2 className="mb-1.5 text-xs font-semibold tracking-wide text-acero uppercase">{NOMBRE_GRUPO_INSTRUMENTO[g]}</h2>
-              <ul className="flex flex-wrap gap-1.5 lg:flex-col lg:gap-0.5">
-                {instrumentos.filter((i) => i.grupo === g).map((i) => (
-                  <li key={i.id}>
-                    <button
-                      type="button"
-                      aria-current={i.id === ficha.id ? 'true' : undefined}
-                      onClick={() => setQ({ instrumento: i.id })}
-                      className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
-                        i.id === ficha.id
-                          ? 'bg-quirofano-900 text-white'
-                          : 'bg-white text-slate-700 ring-1 ring-quirofano-100 hover:bg-quirofano-50 lg:ring-0'
-                      }`}
-                    >
-                      {i.nombre}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </nav>
+        <NavInstrumentos
+          actual={ficha.id}
+          vista={vista}
+          elegir={(id) => setQ(vista === 'especialidad' ? { instrumento: id, vista } : { instrumento: id })}
+          cambiarVista={(v) => setQ(v === 'especialidad' ? { instrumento: ficha.id, vista: v } : { instrumento: ficha.id })}
+        />
 
         {/* La clave reinicia el visor y los controles al cambiar de instrumento. */}
         <Detalle key={ficha.id} ficha={ficha} />
       </div>
     </div>
+  )
+}
+
+/** Fotografía real al lado del 3D, con su atribución (o un aviso mientras no la hay). */
+function FotoInstrumento({ ficha }: { ficha: FichaInstrumento }) {
+  const f = ficha.foto
+  if (!f) {
+    return (
+      <div className="rounded-xl border border-dashed border-quirofano-200 px-3 py-4 text-center text-xs text-acero">
+        Fotografía real: en preparación.
+      </div>
+    )
+  }
+  return (
+    <figure className="space-y-1.5">
+      <a href={f.paginaUrl} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-[#eef3f1]">
+        <img
+          src={urlCommons(f.archivo, 640)}
+          width={f.ancho}
+          height={f.alto}
+          alt={`Fotografía de ${ficha.nombre}`}
+          loading="lazy"
+          className="h-auto max-h-64 w-full object-contain"
+        />
+      </a>
+      <figcaption className="text-[11px] leading-snug text-acero">
+        Foto: {f.autoria} ·{' '}
+        {f.licenciaUrl ? <a href={f.licenciaUrl} target="_blank" rel="noreferrer" className="underline">{f.licencia}</a> : f.licencia}, vía Wikimedia Commons
+      </figcaption>
+    </figure>
+  )
+}
+
+type Vista = 'categoria' | 'especialidad'
+
+interface Seccion {
+  id: string
+  titulo: string
+  texto?: string
+  items: FichaInstrumento[]
+}
+
+/** Secciones de la lista: por categoría (lo que hace el instrumento) o por especialidad. */
+function secciones(vista: Vista): Seccion[] {
+  const l: Seccion[] =
+    vista === 'categoria'
+      ? FUNCIONES.map((f) => ({ id: f, titulo: NOMBRE_FUNCION[f], texto: TEXTO_FUNCION[f], items: instrumentos.filter((i) => i.funcion === f) }))
+      : ESPECIALIDADES.map((e) => ({ id: e, titulo: NOMBRE_ESPECIALIDAD[e], items: instrumentos.filter((i) => i.especialidades.includes(e)) }))
+  // Solo se muestran las secciones que ya tienen instrumentos.
+  return l.filter((x) => x.items.length > 0)
+}
+
+const NOMBRE_VISTA: Record<Vista, string> = { categoria: 'Por categoría', especialidad: 'Por especialidad' }
+
+function NavInstrumentos({ actual, vista, elegir, cambiarVista }: { actual: string; vista: Vista; elegir: (id: string) => void; cambiarVista: (v: Vista) => void }) {
+  return (
+    <nav aria-label="Instrumentos" className="space-y-3 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
+      <div role="group" aria-label="Ordenar la lista" className="grid grid-cols-2 gap-1 rounded-xl bg-quirofano-50 p-1">
+        {(['categoria', 'especialidad'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={vista === v}
+            onClick={() => cambiarVista(v)}
+            className={`rounded-lg px-2 py-1.5 text-xs font-semibold tracking-wide uppercase transition-colors ${
+              vista === v ? 'bg-white text-quirofano-900 shadow-sm' : 'text-acero hover:text-quirofano-900'
+            }`}
+          >
+            {NOMBRE_VISTA[v]}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-acero">{instrumentos.length} instrumentos</p>
+      {secciones(vista).map((sec) => (
+        <details key={`${vista}-${sec.id}`} open={sec.items.some((i) => i.id === actual) || undefined} className="group rounded-xl bg-white ring-1 ring-quirofano-100">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2">
+            <span className="text-sm font-semibold text-quirofano-900">{sec.titulo}</span>
+            <span className="rounded-full bg-quirofano-50 px-2 text-xs text-quirofano-700">{sec.items.length}</span>
+          </summary>
+          {sec.texto && <p className="px-3 pb-1 text-xs text-acero">{sec.texto}</p>}
+          <ul className="flex flex-wrap gap-1.5 px-2 pb-2 lg:flex-col lg:gap-0.5">
+            {sec.items.map((i) => (
+              <li key={i.id}>
+                <button
+                  type="button"
+                  aria-current={i.id === actual ? 'true' : undefined}
+                  onClick={() => elegir(i.id)}
+                  className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                    i.id === actual ? 'bg-quirofano-900 text-white' : 'bg-white text-slate-700 ring-1 ring-quirofano-100 hover:bg-quirofano-50 lg:ring-0'
+                  }`}
+                >
+                  {i.nombre}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </nav>
   )
 }
 
@@ -211,6 +295,7 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
         </div>
 
         <aside className="space-y-4 rounded-2xl border border-quirofano-100 bg-white p-5 text-sm">
+          <FotoInstrumento ficha={ficha} />
           <div>
             <h2 className="font-semibold text-quirofano-900">Partes</h2>
             <ol className="mt-2 space-y-1.5">
@@ -254,6 +339,12 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
             {ficha.otrosNombres.length > 0 && <p className="text-xs text-acero">También: {ficha.otrosNombres.join(', ')}</p>}
           </div>
           <EstadoRevision revision={ficha.revision} />
+        </div>
+        <div className="flex flex-wrap gap-1.5 text-xs">
+          <span className="rounded-full bg-quirofano-900 px-2.5 py-0.5 text-white">{NOMBRE_FUNCION[ficha.funcion]}</span>
+          {ficha.especialidades.map((e) => (
+            <span key={e} className="rounded-full bg-quirofano-50 px-2.5 py-0.5 text-quirofano-800 ring-1 ring-quirofano-100">{NOMBRE_ESPECIALIDAD[e]}</span>
+          ))}
         </div>
         <p className="max-w-3xl text-slate-700">{ficha.resumen}</p>
         <p className="text-sm text-slate-600"><span className="text-acero">Medidas: </span>{ficha.medidas}</p>

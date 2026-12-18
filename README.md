@@ -27,10 +27,12 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   muestra el aviso de uso educativo. Datos en `src/content/evaluador.json`.
 - **Reglas y casos de prueba** (`/evaluador/reglas`): las reglas con sus fuentes y 31 casos con el resultado esperado
   (`src/content/evaluador-casos.json`). Las pruebas automáticas los corren en cada cambio.
-- **Instrumental** (`/instrumental`): 13 instrumentos (portaagujas Mayo-Hegar, Olsen-Hegar y Castroviejo; pinzas de
-  disección sin dientes, con dientes y Adson; tijeras de Mayo, Metzenbaum y de hilo; mango de bisturí n.º 3 con hojas
-  10, 11 y 15; pinzas Kelly y mosquito; separador de Farabeuf). Cada uno en 3D con sus partes numeradas, la apertura
-  animada (o el montaje de la hoja) y los puntos donde va cada dedo en cada forma de tomarlo. Fichas en
+- **Instrumental** (`/instrumental`): 31 instrumentos de la caja básica y de cirugía general (portaagujas, pinzas de
+  disección, tijeras, mangos de bisturí 3 y 4, hemostáticas, pinzas de prensión como Allis, Babcock, Kocher y Doyen,
+  pinzas de campo y Foerster, separadores manuales y autoestáticos). La lista se ve por categoría (diéresis,
+  hemostasia, prensión, separación, síntesis, auxiliares) o por especialidad. Cada uno en 3D con sus partes numeradas,
+  la apertura animada (o el montaje de la hoja) y los puntos donde va cada dedo en cada forma de tomarlo. Cada ficha
+  admite una foto real de Wikimedia Commons, con su atribución, al lado del 3D. Fichas en
   `src/content/instrumentos.json`.
 - **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): cinco familias (con anillas, de resorte, pinza de
   disección, bisturí y separador) construidas por código a partir de medidas; cada modelo pesa unos pocos kB y no se

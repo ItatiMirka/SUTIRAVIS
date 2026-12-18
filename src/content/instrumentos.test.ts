@@ -5,8 +5,8 @@ import { GRUPOS_INSTRUMENTO } from './schema'
 import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
 
 describe('instrumental', () => {
-  it('hay 13 instrumentos con id único y de todos los grupos', () => {
-    expect(instrumentos.length).toBe(13)
+  it('hay al menos 30 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBeGreaterThanOrEqual(30)
     expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
     expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
   })
@@ -57,6 +57,21 @@ describe('instrumental', () => {
     const [a1, b1] = ['a', 'b'].map((g) => punta.clone().applyMatrix4(matrizPose(m.pose(1)[g])))
     expect(a0.distanceTo(b0)).toBeLessThan(0.01)
     expect(a1.distanceTo(b1)).toBeGreaterThan(10)
+  })
+
+  it('un separador autoestático abre las puntas al juntar las anillas', () => {
+    const ficha = instrumentos.find((i) => i.id === 'separador-weitlaner')!
+    const m = construirInstrumento(ficha.modelo)
+    const punta = new Vector3(...m.anclas.punta.pos)
+    const anilla = new Vector3(...m.anclas['anilla-a'].pos)
+    const pa = (ap: number) => punta.clone().applyMatrix4(matrizPose(m.pose(ap).a))
+    const aa = (ap: number) => anilla.clone().applyMatrix4(matrizPose(m.pose(ap).a))
+    expect(pa(1).y).toBeGreaterThan(pa(0).y)
+    expect(aa(1).y).toBeLessThan(aa(0).y)
+  })
+
+  it('cada ficha tiene una especialidad y no repite ninguna', () => {
+    for (const f of instrumentos) expect(new Set(f.especialidades).size).toBe(f.especialidades.length)
   })
 
   it('el bisturí arma todas las hojas compatibles', () => {

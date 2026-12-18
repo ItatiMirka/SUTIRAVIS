@@ -238,5 +238,45 @@
     "tipo": "fabricante",
     "fecha": "consultado 2026-12-18",
     "url": "https://unicat.msf.org/cat/product/14232"
+  },
+  {
+    "id": "oxford-nds-instrumentos",
+    "titulo": "An Introduction to Surgical Instruments in the Operating Theatre",
+    "autoria": "Ward J, Hurst K, Mitchell J, Handa A. Journal of the Nuffield Department of Surgical Sciences, University of Oxford",
+    "tipo": "revision",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://journal.nds.ox.ac.uk/index.php/JNDS/article/download/68/11/158"
+  },
+  {
+    "id": "melbourne-vvs-prension",
+    "titulo": "Virtual Vet Surgery, unidad 9.3: pinzas de prensión, de campo e intestinales",
+    "autoria": "Faculty of Veterinary and Agricultural Sciences, University of Melbourne",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://lms.vet.unimelb.edu.au/Virtual%20Vet%20Surgery/documents/equipment/u9_3.html"
+  },
+  {
+    "id": "melbourne-vvs-separadores",
+    "titulo": "Virtual Vet Surgery, unidad 9.4: separadores",
+    "autoria": "Faculty of Veterinary and Agricultural Sciences, University of Melbourne",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://lms.vet.unimelb.edu.au/Virtual%20Vet%20Surgery/documents/equipment/u9_4.html"
+  },
+  {
+    "id": "amboss-atlas",
+    "titulo": "Atlas of surgical instruments and equipment",
+    "autoria": "AMBOSS (plataforma de educación médica)",
+    "tipo": "docencia",
+    "fecha": "2026-03-30",
+    "url": "https://www.amboss.com/us/knowledge/atlas-of-surgical-instruments-and-equipment"
+  },
+  {
+    "id": "usask-campo",
+    "titulo": "VSAC 205, laboratorio 1: Towel Clamps",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/towel-clamps.php"
   }
 ]
