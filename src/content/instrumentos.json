@@ -122,6 +122,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -227,6 +228,7 @@
       "cremallera": true,
       "tijeraIncluida": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -321,6 +323,7 @@
       "curva": false,
       "traba": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -414,6 +417,15 @@
       "largoMm": 140,
       "puntas": "lisas",
       "estilo": "estandar"
+    },
+    "foto": {
+      "archivo": "Anatomical Forceps.JPG",
+      "ancho": 2448,
+      "alto": 3264,
+      "autoria": "Saltanat ebli",
+      "licencia": "CC0",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Anatomical_Forceps.JPG"
     },
     "revision": {
       "estado": "borrador",
@@ -515,6 +527,15 @@
       "puntas": "dientes",
       "estilo": "estandar"
     },
+    "foto": {
+      "archivo": "Anatomical Forceps.JPG",
+      "ancho": 2448,
+      "alto": 3264,
+      "autoria": "Saltanat ebli",
+      "licencia": "CC0",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Anatomical_Forceps.JPG"
+    },
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -614,6 +635,7 @@
       "puntas": "dientes",
       "estilo": "adson"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -718,6 +740,7 @@
       "cremallera": false,
       "puntas": "roma-roma"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -847,6 +870,7 @@
       "cremallera": false,
       "puntas": "roma-roma"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -952,6 +976,7 @@
       "cremallera": false,
       "puntas": "aguda-roma"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1113,6 +1138,7 @@
         "15"
       ]
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1222,6 +1248,15 @@
       "cremallera": true,
       "estrias": "distales"
     },
+    "foto": {
+      "archivo": "Hemostats.jpg",
+      "ancho": 765,
+      "alto": 529,
+      "autoria": "Splarka",
+      "licencia": "Dominio público",
+      "licenciaUrl": null,
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Hemostats.jpg"
+    },
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1328,6 +1363,7 @@
       "cremallera": true,
       "estrias": "completas"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1414,6 +1450,15 @@
       "anchoMm": 13,
       "valvaCortaMm": 15,
       "valvaLargaMm": 22
+    },
+    "foto": {
+      "archivo": "Крючки по фарабефу.jpg",
+      "ancho": 250,
+      "alto": 322,
+      "autoria": "Vdovinweb",
+      "licencia": "Dominio público",
+      "licenciaUrl": null,
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%8E%D1%87%D0%BA%D0%B8_%D0%BF%D0%BE_%D1%84%D0%B0%D1%80%D0%B0%D0%B1%D0%B5%D1%84%D1%83.jpg"
     },
     "revision": {
       "estado": "borrador",
@@ -1519,6 +1564,7 @@
       "cremallera": true,
       "estrias": "completas"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1625,6 +1671,7 @@
       "estrias": "completas",
       "dientePunta": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1727,6 +1774,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -1829,6 +1877,15 @@
       "largoMandibulaMm": 40,
       "curva": false,
       "cremallera": true
+    },
+    "foto": {
+      "archivo": "Babcock.JPG",
+      "ancho": 3264,
+      "alto": 2448,
+      "autoria": "Armin (آرمین)",
+      "licencia": "Dominio público",
+      "licenciaUrl": null,
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Babcock.JPG"
     },
     "revision": {
       "estado": "borrador",
@@ -1935,6 +1992,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2039,6 +2097,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2142,6 +2201,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2230,6 +2290,15 @@
       "largoMm": 200,
       "puntas": "atraumaticas",
       "estilo": "estandar"
+    },
+    "foto": {
+      "archivo": "Debakey forceps.jpg",
+      "ancho": 3343,
+      "alto": 1540,
+      "autoria": "Phyo WP",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Debakey_forceps.jpg"
     },
     "revision": {
       "estado": "borrador",
@@ -2322,6 +2391,7 @@
       "puntas": "multidientes",
       "estilo": "adson"
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2453,6 +2523,7 @@
         "24"
       ]
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2538,6 +2609,7 @@
       "valvaCortaMm": 20,
       "valvaLargaMm": 28
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2623,6 +2695,7 @@
       "valvaLargaMm": 18,
       "rastrillo": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2698,6 +2771,15 @@
       "anchoMm": 14,
       "valvaCortaMm": 10,
       "valvaLargaMm": 40
+    },
+    "foto": {
+      "archivo": "Surgical retractor Orem 2.jpg",
+      "ancho": 465,
+      "alto": 469,
+      "autoria": "Olek Remesz",
+      "licencia": "CC BY-SA 2.5",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "paginaUrl": "https://commons.wikimedia.org/wiki/File:Surgical_retractor_Orem_2.jpg"
     },
     "revision": {
       "estado": "borrador",
@@ -2775,6 +2857,7 @@
       "valvaCortaMm": 10,
       "valvaLargaMm": 50
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2851,6 +2934,7 @@
       "valvaCortaMm": 10,
       "valvaLargaMm": 70
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -2924,6 +3008,7 @@
       "valvaCortaMm": 10,
       "valvaLargaMm": 10
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -3028,6 +3113,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,
@@ -3130,6 +3216,7 @@
       "curva": false,
       "cremallera": true
     },
+    "foto": null,
     "revision": {
       "estado": "borrador",
       "revisadoPor": null,

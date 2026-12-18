@@ -111,7 +111,7 @@ function FotoInstrumento({ ficha }: { ficha: FichaInstrumento }) {
     <figure className="space-y-1.5">
       <a href={f.paginaUrl} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl bg-[#eef3f1]">
         <img
-          src={urlCommons(f.archivo, 640)}
+          src={urlCommons(f.archivo, 500)}
           width={f.ancho}
           height={f.alto}
           alt={`Fotografía de ${ficha.nombre}`}
