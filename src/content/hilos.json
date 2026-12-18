@@ -1,0 +1,595 @@
+[
+  {
+    "marcas": [
+      "Surgical gut plain"
+    ],
+    "notas": [
+      "Pierde cerca del 60 % de su fuerza en una semana y nada queda a las dos semanas (Kudur y cols.).",
+      "No se aconseja en pacientes con cicatrización lenta.",
+      "Es el que más inflamación provoca entre los absorbibles."
+    ],
+    "seguridadNudo": "baja",
+    "memoria": null,
+    "mitadFuerzaDias": {
+      "min": 3,
+      "max": 5
+    },
+    "sinFuerzaDias": {
+      "min": 14,
+      "max": 21
+    },
+    "absorcionDias": {
+      "min": 70,
+      "max": 70
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "catgut-simple",
+    "nombre": "Catgut simple",
+    "resumen": "Hilo natural de colágeno que se absorbe en pocas semanas. Es el absorbible más antiguo y el de mayor reacción en el tejido.",
+    "composicion": "Colágeno purificado de intestino de oveja o de vaca.",
+    "origen": "natural",
+    "absorbible": true,
+    "estructura": "torcido",
+    "color": {
+      "nombre": "Amarillo pálido (sin teñir)",
+      "hex": "#d8c08a"
+    },
+    "degradacion": "proteolisis",
+    "reaccionTisular": "alta",
+    "manejo": "Se absorbe de forma poco predecible: las enzimas del tejido lo digieren, y la inflamación o la infección lo aceleran.",
+    "usos": [
+      "Tejidos que cicatrizan rápido y no necesitan sostén prolongado, como las mucosas.",
+      "Hoy los sintéticos de absorción rápida lo reemplazan en la mayoría de sus usos."
+    ],
+    "fuentes": [
+      "greenberg-suturas",
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  },
+  {
+    "marcas": [
+      "Surgical gut chromic"
+    ],
+    "notas": [
+      "La AAFP indica que pierde la mitad de la fuerza en 10 a 14 días; Greenberg y Clark, en 7 a 10 días.",
+      "En la cúpula vaginal se asoció a más tejido de granulación que los sintéticos (Greenberg y Clark)."
+    ],
+    "seguridadNudo": "baja",
+    "memoria": null,
+    "mitadFuerzaDias": {
+      "min": 7,
+      "max": 10
+    },
+    "sinFuerzaDias": {
+      "min": 14,
+      "max": 21
+    },
+    "absorcionDias": {
+      "min": 90,
+      "max": 120
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "catgut-cromico",
+    "nombre": "Catgut crómico",
+    "resumen": "Catgut curtido con sales de cromo: dura algo más que el simple y provoca un poco menos de reacción, pero sigue siendo un hilo natural de absorción poco predecible.",
+    "composicion": "Colágeno de intestino de oveja o de vaca, tratado con sales de cromo.",
+    "origen": "natural",
+    "absorbible": true,
+    "estructura": "torcido",
+    "color": {
+      "nombre": "Marrón",
+      "hex": "#7a5230"
+    },
+    "degradacion": "proteolisis",
+    "reaccionTisular": "alta",
+    "manejo": "Más firme que el catgut simple. Conviene humedecerlo si está seco.",
+    "usos": [
+      "Mucosas y heridas del ojo (AAFP).",
+      "Mucosa oral, cuando no se quiere retirar los puntos."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "greenberg-suturas",
+      "kudur-suturas-piel"
+    ]
+  },
+  {
+    "marcas": [
+      "Dexon II",
+      "Safil"
+    ],
+    "notas": [
+      "En la aponeurosis, un metaanálisis lo asoció a más eventraciones (Greenberg y Clark).",
+      "Kudur y cols. le dan 90 a 120 días de absorción completa."
+    ],
+    "seguridadNudo": "alta",
+    "memoria": "baja",
+    "mitadFuerzaDias": {
+      "min": 14,
+      "max": 21
+    },
+    "sinFuerzaDias": {
+      "min": 28,
+      "max": 28
+    },
+    "absorcionDias": {
+      "min": 60,
+      "max": 90
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "acido-poliglicolico",
+    "nombre": "Ácido poliglicólico",
+    "resumen": "El primer absorbible sintético. Trenzado, fácil de manejar y con buen nudo; se absorbe por hidrólisis, de forma predecible.",
+    "composicion": "Homopolímero de ácido glicólico (poliglicólido), con o sin recubrimiento.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "trenzado",
+    "color": {
+      "nombre": "Violeta, verde o sin teñir",
+      "hex": "#7b5fb0"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "baja",
+    "manejo": "Suave y fácil de anudar, con excelente seguridad del nudo (Kudur y cols.).",
+    "usos": [
+      "Aproximación de tejidos blandos en planos profundos.",
+      "Cierre de la cúpula vaginal, cuando importa más la flexibilidad que la capilaridad (Greenberg y Clark)."
+    ],
+    "fuentes": [
+      "greenberg-suturas",
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  },
+  {
+    "marcas": [
+      "Vicryl",
+      "Novosyn"
+    ],
+    "notas": [
+      "Existe una versión con triclosán, un antibacteriano.",
+      "Al ser trenzado tiene capilaridad: puede llevar bacterias a lo largo del hilo."
+    ],
+    "seguridadNudo": "alta",
+    "memoria": "baja",
+    "mitadFuerzaDias": {
+      "min": 21,
+      "max": 21
+    },
+    "sinFuerzaDias": {
+      "min": 28,
+      "max": 28
+    },
+    "absorcionDias": {
+      "min": 56,
+      "max": 70
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "poliglactina-910",
+    "nombre": "Poliglactina 910",
+    "resumen": "El absorbible trenzado más usado. Sostiene el tejido unas tres semanas y se absorbe en dos a tres meses.",
+    "composicion": "Copolímero de glicólido (90 %) y L-láctido (10 %), trenzado y recubierto.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "trenzado",
+    "color": {
+      "nombre": "Violeta o sin teñir",
+      "hex": "#6b4fa0"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "baja",
+    "manejo": "Fácil de manejar y con buen nudo. Como todo trenzado, roza más al pasar por el tejido.",
+    "usos": [
+      "Dermis profunda, músculo, fascia, mucosa oral y heridas genitales (AAFP).",
+      "Músculo y mucosa del labio, en calibre 3-0 o 4-0 (AAFP)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "greenberg-suturas",
+      "kudur-suturas-piel",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "marcas": [
+      "Vicryl Rapide",
+      "Safil Quick"
+    ],
+    "notas": [
+      "Pierde la mitad de la fuerza en unos 5 días: no sirve donde el tejido necesita sostén prolongado."
+    ],
+    "seguridadNudo": "alta",
+    "memoria": "baja",
+    "mitadFuerzaDias": {
+      "min": 5,
+      "max": 5
+    },
+    "sinFuerzaDias": {
+      "min": 14,
+      "max": 14
+    },
+    "absorcionDias": {
+      "min": 42,
+      "max": 42
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "poliglactina-910-rapida",
+    "nombre": "Poliglactina 910 de absorción rápida",
+    "resumen": "La misma poliglactina, preparada para perder la fuerza en pocos días. Sirve donde los puntos no deben quedarse ni retirarse.",
+    "composicion": "Copolímero de glicólido y L-láctido de menor peso molecular, trenzado.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "trenzado",
+    "color": {
+      "nombre": "Sin teñir",
+      "hex": "#e6dfcc"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "baja",
+    "manejo": "Igual que la poliglactina 910.",
+    "usos": [
+      "Reparación perineal: Greenberg y Clark la consideran la elección lógica.",
+      "Piel y mucosas donde se quiere evitar el retiro de puntos."
+    ],
+    "fuentes": [
+      "greenberg-suturas",
+      "nice-ng235"
+    ]
+  },
+  {
+    "marcas": [
+      "Monocryl",
+      "Monosyn"
+    ],
+    "notas": [
+      "La AAFP indica que pierde la mitad de la fuerza en 7 a 10 días."
+    ],
+    "seguridadNudo": "media",
+    "memoria": "media",
+    "mitadFuerzaDias": {
+      "min": 7,
+      "max": 7
+    },
+    "sinFuerzaDias": {
+      "min": 21,
+      "max": 21
+    },
+    "absorcionDias": {
+      "min": 91,
+      "max": 119
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "poliglecaprona-25",
+    "nombre": "Poliglecaprona 25",
+    "resumen": "Absorbible monofilamento que se maneja casi como un hilo no absorbible y provoca muy poca reacción. Muy usado para la sutura intradérmica.",
+    "composicion": "Copolímero de glicólido y épsilon-caprolactona.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "monofilamento",
+    "color": {
+      "nombre": "Sin teñir o violeta",
+      "hex": "#9d86c9"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "minima",
+    "manejo": "Pasa con facilidad por el tejido y se maneja como un no absorbible (Manual MSD).",
+    "usos": [
+      "Cierre dérmico y subcuticular (intradérmico) (AAFP).",
+      "Cierre del útero en la cesárea (Greenberg y Clark)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "greenberg-suturas",
+      "msd-materiales-sutura",
+      "ethicon-catalogo-2024"
+    ]
+  },
+  {
+    "marcas": [
+      "PDS II",
+      "PDS Plus",
+      "MonoPlus"
+    ],
+    "notas": [
+      "La versión con triclosán conserva el 60 % de su fuerza a las 6 semanas, según el fabricante."
+    ],
+    "seguridadNudo": "media",
+    "memoria": "alta",
+    "mitadFuerzaDias": {
+      "min": 28,
+      "max": 42
+    },
+    "sinFuerzaDias": {
+      "min": 90,
+      "max": 90
+    },
+    "absorcionDias": {
+      "min": 183,
+      "max": 238
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "polidioxanona",
+    "nombre": "Polidioxanona",
+    "resumen": "Absorbible monofilamento de absorción lenta: sostiene el tejido 4 a 6 semanas. Es el que menos reacción provoca entre los absorbibles.",
+    "composicion": "Poliéster de p-dioxanona.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "monofilamento",
+    "color": {
+      "nombre": "Violeta o sin teñir",
+      "hex": "#4b3a87"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "minima",
+    "manejo": "Más rígido y difícil de manejar; con el tiempo puede asomar por la piel (Manual MSD).",
+    "usos": [
+      "Músculo, fascia y dermis (AAFP).",
+      "Aponeurosis de los rectos: absorción lenta, recomendada para cerrar la laparotomía media (EHS/AHS)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "greenberg-suturas",
+      "msd-materiales-sutura",
+      "ehs-ahs-pared-abdominal"
+    ]
+  },
+  {
+    "marcas": [
+      "Maxon"
+    ],
+    "notas": [
+      "Kudur y cols. indican que conserva el 75 % de la fuerza a las dos semanas."
+    ],
+    "seguridadNudo": "media",
+    "memoria": "baja",
+    "mitadFuerzaDias": {
+      "min": 28,
+      "max": 35
+    },
+    "sinFuerzaDias": {
+      "min": 56,
+      "max": 56
+    },
+    "absorcionDias": {
+      "min": 180,
+      "max": 180
+    },
+    "resistenciaTexto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "poligliconato",
+    "nombre": "Poligliconato",
+    "resumen": "Absorbible monofilamento de absorción lenta, con un perfil parecido a la polidioxanona y mejor manejo.",
+    "composicion": "Copolímero de ácido glicólico y carbonato de trimetileno.",
+    "origen": "sintetico",
+    "absorbible": true,
+    "estructura": "monofilamento",
+    "color": {
+      "nombre": "Verde o sin teñir",
+      "hex": "#2f7a4f"
+    },
+    "degradacion": "hidrolisis",
+    "reaccionTisular": "minima",
+    "manejo": "Manejo mejorado y sin memoria, según Kudur y cols.",
+    "usos": [
+      "Aponeurosis de los rectos, como alternativa a la polidioxanona (Greenberg y Clark)."
+    ],
+    "fuentes": [
+      "greenberg-suturas",
+      "kudur-suturas-piel"
+    ]
+  },
+  {
+    "marcas": [
+      "Perma-Hand"
+    ],
+    "notas": [
+      "Rara vez se usa en piel por la reacción que provoca.",
+      "Tiene alta capilaridad.",
+      "Dentro de la boca los puntos cuestan de retirar: suele preferirse un absorbible (Manual MSD)."
+    ],
+    "seguridadNudo": "alta",
+    "memoria": "baja",
+    "mitadFuerzaDias": null,
+    "sinFuerzaDias": null,
+    "absorcionDias": null,
+    "resistenciaTexto": "Pierde la mitad de la fuerza en alrededor de 1 año (AAFP).",
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "seda",
+    "nombre": "Seda",
+    "resumen": "Hilo natural trenzado, suave y con el mejor nudo, pero con mucha reacción en el tejido. Se clasifica como no absorbible, aunque se degrada lentamente.",
+    "composicion": "Fibra de proteína del gusano de seda, trenzada y recubierta con cera o silicona.",
+    "origen": "natural",
+    "absorbible": false,
+    "estructura": "trenzado",
+    "color": {
+      "nombre": "Negro",
+      "hex": "#1f1f1f"
+    },
+    "degradacion": "encapsulacion",
+    "reaccionTisular": "alta",
+    "manejo": "Suave, flexible y fácil de anudar. Es la referencia de buen manejo.",
+    "usos": [
+      "Hemostasia y ligaduras (AAFP).",
+      "Boca, labios y párpados, donde es más cómoda (Manual MSD); mucosas y pliegues (Kudur y cols.)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  },
+  {
+    "marcas": [
+      "Ethilon",
+      "Dermalon"
+    ],
+    "notas": [
+      "También existe nylon multifilamento: tiene menos memoria pero más infección (Kudur y cols.)."
+    ],
+    "seguridadNudo": "media",
+    "memoria": "alta",
+    "mitadFuerzaDias": null,
+    "sinFuerzaDias": null,
+    "absorcionDias": null,
+    "resistenciaTexto": "Pierde un 15 a 20 % de la fuerza por año; la mitad, en más de 10 años.",
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "nylon",
+    "nombre": "Nylon (poliamida)",
+    "resumen": "El no absorbible monofilamento clásico para la piel: fuerte, con muy poca reacción, pero rígido y con memoria.",
+    "composicion": "Poliamida (nylon 6 o 6,6).",
+    "origen": "sintetico",
+    "absorbible": false,
+    "estructura": "monofilamento",
+    "color": {
+      "nombre": "Negro o azul",
+      "hex": "#1d2733"
+    },
+    "degradacion": "encapsulacion",
+    "reaccionTisular": "minima",
+    "manejo": "Rígido y con memoria: tiende a volver a su forma y el nudo puede correrse. Necesita nudos cuadrados y varias lazadas.",
+    "usos": [
+      "Piel (AAFP).",
+      "Piel de la cara en 5-0 o 6-0, y del labio en 6-0 o 7-0 (AAFP)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  },
+  {
+    "marcas": [
+      "Prolene",
+      "Surgipro",
+      "Premilene"
+    ],
+    "notas": [
+      "Más fuerte que el nylon y sin elasticidad (Kudur y cols.)."
+    ],
+    "seguridadNudo": "baja",
+    "memoria": "alta",
+    "mitadFuerzaDias": null,
+    "sinFuerzaDias": null,
+    "absorcionDias": null,
+    "resistenciaTexto": "Indefinida (AAFP).",
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "polipropileno",
+    "nombre": "Polipropileno",
+    "resumen": "No absorbible monofilamento de resistencia indefinida y mínima reacción. Muy liso: se desliza bien en suturas intradérmicas, pero su nudo es el menos seguro.",
+    "composicion": "Polipropileno.",
+    "origen": "sintetico",
+    "absorbible": false,
+    "estructura": "monofilamento",
+    "color": {
+      "nombre": "Azul",
+      "hex": "#2457a6"
+    },
+    "degradacion": "encapsulacion",
+    "reaccionTisular": "minima",
+    "manejo": "El más difícil de manejar y el de nudo menos seguro (Manual MSD); necesita más lazadas.",
+    "usos": [
+      "Cirugía vascular sobre todo; también piel, tendón y ligamentos (AAFP).",
+      "Sutura intradérmica que luego se retira (Kudur y cols.)."
+    ],
+    "fuentes": [
+      "aafp-laceraciones",
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  },
+  {
+    "marcas": [
+      "Ethibond Excel",
+      "Mersilene",
+      "Ti-Cron"
+    ],
+    "notas": [
+      "No se prefiere para la piel: un monofilamento es mejor (Manual MSD).",
+      "Falta una fuente académica que detalle sus indicaciones: los usos concretos están pendientes de revisión."
+    ],
+    "seguridadNudo": "media",
+    "memoria": "baja",
+    "mitadFuerzaDias": null,
+    "sinFuerzaDias": null,
+    "absorcionDias": null,
+    "resistenciaTexto": "Permanente.",
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "id": "poliester-trenzado",
+    "nombre": "Poliéster trenzado",
+    "resumen": "No absorbible trenzado de gran resistencia y poca reacción. Se usa donde hace falta un sostén fuerte y permanente.",
+    "composicion": "Tereftalato de polietileno, trenzado, a veces recubierto.",
+    "origen": "sintetico",
+    "absorbible": false,
+    "estructura": "trenzado",
+    "color": {
+      "nombre": "Verde o blanco",
+      "hex": "#3a8f6a"
+    },
+    "degradacion": "encapsulacion",
+    "reaccionTisular": "baja",
+    "manejo": "Flexible y fuerte; el nudo es aceptable (Kudur y cols.).",
+    "usos": [
+      "Tejidos que necesitan un sostén fuerte y permanente."
+    ],
+    "fuentes": [
+      "kudur-suturas-piel",
+      "msd-materiales-sutura"
+    ]
+  }
+]

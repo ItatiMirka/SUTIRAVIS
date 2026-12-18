@@ -1,0 +1,1728 @@
+{
+  "regiones": [
+    {
+      "id": "cara",
+      "nombre": "Cara",
+      "grupo": "Cabeza y cuello"
+    },
+    {
+      "id": "labio",
+      "nombre": "Labio",
+      "grupo": "Cabeza y cuello"
+    },
+    {
+      "id": "cuero-cabelludo",
+      "nombre": "Cuero cabelludo",
+      "grupo": "Cabeza y cuello"
+    },
+    {
+      "id": "boca",
+      "nombre": "Boca (mucosa oral)",
+      "grupo": "Cabeza y cuello"
+    },
+    {
+      "id": "tronco",
+      "nombre": "Tórax y espalda",
+      "grupo": "Tronco"
+    },
+    {
+      "id": "abdomen",
+      "nombre": "Abdomen (laparotomía media)",
+      "grupo": "Tronco"
+    },
+    {
+      "id": "perine",
+      "nombre": "Periné (desgarro o episiotomía)",
+      "grupo": "Tronco"
+    },
+    {
+      "id": "brazos",
+      "nombre": "Brazos y antebrazos",
+      "grupo": "Extremidades"
+    },
+    {
+      "id": "piernas",
+      "nombre": "Piernas",
+      "grupo": "Extremidades"
+    },
+    {
+      "id": "manos-pies",
+      "nombre": "Dorso de manos y pies",
+      "grupo": "Extremidades"
+    },
+    {
+      "id": "palmas-plantas",
+      "nombre": "Palmas y plantas",
+      "grupo": "Extremidades"
+    }
+  ],
+  "escenarios": [
+    {
+      "region": "cara",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "5-0",
+            "6-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 13,
+            "diametroMm": 0.3,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "5-0",
+            "6-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 13,
+            "diametroMm": 0.3,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "5-0"
+          ],
+          "tecnica": "Sutura intradérmica continua",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 13,
+            "diametroMm": 0.3,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el cierre subcuticular: no hay que retirar puntos (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "3 a 5 días según la AAFP; Kudur y cols. indican 5 a 7 días en cara y orejas y 3 a 5 en párpados.",
+      "notas": [
+        "En la cara basta una sola capa de nylon en las heridas superficiales (AAFP)."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "cara",
+      "capa": "dermis_profunda",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "5-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible trenzado de buen nudo, indicado para la dermis profunda (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "5-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el plano dérmico (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En planos profundos se prefieren hilos absorbibles (Manual MSD)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días y provoca mucha reacción; no se prefiere (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Los puntos profundos acercan los bordes y quitan tensión a la piel (AAFP).",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "labio",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "6-0",
+            "7-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 13,
+            "diametroMm": 0.3,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "La AAFP indica nylon 6-0 o 7-0 para la piel del labio."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "6-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 13,
+            "diametroMm": 0.3,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "catgut-cromico",
+          "motivo": "En la piel deja más reacción y marca; se reserva para la mucosa."
+        }
+      ],
+      "retiro": "3 a 5 días, como en el resto de la cara (AAFP).",
+      "notas": [
+        "La herida del labio se cierra por planos: músculo y mucosa con absorbible, piel con nylon (AAFP)."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones"
+      ]
+    },
+    {
+      "region": "labio",
+      "capa": "musculo",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Absorbible indicado para músculo (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Absorbible lento indicado para músculo y fascia (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Mucha reacción tisular; en planos profundos se prefieren absorbibles sintéticos."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones"
+      ]
+    },
+    {
+      "region": "labio",
+      "capa": "mucosa",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "4-0",
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible indicado para la mucosa oral (AAFP): no hay que retirarlo."
+        },
+        {
+          "hilo": "catgut-cromico",
+          "calibres": [
+            "4-0",
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "La AAFP lo indica para mucosas; se absorbe solo."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "Dentro de la boca los puntos cuestan de retirar: se prefiere un absorbible (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "La AAFP indica absorbible 3-0 o 4-0 para músculo y mucosa del labio."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "cuero-cabelludo",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 24,
+            "diametroMm": 0.6,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 24,
+            "diametroMm": 0.6,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "7 a 10 días (AAFP y Kudur y cols.).",
+      "notas": [
+        "Las grapas son una alternativa más rápida y económica, sin más complicaciones (AAFP).",
+        "Piel gruesa: la AAFP aconseja 3-0; con tensión, Kudur y cols. llegan a 2-0."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "cuero-cabelludo",
+      "capa": "galea",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "2-0",
+            "3-0"
+          ],
+          "tecnica": "Puntos separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 24,
+            "diametroMm": 0.6,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "La AAFP indica absorbible 2-0 o 3-0 para la galea."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En la galea se usa absorbible: no se puede retirar."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "La AAFP aconseja reparar la galea cuando su herida mide más de 0,5 cm."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones"
+      ]
+    },
+    {
+      "region": "boca",
+      "capa": "mucosa",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible indicado para la mucosa oral (AAFP)."
+        },
+        {
+          "hilo": "catgut-cromico",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "La AAFP lo indica para mucosas; se absorbe solo."
+        },
+        {
+          "hilo": "seda",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Suave y cómoda dentro de la boca (Manual MSD), pero hay que retirarla y provoca más reacción."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "Sus puntas rígidas molestan dentro de la boca y hay que retirarlo."
+        }
+      ],
+      "retiro": "Solo si se usó seda: los absorbibles no se retiran. Las fuentes revisadas no dan un plazo para la boca.",
+      "notas": [
+        "Dentro de la boca los puntos cuestan de retirar: suele preferirse un absorbible (Manual MSD)."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "tronco",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "4-0",
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "4-0",
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Sutura intradérmica continua",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el cierre subcuticular: no hay que retirar puntos (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "10 a 14 días (AAFP).",
+      "notas": [
+        "En la piel gruesa de la espalda la AAFP aconseja 3-0."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "tronco",
+      "capa": "dermis_profunda",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible trenzado de buen nudo, indicado para la dermis profunda (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el plano dérmico (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible lento: sostiene 4 a 6 semanas, útil si la herida tiene tensión (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En planos profundos se prefieren hilos absorbibles (Manual MSD)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días y provoca mucha reacción; no se prefiere (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Los puntos profundos acercan los bordes y quitan tensión a la piel (AAFP).",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "abdomen",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Sutura intradérmica continua",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el cierre subcuticular: no hay que retirar puntos (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Sutura intradérmica continua que luego se retira",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Liso y de mínima reacción: se desliza bien en la sutura intradérmica y se retira al final (Kudur y cols.)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "10 a 14 días para los puntos del tronco (AAFP).",
+      "notas": [
+        "Las grapas son otra opción para la piel."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "abdomen",
+      "capa": "dermis_profunda",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible trenzado de buen nudo, indicado para la dermis profunda (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "3-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el plano dérmico (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible lento: sostiene 4 a 6 semanas, útil si la herida tiene tensión (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En planos profundos se prefieren hilos absorbibles (Manual MSD)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días y provoca mucha reacción; no se prefiere (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Los puntos profundos acercan los bordes y quitan tensión a la piel (AAFP).",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "abdomen",
+      "capa": "aponeurosis",
+      "opciones": [
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua de puntos pequeños (small bites): unos 5 mm del borde y 5 mm entre puntos; hilo de al menos 4 veces el largo de la herida",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 31,
+            "diametroMm": 0.8,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible lento monofilamento: la guía EHS/AHS sugiere este tipo de hilo para cerrar la laparotomía media."
+        },
+        {
+          "hilo": "poligliconato",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua de puntos pequeños (small bites): unos 5 mm del borde y 5 mm entre puntos; hilo de al menos 4 veces el largo de la herida",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 31,
+            "diametroMm": 0.8,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible lento monofilamento, alternativa a la polidioxanona (Greenberg y Clark)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "poliglactina-910-rapida",
+          "motivo": "Pierde la fuerza antes de que la aponeurosis cicatrice (EHS/AHS)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días: la aponeurosis necesita semanas de sostén."
+        },
+        {
+          "hilo": "acido-poliglicolico",
+          "motivo": "Un metaanálisis lo asoció a más eventraciones (Greenberg y Clark)."
+        },
+        {
+          "hilo": "nylon",
+          "motivo": "No absorbible: igual de eficaz, pero con más dolor prolongado y senos de sutura (EHS/AHS)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Recomendación débil, con evidencia de calidad baja, para incisiones electivas. En cirugía de urgencia no hay datos propios: la guía aplica los mismos principios.",
+        "El American College of Surgeons recomienda la aguja roma en aponeurosis, cuando sea adecuado, para reducir pinchazos."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "ehs-ahs-pared-abdominal",
+        "greenberg-suturas",
+        "acs-objetos-punzantes"
+      ]
+    },
+    {
+      "region": "perine",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910-rapida",
+          "calibres": [
+            "3-0",
+            "2-0"
+          ],
+          "tecnica": "Sutura subcuticular continua (NICE), solo si la piel necesita sutura",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Sintético absorbible de absorción rápida: Greenberg y Clark lo consideran la elección lógica para el periné."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "NICE indica un material sintético absorbible para todo el periné."
+        },
+        {
+          "hilo": "catgut-cromico",
+          "motivo": "NICE indica un material sintético absorbible."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Si los bordes de la piel quedan bien afrontados, NICE indica no suturarla.",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "nice-ng235",
+        "greenberg-suturas"
+      ]
+    },
+    {
+      "region": "perine",
+      "capa": "musculo",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910-rapida",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua no bloqueada (NICE)",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Sintético absorbible de absorción rápida, la elección lógica para el periné (Greenberg y Clark)."
+        },
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua no bloqueada (NICE)",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Sintético absorbible, como indica NICE para el periné."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "catgut-cromico",
+          "motivo": "NICE indica un material sintético absorbible."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "NICE indica sutura continua no bloqueada para la músculo perineal.",
+        "Los desgarros de tercer y cuarto grado (esfínter anal) tienen otra técnica y no están en este evaluador.",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "nice-ng235",
+        "greenberg-suturas"
+      ]
+    },
+    {
+      "region": "perine",
+      "capa": "mucosa",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910-rapida",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua no bloqueada (NICE)",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Sintético absorbible de absorción rápida, la elección lógica para el periné (Greenberg y Clark)."
+        },
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "2-0"
+          ],
+          "tecnica": "Sutura continua no bloqueada (NICE)",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "conica"
+          },
+          "fichaAguja": "punta-conica",
+          "motivo": "Sintético absorbible, como indica NICE para el periné."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "catgut-cromico",
+          "motivo": "NICE indica un material sintético absorbible."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "NICE indica sutura continua no bloqueada para la pared vaginal.",
+        "Los desgarros de tercer y cuarto grado (esfínter anal) tienen otra técnica y no están en este evaluador.",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "nice-ng235",
+        "greenberg-suturas"
+      ]
+    },
+    {
+      "region": "brazos",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Sutura intradérmica continua",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el cierre subcuticular: no hay que retirar puntos (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "7 a 10 días (AAFP).",
+      "notas": [],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "brazos",
+      "capa": "dermis_profunda",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible trenzado de buen nudo, indicado para la dermis profunda (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el plano dérmico (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible lento: sostiene 4 a 6 semanas, útil si la herida tiene tensión (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En planos profundos se prefieren hilos absorbibles (Manual MSD)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días y provoca mucha reacción; no se prefiere (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Los puntos profundos acercan los bordes y quitan tensión a la piel (AAFP).",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "brazos",
+      "capa": "musculo",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible indicado para músculo (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible lento indicado para músculo y fascia (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Mucha reacción tisular; en planos profundos se prefieren absorbibles sintéticos."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "El American College of Surgeons recomienda la aguja roma en músculo y aponeurosis, cuando sea adecuado, para reducir pinchazos.",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "acs-objetos-punzantes"
+      ]
+    },
+    {
+      "region": "piernas",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Sutura intradérmica continua",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el cierre subcuticular: no hay que retirar puntos (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "10 a 14 días (AAFP).",
+      "notas": [],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "piernas",
+      "capa": "dermis_profunda",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible trenzado de buen nudo, indicado para la dermis profunda (AAFP)."
+        },
+        {
+          "hilo": "poliglecaprona-25",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible monofilamento de mínima reacción, indicado para el plano dérmico (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos dérmicos invertidos (nudo hacia abajo)",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Absorbible lento: sostiene 4 a 6 semanas, útil si la herida tiene tensión (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "nylon",
+          "motivo": "En planos profundos se prefieren hilos absorbibles (Manual MSD)."
+        },
+        {
+          "hilo": "catgut-simple",
+          "motivo": "Pierde la fuerza en días y provoca mucha reacción; no se prefiere (Manual MSD)."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "Los puntos profundos acercan los bordes y quitan tensión a la piel (AAFP).",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "msd-materiales-sutura"
+      ]
+    },
+    {
+      "region": "piernas",
+      "capa": "musculo",
+      "opciones": [
+        {
+          "hilo": "poliglactina-910",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible indicado para músculo (AAFP)."
+        },
+        {
+          "hilo": "polidioxanona",
+          "calibres": [
+            "3-0",
+            "4-0"
+          ],
+          "tecnica": "Puntos separados que aproximan sin estrangular el músculo",
+          "aguja": {
+            "forma": "1/2",
+            "largoMm": 26,
+            "diametroMm": 0.7,
+            "punta": "roma"
+          },
+          "fichaAguja": "punta-roma",
+          "motivo": "Absorbible lento indicado para músculo y fascia (AAFP)."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Mucha reacción tisular; en planos profundos se prefieren absorbibles sintéticos."
+        }
+      ],
+      "retiro": null,
+      "notas": [
+        "El American College of Surgeons recomienda la aguja roma en músculo y aponeurosis, cuando sea adecuado, para reducir pinchazos.",
+        "Calibres propuestos, pendientes de revisión clínica: las fuentes consultadas no dan una cifra para este plano en cada zona."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "acs-objetos-punzantes"
+      ]
+    },
+    {
+      "region": "manos-pies",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "4-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 19,
+            "diametroMm": 0.45,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "10 a 14 días (AAFP).",
+      "notas": [],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "region": "palmas-plantas",
+      "capa": "piel",
+      "opciones": [
+        {
+          "hilo": "nylon",
+          "calibres": [
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 24,
+            "diametroMm": 0.6,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible: poca reacción y menos infección que un trenzado. Es el material clásico para la piel (AAFP)."
+        },
+        {
+          "hilo": "polipropileno",
+          "calibres": [
+            "3-0"
+          ],
+          "tecnica": "Puntos simples separados",
+          "aguja": {
+            "forma": "3/8",
+            "largoMm": 24,
+            "diametroMm": 0.6,
+            "punta": "cortante_reversa"
+          },
+          "fichaAguja": "punta-cortante-reversa",
+          "motivo": "Monofilamento no absorbible, liso y de mínima reacción; nudo menos seguro, necesita más lazadas."
+        }
+      ],
+      "evitar": [
+        {
+          "hilo": "seda",
+          "motivo": "Provoca mucha reacción en el tejido: rara vez se usa en la piel (Kudur y cols.)."
+        }
+      ],
+      "retiro": "14 a 21 días (AAFP).",
+      "notas": [
+        "La piel gruesa de palmas y plantas tolera bien el 3-0 (AAFP)."
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      },
+      "fuentes": [
+        "aafp-laceraciones",
+        "kudur-suturas-piel"
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "id": "contaminada-descarta-trenzado-permanente",
+      "titulo": "Herida contaminada: fuera los trenzados no absorbibles",
+      "si": {
+        "estado": [
+          "contaminada"
+        ]
+      },
+      "efecto": "descartar",
+      "filtro": {
+        "absorbible": false,
+        "estructura": [
+          "trenzado"
+        ]
+      },
+      "texto": "Un trenzado tiene capilaridad: lleva bacterias a lo largo del hilo y, si no se absorbe, puede mantener la infección. En una herida contaminada se descarta.",
+      "fuentes": [
+        "greenberg-suturas",
+        "kudur-suturas-piel"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    },
+    {
+      "id": "contaminada-prefiere-monofilamento",
+      "titulo": "Herida contaminada: preferir monofilamento",
+      "si": {
+        "estado": [
+          "contaminada"
+        ],
+        "capa": [
+          "dermis_profunda",
+          "galea",
+          "aponeurosis",
+          "musculo"
+        ]
+      },
+      "efecto": "advertir",
+      "filtro": {
+        "absorbible": true,
+        "estructura": [
+          "trenzado"
+        ]
+      },
+      "texto": "Con alto riesgo de infección se prefieren monofilamentos sintéticos en los planos profundos: los trenzados se infectan más y la infección los degrada rápido (Kudur y cols.).",
+      "fuentes": [
+        "kudur-suturas-piel",
+        "greenberg-suturas"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    },
+    {
+      "id": "contaminada-triclosan",
+      "titulo": "Hilos con triclosán",
+      "si": {
+        "estado": [
+          "contaminada"
+        ]
+      },
+      "efecto": "aviso",
+      "filtro": null,
+      "texto": "La OMS sugiere usar hilos recubiertos con triclosán para reducir la infección del sitio quirúrgico, en cualquier tipo de cirugía (recomendación condicional, evidencia moderada).",
+      "fuentes": [
+        "oms-infeccion-sitio-quirurgico"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    },
+    {
+      "id": "contaminada-piel-grapas",
+      "titulo": "Piel de una herida contaminada",
+      "si": {
+        "estado": [
+          "contaminada"
+        ],
+        "capa": [
+          "piel"
+        ]
+      },
+      "efecto": "aviso",
+      "filtro": null,
+      "texto": "La AAFP considera contaminada toda laceración al llegar. Las grapas son adecuadas en heridas no limpias; la intradérmica continua y los puntos dérmicos, en heridas limpias. Revise además la vacuna antitetánica.",
+      "fuentes": [
+        "aafp-laceraciones"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    },
+    {
+      "id": "tension-advierte-absorcion-rapida",
+      "titulo": "Tensión en un plano profundo: evitar absorbibles rápidos",
+      "si": {
+        "tension": [
+          "alta"
+        ],
+        "capa": [
+          "dermis_profunda",
+          "galea",
+          "aponeurosis",
+          "musculo",
+          "mucosa"
+        ]
+      },
+      "efecto": "advertir",
+      "filtro": {
+        "mitadFuerzaHastaDias": 10
+      },
+      "texto": "Este hilo pierde la mitad de su fuerza en 10 días o menos. Con tensión conviene uno de absorción lenta, que sostenga varias semanas (por ejemplo, polidioxanona).",
+      "fuentes": [
+        "greenberg-suturas",
+        "kudur-suturas-piel"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    },
+    {
+      "id": "tension-piel",
+      "titulo": "Piel con tensión",
+      "si": {
+        "tension": [
+          "alta"
+        ],
+        "capa": [
+          "piel"
+        ]
+      },
+      "efecto": "aviso",
+      "filtro": null,
+      "texto": "Quite la tensión a la piel con puntos dérmicos profundos. El colchonero horizontal sirve para heridas con tensión, y la piel gruesa con tensión (cuero cabelludo, espalda) puede necesitar 3-0 o 2-0 (Kudur y cols.).",
+      "fuentes": [
+        "kudur-suturas-piel",
+        "aafp-laceraciones"
+      ],
+      "revision": {
+        "estado": "borrador",
+        "revisadoPor": null,
+        "fecha": null
+      }
+    }
+  ]
+}

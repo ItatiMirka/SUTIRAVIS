@@ -1,0 +1,685 @@
+[
+  {
+    "id": "01 cara, piel limpia",
+    "entrada": {
+      "region": "cara",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno",
+        "poliglecaprona-25"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "02 cara, piel contaminada",
+    "entrada": {
+      "region": "cara",
+      "capa": "piel",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno",
+        "poliglecaprona-25"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-triclosan",
+        "contaminada-piel-grapas"
+      ]
+    }
+  },
+  {
+    "id": "03 cara, piel con tensión",
+    "entrada": {
+      "region": "cara",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno",
+        "poliglecaprona-25"
+      ],
+      "excluye": [],
+      "advertidos": [],
+      "reglas": [
+        "tension-piel"
+      ]
+    }
+  },
+  {
+    "id": "04 cara, dermis limpia",
+    "entrada": {
+      "region": "cara",
+      "capa": "dermis_profunda",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "poliglecaprona-25"
+      ],
+      "excluye": [
+        "polidioxanona",
+        "nylon"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "05 cara, dermis contaminada",
+    "entrada": {
+      "region": "cara",
+      "capa": "dermis_profunda",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglecaprona-25",
+        "poliglactina-910"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglactina-910"
+      ],
+      "reglas": [
+        "contaminada-prefiere-monofilamento",
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "06 cara, dermis con tensión",
+    "entrada": {
+      "region": "cara",
+      "capa": "dermis_profunda",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "poliglecaprona-25"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglecaprona-25"
+      ],
+      "reglas": [
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "07 labio, piel limpia",
+    "entrada": {
+      "region": "labio",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno"
+      ],
+      "excluye": [
+        "catgut-cromico"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "08 labio, músculo limpio",
+    "entrada": {
+      "region": "labio",
+      "capa": "musculo",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "polidioxanona"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "09 labio, mucosa contaminada",
+    "entrada": {
+      "region": "labio",
+      "capa": "mucosa",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "catgut-cromico"
+      ],
+      "excluye": [],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "10 labio, mucosa con tensión",
+    "entrada": {
+      "region": "labio",
+      "capa": "mucosa",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "catgut-cromico"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "catgut-cromico"
+      ],
+      "reglas": [
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "11 cuero cabelludo, piel limpia",
+    "entrada": {
+      "region": "cuero-cabelludo",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno"
+      ],
+      "excluye": [
+        "poliglecaprona-25",
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "12 cuero cabelludo, galea contaminada",
+    "entrada": {
+      "region": "cuero-cabelludo",
+      "capa": "galea",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910"
+      ],
+      "excluye": [
+        "nylon"
+      ],
+      "advertidos": [
+        "poliglactina-910"
+      ],
+      "reglas": [
+        "contaminada-prefiere-monofilamento",
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "13 boca, mucosa limpia",
+    "entrada": {
+      "region": "boca",
+      "capa": "mucosa",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "catgut-cromico",
+        "seda"
+      ],
+      "excluye": [
+        "nylon"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "14 boca, mucosa contaminada",
+    "entrada": {
+      "region": "boca",
+      "capa": "mucosa",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "catgut-cromico"
+      ],
+      "excluye": [
+        "seda",
+        "nylon"
+      ],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-descarta-trenzado-permanente",
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "15 tronco, piel limpia",
+    "entrada": {
+      "region": "tronco",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno",
+        "poliglecaprona-25"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "16 tronco, dermis con tensión",
+    "entrada": {
+      "region": "tronco",
+      "capa": "dermis_profunda",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "poliglecaprona-25",
+        "polidioxanona"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglecaprona-25"
+      ],
+      "reglas": [
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "17 tronco, dermis contaminada y con tensión",
+    "entrada": {
+      "region": "tronco",
+      "capa": "dermis_profunda",
+      "estado": "contaminada",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "polidioxanona",
+        "poliglactina-910",
+        "poliglecaprona-25"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglactina-910",
+        "poliglecaprona-25"
+      ],
+      "reglas": [
+        "contaminada-prefiere-monofilamento",
+        "contaminada-triclosan",
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "18 abdomen, piel contaminada",
+    "entrada": {
+      "region": "abdomen",
+      "capa": "piel",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "poliglecaprona-25",
+        "polipropileno"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-triclosan",
+        "contaminada-piel-grapas"
+      ]
+    }
+  },
+  {
+    "id": "19 abdomen, dermis limpia",
+    "entrada": {
+      "region": "abdomen",
+      "capa": "dermis_profunda",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "poliglecaprona-25",
+        "polidioxanona"
+      ],
+      "excluye": [
+        "nylon",
+        "catgut-simple"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "20 abdomen, aponeurosis limpia",
+    "entrada": {
+      "region": "abdomen",
+      "capa": "aponeurosis",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "polidioxanona",
+        "poligliconato"
+      ],
+      "excluye": [
+        "poliglactina-910-rapida",
+        "catgut-simple",
+        "acido-poliglicolico",
+        "nylon"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "21 abdomen, aponeurosis contaminada y con tensión",
+    "entrada": {
+      "region": "abdomen",
+      "capa": "aponeurosis",
+      "estado": "contaminada",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "polidioxanona",
+        "poligliconato"
+      ],
+      "excluye": [
+        "poliglactina-910-rapida",
+        "poliglactina-910"
+      ],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "22 periné, piel limpia",
+    "entrada": {
+      "region": "perine",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910-rapida"
+      ],
+      "excluye": [
+        "nylon",
+        "catgut-cromico"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "23 periné, músculo limpio",
+    "entrada": {
+      "region": "perine",
+      "capa": "musculo",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910-rapida",
+        "poliglactina-910"
+      ],
+      "excluye": [
+        "catgut-cromico"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "24 periné, pared vaginal con tensión",
+    "entrada": {
+      "region": "perine",
+      "capa": "mucosa",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910-rapida",
+        "poliglactina-910"
+      ],
+      "excluye": [
+        "catgut-cromico"
+      ],
+      "advertidos": [
+        "poliglactina-910-rapida"
+      ],
+      "reglas": [
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "25 periné, músculo contaminado",
+    "entrada": {
+      "region": "perine",
+      "capa": "musculo",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910-rapida",
+        "poliglactina-910"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglactina-910-rapida",
+        "poliglactina-910"
+      ],
+      "reglas": [
+        "contaminada-prefiere-monofilamento",
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "26 brazos, piel limpia",
+    "entrada": {
+      "region": "brazos",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno",
+        "poliglecaprona-25"
+      ],
+      "excluye": [],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "27 brazos, músculo contaminado",
+    "entrada": {
+      "region": "brazos",
+      "capa": "musculo",
+      "estado": "contaminada",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "polidioxanona",
+        "poliglactina-910"
+      ],
+      "excluye": [
+        "seda"
+      ],
+      "advertidos": [
+        "poliglactina-910"
+      ],
+      "reglas": [
+        "contaminada-prefiere-monofilamento",
+        "contaminada-triclosan"
+      ]
+    }
+  },
+  {
+    "id": "28 piernas, dermis con tensión",
+    "entrada": {
+      "region": "piernas",
+      "capa": "dermis_profunda",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "poliglecaprona-25",
+        "polidioxanona"
+      ],
+      "excluye": [],
+      "advertidos": [
+        "poliglecaprona-25"
+      ],
+      "reglas": [
+        "tension-advierte-absorcion-rapida"
+      ]
+    }
+  },
+  {
+    "id": "29 piernas, músculo con tensión (ningún hilo rápido)",
+    "entrada": {
+      "region": "piernas",
+      "capa": "musculo",
+      "estado": "limpia",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "poliglactina-910",
+        "polidioxanona"
+      ],
+      "excluye": [],
+      "advertidos": [],
+      "reglas": []
+    }
+  },
+  {
+    "id": "30 dorso de mano, piel contaminada y con tensión",
+    "entrada": {
+      "region": "manos-pies",
+      "capa": "piel",
+      "estado": "contaminada",
+      "tension": "alta"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno"
+      ],
+      "excluye": [
+        "poliglecaprona-25"
+      ],
+      "advertidos": [],
+      "reglas": [
+        "contaminada-triclosan",
+        "contaminada-piel-grapas",
+        "tension-piel"
+      ]
+    }
+  },
+  {
+    "id": "31 palmas y plantas, piel limpia",
+    "entrada": {
+      "region": "palmas-plantas",
+      "capa": "piel",
+      "estado": "limpia",
+      "tension": "baja"
+    },
+    "esperado": {
+      "incluye": [
+        "nylon",
+        "polipropileno"
+      ],
+      "excluye": [
+        "poliglecaprona-25"
+      ],
+      "advertidos": [],
+      "reglas": []
+    }
+  }
+]

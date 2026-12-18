@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
+import EstadoRevision from '../components/EstadoRevision'
 import ListaFuentes from '../components/ListaFuentes'
 import PestanasAgujas from '../components/PestanasAgujas'
 import { agujas, envases } from '../content'
@@ -52,7 +53,14 @@ export default function NeedlesPage() {
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
         <Catalogo actual={ficha?.id ?? null} elegir={(id) => setQ({ ficha: id })} />
-        <Detalle key={clave} ficha={ficha} original={original} envase={envase?.titulo} envaseId={envase?.id} />
+        <Detalle
+          key={clave}
+          ficha={ficha}
+          original={original}
+          envase={envase?.titulo}
+          envaseId={envase?.id}
+          evaluador={leida && q.get('origen') === 'evaluador' ? (agujas.find((a) => a.id === q.get('ficha')) ?? null) : undefined}
+        />
       </div>
     </div>
   )
@@ -95,9 +103,12 @@ interface DetalleProps {
   original: ParametrosAguja
   envase?: string
   envaseId?: string
+  /** Si la aguja viene del evaluador: la ficha que la explica (o null). */
+  evaluador?: FichaAguja | null
 }
 
-function Detalle({ ficha, original, envase, envaseId }: DetalleProps) {
+function Detalle({ ficha, original, envase, envaseId, evaluador }: DetalleProps) {
+  const navegar = useNavigate()
   const [p, setP] = useState<ParametrosAguja>(original)
   const modificada = JSON.stringify(p) !== JSON.stringify(original)
   const m = medidasAguja(p.forma, p.largoMm)
@@ -118,7 +129,7 @@ function Detalle({ ficha, original, envase, envaseId }: DetalleProps) {
         <aside className="space-y-4 rounded-2xl border border-quirofano-100 bg-white p-5">
           <div>
             <h2 className="font-semibold text-quirofano-900">
-              {modificada ? 'Aguja modificada' : (ficha?.nombre ?? 'Aguja leída en el envase')}
+              {modificada ? 'Aguja modificada' : (ficha?.nombre ?? (evaluador !== undefined ? 'Aguja sugerida' : 'Aguja leída en el envase'))}
             </h2>
             <p className="mt-1 text-xs text-acero">{descripcion(p)}</p>
           </div>
@@ -155,7 +166,7 @@ function Detalle({ ficha, original, envase, envaseId }: DetalleProps) {
         <article className="space-y-4 rounded-2xl border border-quirofano-100 bg-white p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold text-quirofano-900">{ficha.nombre}</h2>
-            <EstadoRevision ficha={ficha} />
+            <EstadoRevision revision={ficha.revision} />
           </div>
           <p className="max-w-3xl text-slate-700">{ficha.resumen}</p>
           {ficha.usos.length > 0 && (
@@ -179,6 +190,24 @@ function Detalle({ ficha, original, envase, envaseId }: DetalleProps) {
             <div className="mt-1"><ListaFuentes ids={ficha.fuentes} /></div>
           </div>
         </article>
+      ) : evaluador !== undefined ? (
+        <article className="space-y-2 rounded-2xl border border-quirofano-100 bg-white p-5 text-sm text-slate-700">
+          <h2 className="text-lg font-semibold text-quirofano-900">Aguja sugerida por el evaluador</h2>
+          <p>
+            La forma y la punta son las de la opción elegida. El largo y el diámetro son un ejemplo: en la práctica
+            dependen del calibre del hilo y del tejido.
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {evaluador && (
+              <Link to={`/agujas?ficha=${evaluador.id}`} className="text-quirofano-600 underline">
+                Ver la ficha: {evaluador.nombre}
+              </Link>
+            )}
+            <button type="button" onClick={() => navegar(-1)} className="text-quirofano-600 underline">
+              Volver al evaluador
+            </button>
+          </div>
+        </article>
       ) : (
         <article className="space-y-2 rounded-2xl border border-quirofano-100 bg-white p-5 text-sm text-slate-700">
           <h2 className="text-lg font-semibold text-quirofano-900">Aguja leída en el envase</h2>
@@ -193,19 +222,6 @@ function Detalle({ ficha, original, envase, envaseId }: DetalleProps) {
         </article>
       )}
     </section>
-  )
-}
-
-function EstadoRevision({ ficha }: { ficha: FichaAguja }) {
-  const r = ficha.revision
-  return r.estado === 'revisado' ? (
-    <span className="rounded-full bg-quirofano-100 px-2.5 py-0.5 text-xs text-quirofano-800">
-      Revisado por {r.revisadoPor} ({r.fecha})
-    </span>
-  ) : (
-    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs text-amber-800">
-      Borrador: pendiente de revisión clínica
-    </span>
   )
 }
 

@@ -26,7 +26,7 @@ export const MODULOS: Modulo[] = [
     descripcion: 'Material, estructura, absorción, resistencia e indicaciones. Compara 2 o 3 hilos.',
     pieza3d: 'Vista ampliada de monofilamento frente a trenzado.',
     fase: 'Fase 2',
-    disponible: false,
+    disponible: true,
   },
   {
     ruta: 'evaluador',
@@ -35,7 +35,7 @@ export const MODULOS: Modulo[] = [
     descripcion: 'Elige el tejido, la profundidad y el estado de la herida. Recibe opciones de material, calibre y aguja con su justificación.',
     pieza3d: 'Enlaza a la aguja 3D y a la técnica sugerida.',
     fase: 'Fase 2',
-    disponible: false,
+    disponible: true,
   },
   {
     ruta: 'instrumental',

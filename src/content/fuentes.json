@@ -78,5 +78,53 @@
     "tipo": "norma",
     "fecha": "2021",
     "url": "https://www.iso.org/standard/77326.html"
+  },
+  {
+    "id": "aafp-laceraciones",
+    "titulo": "Laceration Repair: A Practical Approach. Am Fam Physician. 2017;95(10):628-636",
+    "autoria": "Forsch RT, Little SH, Williams C. (American Academy of Family Physicians)",
+    "tipo": "asociacion",
+    "fecha": "2017-05-15",
+    "url": "https://www.aafp.org/pubs/afp/issues/2017/0515/p628.html"
+  },
+  {
+    "id": "greenberg-suturas",
+    "titulo": "Advances in Suture Material for Obstetric and Gynecologic Surgery. Rev Obstet Gynecol. 2009;2(3):146-158",
+    "autoria": "Greenberg JA, Clark RM.",
+    "tipo": "revision",
+    "fecha": "2009",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2760901/"
+  },
+  {
+    "id": "msd-materiales-sutura",
+    "titulo": "Tabla: Materiales de sutura. Manual MSD, versión para profesionales",
+    "autoria": "Merck & Co.",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-17",
+    "url": "https://www.msdmanuals.com/professional/multimedia/table/suture-materials"
+  },
+  {
+    "id": "ehs-ahs-pared-abdominal",
+    "titulo": "Updated guideline for closure of abdominal wall incisions from the European and American Hernia Societies. Br J Surg. 2022;109(12):1239-1250",
+    "autoria": "European Hernia Society y American Hernia Society; Deerenberg EB, Henriksen NA y cols.",
+    "tipo": "guia",
+    "fecha": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364727/"
+  },
+  {
+    "id": "nice-ng235",
+    "titulo": "Intrapartum care (NG235): recomendaciones 1.12.19 a 1.12.21 sobre la reparación perineal",
+    "autoria": "National Institute for Health and Care Excellence (NICE), Reino Unido",
+    "tipo": "guia",
+    "fecha": "2023 (recomendaciones de 2007)",
+    "url": "https://www.nice.org.uk/guidance/ng235/chapter/recommendations"
+  },
+  {
+    "id": "oms-infeccion-sitio-quirurgico",
+    "titulo": "Global guidelines for the prevention of surgical site infection, 2.ª ed.",
+    "autoria": "Organización Mundial de la Salud (OMS)",
+    "tipo": "guia",
+    "fecha": "2018",
+    "url": "https://www.who.int/publications/i/item/9789241550475"
   }
 ]

@@ -9,7 +9,7 @@ export default function ListaFuentes({ ids }: { ids: string[] }) {
           <a href={f.url} target="_blank" rel="noreferrer" className="text-quirofano-600 underline">
             {f.titulo}
           </a>
-          . {f.autoria}. {f.fecha}.{' '}
+          . {f.autoria.replace(/\.$/, '')}. {f.fecha}.{' '}
           <span
             className={`ml-1 rounded px-1.5 py-0.5 ${
               f.tipo === 'fabricante' ? 'bg-amber-50 text-amber-800' : 'bg-quirofano-50 text-quirofano-800'

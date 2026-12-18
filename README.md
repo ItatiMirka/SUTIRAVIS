@@ -4,7 +4,7 @@ Web educativa en español para estudiantes de toda el área de salud: agujas, hi
 instrumental, nudos y suturas en 3D, que se pueden girar y recorrer paso a paso.
 Funciona en el navegador del celular o la laptop, sin instalar nada.
 
-## Estado: fase 1 (agujas y envases)
+## Estado: fase 2 (hilos y evaluador)
 
 - **Tipos de agujas** (`/agujas`): 21 fichas en cuatro grupos (forma, punta, cuerpo y unión con el hilo),
   cada una con su aguja en 3D, usos, cuidados y fuentes. Las fichas están en `src/content/agujas.json`
@@ -16,6 +16,17 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   el envase, medido sobre la curva.
 - **Leer el envase** (`/agujas/envases`): 8 fotos reales de envases con números sobre cada dato, una lupa
   y un enlace para ver en 3D la aguja leída. Los datos están en `src/content/envases.json`.
+- **Hilos** (`/hilos`): 12 fichas de materiales (8 absorbibles y 4 no absorbibles) con composición, estructura,
+  tiempos de resistencia y absorción, reacción, nudo, memoria, usos y fuentes (`src/content/hilos.json`).
+  Cada hilo se ve ampliado en 3D: monofilamento, trenzado o torcido, generados por código
+  (`src/three/hiloGeometry.ts`). Una línea de tiempo muestra cuánto sostiene cada hilo.
+- **Comparar hilos** (`/hilos/comparar?h=a,b,c`): 2 o 3 hilos lado a lado, en 3D, en la línea de tiempo y en una tabla.
+- **Evaluador** (`/evaluador`): zona u órgano, plano, estado y tensión. Un motor de reglas
+  (`src/evaluador/motor.ts`) parte de 24 escenarios y aplica 6 reglas que descartan, advierten o agregan avisos;
+  no hay puntajes. Cada opción trae calibre, técnica, aguja (con enlace al 3D), motivo y fuentes, y cada resultado
+  muestra el aviso de uso educativo. Datos en `src/content/evaluador.json`.
+- **Reglas y casos de prueba** (`/evaluador/reglas`): las reglas con sus fuentes y 31 casos con el resultado esperado
+  (`src/content/evaluador-casos.json`). Las pruebas automáticas los corren en cada cambio.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
 
 ### Fotos de envases

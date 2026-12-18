@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agujas, envases, fuentes, fuentesDe } from '.'
+import { agujas, envases, evaluador, fuentes, fuentesDe, hilos } from '.'
 import { CATEGORIAS, FichaAguja, FORMAS, PUNTAS, UNIONES } from './schema'
 
 describe('contenido', () => {
@@ -28,8 +28,14 @@ describe('contenido', () => {
   })
 
   it('cada fuente citada existe y cada fuente se cita al menos una vez', () => {
-    const citadas = new Set(agujas.flatMap((a) => a.fuentes))
-    for (const a of agujas) expect(() => fuentesDe(a.fuentes)).not.toThrow()
+    const listas = [
+      ...agujas.map((a) => a.fuentes),
+      ...hilos.map((h) => h.fuentes),
+      ...evaluador.escenarios.map((s) => s.fuentes),
+      ...evaluador.reglas.map((r) => r.fuentes),
+    ]
+    const citadas = new Set(listas.flat())
+    for (const l of listas) expect(() => fuentesDe(l)).not.toThrow()
     const sinUso = fuentes.filter((f) => !citadas.has(f.id) && f.id !== 'iso-15223-1')
     expect(sinUso.map((f) => f.id)).toEqual([])
   })
@@ -42,5 +48,20 @@ describe('contenido', () => {
       expect(new Set(e.marcas.map((m) => `${m.x},${m.y}`)).size).toBe(e.marcas.length)
     }
     expect(new Set(envases.map((e) => e.id)).size).toBe(envases.length)
+  })
+
+  it('hay unos 12 hilos, con id único, absorbibles y no absorbibles, mono y multifilamento', () => {
+    expect(hilos.length).toBeGreaterThanOrEqual(12)
+    expect(new Set(hilos.map((h) => h.id)).size).toBe(hilos.length)
+    expect(hilos.some((h) => h.absorbible)).toBe(true)
+    expect(hilos.some((h) => !h.absorbible)).toBe(true)
+    expect(new Set(hilos.map((h) => h.estructura)).size).toBe(3)
+  })
+
+  it('en los absorbibles los tiempos van en orden: mitad de fuerza, sin fuerza, absorción', () => {
+    for (const h of hilos.filter((x) => x.absorbible)) {
+      expect(h.mitadFuerzaDias!.min, h.id).toBeLessThanOrEqual(h.sinFuerzaDias!.min)
+      expect(h.sinFuerzaDias!.max, h.id).toBeLessThanOrEqual(h.absorcionDias!.max)
+    }
   })
 })
