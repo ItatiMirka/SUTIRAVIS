@@ -76,9 +76,6 @@ const DIBUJO: Record<Punta, ReactNode> = {
   ),
 }
 
-/** Puntas cuyo símbolo en los envases varía según la marca. */
-const SIMBOLO_DUDOSO: ReadonlySet<Punta> = new Set(['cortante_convencional', 'cortante_reversa'])
-
 export function DibujoPunta({ punta, tamano = 48 }: { punta: Punta; tamano?: number }) {
   return (
     <svg viewBox="-20 -20 40 40" width={tamano} height={tamano} aria-hidden="true" className="shrink-0">
@@ -97,9 +94,6 @@ export default function SimboloPunta({ punta }: { punta: Punta }) {
       <figcaption className="min-w-0 leading-tight">
         <span className="block text-[11px] text-acero">Vista de frente; arriba, el interior de la curva</span>
         <span className="block text-sm font-semibold">{NOMBRE_PUNTA[punta]}</span>
-        {SIMBOLO_DUDOSO.has(punta) && (
-          <span className="mt-0.5 block text-[11px] text-amber-700">Símbolo en revisión: varía según la marca</span>
-        )}
       </figcaption>
     </figure>
   )
