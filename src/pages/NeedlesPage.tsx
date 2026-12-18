@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import EstadoRevision from '../components/EstadoRevision'
 import ListaFuentes from '../components/ListaFuentes'
 import PestanasAgujas from '../components/PestanasAgujas'
+import SimboloPunta from '../components/SimboloPunta'
 import { agujas, envases } from '../content'
 import { agujaDeEnlace } from '../content/enlaces'
 import {
@@ -116,7 +117,10 @@ function Detalle({ ficha, original, envase, envaseId, evaluador }: DetalleProps)
   return (
     <section className="min-w-0 space-y-5">
       <div className="grid gap-5 xl:grid-cols-[1fr_300px]">
-        <div className="h-[50vh] min-h-[300px] overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]">
+        <div className="relative h-[50vh] min-h-[300px] overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]">
+          <div className="pointer-events-none absolute top-3 left-3 z-10">
+            <SimboloPunta punta={p.punta} />
+          </div>
           <Suspense
             fallback={<div className="flex h-full items-center justify-center text-sm text-acero">Cargando 3D…</div>}
           >
