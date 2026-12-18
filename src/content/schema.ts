@@ -90,7 +90,7 @@ export const Fuente = z.object({
   titulo: z.string().min(1),
   autoria: z.string().min(1),
   /** Qué tipo de fuente es, para que el lector sepa cuánto pesa. */
-  tipo: z.enum(['asociacion', 'guia', 'revision', 'libro', 'norma', 'fabricante']),
+  tipo: z.enum(['asociacion', 'guia', 'revision', 'libro', 'norma', 'docencia', 'fabricante']),
   fecha: z.string().min(4),
   url: z.url(),
 })
@@ -99,9 +99,10 @@ export type Fuente = z.infer<typeof Fuente>
 export const NOMBRE_TIPO_FUENTE: Record<Fuente['tipo'], string> = {
   asociacion: 'Colegio o asociación profesional',
   guia: 'Guía de práctica clínica',
-  revision: 'Revisión científica',
+  revision: 'Artículo o revisión científica',
   libro: 'Libro de texto',
   norma: 'Norma técnica',
+  docencia: 'Material docente universitario',
   fabricante: 'Catálogo de fabricante',
 }
 
@@ -348,3 +349,125 @@ export const CasoPrueba = z.object({
   }),
 })
 export type CasoPrueba = z.infer<typeof CasoPrueba>
+
+// ─── Módulo 4: instrumental ─────────────────────────────────────────────────
+
+export const GRUPOS_INSTRUMENTO = ['portaagujas', 'pinza_diseccion', 'tijera', 'bisturi', 'hemostatica', 'separador'] as const
+export const GrupoInstrumento = z.enum(GRUPOS_INSTRUMENTO)
+export type GrupoInstrumento = z.infer<typeof GrupoInstrumento>
+export const NOMBRE_GRUPO_INSTRUMENTO: Record<GrupoInstrumento, string> = {
+  portaagujas: 'Portaagujas',
+  pinza_diseccion: 'Pinzas de disección',
+  tijera: 'Tijeras',
+  bisturi: 'Bisturí',
+  hemostatica: 'Pinzas hemostáticas',
+  separador: 'Separadores',
+}
+
+export const HOJAS_BISTURI = ['10', '11', '12', '15', '20', '21', '22', '23', '24'] as const
+export const HojaBisturi = z.enum(HOJAS_BISTURI)
+export type HojaBisturi = z.infer<typeof HojaBisturi>
+
+/**
+ * Medidas y rasgos con los que el generador construye cada instrumento en 3D.
+ * Hay cinco familias de forma; dentro de cada una, los parámetros distinguen
+ * un instrumento de otro (largo, mandíbula, curva, puntas…).
+ */
+export const ModeloInstrumento = z.discriminatedUnion('tipo', [
+  z.object({
+    /** Dos ramas con anillas que se cruzan en una articulación (portaagujas, tijeras, hemostáticas). */
+    tipo: z.literal('anillas'),
+    largoMm: z.number().min(80).max(300),
+    mandibula: z.enum(['portaagujas', 'hemostatica', 'tijera']),
+    largoMandibulaMm: z.number().min(8).max(80),
+    curva: z.boolean(),
+    cremallera: z.boolean(),
+    /** Portaagujas con tijera entre la articulación y las mandíbulas (Olsen-Hegar). */
+    tijeraIncluida: z.boolean().default(false),
+    /** Solo tijeras: forma de cada punta. */
+    puntas: z.enum(['roma-roma', 'aguda-roma', 'aguda-aguda']).nullable().default(null),
+    /** Hemostáticas: estrías en toda la mandíbula o solo en la parte distal. */
+    estrias: z.enum(['completas', 'distales']).nullable().default(null),
+  }),
+  z.object({
+    /** Dos hojas de resorte unidas atrás, con traba y mandíbulas finas (Castroviejo). */
+    tipo: z.literal('resorte'),
+    largoMm: z.number().min(80).max(250),
+    largoMandibulaMm: z.number().min(4).max(30),
+    curva: z.boolean(),
+    traba: z.boolean(),
+  }),
+  z.object({
+    /** Pinza de disección: dos ramas unidas atrás que se cierran al apretarlas. */
+    tipo: z.literal('pinza'),
+    largoMm: z.number().min(80).max(300),
+    puntas: z.enum(['lisas', 'dientes']),
+    estilo: z.enum(['estandar', 'adson']),
+  }),
+  z.object({
+    tipo: z.literal('bisturi'),
+    mango: z.enum(['3', '4']),
+    largoMm: z.number().min(100).max(200),
+    /** Hoja que se muestra montada al abrir la ficha. */
+    hoja: HojaBisturi,
+    /** Hojas que entran en este mango. */
+    hojasCompatibles: z.array(HojaBisturi).min(1),
+  }).refine((m) => m.hojasCompatibles.includes(m.hoja), { message: 'La hoja mostrada debe ser compatible con el mango.' }),
+  z.object({
+    /** Separador manual de doble extremo (Farabeuf). */
+    tipo: z.literal('separador'),
+    largoMm: z.number().min(60).max(300),
+    anchoMm: z.number().min(5).max(40),
+    valvaCortaMm: z.number().min(5).max(60),
+    valvaLargaMm: z.number().min(5).max(60),
+  }),
+])
+export type ModeloInstrumento = z.infer<typeof ModeloInstrumento>
+
+/** Una parte del instrumento, señalada en el 3D en el punto `ancla`. */
+export const ParteInstrumento = z.object({
+  ancla: z.string().min(1),
+  nombre: z.string().min(1),
+  descripcion: z.string().min(1),
+})
+
+export const DEDOS = ['pulgar', 'indice', 'medio', 'anular', 'menique', 'palma'] as const
+export const Dedo = z.enum(DEDOS)
+export type Dedo = z.infer<typeof Dedo>
+export const NOMBRE_DEDO: Record<Dedo, string> = {
+  pulgar: 'Pulgar',
+  indice: 'Índice',
+  medio: 'Medio',
+  anular: 'Anular',
+  menique: 'Meñique',
+  palma: 'Palma (eminencia tenar)',
+}
+
+/** Una forma de tomar el instrumento: dónde va cada dedo y cómo se usa. */
+export const Toma = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  nombre: z.string().min(1),
+  cuando: z.string().min(1),
+  dedos: z.array(z.object({ dedo: Dedo, ancla: z.string().min(1) })).min(1),
+  pasos: z.array(z.string().min(1)).min(1),
+})
+export type Toma = z.infer<typeof Toma>
+
+export const FichaInstrumento = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  grupo: GrupoInstrumento,
+  nombre: z.string().min(1),
+  otrosNombres: z.array(z.string()),
+  resumen: z.string().min(1),
+  /** Largo habitual, como texto (p. ej. «14 a 16 cm»). */
+  medidas: z.string().min(1),
+  partes: z.array(ParteInstrumento).min(2),
+  usos: z.array(z.string().min(1)).min(1),
+  tomas: z.array(Toma).min(1),
+  errores: z.array(z.string().min(1)),
+  notas: z.array(z.string().min(1)),
+  modelo: ModeloInstrumento,
+  revision: Revision,
+  fuentes: z.array(z.string()).min(1),
+})
+export type FichaInstrumento = z.infer<typeof FichaInstrumento>

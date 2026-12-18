@@ -126,5 +126,117 @@
     "tipo": "guia",
     "fecha": "2018",
     "url": "https://www.who.int/publications/i/item/9789241550475"
+  },
+  {
+    "id": "acs-instrumentos-estudiantes",
+    "titulo": "Common Surgical Instruments (recurso para estudiantes)",
+    "autoria": "American College of Surgeons, Division of Education, Student Resource Task Force",
+    "tipo": "asociacion",
+    "fecha": "2019-03",
+    "url": "https://ww2.facs.org/media/wgcmalet/common_surgical_instruments_module.pdf"
+  },
+  {
+    "id": "usask-portaagujas",
+    "titulo": "VSAC 205, laboratorio 1, parte 4: Needle Holders",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/needle-holders.php"
+  },
+  {
+    "id": "usask-tijeras",
+    "titulo": "VSAC 205, laboratorio 1, parte 2: Scissors",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/scissors.php"
+  },
+  {
+    "id": "usask-pinzas",
+    "titulo": "VSAC 205, laboratorio 1, parte 3: Tissue Forceps",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/tissue-forceps.php"
+  },
+  {
+    "id": "usask-hemostaticas",
+    "titulo": "VSAC 205, laboratorio 1, parte 5: Hemostatic Forceps",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/hemostatic-forceps.php"
+  },
+  {
+    "id": "usask-bisturi",
+    "titulo": "VSAC 205, laboratorio 1, parte 1: Scalpels",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://wcvm.usask.ca/vsac205/Lab1/scalpels.php"
+  },
+  {
+    "id": "bristol-instrumentos",
+    "titulo": "Surgical Instruments (guía CSL_SP05 del laboratorio de habilidades clínicas)",
+    "autoria": "University of Bristol, Bristol Veterinary School",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://www.bristol.ac.uk/media-library/sites/vetscience/documents/clinical-skills/Surgical%20Instruments.pdf"
+  },
+  {
+    "id": "jomi-bisturies",
+    "titulo": "Scalpels (serie Basic Skills for the OR)",
+    "autoria": "Buckner B. Journal of Medical Insight (JoMI)",
+    "tipo": "revision",
+    "fecha": "2023-12-22",
+    "url": "https://doi.org/10.24296/jomi/300.1"
+  },
+  {
+    "id": "crumplin-bisturi",
+    "titulo": "Surgical knives: the scalpel",
+    "autoria": "Crumplin MKH. British Journal of Surgery, vol. 110, n.º 1",
+    "tipo": "revision",
+    "fecha": "2023-01",
+    "url": "https://doi.org/10.1093/bjs/znac344"
+  },
+  {
+    "id": "schuth-portaagujas",
+    "titulo": "Resolution of Thumb Pain following Adoption of Mathieu Needle Holder: An Ergonomic Analysis",
+    "autoria": "Schuth O, Powers J, Merritt W, Blanchet N. Plastic and Reconstructive Surgery Global Open 2020;8(4):e2768",
+    "tipo": "revision",
+    "fecha": "2020-04-24",
+    "url": "https://doi.org/10.1097/GOX.0000000000002768"
+  },
+  {
+    "id": "eyerounds-castroviejo",
+    "titulo": "Castroviejo Delicate Straight Needle Holder with Lock (bandeja de oculoplástica)",
+    "autoria": "University of Iowa, Department of Ophthalmology and Visual Sciences (EyeRounds)",
+    "tipo": "docencia",
+    "fecha": "2017-03-14 (actualización)",
+    "url": "https://eyerounds.org/tutorials/instruments/Oculoplastics/OculoplasticTray/castroviejo-delicate-straight-needle-holder-w-lock.htm"
+  },
+  {
+    "id": "eyerounds-bandeja-oculoplastica",
+    "titulo": "Oculoplastic Tray: instrumentos",
+    "autoria": "Stump M, McConnell LK, Chahal HS, Shriver EM. University of Iowa (EyeRounds)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/instruments/Oculoplastics/OculoplasticTray/index.htm"
+  },
+  {
+    "id": "kirkup-separadores",
+    "titulo": "The history and evolution of surgical instruments. VII. Spring forceps (tweezers), hooks and simple retractors",
+    "autoria": "Kirkup J. Annals of the Royal College of Surgeons of England 1996;78(6):544-552",
+    "tipo": "revision",
+    "fecha": "1996-11",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2502851/"
+  },
+  {
+    "id": "msf-farabeuf",
+    "titulo": "Catálogo de artículos médicos (UniCat): separador de Farabeuf de doble extremo, par, 15 cm",
+    "autoria": "Médecins Sans Frontières",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-18",
+    "url": "https://unicat.msf.org/cat/product/14232"
   }
 ]

@@ -21,6 +21,10 @@ interface Props {
   cuadricula?: boolean
   /** Espacio alrededor del objeto al encuadrarlo (1 = justo). */
   margen?: number
+  /** Distancia máxima de la cámara, en mm (los instrumentos miden 12 a 18 cm). */
+  distanciaMax?: number
+  /** Desde dónde mira la cámara al empezar (la distancia la ajusta el encuadre). */
+  camara?: [number, number, number]
 }
 
 /**
@@ -28,7 +32,7 @@ interface Props {
  * acercar con dos) y encuadre automático del objeto. Las unidades son mm.
  * Lo reutilizan las agujas, el instrumental y las animaciones de nudos.
  */
-export default function Viewer3D({ children, etiqueta, cuadricula = true, margen = 1.25 }: Props) {
+export default function Viewer3D({ children, etiqueta, cuadricula = true, margen = 1.25, distanciaMax = 150, camara = [0, 18, 30] }: Props) {
   const webgl = useMemo(() => soportaWebGL(), [])
 
   if (!webgl) {
@@ -44,7 +48,7 @@ export default function Viewer3D({ children, etiqueta, cuadricula = true, margen
       aria-label={etiqueta}
       role="img"
       dpr={[1, 2]}
-      camera={{ position: [0, 18, 30], fov: 35, near: 0.1, far: 1000 }}
+      camera={{ position: camara, fov: 35, near: 0.1, far: Math.max(1000, distanciaMax * 4) }}
       gl={{ antialias: true }}
     >
       <color attach="background" args={['#eef3f1']} />
@@ -74,12 +78,12 @@ export default function Viewer3D({ children, etiqueta, cuadricula = true, margen
           sectionSize={10}
           sectionThickness={1}
           sectionColor="#8fb3a8"
-          fadeDistance={80}
+          fadeDistance={Math.max(80, distanciaMax * 0.8)}
           infiniteGrid
         />
       )}
 
-      <OrbitControls makeDefault enableDamping minDistance={3} maxDistance={150} />
+      <OrbitControls makeDefault enableDamping minDistance={3} maxDistance={distanciaMax} />
     </Canvas>
   )
 }

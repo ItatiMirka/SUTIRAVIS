@@ -19,3 +19,8 @@ export const TEXTO_ESTRUCTURA: Record<FichaHilo['estructura'], string> = {
   torcido:
     'Hebras de colágeno retorcidas y pulidas hasta formar un hilo. Se maneja como un monofilamento, pero es un material natural que el tejido digiere.',
 }
+
+export const PESTANAS_INSTRUMENTAL = [
+  { a: '/instrumental', texto: 'Fichas de instrumentos' },
+  { a: '/instrumental/reconocer', texto: 'Reconócelo' },
+]

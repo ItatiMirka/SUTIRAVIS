@@ -42,9 +42,9 @@ export const MODULOS: Modulo[] = [
     numero: 4,
     titulo: 'Instrumental',
     descripcion: 'Partes, uso, forma correcta de tomarlo e indicaciones de cada instrumento.',
-    pieza3d: 'Cada instrumento en 3D, con apertura y cierre animados.',
+    pieza3d: 'Cada instrumento en 3D, con apertura y cierre animados y dónde va cada dedo.',
     fase: 'Fase 3',
-    disponible: false,
+    disponible: true,
   },
   {
     ruta: 'nudos-y-suturas',

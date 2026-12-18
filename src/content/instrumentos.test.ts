@@ -1,0 +1,71 @@
+import { Vector3 } from 'three'
+import { describe, expect, it } from 'vitest'
+import { instrumentos } from '.'
+import { GRUPOS_INSTRUMENTO } from './schema'
+import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
+
+describe('instrumental', () => {
+  it('hay 13 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBe(13)
+    expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
+    expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
+  })
+
+  for (const ficha of instrumentos) {
+    describe(ficha.nombre, () => {
+      const m = construirInstrumento(ficha.modelo)
+
+      it('cada parte y cada dedo señalan un punto que existe en el 3D', () => {
+        for (const p of ficha.partes) expect(m.anclas, p.ancla).toHaveProperty(p.ancla)
+        for (const t of ficha.tomas) for (const d of t.dedos) expect(m.anclas, `${t.id}: ${d.ancla}`).toHaveProperty(d.ancla)
+        expect(new Set(ficha.partes.map((p) => p.ancla)).size).toBe(ficha.partes.length)
+      })
+
+      it('la geometría no tiene valores inválidos y cada grupo tiene pose', () => {
+        for (const p of m.piezas) {
+          const pos = p.geometria.getAttribute('position').array
+          expect(pos.length).toBeGreaterThan(0)
+          expect(Array.from(pos).every(Number.isFinite)).toBe(true)
+          expect(m.grupos).toContain(p.grupo)
+        }
+        for (const ap of [0, 0.5, 1]) {
+          const poses = m.pose(ap)
+          for (const g of m.grupos) expect(Array.from(matrizPose(poses[g]).elements).every(Number.isFinite)).toBe(true)
+        }
+      })
+
+      it('el largo del modelo (sin la hoja del bisturí) se parece al largo de la ficha (±15 %)', () => {
+        let min = Infinity
+        let max = -Infinity
+        for (const p of m.piezas.filter((x) => x.grupo !== 'hoja')) {
+          p.geometria.computeBoundingBox()
+          min = Math.min(min, p.geometria.boundingBox!.min.x)
+          max = Math.max(max, p.geometria.boundingBox!.max.x)
+        }
+        const largo = max - min
+        expect(largo / ficha.modelo.largoMm).toBeGreaterThan(0.85)
+        expect(largo / ficha.modelo.largoMm).toBeLessThan(1.15)
+      })
+    })
+  }
+
+  it('al abrir, las puntas de un instrumento con anillas se separan y al cerrar se juntan', () => {
+    const ficha = instrumentos.find((i) => i.id === 'pinza-kelly')!
+    const m = construirInstrumento(ficha.modelo)
+    const punta = new Vector3(...m.anclas.punta.pos)
+    const [a0, b0] = ['a', 'b'].map((g) => punta.clone().applyMatrix4(matrizPose(m.pose(0)[g])))
+    const [a1, b1] = ['a', 'b'].map((g) => punta.clone().applyMatrix4(matrizPose(m.pose(1)[g])))
+    expect(a0.distanceTo(b0)).toBeLessThan(0.01)
+    expect(a1.distanceTo(b1)).toBeGreaterThan(10)
+  })
+
+  it('el bisturí arma todas las hojas compatibles', () => {
+    for (const f of instrumentos.filter((i) => i.modelo.tipo === 'bisturi')) {
+      if (f.modelo.tipo !== 'bisturi') continue
+      for (const h of f.modelo.hojasCompatibles) {
+        const m = construirInstrumento(f.modelo, h)
+        expect(m.anclas.punta).toBeDefined()
+      }
+    }
+  })
+})
