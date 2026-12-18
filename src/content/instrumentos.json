@@ -1,0 +1,3142 @@
+[
+  {
+    "id": "portaagujas-mayo-hegar",
+    "grupo": "portaagujas",
+    "funcion": "sintesis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Portaagujas Mayo-Hegar",
+    "otrosNombres": [
+      "Portaagujas de Hegar",
+      "Needle holder, needle driver"
+    ],
+    "resumen": "El portaagujas de uso general: dos ramas con anillas, cremallera para dejarlo trabado y mandíbulas cortas y fuertes que sujetan la aguja con firmeza.",
+    "medidas": "Viene en varios largos; el 3D muestra uno de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Cortas y anchas, más que las de una pinza hemostática, con estrías cruzadas que sujetan la aguja. Algunos modelos traen insertos de carburo de tungsteno."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de las mandíbulas",
+        "descripcion": "Con esta parte se toma la aguja."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar; cada clic aprieta un poco más y la pinza queda cerrada sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Tomar y conducir la aguja curva al suturar.",
+      "Hacer nudos instrumentales: el hilo se enrolla sobre las mandíbulas.",
+      "Sirve para agujas de distintos tamaños."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La toma habitual: da precisión y permite trabar y destrabar la cremallera.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice sobre las ramas, hacia la articulación: estabiliza la punta."
+        ]
+      },
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar (anillas en la palma)",
+        "cuando": "Para pasar la aguja con un giro amplio de la muñeca, sin meter los dedos en las anillas.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          }
+        ],
+        "pasos": [
+          "Las anillas quedan en la palma; ningún dedo entra en ellas.",
+          "El instrumento queda entre la eminencia tenar y los dedos anular y meñique.",
+          "El índice se apoya sobre las ramas, hacia la articulación.",
+          "El giro sale de los nudillos y de la muñeca; trabar y destrabar la cremallera es menos preciso que en trípode."
+        ]
+      }
+    ],
+    "errores": [
+      "Meter los dedos hasta el nudillo en las anillas: se pierde control y cuesta soltar el instrumento.",
+      "Tomar la aguja muy cerca de la punta o del engarce: se dobla o gira. Se toma a unos dos tercios de la punta (ver el módulo de agujas).",
+      "Usarlo para pinzar tejido: sus mandíbulas lo aplastan."
+    ],
+    "notas": [
+      "Se distingue de una pinza hemostática por sus mandíbulas: más cortas y más anchas.",
+      "Con los dedos en las anillas, el pulgar hace mucho movimiento en su articulación de la base; algunos cirujanos con dolor del pulgar pasan a la toma palmar o a portaagujas de palma."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "portaagujas",
+      "largoMandibulaMm": 22,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-portaagujas",
+      "schuth-portaagujas",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "portaagujas-olsen-hegar",
+    "grupo": "portaagujas",
+    "funcion": "sintesis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Portaagujas Olsen-Hegar",
+    "otrosNombres": [
+      "Portaagujas con tijera"
+    ],
+    "resumen": "Portaagujas y tijera de hilo en un solo instrumento: entre la articulación y las mandíbulas tiene dos hojas que cortan.",
+    "medidas": "Viene en varios largos; el 3D muestra uno de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Cortas y con estrías, como las de un Mayo-Hegar, para sujetar la aguja."
+      },
+      {
+        "ancla": "tijera",
+        "nombre": "Tijera",
+        "descripcion": "Hojas con filo detrás de las mandíbulas: cortan el hilo al cerrar el instrumento."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar; cada clic aprieta un poco más y la pinza queda cerrada sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Suturar y cortar el hilo sin cambiar de instrumento.",
+      "Útil cuando se sutura sin ayudante."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La misma toma que el Mayo-Hegar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice sobre las ramas, hacia la articulación."
+        ]
+      }
+    ],
+    "errores": [
+      "Dejar el hilo en la zona de la tijera al tomar la aguja o al anudar: se corta sin querer."
+    ],
+    "notas": [
+      "Ahorra un cambio de instrumento, pero exige atención a dónde queda el hilo."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "portaagujas",
+      "largoMandibulaMm": 30,
+      "curva": false,
+      "cremallera": true,
+      "tijeraIncluida": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-portaagujas"
+    ]
+  },
+  {
+    "id": "portaagujas-castroviejo",
+    "grupo": "portaagujas",
+    "funcion": "sintesis",
+    "especialidades": [
+      "oftalmologia",
+      "plastica"
+    ],
+    "nombre": "Portaagujas de Castroviejo",
+    "otrosNombres": [
+      "Portaagujas de resorte"
+    ],
+    "resumen": "Portaagujas fino, sin anillas: dos mangos de resorte que se aprietan con las yemas, traba y mandíbulas delgadas para agujas pequeñas.",
+    "medidas": "Viene en varios largos; el 3D muestra uno de 14 cm (5 5/8 pulgadas, como el de la bandeja de oculoplástica de la Universidad de Iowa).",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos de resorte",
+        "descripcion": "Dos hojas con estrías; el resorte las mantiene separadas y las mandíbulas abiertas."
+      },
+      {
+        "ancla": "traba",
+        "nombre": "Traba",
+        "descripcion": "Mantiene la aguja sujeta con firmeza mientras se pasa."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Donde giran las mandíbulas al apretar los mangos."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Finas; muchas tienen una plataforma para tomar la aguja al recargarla o el hilo al anudar."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Extremo de atrás donde se unen los dos mangos."
+      }
+    ],
+    "usos": [
+      "Pasar agujas pequeñas en cirugía oftalmológica y oculoplástica, por ejemplo al cerrar una blefaroplastia.",
+      "Cirugía fina, con hilos delgados."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se sostiene como un lápiz, con las yemas del pulgar y del índice sobre las estrías.",
+          "El instrumento descansa sobre el dedo medio.",
+          "Su mango permite girarlo entre los dedos para pasar la aguja.",
+          "Al apretar, la traba se cierra; se vuelve a apretar para soltarla."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarlo con agujas grandes o tejidos duros: sus mandíbulas finas se dañan."
+    ],
+    "notas": [
+      "Se maneja con los dedos, no con la muñeca: por eso da movimientos pequeños y precisos."
+    ],
+    "modelo": {
+      "tipo": "resorte",
+      "largoMm": 143,
+      "largoMandibulaMm": 12,
+      "curva": false,
+      "traba": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "eyerounds-castroviejo",
+      "eyerounds-bandeja-oculoplastica"
+    ]
+  },
+  {
+    "id": "pinza-diseccion-sin-dientes",
+    "grupo": "pinza_diseccion",
+    "funcion": "prension",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza de disección sin dientes",
+    "otrosNombres": [
+      "Pinza anatómica",
+      "Pinza lisa",
+      "Thumb forceps"
+    ],
+    "resumen": "Dos ramas de resorte unidas atrás que se cierran al apretarlas. Sus puntas tienen estrías finas, sin dientes.",
+    "medidas": "Viene en varios largos; el 3D muestra una de 14 cm.",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas",
+        "descripcion": "Con estrías transversales finas y sin dientes: sostienen por presión."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Parte estriada de las ramas donde se apoyan las yemas."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Dos láminas de acero que hacen de resorte: se cierran al apretarlas y se abren solas al soltar."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Extremo de atrás donde las dos ramas están unidas."
+      }
+    ],
+    "usos": [
+      "Sostener y presentar el tejido al cortar y al suturar.",
+      "Tomar el hilo y la aguja.",
+      "Separar un borde para ver mejor.",
+      "Manejo fino de tejido y tracción durante la disección."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se toma con la mano no dominante, como un lápiz.",
+          "El pulgar va sobre una rama y el índice sobre la otra, en la zona estriada; las ramas descansan sobre el dedo medio.",
+          "Se aprieta lo justo para sostener: la fuerza se regula con las yemas."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomarla con la palma: se pierde precisión y se aplasta más el tejido.",
+      "Tomar más tejido o apretar más de lo necesario.",
+      "Pinzar la piel cuando se puede tomar el tejido subcutáneo: la piel se lastima con facilidad.",
+      "Pinzar una y otra vez el mismo punto en lugar de dejar un punto de reparo."
+    ],
+    "notas": [
+      "Al no tener dientes, sostiene por presión: en un tejido grueso hace falta apretar más que con una pinza con dientes."
+    ],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 140,
+      "puntas": "lisas",
+      "estilo": "estandar"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-pinzas",
+      "acs-instrumentos-estudiantes",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "pinza-diseccion-con-dientes",
+    "grupo": "pinza_diseccion",
+    "funcion": "prension",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza de disección con dientes",
+    "otrosNombres": [
+      "Pinza de diente de ratón",
+      "Pinza quirúrgica",
+      "Rat-tooth forceps"
+    ],
+    "resumen": "Pinza de disección con dientes en las puntas que encajan entre sí; agarra firme con poca presión.",
+    "medidas": "Viene en varios largos; el 3D muestra una de 14 cm.",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas",
+        "descripcion": "Fuertes, con dientes."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Parte estriada de las ramas donde se apoyan las yemas."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Dos láminas de acero que hacen de resorte: se cierran al apretarlas y se abren solas al soltar."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Extremo de atrás donde las dos ramas están unidas."
+      },
+      {
+        "ancla": "dientes",
+        "nombre": "Dientes",
+        "descripcion": "Se describen por su número, por ejemplo 1 × 2: una rama tiene un diente y la otra dos que lo abrazan."
+      }
+    ],
+    "usos": [
+      "Sostener y presentar el tejido al cortar y al suturar.",
+      "Tomar el hilo y la aguja.",
+      "Tejidos firmes, como la aponeurosis (fascia)."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se toma con la mano no dominante, como un lápiz.",
+          "El pulgar va sobre una rama y el índice sobre la otra, en la zona estriada; las ramas descansan sobre el dedo medio.",
+          "Se aprieta lo justo para sostener: la fuerza se regula con las yemas."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomarla con la palma: se pierde precisión y se aplasta más el tejido.",
+      "Tomar más tejido o apretar más de lo necesario.",
+      "Pinzar la piel cuando se puede tomar el tejido subcutáneo: la piel se lastima con facilidad.",
+      "Pinzar una y otra vez el mismo punto en lugar de dejar un punto de reparo.",
+      "Usarla en tejidos delicados: los dientes los desgarran."
+    ],
+    "notas": [
+      "Los dientes agarran sin necesidad de apretar fuerte."
+    ],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 140,
+      "puntas": "dientes",
+      "estilo": "estandar"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-pinzas",
+      "acs-instrumentos-estudiantes",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "pinza-adson",
+    "grupo": "pinza_diseccion",
+    "funcion": "prension",
+    "especialidades": [
+      "basico",
+      "plastica"
+    ],
+    "nombre": "Pinza de Adson",
+    "otrosNombres": [
+      "Adson con dientes",
+      "Adson sin dientes",
+      "Brown-Adson (variante)"
+    ],
+    "resumen": "Pinza de disección corta, con mangos anchos que se estrechan de golpe en puntas finas. Existe con dientes (1 × 2) y sin dientes.",
+    "medidas": "Unos 12 cm (4 7/8 pulgadas en la bandeja de la Universidad de Iowa).",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas finas",
+        "descripcion": "Largas y delgadas: tienen precisión en un espacio pequeño."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Parte estriada de las ramas donde se apoyan las yemas."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Dos láminas de acero que hacen de resorte: se cierran al apretarlas y se abren solas al soltar."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Extremo de atrás donde las dos ramas están unidas."
+      },
+      {
+        "ancla": "dientes",
+        "nombre": "Dientes 1 × 2",
+        "descripcion": "Un agarre firme y delicado a la vez. La Brown-Adson tiene en cambio varias hileras de dientes finos."
+      }
+    ],
+    "usos": [
+      "Manejar el borde de la piel y el tejido denso al cerrar la piel.",
+      "Tomar el hilo y la aguja al suturar."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se toma con la mano no dominante, como un lápiz.",
+          "El pulgar va sobre una rama y el índice sobre la otra, en la zona estriada; las ramas descansan sobre el dedo medio.",
+          "Se aprieta lo justo para sostener: la fuerza se regula con las yemas."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomarla con la palma: se pierde precisión y se aplasta más el tejido.",
+      "Tomar más tejido o apretar más de lo necesario.",
+      "Pinzar la piel cuando se puede tomar el tejido subcutáneo: la piel se lastima con facilidad.",
+      "Pinzar una y otra vez el mismo punto en lugar de dejar un punto de reparo."
+    ],
+    "notas": [
+      "El mango ancho se apoya bien en los dedos; las puntas finas lastiman menos el borde que una pinza de dientes gruesos."
+    ],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 124,
+      "puntas": "dientes",
+      "estilo": "adson"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes",
+      "usask-pinzas",
+      "eyerounds-bandeja-oculoplastica"
+    ]
+  },
+  {
+    "id": "tijera-mayo",
+    "grupo": "tijera",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Tijera de Mayo",
+    "otrosNombres": [
+      "Mayo recta",
+      "Mayo curva"
+    ],
+    "resumen": "Tijera robusta, de hojas fuertes y mango corto. La recta se usa para hilo; la curva, para tejidos gruesos.",
+    "medidas": "Viene en varios largos, recta o curva; el 3D muestra una recta de 15 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Gruesas y fuertes; cortan cerca de la articulación con más fuerza y en la punta con más precisión."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas romas",
+        "descripcion": "Redondeadas, para no pinchar lo que queda detrás."
+      }
+    ],
+    "usos": [
+      "Recta: cortar hilo.",
+      "Curva: cortar tejidos gruesos y firmes, como la aponeurosis (fascia)."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La toma habitual para cortar y para disecar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice a lo largo de las ramas, hacia la articulación (el fulcro): guía la punta.",
+          "Para cortar, abre, coloca lo que vas a cortar entre las puntas, levanta un poco y cierra: corta solo con las puntas."
+        ]
+      }
+    ],
+    "errores": [
+      "Cortar con todo el largo de las hojas cuando basta con las puntas.",
+      "Usar la misma tijera para tejido y para materiales: se desafila."
+    ],
+    "notas": [
+      "Regla para recordar: Mayo es nombre corto y mango corto; Metzenbaum, nombre largo y mango largo.",
+      "Las hojas rectas dan más fuerza; las curvas, más maniobra y mejor vista."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 150,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 50,
+      "curva": false,
+      "cremallera": false,
+      "puntas": "roma-roma"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes",
+      "usask-tijeras",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "tijera-metzenbaum",
+    "grupo": "tijera",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico",
+      "cirugia_general"
+    ],
+    "nombre": "Tijera de Metzenbaum",
+    "otrosNombres": [
+      "Metzenbaum curva",
+      "Tijera de disección"
+    ],
+    "resumen": "Tijera fina, de hojas cortas y mango largo, para tejidos delicados y para disecar.",
+    "medidas": "Viene en varios largos; la de la bandeja de la Universidad de Iowa es curva y mide 14 cm (5,5 pulgadas). El 3D muestra una curva de 18 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Finas y cortas en relación con el mango."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas romas",
+        "descripcion": "Redondeadas: se pueden introducir cerradas en el tejido para disecar."
+      }
+    ],
+    "usos": [
+      "Cortar tejidos delicados.",
+      "Disección roma: separar planos sin cortar."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La toma habitual para cortar y para disecar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice a lo largo de las ramas, hacia la articulación (el fulcro): guía la punta.",
+          "Para cortar, abre, coloca lo que vas a cortar entre las puntas, levanta un poco y cierra: corta solo con las puntas."
+        ]
+      },
+      {
+        "id": "diseccion-roma",
+        "nombre": "Disección roma",
+        "cuando": "Para separar tejido laxo sin cortarlo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Con la toma en trípode, introduce las puntas cerradas en el tejido.",
+          "Abre las hojas para separar las uniones laxas.",
+          "Retira la tijera abierta, sin cerrarla, y repite.",
+          "No sirve para adherencias fuertes de la fascia."
+        ]
+      }
+    ],
+    "errores": [
+      "Cortar hilo con ella: se desafila. Para el hilo se usa una tijera de hilo.",
+      "Cerrarla al retirarla durante la disección roma: corta lo que no se ve."
+    ],
+    "notas": [
+      "Las hojas curvas permiten ver mejor la punta y maniobrar en planos profundos."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 180,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 36,
+      "curva": true,
+      "cremallera": false,
+      "puntas": "roma-roma"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes",
+      "usask-tijeras",
+      "eyerounds-bandeja-oculoplastica",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "tijera-hilo",
+    "grupo": "tijera",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Tijera de hilo",
+    "otrosNombres": [
+      "Tijera de suturas",
+      "Tijera de uso general"
+    ],
+    "resumen": "Tijera recta, de hojas cortas y anchas, reservada para cortar hilo y otros materiales.",
+    "medidas": "Viene en varios largos; el 3D muestra una recta de 14 cm, con una punta aguda y otra roma.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Cortas y anchas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas",
+        "descripcion": "Pueden ser agudas, romas o una de cada (aguda-roma)."
+      }
+    ],
+    "usos": [
+      "Cortar los cabos del hilo después de anudar.",
+      "Cortar gasas, drenajes y otros materiales.",
+      "Así las tijeras de tejido conservan su filo."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La toma habitual para cortar y para disecar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice a lo largo de las ramas, hacia la articulación (el fulcro): guía la punta.",
+          "Para cortar, abre, coloca lo que vas a cortar entre las puntas, levanta un poco y cierra: corta solo con las puntas."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar una tijera de tejido para el hilo: se desafila.",
+      "Cortar con la punta aguda hacia el tejido."
+    ],
+    "notas": [
+      "Suele ser más barata y se cambia más seguido que las tijeras de tejido."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 42,
+      "curva": false,
+      "cremallera": false,
+      "puntas": "aguda-roma"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-tijeras",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "mango-bisturi-3",
+    "grupo": "bisturi",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Mango de bisturí n.º 3",
+    "otrosNombres": [
+      "Bisturí",
+      "Mango Bard-Parker n.º 3"
+    ],
+    "resumen": "Mango plano y reutilizable donde se monta una hoja descartable. El n.º 3 recibe las hojas pequeñas (10, 11, 12 y 15); el n.º 4, las de 20 en adelante.",
+    "medidas": "Unos 13 cm. Elige la hoja para verla montada.",
+    "partes": [
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Plano, para sostenerlo firme sin que resbale."
+      },
+      {
+        "ancla": "estrias",
+        "nombre": "Zona estriada",
+        "descripcion": "Donde se apoyan los dedos."
+      },
+      {
+        "ancla": "numero",
+        "nombre": "Número del mango",
+        "descripcion": "Viene grabado. El 3 y el 4 se parecen, pero no reciben las mismas hojas."
+      },
+      {
+        "ancla": "encastre",
+        "nombre": "Encastre",
+        "descripcion": "Lengüeta con un riel donde calza la ranura de la hoja."
+      },
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Descartable; se nombra por su número: 10, 11, 15…"
+      },
+      {
+        "ancla": "filo",
+        "nombre": "Filo",
+        "descripcion": "Borde cortante. La hoja 10 tiene un filo curvo y largo; la 15, uno más corto; la 11, recto."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "La hoja 11 termina en punta aguda, para punciones."
+      }
+    ],
+    "usos": [
+      "Hoja 10: incisiones grandes de piel y músculo, por ejemplo una laparotomía.",
+      "Hoja 15: versión pequeña de la 10, para cortes cortos y precisos.",
+      "Hoja 11: incisiones precisas o en ángulo agudo y punciones (corte en estocada)."
+    ],
+    "tomas": [
+      {
+        "id": "digital",
+        "nombre": "Toma digital (de punta de dedos)",
+        "cuando": "La más usada: incisiones largas y parejas, con hoja 10.",
+        "dedos": [
+          {
+            "dedo": "indice",
+            "ancla": "lomo-medio"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cara-a-media"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "cara-b-media"
+          }
+        ],
+        "pasos": [
+          "El índice va sobre el lomo del mango y hace la presión.",
+          "El pulgar y el medio sostienen los lados.",
+          "Se mueve todo el brazo, no los dedos.",
+          "La hoja trabaja a 30-90° de la piel según el corte; la piel se mantiene tensa con la otra mano."
+        ]
+      },
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar",
+        "cuando": "Cuando hace falta más fuerza: es la toma más firme.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "extremo"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cara-a-media"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "lomo-medio"
+          }
+        ],
+        "pasos": [
+          "El mango queda en la palma.",
+          "El pulgar va a un lado y el índice puede apoyarse arriba, sobre el lomo.",
+          "Los demás dedos rodean el mango."
+        ]
+      },
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "Cortes cortos y precisos con hoja 15 u 11, y punciones con hoja 11.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "cara-a-anterior"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "cara-b-anterior"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "borde-anterior"
+          }
+        ],
+        "pasos": [
+          "El mango se sostiene entre el pulgar y el índice y descansa sobre los otros dedos.",
+          "Se mueven los dedos, no el brazo.",
+          "Para una punción, el índice o el medio pueden apoyarse sobre la hoja como tope de profundidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Montar o retirar la hoja con los dedos: es una causa frecuente de cortes accidentales. Cuando hay un retirador de hojas de una mano, se usa ese en lugar de los dedos, el portaagujas o la pinza.",
+      "Pasar el bisturí de mano en mano: se deja en una zona neutra y el otro lo toma de ahí.",
+      "Querer montar una hoja de 20 en adelante en un mango n.º 3: no calza."
+    ],
+    "notas": [
+      "Al cargar la hoja, se lee el número del mango y la ranura de la hoja se alinea con el riel del encastre.",
+      "La hoja 12, en forma de media luna con filo por dentro, también va en el mango n.º 3; el 3D muestra la 10, la 11 y la 15."
+    ],
+    "modelo": {
+      "tipo": "bisturi",
+      "mango": "3",
+      "largoMm": 128,
+      "hoja": "10",
+      "hojasCompatibles": [
+        "10",
+        "11",
+        "15"
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-bisturi",
+      "jomi-bisturies",
+      "crumplin-bisturi",
+      "acs-instrumentos-estudiantes",
+      "acs-objetos-punzantes"
+    ]
+  },
+  {
+    "id": "pinza-kelly",
+    "grupo": "hemostatica",
+    "funcion": "hemostasia",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza Kelly",
+    "otrosNombres": [
+      "Pinza hemostática Kelly",
+      "Clamp Kelly"
+    ],
+    "resumen": "Pinza hemostática mediana, recta o curva, con cremallera. Sus estrías transversales están solo en la parte distal de las mandíbulas.",
+    "medidas": "Viene en varios largos, recta o curva; el 3D muestra una curva de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Estrías transversales solo en la parte distal. En la Crile, parecida, las estrías van a lo largo de toda la mandíbula."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Curva o recta; con la curva se ve mejor lo que se pinza."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar; cada clic aprieta un poco más y la pinza queda cerrada sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Pinzar un vaso sangrante para hacer hemostasia antes de ligarlo.",
+      "Sostener tejido o un objeto, como el cabo de un hilo de reparo."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Pinzar tejido que se va a conservar: lo aplasta.",
+      "Tomar más tejido del necesario alrededor del vaso."
+    ],
+    "notas": [
+      "Es una versión más grande de la pinza hemostática común; la mosquito es la más pequeña."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "hemostatica",
+      "largoMandibulaMm": 42,
+      "curva": true,
+      "cremallera": true,
+      "estrias": "distales"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-hemostaticas",
+      "acs-instrumentos-estudiantes",
+      "bristol-instrumentos"
+    ]
+  },
+  {
+    "id": "pinza-mosquito",
+    "grupo": "hemostatica",
+    "funcion": "hemostasia",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza mosquito",
+    "otrosNombres": [
+      "Mosquito de Halsted",
+      "Pinza hemostática pequeña"
+    ],
+    "resumen": "La pinza hemostática más fina, para vasos pequeños. Tiene estrías transversales a lo largo de toda la mandíbula.",
+    "medidas": "Viene recta o curva; el 3D muestra una curva de 12,5 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran (tornillo o caja)."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Finas, con estrías transversales en todo su largo."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Fina: toma un punto sangrante sin arrastrar tejido de alrededor."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar; cada clic aprieta un poco más y la pinza queda cerrada sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Controlar con precisión puntos sangrantes pequeños.",
+      "Sostener hilos finos o tejido delicado."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La misma toma que la Kelly.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación para guiar la punta."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla en vasos grandes o en tejido grueso: no sujeta bien y se fuerza la articulación."
+    ],
+    "notas": [
+      "Para vasos más grandes se usan la Kelly o la Crile."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 125,
+      "mandibula": "hemostatica",
+      "largoMandibulaMm": 30,
+      "curva": true,
+      "cremallera": true,
+      "estrias": "completas"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-hemostaticas",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-farabeuf",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Separador de Farabeuf",
+    "otrosNombres": [
+      "Farabeuf",
+      "Separador de doble extremo"
+    ],
+    "resumen": "Lámina de acero con una valva doblada en cada extremo, de distinto tamaño. Se usa de a pares, uno en cada borde de la herida.",
+    "medidas": "12 o 15 cm de largo; el 3D muestra uno de 15 cm.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Lámina central por donde se toma."
+      },
+      {
+        "ancla": "valva-corta",
+        "nombre": "Valva corta",
+        "descripcion": "Para heridas superficiales."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva larga",
+        "descripcion": "Para llegar un poco más hondo."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Labio",
+        "descripcion": "Borde levantado al final de cada valva, liso y romo."
+      }
+    ],
+    "usos": [
+      "Separar piel, grasa y músculo en cirugía superficial, después de la incisión.",
+      "Exponer el campo para el cirujano; suele sostenerlo el ayudante."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se elige la valva según la profundidad de la herida.",
+          "Se toma el cuerpo con la mano llena, cerca del extremo que no se usa.",
+          "Se apoya la valva en el borde de la herida y se tracciona con suavidad hacia afuera.",
+          "Con un separador en cada borde, la herida se abre de forma pareja."
+        ]
+      }
+    ],
+    "errores": [
+      "Traccionar fuerte o por mucho tiempo: lastima los bordes de la herida.",
+      "Apoyar la valva sobre vasos o nervios sin verlos."
+    ],
+    "notas": [
+      "Un separador de mano funciona como un gancho romo agrandado: su superficie ancha reparte la fuerza y lastima menos los bordes."
+    ],
+    "modelo": {
+      "tipo": "separador",
+      "largoMm": 150,
+      "anchoMm": 13,
+      "valvaCortaMm": 15,
+      "valvaLargaMm": 22
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msf-farabeuf",
+      "kirkup-separadores"
+    ]
+  },
+  {
+    "id": "pinza-crile",
+    "grupo": "hemostatica",
+    "funcion": "hemostasia",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza Crile",
+    "otrosNombres": [
+      "Pinza hemostática Crile"
+    ],
+    "resumen": "Pinza hemostática mediana con cremallera, muy parecida a la Kelly; la diferencia está en las estrías, que cubren toda la mandíbula.",
+    "medidas": "Unos 14 cm, recta o curva; el 3D muestra una curva de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Estrías transversales en todo el largo, hasta la articulación. En la Kelly solo están en la parte distal."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Curva o recta."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Pinzar un vaso sangrante para hacer hemostasia antes de ligarlo o cauterizarlo."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Pinzar tejido que se va a conservar: lo aplasta.",
+      "Tomar más tejido del necesario alrededor del vaso."
+    ],
+    "notas": [
+      "Para distinguirla de la Kelly, mira hasta dónde llegan las estrías."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "hemostatica",
+      "largoMandibulaMm": 40,
+      "curva": true,
+      "cremallera": true,
+      "estrias": "completas"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-hemostaticas",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "pinza-kocher",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "basico",
+      "cirugia_general"
+    ],
+    "nombre": "Pinza Kocher",
+    "otrosNombres": [
+      "Kocher-Ochsner",
+      "Ochsner"
+    ],
+    "resumen": "Pinza recia con cremallera y estrías transversales, con un diente grande en la punta (1 × 2). Sujeta estructuras duras y resbalosas.",
+    "medidas": "De 14 a 24 cm, recta o curva; el 3D muestra una recta de 16 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Estrías transversales en todo el largo."
+      },
+      {
+        "ancla": "diente",
+        "nombre": "Diente 1 × 2",
+        "descripcion": "Un diente en una mandíbula encaja entre dos de la otra: agarra firme y no se resbala."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Tomar y traccionar estructuras firmes y resbalosas, como la aponeurosis."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla en vasos, intestino u otro tejido delicado: el diente lo desgarra."
+    ],
+    "notas": [
+      "Por fuera se parece a una hemostática grande; el diente de la punta la distingue."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 160,
+      "mandibula": "hemostatica",
+      "largoMandibulaMm": 45,
+      "curva": false,
+      "cremallera": true,
+      "estrias": "completas",
+      "dientePunta": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "amboss-atlas",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "pinza-allis",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza Allis",
+    "otrosNombres": [
+      "Allis"
+    ],
+    "resumen": "Pinza de prensión con cremallera. Sus mandíbulas son delgadas, se separan en el medio y se ensanchan al final, donde tienen una hilera de dientes finos que encajan entre sí.",
+    "medidas": "Unos 15 cm; el 3D muestra una de 15 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Delgadas y arqueadas: solo se tocan en la punta, así no aplastan lo que queda entre ellas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Ensanchada, con dientes finos que encajan."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Tomar tejido resistente que se va a traccionar o resecar: aponeurosis, fascia, tendón, vaina o piel."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla en tejido delicado o que se conserva: sus dientes lo marcan y lo dañan."
+    ],
+    "notas": [
+      "La Babcock es su pariente atraumática: misma idea, pero con la punta ancha, hueca y sin dientes."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 150,
+      "mandibula": "allis",
+      "largoMandibulaMm": 35,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "oxford-nds-instrumentos",
+      "melbourne-vvs-prension",
+      "amboss-atlas"
+    ]
+  },
+  {
+    "id": "pinza-babcock",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Pinza Babcock",
+    "otrosNombres": [
+      "Babcock"
+    ],
+    "resumen": "Pinza de prensión atraumática con cremallera. Termina en una cabeza ancha y hueca (fenestrada), con estrías finas y sin dientes.",
+    "medidas": "De 16 a 20 cm; el 3D muestra una de 16 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Delgadas y arqueadas, para rodear el tejido sin apretarlo."
+      },
+      {
+        "ancla": "ventana",
+        "nombre": "Cabeza fenestrada",
+        "descripcion": "Ancha y con una ventana: abraza el tejido y reparte la presión."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Sostener tejidos delicados, como el intestino, sin perforarlos."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Trabarla en el último diente de la cremallera sin necesidad: aprieta de más."
+    ],
+    "notas": [
+      "Se confunde con la Allis: la Allis tiene dientes; la Babcock, una ventana."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 160,
+      "mandibula": "babcock",
+      "largoMandibulaMm": 40,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "oxford-nds-instrumentos",
+      "melbourne-vvs-prension"
+    ]
+  },
+  {
+    "id": "pinza-campo-backhaus",
+    "grupo": "pinza_campo",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza de campo Backhaus",
+    "otrosNombres": [
+      "Backhaus",
+      "Pinza de campo"
+    ],
+    "resumen": "Pinza pequeña con cremallera, de mandíbulas curvas que terminan en puntas que se cruzan. Fija los campos (paños) quirúrgicos.",
+    "medidas": "De 9 a 13 cm; el 3D muestra una de 11 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Curvas, como dos garfios."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Las puntas se cruzan al cerrar; pueden ser agudas o romas."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Fijar los campos quirúrgicos entre sí.",
+      "Sujetar al campo tubos o cables, como el del electrobisturí o el de aspiración."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomar la piel del paciente al fijar el campo.",
+      "Cambiarla de lugar después de haber atravesado el campo: el agujero rompe la barrera estéril."
+    ],
+    "notas": [
+      "La Backhaus es la pinza de campo más común."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 110,
+      "mandibula": "campo",
+      "largoMandibulaMm": 22,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-campo",
+      "melbourne-vvs-prension",
+      "oxford-nds-instrumentos"
+    ]
+  },
+  {
+    "id": "pinza-foerster",
+    "grupo": "pinza_campo",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Pinza Foerster",
+    "otrosNombres": [
+      "Pinza de aro",
+      "Portagasas",
+      "Rampley"
+    ],
+    "resumen": "Pinza larga con cremallera, cuyas mandíbulas son aros ovalados, huecos y estriados. Sujeta gasas.",
+    "medidas": "Unos 24 cm, recta o curva; el 3D muestra una recta de 24 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Largas y finas; el largo deja trabajar lejos de la mano."
+      },
+      {
+        "ancla": "aro",
+        "nombre": "Aros",
+        "descripcion": "Ovalados, con estrías y un hueco en el centro: sujetan la gasa doblada sin que se deslice."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Sostener una gasa con solución antiséptica para preparar la piel.",
+      "Sostener una gasa para secar o hacer presión en un sitio profundo."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Montar una gasa suelta, que puede quedar dentro del paciente: la gasa debe quedar bien tomada y contada."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 240,
+      "mandibula": "esponja",
+      "largoMandibulaMm": 55,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "amboss-atlas",
+      "oxford-nds-instrumentos"
+    ]
+  },
+  {
+    "id": "clamp-doyen",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Clamp intestinal Doyen",
+    "otrosNombres": [
+      "Doyen",
+      "Clamp intestinal no traumático"
+    ],
+    "resumen": "Clamp largo, con mandíbulas finas, largas y algo elásticas, de estrías longitudinales. Cierra la luz del intestino sin aplastarlo.",
+    "medidas": "Unos 23 cm, recto o curvo; el 3D muestra uno recto de 23 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Largas y finas, algo elásticas: apoyan sin aplastar."
+      },
+      {
+        "ancla": "estrias",
+        "nombre": "Estrías longitudinales",
+        "descripcion": "Van a lo largo: sujetan el intestino sin cortar la pared."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Cerrar la luz del intestino para que no salga su contenido durante una resección o una anastomosis."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para colocarla y para trabar y destrabar la cremallera con soltura.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas: los dedos quedan antes del primer nudillo.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Apoya el índice cerca de la articulación (la caja): controla la punta. La curva de la pinza sigue la curva natural del índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Trabarlo en el último diente de la cremallera: con poca presión alcanza."
+    ],
+    "notas": [
+      "No es un clamp aplastante: esos tienen otra mandíbula y se ponen en la parte del intestino que se va a resecar."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 230,
+      "mandibula": "intestinal",
+      "largoMandibulaMm": 80,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "melbourne-vvs-prension"
+    ]
+  },
+  {
+    "id": "pinza-debakey",
+    "grupo": "pinza_diseccion",
+    "funcion": "prension",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Pinza DeBakey",
+    "otrosNombres": [
+      "DeBakey",
+      "Pinza atraumática"
+    ],
+    "resumen": "Pinza de disección larga y atraumática: en lugar de dientes, sus puntas tienen surcos longitudinales finos.",
+    "medidas": "De 15 a 30 cm; el 3D muestra una de 20 cm.",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas",
+        "descripcion": "Angostas y largas."
+      },
+      {
+        "ancla": "surcos",
+        "nombre": "Surcos",
+        "descripcion": "Finos y a lo largo: sujetan sin perforar."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Estriada, donde se apoyan el pulgar y el índice."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Dos hojas de acero que se cierran al apretarlas."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Las ramas están soldadas atrás y actúan como resorte."
+      }
+    ],
+    "usos": [
+      "Sostener tejidos internos delicados, como intestino o vasos."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se toma con la mano no dominante, como un lápiz.",
+          "El pulgar va sobre una rama y el índice sobre la otra, en la zona estriada; las ramas descansan sobre el dedo medio.",
+          "Se aprieta lo justo para sostener: la fuerza se regula con las yemas."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla en la piel: su punta ancha reparte mal la fuerza y la lastima más que una con dientes."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 200,
+      "puntas": "atraumaticas",
+      "estilo": "estandar"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "oxford-nds-instrumentos",
+      "amboss-atlas",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "pinza-brown-adson",
+    "grupo": "pinza_diseccion",
+    "funcion": "prension",
+    "especialidades": [
+      "basico",
+      "plastica"
+    ],
+    "nombre": "Pinza Brown-Adson",
+    "otrosNombres": [
+      "Brown-Adson"
+    ],
+    "resumen": "Pinza de Adson con dos hileras de dientes finos en la punta. Sostiene la piel con firmeza y poco trauma.",
+    "medidas": "Unos 12 cm; el 3D muestra una de 12 cm.",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas",
+        "descripcion": "Angostas, como en toda pinza de Adson."
+      },
+      {
+        "ancla": "dientes",
+        "nombre": "Dientes finos",
+        "descripcion": "Dos hileras de dientes pequeños en cada punta."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Ancha y estriada."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Se angostan bruscamente hacia la punta."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Ramas soldadas atrás."
+      }
+    ],
+    "usos": [
+      "Sostener piel y tejido subcutáneo al suturar."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma de lápiz",
+        "cuando": "La toma de las pinzas de disección: da control fino de la presión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "Se toma con la mano no dominante, como un lápiz.",
+          "El pulgar va sobre una rama y el índice sobre la otra, en la zona estriada; las ramas descansan sobre el dedo medio.",
+          "Se aprieta lo justo para sostener: la fuerza se regula con las yemas."
+        ]
+      }
+    ],
+    "errores": [
+      "Apretar con fuerza: aun con dientes finos, marca la piel."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 120,
+      "puntas": "multidientes",
+      "estilo": "adson"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-pinzas"
+    ]
+  },
+  {
+    "id": "mango-bisturi-4",
+    "grupo": "bisturi",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Mango de bisturí n.º 4",
+    "otrosNombres": [
+      "Mango 4"
+    ],
+    "resumen": "Mango con un encastre más ancho, para las hojas grandes (20 a 24). Se usa para incisiones largas de piel.",
+    "medidas": "Unos 13,5 cm; el 3D muestra uno con hoja 20.",
+    "partes": [
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Plano, para sostenerlo firme sin que resbale."
+      },
+      {
+        "ancla": "estrias",
+        "nombre": "Zona estriada",
+        "descripcion": "Donde se apoyan los dedos."
+      },
+      {
+        "ancla": "numero",
+        "nombre": "Número del mango",
+        "descripcion": "Viene grabado. El 4 recibe las hojas grandes (20 a 24); el 3, las chicas."
+      },
+      {
+        "ancla": "encastre",
+        "nombre": "Encastre",
+        "descripcion": "Lengüeta con un riel donde calza la ranura de la hoja."
+      },
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Descartable; se nombra por su número: 20, 21, 22, 23, 24."
+      },
+      {
+        "ancla": "filo",
+        "nombre": "Filo",
+        "descripcion": "Borde cortante, curvo y largo."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Redondeada en la 20 y la 22; más aguzada en la 23."
+      }
+    ],
+    "usos": [
+      "Incisiones largas de piel y tejido subcutáneo, como una laparotomía en adultos."
+    ],
+    "tomas": [
+      {
+        "id": "digital",
+        "nombre": "Toma digital (de punta de dedos)",
+        "cuando": "La más usada: incisiones largas y parejas, con hoja 20 o 22.",
+        "dedos": [
+          {
+            "dedo": "indice",
+            "ancla": "lomo-medio"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cara-a-media"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "cara-b-media"
+          }
+        ],
+        "pasos": [
+          "El índice va sobre el lomo del mango y hace la presión.",
+          "El pulgar y el medio sostienen los lados.",
+          "Se mueve todo el brazo, no los dedos.",
+          "La hoja trabaja a 30-90° de la piel según el corte; la piel se mantiene tensa con la otra mano."
+        ]
+      },
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar",
+        "cuando": "Cuando hace falta más fuerza: es la toma más firme.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "extremo"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cara-a-media"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "lomo-medio"
+          }
+        ],
+        "pasos": [
+          "El mango queda en la palma.",
+          "El pulgar va a un lado y el índice puede apoyarse arriba, sobre el lomo.",
+          "Los demás dedos rodean el mango."
+        ]
+      }
+    ],
+    "errores": [
+      "Intentar montar una hoja chica (10, 11, 15): no calza en el mango 4.",
+      "Montar o retirar la hoja con los dedos: se hace con un portaagujas."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "bisturi",
+      "mango": "4",
+      "largoMm": 135,
+      "hoja": "20",
+      "hojasCompatibles": [
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-bisturi",
+      "jomi-bisturies",
+      "acs-objetos-punzantes"
+    ]
+  },
+  {
+    "id": "separador-army-navy",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "basico",
+      "cirugia_general"
+    ],
+    "nombre": "Separador Army-Navy",
+    "otrosNombres": [
+      "Army-Navy",
+      "USA"
+    ],
+    "resumen": "Separador manual de doble extremo, con una valva en cada punta, más grande que el Farabeuf.",
+    "medidas": "Unos 21 cm; el 3D muestra uno de 21 cm.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Lámina central por donde se toma."
+      },
+      {
+        "ancla": "valva-corta",
+        "nombre": "Valva corta",
+        "descripcion": "Para planos superficiales."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva larga",
+        "descripcion": "Para llegar un poco más hondo."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Labio",
+        "descripcion": "Borde doblado al final de la valva: sostiene el tejido sin cortarlo."
+      }
+    ],
+    "usos": [
+      "Separar piel, tejido subcutáneo y músculo en heridas superficiales o de profundidad media."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se elige la valva según la profundidad.",
+          "Se toma el cuerpo con la mano llena.",
+          "Se apoya la valva en el borde de la herida y se tracciona con suavidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Traccionar fuerte o por mucho tiempo: lastima los bordes de la herida."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "doble",
+      "largoMm": 210,
+      "anchoMm": 20,
+      "valvaCortaMm": 20,
+      "valvaLargaMm": 28
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-senn",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "basico",
+      "traumatologia"
+    ],
+    "nombre": "Separador Senn",
+    "otrosNombres": [
+      "Senn",
+      "Senn-Miller"
+    ],
+    "resumen": "Separador pequeño de doble extremo: un lado tiene tres púas en rastrillo y el otro, una valva angosta.",
+    "medidas": "Unos 16 cm; el 3D muestra uno de 16 cm.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Por donde se toma."
+      },
+      {
+        "ancla": "rastrillo",
+        "nombre": "Rastrillo",
+        "descripcion": "Tres púas dobladas, agudas o romas: enganchan la piel sin resbalar."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva angosta",
+        "descripcion": "Lisa, para tejido que no debe pincharse."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Labio",
+        "descripcion": "Borde doblado al final de la valva."
+      }
+    ],
+    "usos": [
+      "Separar piel y tejido superficial en heridas pequeñas.",
+      "Separar tejidos en una artrotomía."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se elige el extremo: rastrillo para piel, valva para tejido delicado.",
+          "Se toma el cuerpo con la mano llena.",
+          "Se engancha el borde de la herida y se tracciona con suavidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar el rastrillo de púas agudas cerca de vasos o nervios: los pincha."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "doble",
+      "largoMm": 160,
+      "anchoMm": 10,
+      "valvaCortaMm": 14,
+      "valvaLargaMm": 18,
+      "rastrillo": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "melbourne-vvs-separadores"
+    ]
+  },
+  {
+    "id": "separador-langenbeck",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Separador Langenbeck",
+    "otrosNombres": [
+      "Langenbeck"
+    ],
+    "resumen": "Separador manual con mango y una valva angosta en ángulo recto.",
+    "medidas": "Unos 22 cm, con valvas de distinto largo y ancho; el 3D muestra uno de 22 cm.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Mango",
+        "descripcion": "Recto y con una ventana, para tomarlo firme."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva",
+        "descripcion": "En ángulo recto con el mango."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Labio",
+        "descripcion": "Borde doblado al final de la valva."
+      }
+    ],
+    "usos": [
+      "Separar estructuras superficiales, como piel y tejido subcutáneo."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se toma el mango con la mano llena.",
+          "Se apoya la valva en el borde de la herida.",
+          "Se tracciona hacia afuera, en la dirección del mango."
+        ]
+      }
+    ],
+    "errores": [
+      "Traccionar de costado: la valva gira y se sale."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "mango",
+      "largoMm": 220,
+      "anchoMm": 14,
+      "valvaCortaMm": 10,
+      "valvaLargaMm": 40
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "oxford-nds-instrumentos"
+    ]
+  },
+  {
+    "id": "separador-richardson",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Separador Richardson",
+    "otrosNombres": [
+      "Richardson"
+    ],
+    "resumen": "Separador manual grande, con mango y una valva ancha en ángulo recto, para heridas profundas.",
+    "medidas": "Unos 24 cm, con valvas de varios tamaños; el 3D muestra uno de 24 cm.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Mango",
+        "descripcion": "Largo, para traccionar con fuerza desde lejos de la herida."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva",
+        "descripcion": "Ancha y en ángulo recto."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Labio",
+        "descripcion": "Borde doblado al final de la valva."
+      }
+    ],
+    "usos": [
+      "Separar la pared en heridas profundas, como el abdomen."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se toma el mango con la mano llena.",
+          "Se apoya la valva en el borde de la herida.",
+          "Se tracciona hacia afuera y hacia arriba, sin moverlo de lugar."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar la valva sobre una víscera sin protección: la comprime."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "mango",
+      "largoMm": 240,
+      "anchoMm": 38,
+      "valvaCortaMm": 10,
+      "valvaLargaMm": 50
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-deaver",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Separador Deaver",
+    "otrosNombres": [
+      "Deaver"
+    ],
+    "resumen": "Separador manual profundo: una cinta ancha curvada como un signo de pregunta.",
+    "medidas": "Unos 30 cm, en varios anchos; el 3D muestra uno de 30 cm y 5 cm de ancho.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Mango",
+        "descripcion": "Parte recta y más angosta, por donde se toma."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Valva curva",
+        "descripcion": "Ancha y lisa; su curva se apoya sobre las vísceras."
+      },
+      {
+        "ancla": "labio",
+        "nombre": "Extremo",
+        "descripcion": "Termina curvado hacia adentro, sin bordes que corten."
+      }
+    ],
+    "usos": [
+      "Separar vísceras, como el hígado o el intestino, en cirugía abdominal profunda."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se toma el mango con la mano llena.",
+          "Se apoya la curva sobre la víscera, con una compresa debajo si hace falta.",
+          "Se tracciona con suavidad y de forma sostenida."
+        ]
+      }
+    ],
+    "errores": [
+      "Traccionar con fuerza sobre el hígado o el bazo: se desgarran."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "curva",
+      "largoMm": 300,
+      "anchoMm": 50,
+      "valvaCortaMm": 10,
+      "valvaLargaMm": 70
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "oxford-nds-instrumentos",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-maleable",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Separador maleable",
+    "otrosNombres": [
+      "Cinta maleable",
+      "Ribbon"
+    ],
+    "resumen": "Cinta lisa de metal blando que se dobla a mano hasta la forma que hace falta.",
+    "medidas": "Unos 33 cm, en varios anchos; el 3D muestra una de 33 cm y casi 4 cm de ancho.",
+    "partes": [
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Lámina lisa, sin mango aparte."
+      },
+      {
+        "ancla": "valva-larga",
+        "nombre": "Extremo doblado",
+        "descripcion": "Se dobla a mano según la profundidad y la forma del campo."
+      }
+    ],
+    "usos": [
+      "Separar órganos en cavidades profundas, doblada a la medida del campo."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la separación de forma pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "cuerpo-centro"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "cuerpo-arriba"
+          }
+        ],
+        "pasos": [
+          "Se dobla antes de usarla, a la forma que pide el campo.",
+          "Se toma el extremo recto con la mano llena.",
+          "Se apoya el extremo doblado y se tracciona con suavidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Doblarla y desdoblarla muchas veces en el mismo punto: el metal se debilita."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "cinta",
+      "largoMm": 330,
+      "anchoMm": 38,
+      "valvaCortaMm": 10,
+      "valvaLargaMm": 10
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-weitlaner",
+    "grupo": "autoestatico",
+    "funcion": "separacion",
+    "especialidades": [
+      "traumatologia",
+      "neurocirugia"
+    ],
+    "nombre": "Separador Weitlaner",
+    "otrosNombres": [
+      "Weitlaner"
+    ],
+    "resumen": "Separador autoestático: dos ramas que terminan en rastrillos y se abren al juntar las anillas; la cremallera las deja trabadas.",
+    "medidas": "De 10 a 16 cm, con púas agudas o romas; el 3D muestra uno de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Cortas; no se cruzan: al juntar las anillas, se separan."
+      },
+      {
+        "ancla": "rastrillo",
+        "nombre": "Rastrillos",
+        "descripcion": "Púas dobladas hacia abajo que enganchan los bordes de la herida."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Mantener abierta una herida sin que nadie la sostenga, en cirugía de traumatología y de neurocirugía."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode, para colocarlo",
+        "cuando": "Al colocarlo y al retirarlo; una vez trabado, se sostiene solo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce las puntas del pulgar y del anular en las anillas.",
+          "Con las puntas juntas, colócalas entre los bordes de la herida.",
+          "Junta las anillas: las puntas se separan y la cremallera las deja trabadas.",
+          "Para retirarlo, destraba la cremallera y cierra las puntas antes de sacarlo."
+        ]
+      }
+    ],
+    "errores": [
+      "Abrirlo de más: la presión sostenida daña los bordes.",
+      "Usar púas agudas cerca de vasos o nervios."
+    ],
+    "notas": [
+      "Autoestático quiere decir que se sostiene solo: libera las manos del ayudante."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "rastrillo",
+      "largoMandibulaMm": 28,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "melbourne-vvs-separadores",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "separador-gelpi",
+    "grupo": "autoestatico",
+    "funcion": "separacion",
+    "especialidades": [
+      "traumatologia",
+      "neurocirugia"
+    ],
+    "nombre": "Separador Gelpi",
+    "otrosNombres": [
+      "Gelpi"
+    ],
+    "resumen": "Separador autoestático con una sola punta aguda en cada rama, doblada hacia abajo.",
+    "medidas": "De 10 a 18 cm; el 3D muestra uno de 14 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Arqueadas hacia afuera; no se cruzan."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta",
+        "descripcion": "Una sola punta aguda, doblada hacia la herida."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Mantener abierta una herida pequeña y profunda, en traumatología y neurocirugía."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode, para colocarlo",
+        "cuando": "Al colocarlo y al retirarlo; una vez trabado, se sostiene solo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce las puntas del pulgar y del anular en las anillas.",
+          "Con las puntas juntas, colócalas entre los bordes de la herida.",
+          "Junta las anillas: las puntas se separan y la cremallera las deja trabadas.",
+          "Para retirarlo, destraba la cremallera y cierra las puntas antes de sacarlo."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar las puntas sobre vasos o nervios: las puntas son agudas."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "gelpi",
+      "largoMandibulaMm": 35,
+      "curva": false,
+      "cremallera": true
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "melbourne-vvs-separadores"
+    ]
+  }
+]

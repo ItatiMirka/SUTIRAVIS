@@ -10,6 +10,8 @@ import HilosPage from './pages/HilosPage'
 import ComparadorHilosPage from './pages/ComparadorHilosPage'
 import EvaluadorPage from './pages/EvaluadorPage'
 import ReglasEvaluadorPage from './pages/ReglasEvaluadorPage'
+import InstrumentalPage from './pages/InstrumentalPage'
+import ReconocerInstrumentoPage from './pages/ReconocerInstrumentoPage'
 
 const rutas = [
     {
@@ -23,6 +25,8 @@ const rutas = [
         { path: 'hilos/comparar', element: <ComparadorHilosPage /> },
         { path: 'evaluador', element: <EvaluadorPage /> },
         { path: 'evaluador/reglas', element: <ReglasEvaluadorPage /> },
+        { path: 'instrumental', element: <InstrumentalPage /> },
+        { path: 'instrumental/reconocer', element: <ReconocerInstrumentoPage /> },
         ...MODULOS.filter((m) => !m.disponible).map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,

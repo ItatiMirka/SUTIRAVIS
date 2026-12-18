@@ -4,7 +4,7 @@ Web educativa en español para estudiantes de toda el área de salud: agujas, hi
 instrumental, nudos y suturas en 3D, que se pueden girar y recorrer paso a paso.
 Funciona en el navegador del celular o la laptop, sin instalar nada.
 
-## Estado: fase 2 (hilos y evaluador)
+## Estado: fase 3 (instrumental en 3D)
 
 - **Tipos de agujas** (`/agujas`): 21 fichas en cuatro grupos (forma, punta, cuerpo y unión con el hilo),
   cada una con su aguja en 3D, usos, cuidados y fuentes. Las fichas están en `src/content/agujas.json`
@@ -27,6 +27,17 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   muestra el aviso de uso educativo. Datos en `src/content/evaluador.json`.
 - **Reglas y casos de prueba** (`/evaluador/reglas`): las reglas con sus fuentes y 31 casos con el resultado esperado
   (`src/content/evaluador-casos.json`). Las pruebas automáticas los corren en cada cambio.
+- **Instrumental** (`/instrumental`): 31 instrumentos de la caja básica y de cirugía general (portaagujas, pinzas de
+  disección, tijeras, mangos de bisturí 3 y 4, hemostáticas, pinzas de prensión como Allis, Babcock, Kocher y Doyen,
+  pinzas de campo y Foerster, separadores manuales y autoestáticos). La lista se ve por categoría (diéresis,
+  hemostasia, prensión, separación, síntesis, auxiliares) o por especialidad. Cada uno en 3D con sus partes numeradas,
+  la apertura animada (o el montaje de la hoja) y los puntos donde va cada dedo en cada forma de tomarlo. Cada ficha
+  admite una foto real de Wikimedia Commons, con su atribución, al lado del 3D. Fichas en
+  `src/content/instrumentos.json`.
+- **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): cinco familias (con anillas, de resorte, pinza de
+  disección, bisturí y separador) construidas por código a partir de medidas; cada modelo pesa unos pocos kB y no se
+  descarga nada. Las pruebas exigen que cada parte y cada dedo de la ficha señalen un punto que existe en el 3D.
+- **Reconócelo** (`/instrumental/reconocer`): un instrumento en 3D y cuatro nombres para elegir.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
 
 ### Fotos de envases
