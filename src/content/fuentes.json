@@ -358,5 +358,29 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-21",
     "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-subcuticular-interrupted-and-running"
+  },
+  {
+    "id": "uw-simple-continua",
+    "titulo": "Wound Closure: Simple Interrupted and Running Closure (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-simple-interrupted-and-running-closure"
+  },
+  {
+    "id": "uw-colchoneros",
+    "titulo": "Wound Closure: Mattress and Purse String Sutures (videos)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-mattress-and-purse-string-sutures/"
+  },
+  {
+    "id": "uw-nudo-dos-manos",
+    "titulo": "Knot Tying: Two-handed Tie (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/knot-tying-two-handed-tie/"
   }
 ]

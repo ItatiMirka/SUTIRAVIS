@@ -3,8 +3,8 @@ import { Link, useSearchParams } from 'react-router'
 import EstadoRevision from '../components/EstadoRevision'
 import ListaFuentes from '../components/ListaFuentes'
 import Pestanas from '../components/Pestanas'
-import { hilos, tecnicas } from '../content'
-import { NOMBRE_TIPO_TECNICA, type FichaTecnica } from '../content/schema'
+import { fuentesDe, hilos, tecnicas } from '../content'
+import { NOMBRE_TIPO_TECNICA, type FichaTecnica, type VideoReal } from '../content/schema'
 import { PESTANAS_NUDOS } from '../data/secciones'
 import type { NombreCamara } from '../three/ReproductorNudo'
 
@@ -39,6 +39,65 @@ function Lista({ titulo, items }: { titulo: string; items: string[] }) {
           <li key={i}>{i}</li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+// En la vista previa dentro de Claude no se pueden incrustar páginas de otros sitios.
+const SIN_INCRUSTAR = import.meta.env.VITE_ROUTER === 'memoria'
+
+function YouTube({ id, titulo }: { id: string; titulo: string }) {
+  const enlace = `https://www.youtube.com/watch?v=${id}`
+  if (SIN_INCRUSTAR) {
+    return (
+      <a href={enlace} target="_blank" rel="noreferrer" className="flex aspect-video items-center justify-center rounded-xl bg-slate-900 px-4 text-center text-sm text-white underline">
+        Ver «{titulo}» en YouTube
+      </a>
+    )
+  }
+  return (
+    <iframe
+      className="aspect-video w-full rounded-xl bg-slate-900"
+      src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+      title={titulo}
+      loading="lazy"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  )
+}
+
+/** El video real de la técnica, para comparar con la animación. */
+function PanelVideoReal({ v }: { v: VideoReal }) {
+  const fuente = fuentesDe([v.fuente])[0]
+  return (
+    <section aria-label="Video real" className="space-y-3 rounded-2xl border border-quirofano-100 bg-white p-4">
+      <h3 className="font-semibold text-quirofano-900">Video real: {v.titulo}</h3>
+      <YouTube id={v.youtube} titulo={v.titulo} />
+      {v.nota && <p className="text-sm text-amber-800">{v.nota}</p>}
+      {fuente && (
+        <p className="text-xs text-slate-600">
+          Video de{' '}
+          <a href={fuente.url} target="_blank" rel="noreferrer" className="text-quirofano-600 underline">
+            {fuente.autoria}
+          </a>
+          , en inglés, publicado en YouTube. Se muestra incrustado, sin copiarlo.
+        </p>
+      )}
+      {v.errores.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium text-quirofano-800">Errores frecuentes en video</summary>
+          <div className="mt-2 space-y-3">
+            {v.errores.map((e) => (
+              <div key={e.youtube} className="space-y-1">
+                <p className="text-slate-700">{e.titulo}</p>
+                <YouTube id={e.youtube} titulo={e.titulo} />
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
     </section>
   )
 }
@@ -161,17 +220,20 @@ export default function NudosPage() {
         <p className="max-w-3xl text-slate-700">{ficha.resumen}</p>
       </section>
 
-      <Suspense
-        fallback={<div className="flex h-[52vh] items-center justify-center rounded-2xl bg-[#eef3f1] text-sm text-acero">Cargando 3D…</div>}
-      >
-        <ReproductorNudo
-          key={`${ficha.id}-${tInicial}-${camaraInicial}`}
-          ficha={ficha}
-          tInicial={tInicial}
-          camaraInicial={camaraInicial}
-          video={urlVideo(ficha.id)}
-        />
-      </Suspense>
+      <div className={ficha.videoReal ? 'grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : ''}>
+        <Suspense
+          fallback={<div className="flex h-[52vh] items-center justify-center rounded-2xl bg-[#eef3f1] text-sm text-acero">Cargando 3D…</div>}
+        >
+          <ReproductorNudo
+            key={`${ficha.id}-${tInicial}-${camaraInicial}`}
+            ficha={ficha}
+            tInicial={tInicial}
+            camaraInicial={camaraInicial}
+            video={urlVideo(ficha.id)}
+          />
+        </Suspense>
+        {ficha.videoReal && <PanelVideoReal v={ficha.videoReal} />}
+      </div>
 
       <FichaTexto ficha={ficha} />
     </div>

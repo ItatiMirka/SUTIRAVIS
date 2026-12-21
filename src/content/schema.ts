@@ -567,6 +567,23 @@ export const ErrorFrecuente = z.object({
 })
 export type ErrorFrecuente = z.infer<typeof ErrorFrecuente>
 
+/** Un video de YouTube (solo el id), que la web muestra incrustado sin copiarlo. */
+export const VideoYouTube = z.object({
+  youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  titulo: z.string().min(1),
+})
+
+/** Video real de la técnica, para verlo al lado de la animación. */
+export const VideoReal = VideoYouTube.extend({
+  /** Id de fuentes.json: quién publica el video. */
+  fuente: z.string(),
+  /** Diferencias entre el video y la animación que conviene advertir. */
+  nota: z.string().optional(),
+  /** Videos de errores frecuentes de la misma fuente. */
+  errores: z.array(VideoYouTube).default([]),
+})
+export type VideoReal = z.infer<typeof VideoReal>
+
 export const FichaTecnica = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   nombre: z.string().min(1),
@@ -583,6 +600,7 @@ export const FichaTecnica = z.object({
   hilos: z.array(z.string()).default([]),
   pasos: z.array(PasoTecnica).min(3),
   errores: z.array(ErrorFrecuente).min(3),
+  videoReal: VideoReal.nullable().default(null),
   revision: Revision,
   fuentes: z.array(z.string()).min(1),
 })
