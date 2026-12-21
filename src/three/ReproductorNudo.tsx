@@ -1,0 +1,317 @@
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { Canvas, useThree } from '@react-three/fiber'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Vector3 } from 'three'
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
+import type { FichaTecnica } from '../content/schema'
+import { animacion as obtenerAnimacion } from '../nudos/guiones'
+import { FPS, NOMBRE_CRITICO, pasoEn, type Animacion, type Herida } from '../nudos/motor'
+import SuturaEscena, { type OpcionesVista, type Reloj } from './SuturaEscena'
+
+export type NombreCamara = 'cirujano' | 'lateral' | 'arriba'
+
+export const NOMBRE_CAMARA: Record<NombreCamara, string> = {
+  cirujano: 'Como quien sutura',
+  lateral: 'De costado',
+  arriba: 'Desde arriba',
+}
+
+/** Posición y punto de mira de cada cámara para una herida (mm). */
+export function camara(nombre: NombreCamara, h: Herida): { pos: Vector3; mira: Vector3 } {
+  const cx = (h.desde + h.hasta) / 2
+  const largo = h.hasta - h.desde
+  switch (nombre) {
+    case 'cirujano':
+      // Desde la punta de la herida, en diagonal y por encima: el mango del portaagujas queda detrás de la aguja.
+      return { pos: new Vector3(cx + 30 + largo * 0.5, 32 + largo * 0.45, 24 + largo * 0.4), mira: new Vector3(cx, -1, 0) }
+    case 'lateral':
+      return { pos: new Vector3(cx + 52, 3, 0.01), mira: new Vector3(cx, -2.5, 0) }
+    case 'arriba':
+      return { pos: new Vector3(cx, 46 + largo * 1.15, 0.01), mira: new Vector3(cx, 0, 0) }
+  }
+}
+
+export { FPS }
+const VELOCIDADES = [0.25, 0.5, 1, 1.5, 2]
+
+function soportaWebGL(): boolean {
+  try {
+    const c = document.createElement('canvas')
+    return Boolean(c.getContext('webgl2') ?? c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+/** Mueve la cámara a una posición predefinida cuando cambia `pedido`. */
+function Camaras({ pedido, herida }: { pedido: { nombre: NombreCamara; n: number }; herida: Herida }) {
+  const controls = useThree((s) => s.controls) as OrbitControlsImpl | null
+  const cam = useThree((s) => s.camera)
+  useEffect(() => {
+    const c = camara(pedido.nombre, herida)
+    cam.position.copy(c.pos)
+    if (controls) {
+      controls.target.copy(c.mira)
+      controls.update()
+    } else {
+      cam.lookAt(c.mira)
+    }
+  }, [pedido, controls, cam, herida])
+  return null
+}
+
+/**
+ * Luces y reflejos. Va memorizado: el entorno se vuelve a calcular cada vez que
+ * el componente se dibuja, y el reproductor se redibuja varias veces por segundo.
+ */
+export const Luces = memo(function Luces() {
+  return (
+    <>
+      <color attach="background" args={['#eef3f1']} />
+      <ambientLight intensity={0.65} />
+      <directionalLight position={[-20, 40, 15]} intensity={1.5} />
+      <directionalLight position={[30, 20, -20]} intensity={0.5} />
+      <Environment resolution={256}>
+        <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
+        <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[-8, 2, -4]} scale={[6, 6, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[8, 2, -4]} scale={[6, 6, 1]} />
+      </Environment>
+    </>
+  )
+})
+
+function mmss(t: number) {
+  const s = Math.max(0, t)
+  return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`
+}
+
+interface Props {
+  ficha: FichaTecnica
+  /** Segundo en que empieza (por ejemplo, desde la revisión cuadro a cuadro). */
+  tInicial?: number
+  camaraInicial?: NombreCamara
+  /** Dirección del video MP4 de esta técnica. */
+  video: string
+}
+
+/**
+ * Reproductor de una técnica: la animación 3D con controles de reproducción,
+ * pasos, velocidad, avance cuadro a cuadro, cámaras y marcas de medida.
+ */
+export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'cirujano', video }: Props) {
+  const a: Animacion = useMemo(() => obtenerAnimacion(ficha.id), [ficha.id])
+  const webgl = useMemo(() => soportaWebGL(), [])
+  const t0 = Math.min(tInicial, a.duracion)
+  const reloj = useRef<Reloj>({ t: t0, reproduciendo: false, velocidad: 1 })
+  const [t, setT] = useState(t0)
+  const [reproduciendo, setReproduciendo] = useState(false)
+  const [velocidad, setVelocidad] = useState(1)
+  const [vista, setVista] = useState<OpcionesVista>({ transparente: true, marcas: true })
+  const [pedidoCamara, setPedidoCamara] = useState({ nombre: camaraInicial, n: 0 })
+
+  const textos = useMemo(() => new Map(ficha.pasos.map((p) => [p.id, p])), [ficha.pasos])
+  const iPaso = pasoEn(a, t)
+  const paso = a.pasos[iPaso]
+  const texto = textos.get(paso.id)
+
+  const alTiempo = useCallback((nuevo: number) => {
+    setT(nuevo)
+    if (!reloj.current.reproduciendo) setReproduciendo(false)
+  }, [])
+
+  const ir = (nuevo: number, seguir = false) => {
+    reloj.current.t = Math.min(Math.max(0, nuevo), a.duracion)
+    reloj.current.reproduciendo = seguir
+    setReproduciendo(seguir)
+    setT(reloj.current.t)
+  }
+  const alternar = () => {
+    const r = reloj.current
+    if (r.t >= a.duracion - 1e-3) r.t = 0
+    r.reproduciendo = !r.reproduciendo
+    setReproduciendo(r.reproduciendo)
+  }
+  const cuadro = (n: number) => ir(Math.round(reloj.current.t * FPS + n) / FPS)
+  const irPaso = (i: number) => ir(a.pasos[Math.min(Math.max(0, i), a.pasos.length - 1)].inicio + 1e-3, reloj.current.reproduciendo)
+  const cambiarVelocidad = (v: number) => {
+    reloj.current.velocidad = v
+    setVelocidad(v)
+  }
+
+  const teclas = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).tagName === 'INPUT' || (e.target as HTMLElement).tagName === 'SELECT') return
+    if (e.key === ' ') {
+      e.preventDefault()
+      alternar()
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      if (e.shiftKey) irPaso(iPaso + 1)
+      else cuadro(1)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      if (e.shiftKey) irPaso(iPaso - 1)
+      else cuadro(-1)
+    }
+  }
+
+  const criticosAqui = a.criticos.filter((c) => c.paso === paso.id)
+  const c0 = camara(camaraInicial, a.herida)
+
+  return (
+    <div className="space-y-3" onKeyDown={teclas}>
+      <div className="relative h-[48vh] min-h-[300px] overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]">
+        {webgl ? (
+          <Canvas
+            aria-label={`Animación 3D: ${ficha.nombre}`}
+            role="img"
+            dpr={[1, 2]}
+            camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }}
+            gl={{ antialias: true }}
+          >
+            <Luces />
+            <SuturaEscena animacion={a} reloj={reloj} vista={vista} onTiempo={alTiempo} />
+            <OrbitControls makeDefault enableDamping target={c0.mira.toArray()} minDistance={8} maxDistance={260} />
+            <Camaras pedido={pedidoCamara} herida={a.herida} />
+          </Canvas>
+        ) : (
+          <video src={video} controls className="h-full w-full bg-black object-contain">
+            Este dispositivo no muestra 3D ni este video.
+          </video>
+        )}
+        <div className="pointer-events-none absolute top-2 left-2 rounded-lg bg-white/90 px-2.5 py-1 text-xs text-quirofano-900 shadow-sm">
+          Paso {iPaso + 1} de {a.pasos.length}
+        </div>
+        <div className="pointer-events-none absolute right-2 bottom-2 rounded-lg bg-white/80 px-2 py-0.5 text-[11px] text-acero">
+          Arrastra para girar · pellizca o rueda para acercar
+        </div>
+      </div>
+
+      {/* Línea de tiempo con los pasos y los puntos críticos. */}
+      <div className="space-y-2 rounded-2xl border border-quirofano-100 bg-white px-4 py-3">
+        <div className="relative pt-3">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-3">
+            {a.pasos.slice(1).map((p) => (
+              <span key={p.id} className="absolute top-1 h-2 w-px bg-quirofano-400" style={{ left: `${(p.inicio / a.duracion) * 100}%` }} />
+            ))}
+            {a.criticos.map((c, i) => (
+              <span
+                key={i}
+                title={`${NOMBRE_CRITICO[c.tipo]} (${mmss(c.t)})`}
+                className="absolute top-0.5 h-2 w-2 -translate-x-1/2 rounded-full bg-rose-600"
+                style={{ left: `${(c.t / a.duracion) * 100}%` }}
+              />
+            ))}
+          </div>
+          <input
+            type="range"
+            aria-label="Tiempo de la animación"
+            min={0}
+            max={a.duracion}
+            step={1 / FPS}
+            value={t}
+            onChange={(e) => ir(Number(e.target.value))}
+            className="w-full accent-quirofano-600"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <button type="button" onClick={() => irPaso(iPaso - 1)} className="rounded-lg px-2.5 py-1.5 ring-1 ring-quirofano-200 hover:bg-quirofano-50" title="Paso anterior (Mayús + ←)">
+            ⏮ Paso
+          </button>
+          <button type="button" onClick={() => cuadro(-1)} className="rounded-lg px-2.5 py-1.5 ring-1 ring-quirofano-200 hover:bg-quirofano-50" title="Cuadro anterior (←)">
+            −1 cuadro
+          </button>
+          <button
+            type="button"
+            onClick={alternar}
+            className="min-w-24 rounded-lg bg-quirofano-900 px-3 py-1.5 font-semibold text-white hover:bg-quirofano-800"
+            title="Reproducir o pausar (espacio)"
+          >
+            {reproduciendo ? '❚❚ Pausa' : '▶ Reproducir'}
+          </button>
+          <button type="button" onClick={() => cuadro(1)} className="rounded-lg px-2.5 py-1.5 ring-1 ring-quirofano-200 hover:bg-quirofano-50" title="Cuadro siguiente (→)">
+            +1 cuadro
+          </button>
+          <button type="button" onClick={() => irPaso(iPaso + 1)} className="rounded-lg px-2.5 py-1.5 ring-1 ring-quirofano-200 hover:bg-quirofano-50" title="Paso siguiente (Mayús + →)">
+            Paso ⏭
+          </button>
+          <span className="ml-1 font-mono text-xs text-acero tabular-nums">
+            {mmss(t)} / {mmss(a.duracion)} · cuadro {Math.round(t * FPS)}
+          </span>
+          <label className="ml-auto flex items-center gap-1.5 text-acero">
+            Velocidad
+            <select value={velocidad} onChange={(e) => cambiarVelocidad(Number(e.target.value))} className="rounded-md border border-quirofano-200 bg-white px-1.5 py-1 text-quirofano-900">
+              {VELOCIDADES.map((v) => (
+                <option key={v} value={v}>
+                  {String(v).replace('.', ',')}×
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-quirofano-50 pt-2 text-sm">
+          <span className="text-acero">Cámara:</span>
+          {(Object.keys(NOMBRE_CAMARA) as NombreCamara[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setPedidoCamara((p) => ({ nombre: c, n: p.n + 1 }))}
+              className={`rounded-full px-3 py-1 text-xs ring-1 ${pedidoCamara.nombre === c ? 'bg-quirofano-600 text-white ring-quirofano-600' : 'ring-quirofano-200 hover:bg-quirofano-50'}`}
+            >
+              {NOMBRE_CAMARA[c]}
+            </button>
+          ))}
+          <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-700">
+            <input type="checkbox" checked={vista.transparente} onChange={(e) => setVista((v) => ({ ...v, transparente: e.target.checked }))} />
+            Piel transparente
+          </label>
+          <label className="flex items-center gap-1.5 text-xs text-slate-700">
+            <input type="checkbox" checked={vista.marcas} onChange={(e) => setVista((v) => ({ ...v, marcas: e.target.checked }))} />
+            Medidas
+          </label>
+          <a href={video} download className="text-xs text-quirofano-600 underline">
+            Descargar video MP4
+          </a>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-quirofano-100 bg-white px-4 py-3" aria-live="polite">
+        <p className="text-xs font-semibold tracking-wide text-quirofano-600 uppercase">
+          Paso {iPaso + 1}: {texto?.titulo ?? paso.id}
+        </p>
+        <p className="mt-1 text-sm text-slate-700">{texto?.texto}</p>
+        {criticosAqui.length > 0 && (
+          <ul className="mt-2 space-y-1">
+            {criticosAqui.map((c, i) => (
+              <li key={i} className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded bg-rose-50 px-1.5 py-0.5 font-semibold text-rose-700">{NOMBRE_CRITICO[c.tipo]}</span>
+                <span className="text-slate-600">{c.texto}</span>
+                <button type="button" onClick={() => ir(c.t)} className="text-quirofano-600 underline">
+                  ver el cuadro {Math.round(c.t * FPS)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <ol className="grid gap-1 sm:grid-cols-2">
+        {a.pasos.map((p, i) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              onClick={() => irPaso(i)}
+              aria-current={i === iPaso ? 'step' : undefined}
+              className={`flex w-full items-baseline gap-2 rounded-lg px-3 py-1.5 text-left text-sm ${i === iPaso ? 'bg-quirofano-900 text-white' : 'bg-white text-slate-700 ring-1 ring-quirofano-100 hover:bg-quirofano-50'}`}
+            >
+              <span className="font-mono text-xs opacity-70">{i + 1}</span>
+              <span>{textos.get(p.id)?.titulo ?? p.id}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}

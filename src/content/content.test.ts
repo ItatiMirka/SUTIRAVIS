@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agujas, envases, evaluador, fuentes, fuentesDe, hilos, instrumentos } from '.'
+import { agujas, envases, evaluador, fuentes, fuentesDe, hilos, instrumentos, tecnicas } from '.'
 import { CATEGORIAS, FichaAguja, FORMAS, PUNTAS, UNIONES } from './schema'
 
 describe('contenido', () => {
@@ -34,6 +34,7 @@ describe('contenido', () => {
       ...evaluador.escenarios.map((s) => s.fuentes),
       ...evaluador.reglas.map((r) => r.fuentes),
       ...instrumentos.map((i) => i.fuentes),
+      ...tecnicas.map((t) => t.fuentes),
     ]
     const citadas = new Set(listas.flat())
     for (const l of listas) expect(() => fuentesDe(l)).not.toThrow()

@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest'
+import { anguloEntrada, modeloAguja, pasada, V } from './geometria'
+import { animacion, AGUJA_PIEL, GUIONES } from './guiones'
+import { evaluar, pasoEn } from './motor'
+
+const ids = Object.keys(GUIONES)
+
+describe('geometría', () => {
+  it('una pasada con profundidad igual a la mitad de la mordida entra a 90°', () => {
+    const P = pasada(V(0, 0, 5), V(0, 0, -5), V(0, -1, 0), 5)
+    expect(anguloEntrada(P)).toBeCloseTo(90, 3)
+    expect(P.barrido).toBeCloseTo(Math.PI, 3)
+  })
+
+  it('la aguja 3/8 de 13 mm tiene el radio esperado', () => {
+    const m = modeloAguja(AGUJA_PIEL)
+    expect(m.radio).toBeCloseTo(13 / ((3 / 8) * 2 * Math.PI), 1)
+    expect((m.abarca * 180) / Math.PI).toBeCloseTo(135, 0)
+  })
+})
+
+describe.each(ids)('animación %s', (id) => {
+  const a = animacion(id)
+
+  it('dura entre 20 s y 3 min y tiene pasos', () => {
+    expect(a.duracion).toBeGreaterThan(20)
+    expect(a.duracion).toBeLessThan(180)
+    expect(a.pasos.length).toBeGreaterThan(3)
+  })
+
+  it('cada cuadro (a 10 por segundo) tiene un hilo válido', () => {
+    for (let t = 0; t <= a.duracion; t += 0.1) {
+      const e = evaluar(a, t)
+      expect(e.hilo.length).toBeGreaterThan(0)
+      for (const trozo of e.hilo) {
+        expect(trozo.p.length).toBeGreaterThan(1)
+        expect(trozo.r.length).toBe(trozo.p.length)
+        for (const q of trozo.p) expect(Number.isFinite(q.x + q.y + q.z)).toBe(true)
+      }
+      if (e.aguja) expect(Number.isFinite(e.aguja.p.x + e.aguja.q.w)).toBe(true)
+    }
+  })
+
+  it('el extremo del hilo no da saltos entre cuadros seguidos (salvo al cortar)', () => {
+    let previo = evaluar(a, 0)
+    for (let t = 1 / 30; t <= a.duracion; t += 1 / 30) {
+      const e = evaluar(a, t)
+      const paso = a.pasos[pasoEn(a, t)].id
+      if (e.hilo.length === previo.hilo.length && paso !== 'cortar' && !paso.endsWith('nudo-inicial-3')) {
+        const fin = e.hilo[e.hilo.length - 1].p
+        const finPrevio = previo.hilo[previo.hilo.length - 1].p
+        expect(fin[fin.length - 1].distanceTo(finPrevio[finPrevio.length - 1]), `t = ${t.toFixed(2)} (${paso})`).toBeLessThan(6)
+      }
+      previo = e
+    }
+  })
+
+  it('tiene puntos críticos y todos cumplen lo esperado', () => {
+    expect(a.criticos.length).toBeGreaterThan(0)
+    for (const c of a.criticos) {
+      expect(Math.abs(c.medido - c.objetivo), `${c.tipo} en ${c.paso}: ${c.medido}`).toBeLessThanOrEqual(c.tolerancia)
+      expect(c.t).toBeGreaterThanOrEqual(0)
+      expect(c.t).toBeLessThanOrEqual(a.duracion)
+    }
+  })
+})
+
+it('los nudos alternan el sentido de las lazadas', () => {
+  for (const id of ['nudo-instrumental', 'nudo-cirujano', 'punto-simple']) {
+    const alt = animacion(id).criticos.filter((c) => c.tipo === 'alternancia')
+    expect(alt.length).toBe(2)
+    expect(alt.every((c) => c.medido === 1)).toBe(true)
+  }
+})
+
+it('las suturas de piel entran perpendiculares', () => {
+  for (const id of ['punto-simple', 'continua-simple', 'colchonero-vertical', 'colchonero-horizontal', 'continua-bloqueada']) {
+    const ang = animacion(id).criticos.filter((c) => c.tipo === 'angulo')
+    expect(ang.length).toBeGreaterThan(0)
+    for (const c of ang) expect(c.medido).toBeGreaterThan(85)
+  }
+})
+
+it('cada técnica tiene ficha y los pasos de la ficha coinciden con los de la animación', async () => {
+  const { tecnicas } = await import('../content')
+  expect(tecnicas.map((t) => t.id).sort()).toEqual(ids.slice().sort())
+  for (const t of tecnicas) {
+    const a = animacion(t.id)
+    expect(t.pasos.map((p) => p.id), t.id).toEqual(a.pasos.map((p) => p.id))
+  }
+})
