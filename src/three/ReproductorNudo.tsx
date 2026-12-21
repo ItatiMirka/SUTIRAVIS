@@ -1,16 +1,18 @@
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
-import { Canvas, useThree } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Vector3 } from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import type { FichaTecnica } from '../content/schema'
 import { animacion as obtenerAnimacion } from '../nudos/guiones'
+import { camaraQueSigue } from '../nudos/camara'
 import { FPS, NOMBRE_CRITICO, pasoEn, type Animacion, type Herida } from '../nudos/motor'
 import SuturaEscena, { type OpcionesVista, type Reloj } from './SuturaEscena'
 
-export type NombreCamara = 'cirujano' | 'lateral' | 'arriba'
+export type NombreCamara = 'sigue' | 'cirujano' | 'lateral' | 'arriba'
 
 export const NOMBRE_CAMARA: Record<NombreCamara, string> = {
+  sigue: 'Sigue el paso',
   cirujano: 'Como quien sutura',
   lateral: 'De costado',
   arriba: 'Desde arriba',
@@ -21,6 +23,7 @@ export function camara(nombre: NombreCamara, h: Herida): { pos: Vector3; mira: V
   const cx = (h.desde + h.hasta) / 2
   const largo = h.hasta - h.desde
   switch (nombre) {
+    case 'sigue':
     case 'cirujano':
       // Desde la punta de la herida, en diagonal y por encima: el mango del portaagujas queda detrás de la aguja.
       return { pos: new Vector3(cx + 30 + largo * 0.5, 32 + largo * 0.45, 24 + largo * 0.4), mira: new Vector3(cx, -1, 0) }
@@ -43,11 +46,23 @@ function soportaWebGL(): boolean {
   }
 }
 
-/** Mueve la cámara a una posición predefinida cuando cambia `pedido`. */
-function Camaras({ pedido, herida }: { pedido: { nombre: NombreCamara; n: number }; herida: Herida }) {
+/** Pedido de cámara; «libre» es la que el usuario movió a mano. */
+type PedidoCamara = { nombre: NombreCamara | 'libre'; n: number }
+
+/** Mueve la cámara a una posición predefinida cuando cambia `pedido`; «sigue» la mueve en cada cuadro. */
+function Camaras({ pedido, animacion, reloj }: { pedido: PedidoCamara; animacion: Animacion; reloj: React.RefObject<Reloj> }) {
   const controls = useThree((s) => s.controls) as OrbitControlsImpl | null
   const cam = useThree((s) => s.camera)
+  const herida = animacion.herida
+  useFrame(() => {
+    if (pedido.nombre !== 'sigue') return
+    const c = camaraQueSigue(animacion, reloj.current.t)
+    cam.position.copy(c.pos)
+    if (controls) controls.target.copy(c.mira)
+    else cam.lookAt(c.mira)
+  })
   useEffect(() => {
+    if (pedido.nombre === 'libre' || pedido.nombre === 'sigue') return
     const c = camara(pedido.nombre, herida)
     cam.position.copy(c.pos)
     if (controls) {
@@ -99,7 +114,7 @@ interface Props {
  * Reproductor de una técnica: la animación 3D con controles de reproducción,
  * pasos, velocidad, avance cuadro a cuadro, cámaras y marcas de medida.
  */
-export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'cirujano', video }: Props) {
+export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'sigue', video }: Props) {
   const a: Animacion = useMemo(() => obtenerAnimacion(ficha.id), [ficha.id])
   const webgl = useMemo(() => soportaWebGL(), [])
   const t0 = Math.min(tInicial, a.duracion)
@@ -107,8 +122,8 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
   const [t, setT] = useState(t0)
   const [reproduciendo, setReproduciendo] = useState(false)
   const [velocidad, setVelocidad] = useState(1)
-  const [vista, setVista] = useState<OpcionesVista>({ transparente: true, marcas: true })
-  const [pedidoCamara, setPedidoCamara] = useState({ nombre: camaraInicial, n: 0 })
+  const [vista, setVista] = useState<OpcionesVista>({ transparente: false, corte: true, marcas: true })
+  const [pedidoCamara, setPedidoCamara] = useState<PedidoCamara>({ nombre: camaraInicial, n: 0 })
 
   const textos = useMemo(() => new Map(ficha.pasos.map((p) => [p.id, p])), [ficha.pasos])
   const iPaso = pasoEn(a, t)
@@ -171,8 +186,16 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
           >
             <Luces />
             <SuturaEscena animacion={a} reloj={reloj} vista={vista} onTiempo={alTiempo} />
-            <OrbitControls makeDefault enableDamping target={c0.mira.toArray()} minDistance={8} maxDistance={260} />
-            <Camaras pedido={pedidoCamara} herida={a.herida} />
+            <OrbitControls
+              makeDefault
+              enableDamping
+              target={c0.mira.toArray()}
+              minDistance={8}
+              maxDistance={260}
+              // Al girar a mano, la cámara deja de seguir el paso.
+              onStart={() => setPedidoCamara((p) => (p.nombre === 'sigue' ? { nombre: 'libre', n: p.n + 1 } : p))}
+            />
+            <Camaras pedido={pedidoCamara} animacion={a} reloj={reloj} />
           </Canvas>
         ) : (
           <video src={video} controls className="h-full w-full bg-black object-contain">
@@ -264,6 +287,10 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             </button>
           ))}
           <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-700">
+            <input type="checkbox" checked={vista.corte} onChange={(e) => setVista((v) => ({ ...v, corte: e.target.checked }))} />
+            Corte de la piel
+          </label>
+          <label className="flex items-center gap-1.5 text-xs text-slate-700">
             <input type="checkbox" checked={vista.transparente} onChange={(e) => setVista((v) => ({ ...v, transparente: e.target.checked }))} />
             Piel transparente
           </label>

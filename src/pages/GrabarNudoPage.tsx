@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router'
 import { tecnicas } from '../content'
 import type { FichaTecnica } from '../content/schema'
 import { animacion as obtenerAnimacion } from '../nudos/guiones'
+import { camaraQueSigue } from '../nudos/camara'
 import { evaluar, pasoEn, type Animacion } from '../nudos/motor'
 import { camara, Luces } from '../three/ReproductorNudo'
 import SuturaEscena, { type Reloj } from '../three/SuturaEscena'
@@ -103,6 +104,7 @@ function componer(gl: HTMLCanvasElement, ficha: FichaTecnica, a: Animacion, t: n
 function Control({ reloj, ficha, a }: { reloj: React.RefObject<Reloj>; ficha: FichaTecnica; a: Animacion }) {
   const advance = useThree((s) => s.advance)
   const gl = useThree((s) => s.gl)
+  const camera = useThree((s) => s.camera)
   const ultimaFirma = useRef('')
   useEffect(() => {
     const dibujar = () => {
@@ -113,6 +115,9 @@ function Control({ reloj, ficha, a }: { reloj: React.RefObject<Reloj>; ficha: Fi
       duracion: a.duracion,
       cuadro: async (t) => {
         reloj.current.t = t
+        const c = camaraQueSigue(a, t)
+        camera.position.copy(c.pos)
+        camera.lookAt(c.mira)
         await dibujar()
         // Si cambiaron las marcas, React las monta después del primer dibujo: se dibuja otra vez.
         const firma = evaluar(a, t).marcas.map((m) => `${m.tipo}:${m.texto}`).join('|')
@@ -127,7 +132,7 @@ function Control({ reloj, ficha, a }: { reloj: React.RefObject<Reloj>; ficha: Fi
     return () => {
       delete window.grabacion
     }
-  }, [reloj, ficha, a, advance, gl])
+  }, [reloj, ficha, a, advance, gl, camera])
   return null
 }
 
@@ -152,7 +157,7 @@ export default function GrabarNudoPage() {
         onCreated={({ camera }) => camera.lookAt(c0.mira)}
       >
         <Luces />
-        <SuturaEscena animacion={a} reloj={reloj} vista={{ transparente: true, marcas: true }} />
+        <SuturaEscena animacion={a} reloj={reloj} vista={{ transparente: false, corte: true, marcas: true }} />
         <Control reloj={reloj} ficha={ficha} a={a} />
       </Canvas>
     </div>

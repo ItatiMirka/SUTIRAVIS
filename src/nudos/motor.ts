@@ -59,6 +59,8 @@ export interface TrozoHilo {
 export interface Escena {
   aguja: Transformacion | null
   porta: Porta | null
+  /** Pinza de disección (Adson) en la otra mano, que toma y evierte el borde. */
+  pinza: Porta | null
   /** El hilo, desde el cabo corto hasta el engarce de la aguja (más de un trozo si se cortó). */
   hilo: TrozoHilo[]
   cierre: Cierre[]
@@ -180,13 +182,14 @@ function copia(m: Mundo): Mundo {
 
 function escena(
   m: Mundo,
-  o: { aguja?: Transformacion | null; porta?: Porta | null; antes?: Vector3[]; despues?: Vector3[]; cierreExtra?: Cierre | null; marcas?: Marca[] },
+  o: { aguja?: Transformacion | null; porta?: Porta | null; pinza?: Porta | null; antes?: Vector3[]; despues?: Vector3[]; cierreExtra?: Cierre | null; marcas?: Marca[] },
 ): Escena {
   const antes = o.antes ?? []
   const despues = o.despues ?? []
   return {
     aguja: o.aguja ?? null,
     porta: o.porta ?? null,
+    pinza: o.pinza ?? null,
     hilo: [{ p: [...antes, ...m.hilo, ...despues], r: [...antes.map(() => 0), ...m.resaltado, ...despues.map(() => 0)] }],
     cierre: o.cierreExtra ? [...m.cierre, o.cierreExtra] : m.cierre,
     marcas: o.marcas ?? [],
@@ -377,6 +380,28 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     return l
   }
 
+  // Pinza de disección: toma el borde de entrada mientras entra la aguja y
+  // después el de salida, para dar contrapresión mientras asoma la punta.
+  const lado = Math.sign(P.entrada.z) || 1
+  const ladoS = Math.sign(P.salida.z) || -lado
+  const bordeE = V(P.entrada.x, 0.35, lado * (borde + 0.4))
+  const bordeS = V(P.salida.x, 0.35, ladoS * (borde + 0.4))
+  const dirE = V(0.8, -0.5, lado * 0.3)
+  const dirS = V(0.8, -0.5, ladoS * 0.3)
+  const reposo = bordeE.clone().add(V(-22, 16, -lado * 8))
+  const pinza = (p: Vector3, dir: Vector3, apertura: number, alza = 0): Porta => ({
+    p: p.clone().addScaledVector(ARRIBA, alza),
+    q: orientacion(dir, V(0, 0, 1)),
+    apertura,
+  })
+  const pinzaE = (apertura: number, alza = 0) => pinza(bordeE, dirE, apertura, alza)
+  const pinzaS = (apertura: number, alza = 0) => pinza(bordeS, dirS, apertura, alza)
+  const pinzaEntre = (a: Porta, b: Porta, k: number): Porta => {
+    const m = mezclaPorta(a, b, k)
+    m.p.addScaledVector(ARRIBA, Math.sin(k * Math.PI) * 4)
+    return m
+  }
+
   // 1. Cargar la aguja en el portaagujas (o traerla desde la pasada anterior).
   const inicio = enPhi(phi0)
   const desde = o.desde ?? null
@@ -385,7 +410,8 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     const k = tramo(u, 0, 0.9)
     const a = desde ? mezclaAguja(desde, inicio, k) : inicio
     const h = hiloEn(a, -10)
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), antes: h.antes, despues: h.despues, marcas: u > 0.4 ? marcasEntrada(false) : [] })
+    const pz = pinzaEntre(pinza(reposo, dirE, 0.6), pinzaE(0.6), tramo(u, 0.3, 1))
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas: u > 0.4 ? marcasEntrada(false) : [] })
   })
 
   // 2. Entrar: la punta toca la piel y entra.
@@ -395,7 +421,8 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     const phi = lerp(phi0, phiE, tramo(u, 0, 0.85))
     const a = enPhi(phi)
     const h = hiloEn(a, phi)
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), antes: h.antes, despues: h.despues, marcas: marcasEntrada(phi >= -0.06) })
+    const pz = pinzaE(0.6 * (1 - tramo(u, 0, 0.15)), 0.8 * tramo(u, 0.15, 0.5))
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas: marcasEntrada(phi >= -0.06) })
   })
   // Instante en que la punta cruza la superficie.
   const tEntrada = g.t - T('entrar') + T('entrar') * cruce(phi0, phiE, 0, 0.85)
@@ -427,7 +454,11 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     const a = enPhi(phi)
     const h = hiloEn(a, phi)
     const marcas: Marca[] = o.marcas && vertical && u > 0.55 ? [regla(P.salida, `${fmt(Math.abs(P.salida.z) - borde)} mm`)] : []
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), antes: h.antes, despues: h.despues, marcas })
+    let pz: Porta
+    if (u < 0.45) pz = pinzaE(0, 0.8)
+    else if (u < 0.75) pz = pinzaEntre(pinzaE(0.6, 0.8), pinzaS(0.6), tramo(u, 0.45, 0.75))
+    else pz = pinzaS(0.6 * (1 - tramo(u, 0.75, 0.9)), 0.6 * tramo(u, 0.8, 1))
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas })
   })
   if (o.criticos?.profundidad !== undefined) {
     g.critico({
@@ -451,13 +482,14 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     p.p.addScaledVector(ARRIBA, Math.sin(viaje * Math.PI) * 4)
     p.apertura = 0.45 * (tramo(u, 0, 0.25) - tramo(u, 0.75, 1))
     const h = hiloEn(a1, phi1)
-    return escena(mundo, { aguja: a1.t, porta: p, antes: h.antes, despues: h.despues })
+    return escena(mundo, { aguja: a1.t, porta: p, pinza: pinzaS(0, 0.6), antes: h.antes, despues: h.despues })
   })
   g.clip(T('extraer'), (u) => {
     const phi = lerp(phi1, phi2, tramo(u, 0, 1))
     const a = enPhi(phi)
     const h = hiloEn(a, phi)
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE_PUNTA, pref), antes: h.antes, despues: h.despues })
+    const pz = pinzaEntre(pinzaS(0, 0.6), pinza(bordeS.clone().add(V(-20, 14, ladoS * 8)), dirS, 0.6), tramo(u, 0.55, 1))
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE_PUNTA, pref), pinza: pz, antes: h.antes, despues: h.despues })
   })
 
   // 5. Tirar del hilo hasta dejar el cabo corto o hasta que el punto quede justo.
@@ -696,6 +728,7 @@ export function anudar(cx: Contexto, o: OpcionesNudo): ResultadoNudo {
   const escenaNudo = (s: Estado, porta: Porta | null, cierre: number, marcas: Marca[], aguja = true): Escena => ({
     aguja: aguja ? conAguja(s.mano) : null,
     porta,
+    pinza: null,
     hilo: armar(s).trozos,
     cierre: [...cierreMundo, { x: xCierre, f: cierre }],
     marcas,

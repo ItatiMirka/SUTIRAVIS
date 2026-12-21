@@ -11,7 +11,7 @@ import type { NombreCamara } from '../three/ReproductorNudo'
 // El motor 3D se descarga solo al abrir la página.
 const ReproductorNudo = lazy(() => import('../three/ReproductorNudo'))
 
-const CAMARAS: NombreCamara[] = ['cirujano', 'lateral', 'arriba']
+const CAMARAS: NombreCamara[] = ['sigue', 'cirujano', 'lateral', 'arriba']
 
 /** Dirección del video MP4 de una técnica (se genera con scripts/grabar-videos.mjs). */
 export function urlVideo(id: string) {
@@ -174,7 +174,7 @@ export default function NudosPage() {
   const ficha = tecnicas.find((t) => t.id === q.get('tecnica')) ?? tecnicas[0]
   const tInicial = Number(q.get('t')) || 0
   const camaraQ = q.get('camara') as NombreCamara | null
-  const camaraInicial = camaraQ && CAMARAS.includes(camaraQ) ? camaraQ : 'cirujano'
+  const camaraInicial = camaraQ && CAMARAS.includes(camaraQ) ? camaraQ : 'sigue'
   const grupos = (['nudo', 'sutura'] as const).map((tipo) => ({ tipo, items: tecnicas.filter((t) => t.tipo === tipo) }))
 
   return (

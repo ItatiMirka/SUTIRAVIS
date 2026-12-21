@@ -1,7 +1,7 @@
 import { Html, Line } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Matrix4, Vector3, type Group, type Mesh } from 'three'
+import { BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Matrix4, Plane, Vector3, type Group, type Mesh } from 'three'
 import { instrumentos } from '../content'
 import { remuestrear } from '../nudos/geometria'
 import { evaluar, type Animacion, type Cierre, type Escena, type Herida, type Marca } from '../nudos/motor'
@@ -17,12 +17,16 @@ export interface Reloj {
 
 export interface OpcionesVista {
   transparente: boolean
+  /** Corte de la piel en el plano de la pasada, para ver las capas y el recorrido de la aguja. */
+  corte: boolean
   marcas: boolean
 }
 
 // ─── Herida que se cierra ───────────────────────────────────────────────────
 
 const ANCHO_Z = 22
+/** Ancho de la franja de piel que se quita en el corte (mm). */
+const ANCHO_CORTE = 7
 const CAPAS = [
   { desde: 0, hasta: -0.5, color: '#f0c7b2' }, // epidermis
   { desde: -0.5, hasta: -3, color: '#df9a8e' }, // dermis
@@ -58,7 +62,7 @@ function construirPiel(h: Herida): Bloque[] {
   const l: Bloque[] = []
   for (const capa of CAPAS) {
     for (const lado of [1, -1] as const) {
-      const g = new BoxGeometry(x1 - x0, capa.desde - capa.hasta, ANCHO_Z, Math.ceil((x1 - x0) * 1.5), 1, 6)
+      const g = new BoxGeometry(x1 - x0, capa.desde - capa.hasta, ANCHO_Z, Math.ceil((x1 - x0) * 1.5), 1, 44)
       g.translate((x0 + x1) / 2, (capa.desde + capa.hasta) / 2, ANCHO_Z / 2)
       // El lado −1 se refleja en z: se invierte el orden de los triángulos para que las normales miren afuera.
       if (lado === -1) {
@@ -72,14 +76,20 @@ function construirPiel(h: Herida): Bloque[] {
   return l
 }
 
+/** Altura máxima de la eversión de los bordes (mm). */
+const EVERSION = 0.55
+
 function deformarPiel(b: Bloque, h: Herida, cierre: Cierre[]) {
   const pos = b.geometria.getAttribute('position') as BufferAttribute
   const a = pos.array as Float32Array
   const g = h.apertura / 2
   for (let i = 0; i < a.length; i += 3) {
     const z0 = b.base[i + 2]
+    const y0 = b.base[i + 1]
     a[i] = b.base[i]
-    a[i + 1] = b.base[i + 1]
+    // Donde la herida ya se cerró, los bordes quedan levemente evertidos (más altos junto a la línea).
+    const ev = EVERSION * envolvente(h, b.base[i]) * cerrado(cierre, b.base[i]) * Math.exp(-((z0 / 1.6) ** 2)) * Math.max(0, 1 + y0 / 3)
+    a[i + 1] = y0 + ev
     a[i + 2] = b.lado * (z0 + g * abierta(h, cierre, b.base[i]) * (1 - z0 / ANCHO_Z))
   }
   pos.needsUpdate = true
@@ -92,7 +102,7 @@ function deformarPiel(b: Bloque, h: Herida, cierre: Cierre[]) {
 const N_HILO = 480
 const LADOS = 8
 /** El hilo se dibuja más grueso que uno 4-0 real para que se vea. */
-const RADIO_HILO = 0.2
+const RADIO_HILO = 0.16
 const MAX_TROZOS = 3
 const COLOR_HILO = new Color('#1f3f8f')
 const COLOR_RESALTE = new Color('#f59e0b')
@@ -182,7 +192,18 @@ function cerrarHilo(pts: Float32Array, h: Herida, cierre: Cierre[]) {
 // ─── Portaagujas ────────────────────────────────────────────────────────────
 
 const FICHA_PORTA = instrumentos.find((i) => i.id === 'portaagujas-mayo-hegar')!
-const ACERO = { color: '#c3cad0', metalness: 0.7, roughness: 0.3, envMapIntensity: 1.3 }
+const ACERO = { color: '#d4d9dd', metalness: 0.45, roughness: 0.32, envMapIntensity: 1.6 }
+
+const FICHA_PINZA = instrumentos.find((i) => i.id === 'pinza-adson')!
+
+function usePinza() {
+  return useMemo(() => {
+    const m = construirInstrumento(FICHA_PINZA.modelo)
+    const punta = m.anclas['puntas'].pos
+    // Punto entre las dos puntas, que es el que toma el borde.
+    return { m, agarre: new Vector3(punta[0] + 1, 0, punta[2]) }
+  }, [])
+}
 
 function usePortaagujas() {
   return useMemo(() => {
@@ -222,17 +243,28 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
   const tubos = useMemo(() => Array.from({ length: MAX_TROZOS }, geometriaTubo), [])
   useEffect(() => () => tubos.forEach((t) => t.dispose()), [tubos])
   const porta = usePortaagujas()
+  const pinza = usePinza()
+  const refPinza = useRef<Group>(null)
+  const refGruposPinza = useRef<Record<string, Group | null>>({})
 
   const refAguja = useRef<Group>(null)
   const refPorta = useRef<Group>(null)
   const refGrupos = useRef<Record<string, Group | null>>({})
   const refTubos = useRef<(Mesh | null)[]>([])
+  const refTapas = useRef<(Mesh | null)[]>([])
   const buffers = useMemo(() => ({ pts: new Float32Array(N_HILO * 3), marcas: new Uint8Array(N_HILO) }), [])
   const ultimoCierre = useRef('sin dibujar')
   const ultimoAviso = useRef(0)
   const [marcas, setMarcas] = useState<Marca[]>([])
   const firmaMarcas = useRef('')
   const matriz = useMemo(() => new Matrix4(), [])
+  // Corte: se quita una franja de piel delante del plano de la pasada (hacia +X, donde está la cámara).
+  const planos = useMemo(() => [new Plane(new Vector3(-1, 0, 0), 0), new Plane(new Vector3(1, 0, 0), 0)], [])
+  const xCorte = useRef((animacion.herida.desde + animacion.herida.hasta) / 2)
+  const gl = useThree((st) => st.gl)
+  useEffect(() => {
+    gl.localClippingEnabled = true
+  }, [gl])
 
   useFrame((_, dt) => {
     const r = reloj.current
@@ -258,6 +290,20 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
       for (const b of piel) deformarPiel(b, animacion.herida, e.cierre)
     }
 
+    if (e.aguja) xCorte.current = e.aguja.p.x
+    planos[0].constant = xCorte.current - 0.8
+    planos[1].constant = -(xCorte.current + ANCHO_CORTE)
+    // Tapas del corte: la cara de cada capa en el plano de corte.
+    const xc = xCorte.current - 0.8
+    const zIn = (animacion.herida.apertura / 2) * abierta(animacion.herida, e.cierre, xc)
+    refTapas.current.forEach((m, k) => {
+      if (!m) return
+      const capa = CAPAS[k >> 1]
+      const lado = k % 2 ? -1 : 1
+      m.position.set(xc, (capa.desde + capa.hasta) / 2, (lado * (zIn + ANCHO_Z)) / 2)
+      m.scale.set(ANCHO_Z - zIn, capa.desde - capa.hasta, 1)
+    })
+
     const ga = refAguja.current
     if (ga) {
       ga.visible = e.aguja !== null
@@ -277,6 +323,22 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
         const poses = porta.m.pose(e.porta.apertura)
         for (const g of porta.m.grupos) {
           const o = refGrupos.current[g]
+          if (!o) continue
+          o.matrix.copy(matrizPose(poses[g], matriz))
+          o.matrixWorldNeedsUpdate = true
+        }
+      }
+    }
+
+    const gz = refPinza.current
+    if (gz) {
+      gz.visible = e.pinza !== null
+      if (e.pinza) {
+        gz.quaternion.copy(e.pinza.q)
+        gz.position.copy(pinza.agarre).negate().applyQuaternion(e.pinza.q).add(e.pinza.p)
+        const poses = pinza.m.pose(e.pinza.apertura)
+        for (const g of pinza.m.grupos) {
+          const o = refGruposPinza.current[g]
           if (!o) continue
           o.matrix.copy(matrizPose(poses[g], matriz))
           o.matrixWorldNeedsUpdate = true
@@ -324,13 +386,24 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
             opacity={transparente ? 0.38 : 1}
             depthWrite={!transparente}
             side={DoubleSide}
+            clippingPlanes={vista.corte ? planos : null}
+            clipIntersection
           />
         </mesh>
       ))}
 
+      {vista.corte &&
+        !transparente &&
+        CAPAS.flatMap((capa, i) => [0, 1].map((j) => (
+          <mesh key={`tapa-${i}-${j}`} ref={(o) => { refTapas.current[i * 2 + j] = o }} rotation-y={Math.PI / 2}>
+            <planeGeometry args={[1, 1]} />
+            <meshLambertMaterial color={capa.color} emissive={capa.color} emissiveIntensity={0.18} />
+          </mesh>
+        )))}
+
       <group ref={refAguja}>
         <mesh geometry={aguja}>
-          <meshStandardMaterial color="#aeb6bd" metalness={0.95} roughness={0.25} envMapIntensity={1.2} />
+          <meshStandardMaterial color="#c9cfd4" metalness={0.6} roughness={0.25} envMapIntensity={1.6} />
         </mesh>
       </group>
 
@@ -338,6 +411,20 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
         {porta.m.grupos.map((g) => (
           <group key={g} ref={(o) => { refGrupos.current[g] = o }} matrixAutoUpdate={false}>
             {porta.m.piezas
+              .filter((p) => p.grupo === g)
+              .map((p, i) => (
+                <mesh key={i} geometry={p.geometria}>
+                  <meshStandardMaterial {...ACERO} />
+                </mesh>
+              ))}
+          </group>
+        ))}
+      </group>
+
+      <group ref={refPinza}>
+        {pinza.m.grupos.map((g) => (
+          <group key={g} ref={(o) => { refGruposPinza.current[g] = o }} matrixAutoUpdate={false}>
+            {pinza.m.piezas
               .filter((p) => p.grupo === g)
               .map((p, i) => (
                 <mesh key={i} geometry={p.geometria}>
