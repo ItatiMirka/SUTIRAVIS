@@ -53,6 +53,6 @@ export const MODULOS: Modulo[] = [
     descripcion: 'Técnica paso a paso, errores frecuentes e indicaciones. Después, práctica con cámara.',
     pieza3d: 'Animaciones 3D que puedes pausar, girar y recorrer paso a paso.',
     fase: 'Fase 4',
-    disponible: false,
+    disponible: true,
   },
 ]

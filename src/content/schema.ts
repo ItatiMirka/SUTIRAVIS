@@ -549,3 +549,64 @@ export const FichaInstrumento = z.object({
   fuentes: z.array(z.string()).min(1),
 })
 export type FichaInstrumento = z.infer<typeof FichaInstrumento>
+
+// ─── Módulo 5: nudos y suturas ─────────────────────────────────────────────
+
+export const PasoTecnica = z.object({
+  /** El mismo id que usa el guion de la animación (src/nudos/guiones.ts). */
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  titulo: z.string().min(1),
+  texto: z.string().min(1),
+})
+export type PasoTecnica = z.infer<typeof PasoTecnica>
+
+export const ErrorFrecuente = z.object({
+  error: z.string().min(1),
+  consecuencia: z.string().min(1),
+  prevencion: z.string().min(1),
+})
+export type ErrorFrecuente = z.infer<typeof ErrorFrecuente>
+
+/** Un video de YouTube (solo el id), que la web muestra incrustado sin copiarlo. */
+export const VideoYouTube = z.object({
+  youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  titulo: z.string().min(1),
+})
+
+/** Video real de la técnica, para verlo al lado de la animación. */
+export const VideoReal = VideoYouTube.extend({
+  /** Id de fuentes.json: quién publica el video. */
+  fuente: z.string(),
+  /** Diferencias entre el video y la animación que conviene advertir. */
+  nota: z.string().optional(),
+  /** Videos de errores frecuentes de la misma fuente. */
+  errores: z.array(VideoYouTube).default([]),
+})
+export type VideoReal = z.infer<typeof VideoReal>
+
+export const FichaTecnica = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  nombre: z.string().min(1),
+  otrosNombres: z.array(z.string()).default([]),
+  tipo: z.enum(['nudo', 'sutura']),
+  nivel: z.enum(['basico', 'avanzado']),
+  resumen: z.string().min(1),
+  indicaciones: z.array(z.string().min(1)).min(1),
+  ventajas: z.array(z.string().min(1)),
+  desventajas: z.array(z.string().min(1)),
+  /** Material de la animación, como ejemplo (no es una indicación). */
+  material: z.string().min(1),
+  /** Ids de hilos.json relacionados. */
+  hilos: z.array(z.string()).default([]),
+  pasos: z.array(PasoTecnica).min(3),
+  errores: z.array(ErrorFrecuente).min(3),
+  videoReal: VideoReal.nullable().default(null),
+  revision: Revision,
+  fuentes: z.array(z.string()).min(1),
+})
+export type FichaTecnica = z.infer<typeof FichaTecnica>
+
+export const NOMBRE_TIPO_TECNICA: Record<FichaTecnica['tipo'], string> = {
+  nudo: 'Nudos',
+  sutura: 'Suturas de piel',
+}

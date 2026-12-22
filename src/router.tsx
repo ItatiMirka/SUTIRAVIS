@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter, createMemoryRouter } from 'react-router'
 import Layout from './components/Layout'
 import { MODULOS } from './data/modulos'
@@ -12,6 +13,12 @@ import EvaluadorPage from './pages/EvaluadorPage'
 import ReglasEvaluadorPage from './pages/ReglasEvaluadorPage'
 import InstrumentalPage from './pages/InstrumentalPage'
 import ReconocerInstrumentoPage from './pages/ReconocerInstrumentoPage'
+import NudosPage from './pages/NudosPage'
+
+// Estas dos páginas calculan las animaciones (y la de grabación dibuja 3D): se descargan aparte.
+const RevisionNudosPage = lazy(() => import('./pages/RevisionNudosPage'))
+const GrabarNudoPage = lazy(() => import('./pages/GrabarNudoPage'))
+const cargando = <p className="p-6 text-sm text-acero">Cargando…</p>
 
 const rutas = [
     {
@@ -27,12 +34,30 @@ const rutas = [
         { path: 'evaluador/reglas', element: <ReglasEvaluadorPage /> },
         { path: 'instrumental', element: <InstrumentalPage /> },
         { path: 'instrumental/reconocer', element: <ReconocerInstrumentoPage /> },
+        { path: 'nudos-y-suturas', element: <NudosPage /> },
+        {
+          path: 'nudos-y-suturas/revision',
+          element: (
+            <Suspense fallback={cargando}>
+              <RevisionNudosPage />
+            </Suspense>
+          ),
+        },
         ...MODULOS.filter((m) => !m.disponible).map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,
         })),
         { path: '*', element: <NotFound /> },
       ],
+    },
+    // Sin menú ni pie: la usa el script que graba los videos MP4.
+    {
+      path: '/nudos-y-suturas/grabar',
+      element: (
+        <Suspense fallback={cargando}>
+          <GrabarNudoPage />
+        </Suspense>
+      ),
     },
 ]
 

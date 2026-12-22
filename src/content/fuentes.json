@@ -278,5 +278,109 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-18",
     "url": "https://wcvm.usask.ca/vsac205/Lab1/towel-clamps.php"
+  },
+  {
+    "id": "msd-punto-simple",
+    "titulo": "How To Repair a Laceration With Simple Interrupted Sutures (Manual MSD, versión para profesionales)",
+    "autoria": "Streitz MJ; revisión por pares: Birnbaumer DM",
+    "tipo": "libro",
+    "fecha": "2026-01",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-simple-interrupted-sutures"
+  },
+  {
+    "id": "msd-colchonero-vertical",
+    "titulo": "How To Repair a Laceration With Vertical Mattress Sutures (Manual MSD, versión para profesionales)",
+    "autoria": "Streitz MJ; revisión por pares: Birnbaumer DM",
+    "tipo": "libro",
+    "fecha": "2026-01",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-vertical-mattress-sutures"
+  },
+  {
+    "id": "msd-colchonero-horizontal",
+    "titulo": "How To Repair a Laceration With Horizontal Mattress Sutures (Manual MSD, versión para profesionales)",
+    "autoria": "Streitz MJ; revisión por pares: Birnbaumer DM",
+    "tipo": "libro",
+    "fecha": "2026-01",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-horizontal-mattress-sutures"
+  },
+  {
+    "id": "msd-intradermica",
+    "titulo": "How To Repair a Laceration With a Subcuticular Running Suture (Manual MSD, versión para profesionales)",
+    "autoria": "Streitz MJ; revisión por pares: Birnbaumer DM",
+    "tipo": "libro",
+    "fecha": "2026-01",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-a-subcuticular-running-suture"
+  },
+  {
+    "id": "aafp-colchoneros",
+    "titulo": "The Mattress Sutures: Vertical, Horizontal, and Corner Stitch. Am Fam Physician. 2002;66(12):2231-2236",
+    "autoria": "Zuber TJ. (American Academy of Family Physicians)",
+    "tipo": "asociacion",
+    "fecha": "2002-12-15",
+    "url": "https://www.aafp.org/pubs/afp/issues/2002/1215/p2231.html"
+  },
+  {
+    "id": "adams-tecnicas-2003",
+    "titulo": "Techniques for Cutaneous Sutured Closures: Variants and Indications. Semin Cutan Med Surg. 2003;22(4):306-316",
+    "autoria": "Adams B, Anwar J, Wrone DA, Alam M",
+    "tipo": "revision",
+    "fecha": "2003-12",
+    "url": "https://doi.org/10.1016/S1085-5629(03)00080-4"
+  },
+  {
+    "id": "usask-nudos",
+    "titulo": "VSAC 205, laboratorio 2, parte 5: How to Tie Knots (nudo instrumental y lazada de cirujano)",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://wcvm.usask.ca/vsac205/Lab2/how-to-tie-knots.php"
+  },
+  {
+    "id": "usask-nudos-consejos",
+    "titulo": "VSAC 205, laboratorio 2, parte 6: Tips (errores al anudar)",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://wcvm.usask.ca/vsac205/Lab2/tips.php"
+  },
+  {
+    "id": "bu-nudo-instrumental",
+    "titulo": "Instrument Tie (entrenamiento técnico del Departamento de Cirugía)",
+    "autoria": "LaMorte WW. Boston University Chobanian & Avedisian School of Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://www.bumc.bu.edu/surgery/training/technical-training/instrument-tie/"
+  },
+  {
+    "id": "uw-intradermica",
+    "titulo": "Wound Closure: Subcuticular, Interrupted and Running (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-subcuticular-interrupted-and-running"
+  },
+  {
+    "id": "uw-simple-continua",
+    "titulo": "Wound Closure: Simple Interrupted and Running Closure (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-simple-interrupted-and-running-closure"
+  },
+  {
+    "id": "uw-colchoneros",
+    "titulo": "Wound Closure: Mattress and Purse String Sutures (videos)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/wound-closure-mattress-and-purse-string-sutures/"
+  },
+  {
+    "id": "uw-nudo-dos-manos",
+    "titulo": "Knot Tying: Two-handed Tie (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-21",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/knot-tying-two-handed-tie/"
   }
 ]

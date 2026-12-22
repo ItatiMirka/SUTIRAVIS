@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, Fuente } from './schema'
+import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, FichaTecnica, Fuente } from './schema'
 import agujasJson from './agujas.json'
 import envasesJson from './envases.json'
 import fuentesJson from './fuentes.json'
@@ -7,6 +7,7 @@ import hilosJson from './hilos.json'
 import evaluadorJson from './evaluador.json'
 import casosJson from './evaluador-casos.json'
 import instrumentosJson from './instrumentos.json'
+import tecnicasJson from './tecnicas.json'
 
 // El contenido se valida al cargar: un dato mal escrito rompe la
 // compilación y las pruebas, en vez de llegar a los estudiantes.
@@ -18,6 +19,7 @@ export const evaluador = Evaluador.parse(evaluadorJson)
 /** Casos de prueba del evaluador: también se muestran en la web para revisarlos. */
 export const casosEvaluador = z.array(CasoPrueba).parse(casosJson)
 export const instrumentos = z.array(FichaInstrumento).parse(instrumentosJson)
+export const tecnicas = z.array(FichaTecnica).parse(tecnicasJson)
 
 const porId = new Map(fuentes.map((f) => [f.id, f]))
 

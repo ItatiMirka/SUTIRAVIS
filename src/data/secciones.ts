@@ -24,3 +24,8 @@ export const PESTANAS_INSTRUMENTAL = [
   { a: '/instrumental', texto: 'Fichas de instrumentos' },
   { a: '/instrumental/reconocer', texto: 'Reconócelo' },
 ]
+
+export const PESTANAS_NUDOS = [
+  { a: '/nudos-y-suturas', texto: 'Animaciones' },
+  { a: '/nudos-y-suturas/revision', texto: 'Revisión cuadro a cuadro' },
+]
