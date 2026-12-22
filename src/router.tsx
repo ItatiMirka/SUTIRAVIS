@@ -14,6 +14,7 @@ import ReglasEvaluadorPage from './pages/ReglasEvaluadorPage'
 import InstrumentalPage from './pages/InstrumentalPage'
 import ReconocerInstrumentoPage from './pages/ReconocerInstrumentoPage'
 import NudosPage from './pages/NudosPage'
+import ProgresoPage from './pages/ProgresoPage'
 
 // Estas dos páginas calculan las animaciones (y la de grabación dibuja 3D): se descargan aparte.
 const RevisionNudosPage = lazy(() => import('./pages/RevisionNudosPage'))
@@ -43,6 +44,7 @@ const rutas = [
             </Suspense>
           ),
         },
+        { path: 'progreso', element: <ProgresoPage /> },
         ...MODULOS.filter((m) => !m.disponible).map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,
