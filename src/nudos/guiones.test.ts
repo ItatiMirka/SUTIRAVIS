@@ -89,3 +89,14 @@ it('cada técnica tiene ficha y los pasos de la ficha coinciden con los de la an
     expect(t.pasos.map((p) => p.id), t.id).toEqual(a.pasos.map((p) => p.id))
   }
 })
+
+describe('la aguja sigue su propia curva', () => {
+  for (const id of Object.keys(GUIONES)) {
+    it(`${id}: ninguna pasada es mucho más cerrada que la aguja`, () => {
+      // Si el círculo de la pasada es más chico que el de la aguja, la aguja tiene que dar
+      // vueltas de más para entrar y salir (lo que Itati vio en la intradérmica).
+      for (const p of animacion(id).pasadas) expect(p.radioPasada, p.paso).toBeGreaterThanOrEqual(p.radioAguja * 0.8)
+    })
+  }
+})
+

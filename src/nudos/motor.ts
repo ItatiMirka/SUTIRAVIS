@@ -113,6 +113,8 @@ export interface Animacion {
   clips: Clip[]
   pasos: { id: string; inicio: number; fin: number }[]
   criticos: Critico[]
+  /** Radio de cada pasada frente al de la aguja: si la pasada es más cerrada, la aguja tendría que girar de más. */
+  pasadas: { paso: string; radioPasada: number; radioAguja: number }[]
   herida: Herida
   aguja: ParametrosAguja
 }
@@ -120,6 +122,7 @@ export interface Animacion {
 export class Guion {
   clips: Clip[] = []
   criticos: Critico[] = []
+  pasadas: Animacion['pasadas'] = []
   t = 0
   private paso = 'inicio'
 
@@ -142,7 +145,7 @@ export class Guion {
       if (ultimo && ultimo.id === c.paso) ultimo.fin = c.inicio + c.dur
       else pasos.push({ id: c.paso, inicio: c.inicio, fin: c.inicio + c.dur })
     }
-    return { id, duracion: this.t, clips: this.clips, pasos, criticos: this.criticos, herida, aguja }
+    return { id, duracion: this.t, clips: this.clips, pasos, criticos: this.criticos, pasadas: this.pasadas, herida, aguja }
   }
 }
 
@@ -322,6 +325,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   const mundo = copia(cx.mundo)
   const tiempos = { cargar: 2.2, entrar: 2.6, atravesar: 3.2, soltar: 1.8, extraer: 2.6, tirar: 2.4, ...o.tiempos }
   const T = (k: keyof typeof tiempos) => tiempos[k] * cx.ritmo
+  g.pasadas.push({ paso: o.pasos.entrar, radioPasada: P.radio, radioAguja: m.radio })
   // Largo de la aguja expresado como ángulo del círculo de la pasada.
   const abarca = (m.abarca * m.radio) / P.radio
   const phi0 = -Math.min(1.1, abarca * 0.55) // la punta, antes de entrar
