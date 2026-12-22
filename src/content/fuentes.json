@@ -382,5 +382,21 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-21",
     "url": "https://sites.uw.edu/uwgensurgtechskills/knot-tying-two-handed-tie/"
+  },
+  {
+    "id": "uspal-osats-2019",
+    "titulo": "Evaluation of a Modified Objective Structured Assessment of Technical Skills Tool for the Assessment of Pediatric Laceration Repair Performance. Cureus. 2019;11(2):e4056",
+    "autoria": "Uspal NG, Thomas AA, Burns R, Jones M, Gross IT, Kearney RD y cols.",
+    "tipo": "revision",
+    "fecha": "2019-02-12",
+    "url": "https://doi.org/10.7759/cureus.4056"
+  },
+  {
+    "id": "sundhagen-suturas-2017",
+    "titulo": "Development and validation of a new assessment tool for suturing skills in medical students. Eur J Plast Surg. 2018;41:207-216",
+    "autoria": "Sundhagen HP, Almeland SK, Hansson E.",
+    "tipo": "revision",
+    "fecha": "2017-12-04",
+    "url": "https://doi.org/10.1007/s00238-017-1378-8"
   }
 ]

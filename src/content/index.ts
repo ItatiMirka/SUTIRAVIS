@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, FichaTecnica, Fuente } from './schema'
+import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, FichaTecnica, Fuente, Rubrica } from './schema'
 import agujasJson from './agujas.json'
 import envasesJson from './envases.json'
 import fuentesJson from './fuentes.json'
@@ -8,6 +8,7 @@ import evaluadorJson from './evaluador.json'
 import casosJson from './evaluador-casos.json'
 import instrumentosJson from './instrumentos.json'
 import tecnicasJson from './tecnicas.json'
+import rubricaJson from './rubrica.json'
 
 // El contenido se valida al cargar: un dato mal escrito rompe la
 // compilación y las pruebas, en vez de llegar a los estudiantes.
@@ -20,6 +21,8 @@ export const evaluador = Evaluador.parse(evaluadorJson)
 export const casosEvaluador = z.array(CasoPrueba).parse(casosJson)
 export const instrumentos = z.array(FichaInstrumento).parse(instrumentosJson)
 export const tecnicas = z.array(FichaTecnica).parse(tecnicasJson)
+/** Criterios de autoevaluación de la práctica con cámara. */
+export const rubrica = Rubrica.parse(rubricaJson)
 
 const porId = new Map(fuentes.map((f) => [f.id, f]))
 

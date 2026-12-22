@@ -4,7 +4,7 @@ Web educativa en español para estudiantes de toda el área de salud: agujas, hi
 instrumental, nudos y suturas en 3D, que se pueden girar y recorrer paso a paso.
 Funciona en el navegador del celular o la laptop, sin instalar nada.
 
-## Estado: fase 3 (instrumental en 3D)
+## Estado: fases 5 y 6 (práctica con cámara y progreso)
 
 - **Tipos de agujas** (`/agujas`): 21 fichas en cuatro grupos (forma, punta, cuerpo y unión con el hilo),
   cada una con su aguja en 3D, usos, cuidados y fuentes. Las fichas están en `src/content/agujas.json`
@@ -42,6 +42,16 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   prácticas. No hay cuentas: todo queda en el navegador del estudiante (`localStorage`, clave `suturavis:progreso`) y
   se puede borrar desde la misma página. Los datos se validan con Zod (`src/progreso/registros.ts`); la práctica con
   cámara guarda su resumen con `registrarPractica()` (`src/progreso/almacen.ts`), sin video ni fotos.
+- **Practicar con cámara** (`/nudos-y-suturas/practicar`): la animación 3D, repitiendo un paso en bucle, al lado de la
+  cámara. Se puede grabar (o abrir un video propio) y evaluarse con una rúbrica por técnica (`src/content/rubrica.json`);
+  cada criterio salta al momento del video en que se hizo ese paso. Detector de manos opcional (MediaPipe) que avisa si se
+  salen de la imagen. El video nunca sale del dispositivo.
+- **Medir con foto** (`/nudos-y-suturas/medir`): separación entre puntos, distancia al borde y alineación en punto simple y
+  continua simple. Una tarjeta impresa (`/nudos-y-suturas/marcador`, `public/tarjeta-suturavis.pdf`) da la escala y corrige
+  la perspectiva; la web propone las puntadas y la persona las corrige. Si la foto no sirve, dice por qué en vez de medir.
+  Todo el cálculo está en `src/medicion/`, en TypeScript, sin OpenCV.
+- **Foto contra regla** (`/nudos-y-suturas/validacion`): registro de suturas de prueba para comparar la medición con la regla
+  (meta: 20). Mientras no esté validada, la web muestra medidas y ningún puntaje.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
 
 ### Fotos de envases
