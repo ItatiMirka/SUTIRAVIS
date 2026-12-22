@@ -1,6 +1,6 @@
 import type { Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
-import { pasada, V } from './geometria'
+import { modeloAguja, pasada, V } from './geometria'
 import {
   anudar,
   contexto,
@@ -204,7 +204,8 @@ function continua(id: string, bloqueada: boolean): Animacion {
 function colchoneroVertical(): Animacion {
   const g = new Guion()
   const cx = contexto(g, AGUJA_COLCHONERO, HERIDA_CORTA)
-  // Lejos-lejos: 6 mm del borde y profundo. Cerca-cerca: 1,5 mm y superficial.
+  // Lejos-lejos: 6 mm del borde y profundo. Cerca-cerca: 2 mm y superficial; su arco es casi
+  // el de la propia aguja (más cerrado, la aguja tendría que girar de más para salir).
   const lejos = pasada(V(0, 0, BORDE + 6), V(0, 0, -(BORDE + 6)), ABAJO, 6.8)
   const r1 = pasarAguja(cx, lejos, {
     pasos: { cargar: 'cargar', entrar: 'lejos-lejos', extraer: 'extraer-lejos' },
@@ -213,14 +214,16 @@ function colchoneroVertical(): Animacion {
     criticos: { angulo: 90, distancia: 6 },
     destino: V(-6, 12, -16),
   })
-  const cerca = pasada(V(0.6, 0, -(BORDE + 1.5)), V(0.6, 0, BORDE + 1.5), ABAJO, 1.2)
+  const Rc = modeloAguja(AGUJA_COLCHONERO).radio * 0.85
+  const dc = BORDE + 2
+  const cerca = pasada(V(0.6, 0, -dc), V(0.6, 0, dc), ABAJO, Rc - Math.sqrt(Rc * Rc - dc * dc))
   const via = [V(0.3, 0.35, -(BORDE + 4))]
   const r2 = pasarAguja(cx, cerca, {
     pasos: { cargar: 'invertir', entrar: 'cerca-cerca', extraer: 'extraer-cerca' },
     via,
     desde: r1.final,
     marcas: true,
-    criticos: { distancia: 1.5 },
+    criticos: { distancia: 2 },
     cierre: 0.5,
   })
   anudar(cx, {
@@ -289,11 +292,16 @@ function intradermica(): Animacion {
   const herida: Herida = { desde: -13, hasta: 13, apertura: APERTURA }
   const cx = contexto(g, AGUJA_PIEL, herida, V(0.3, -1, 0.15))
   const prof = 1.5
-  const largoMordida = 4.5
+  const largoMordida = 6
   const retroceso = 1.5
+  // Cada mordida sigue la curva de la aguja: la flecha del arco sale de su radio y del largo de la mordida.
+  const R = modeloAguja(AGUJA_PIEL).radio
+  const flecha = (cuerda: number) => R - Math.sqrt(R * R - (cuerda * cuerda) / 4)
 
   // Entra por la piel fuera del extremo de la herida y sale en la dermis del vértice.
-  const inicio = pasada(V(herida.desde - 6, 0, 0), V(herida.desde, -prof, 0), ABAJO, prof + 1.2)
+  const e0 = V(herida.desde - 6, 0, 0)
+  const s0 = V(herida.desde, -prof, 0)
+  const inicio = pasada(e0, s0, ABAJO, flecha(e0.distanceTo(s0)))
   let r = pasarAguja(cx, inicio, {
     pasos: { cargar: 'cargar', entrar: 'entrada-vertice', extraer: 'entrada-vertice' },
     cola: { direccion: V(-1, 0, 0.3), largoInicial: 30, largoFinal: 18 },
@@ -307,13 +315,13 @@ function intradermica(): Animacion {
   cx.ritmo = 0.8
   while (x + largoMordida <= herida.hasta - 0.5) {
     const z = lado * BORDE
-    const P = pasada(V(x, -prof, z), V(x + largoMordida, -prof, z), V(0, 0, lado), 2.2)
+    const P = pasada(V(x, -prof, z), V(x + largoMordida, -prof, z), V(0, 0, lado), flecha(largoMordida))
     const paso = n === 0 ? 'primera-mordida' : 'mordidas'
     r = pasarAguja(cx, P, {
       pasos: { cargar: paso, entrar: paso, extraer: paso },
       desde: r.final,
       marcas: n === 0,
-      criticos: n === 0 ? { angulo: 90, profundidad: prof, tolerancia: 10 } : undefined,
+      criticos: n === 0 ? { profundidad: prof } : undefined,
       cierre: 0.55,
       destino: V(x + largoMordida, 9, -lado * 8),
       tiempos: { cargar: 1.6, entrar: 1.8, atravesar: 2.2, soltar: 1.2, extraer: 1.6, tirar: 1.4 },
@@ -327,7 +335,9 @@ function intradermica(): Animacion {
   }
 
   // Sale por la piel fuera del otro extremo.
-  const fin = pasada(V(herida.hasta, -prof, 0), V(herida.hasta + 6, 0, 0), ABAJO, prof + 1.2)
+  const e1 = V(herida.hasta, -prof, 0)
+  const s1 = V(herida.hasta + 6, 0, 0)
+  const fin = pasada(e1, s1, ABAJO, flecha(e1.distanceTo(s1)))
   pasarAguja(cx, fin, {
     pasos: { cargar: 'salida-vertice', entrar: 'salida-vertice', extraer: 'salida-vertice' },
     desde: r.final,
