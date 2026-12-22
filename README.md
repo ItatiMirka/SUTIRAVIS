@@ -37,7 +37,11 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
 - **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): cinco familias (con anillas, de resorte, pinza de
   disección, bisturí y separador) construidas por código a partir de medidas; cada modelo pesa unos pocos kB y no se
   descarga nada. Las pruebas exigen que cada parte y cada dedo de la ficha señalen un punto que existe en el 3D.
-- **Reconócelo** (`/instrumental/reconocer`): un instrumento en 3D y cuatro nombres para elegir.
+- **Reconócelo** (`/instrumental/reconocer`): rondas de 10 instrumentos en 3D, con cuatro nombres para elegir.
+- **Mi progreso** (`/progreso`): aciertos por ronda y por grupo, confusiones más frecuentes e historial de quizzes y
+  prácticas. No hay cuentas: todo queda en el navegador del estudiante (`localStorage`, clave `suturavis:progreso`) y
+  se puede borrar desde la misma página. Los datos se validan con Zod (`src/progreso/registros.ts`); la práctica con
+  cámara guarda su resumen con `registrarPractica()` (`src/progreso/almacen.ts`), sin video ni fotos.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
 
 ### Fotos de envases

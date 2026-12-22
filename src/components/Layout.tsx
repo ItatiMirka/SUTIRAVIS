@@ -21,6 +21,16 @@ export default function Layout() {
             <Logo />
             <span className="text-lg font-semibold tracking-wide text-quirofano-900">SUTURAVIS</span>
           </Link>
+          <NavLink
+            to="/progreso"
+            className={({ isActive }) =>
+              `ml-auto rounded-full px-3 py-1.5 text-sm ring-1 transition-colors ${
+                isActive ? 'bg-quirofano-600 text-white ring-quirofano-600' : 'text-quirofano-800 ring-quirofano-200 hover:bg-quirofano-50'
+              }`
+            }
+          >
+            Mi progreso
+          </NavLink>
         </div>
         <nav aria-label="Módulos" className="mx-auto max-w-6xl overflow-x-auto px-4 pb-2">
           <ul className="flex gap-1 text-sm whitespace-nowrap">

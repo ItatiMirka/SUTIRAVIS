@@ -2,8 +2,21 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { instrumentos } from '../content'
 import { APERTURA_INICIAL } from '../data/instrumental'
+import { guardarRegistro, nuevoId } from '../progreso/almacen'
+import { contarAciertos, type RegistroQuiz } from '../progreso/registros'
 import type { ControlApertura } from '../three/InstrumentoMesh'
 import { CabeceraInstrumental, VisorInstrumento } from './InstrumentalPage'
+
+const PREGUNTAS_POR_RONDA = 10
+
+const nuevaRonda = (): RegistroQuiz => ({
+  tipo: 'quiz',
+  id: nuevoId(),
+  actividad: 'reconocer-instrumentos',
+  inicio: new Date().toISOString(),
+  total: PREGUNTAS_POR_RONDA,
+  respuestas: [],
+})
 
 /** Mezcla una lista (Fisher-Yates). */
 function mezclar<T>(l: T[]): T[] {
@@ -16,8 +29,8 @@ function mezclar<T>(l: T[]): T[] {
 }
 
 /** Elige un instrumento y tres opciones más, priorizando los del mismo grupo (los que se confunden). */
-function nuevaPregunta(anterior?: string) {
-  const ficha = mezclar(instrumentos.filter((i) => i.id !== anterior))[0]
+function nuevaPregunta(yaVistos: string[] = []) {
+  const ficha = mezclar(instrumentos.filter((i) => !yaVistos.includes(i.id)))[0]
   const parecidos = mezclar(instrumentos.filter((i) => i.id !== ficha.id && i.grupo === ficha.grupo))
   const otros = mezclar(instrumentos.filter((i) => i.id !== ficha.id && i.grupo !== ficha.grupo))
   const opciones = mezclar([ficha, ...[...parecidos, ...otros].slice(0, 3)])
@@ -27,18 +40,25 @@ function nuevaPregunta(anterior?: string) {
 export default function ReconocerInstrumentoPage() {
   const [pregunta, setPregunta] = useState(() => nuevaPregunta())
   const [elegida, setElegida] = useState<string | null>(null)
-  const [puntos, setPuntos] = useState({ bien: 0, total: 0 })
+  const [ronda, setRonda] = useState(nuevaRonda)
   const { ficha, opciones } = pregunta
   const control = useRef<ControlApertura>({ valor: APERTURA_INICIAL[ficha.modelo.tipo], animar: true })
   const acierto = elegida === ficha.id
+  const terminada = ronda.respuestas.length >= ronda.total
+  // Mientras se lee la respuesta, la pregunta actual ya está contada.
+  const numero = ronda.respuestas.length + (elegida ? 0 : 1)
 
   const responder = (id: string) => {
     if (elegida) return
     setElegida(id)
-    setPuntos((p) => ({ bien: p.bien + (id === ficha.id ? 1 : 0), total: p.total + 1 }))
+    // Se guarda en cada respuesta: una ronda a medias también cuenta en el progreso.
+    const r = { ...ronda, respuestas: [...ronda.respuestas, { pregunta: ficha.id, elegida: id }] }
+    setRonda(r)
+    guardarRegistro(r)
   }
   const siguiente = () => {
-    const p = nuevaPregunta(ficha.id)
+    if (terminada) setRonda(nuevaRonda())
+    const p = nuevaPregunta(terminada ? [ficha.id] : ronda.respuestas.map((r) => r.pregunta))
     control.current = { valor: APERTURA_INICIAL[p.ficha.modelo.tipo], animar: true }
     setPregunta(p)
     setElegida(null)
@@ -48,7 +68,9 @@ export default function ReconocerInstrumentoPage() {
   return (
     <div className="space-y-6">
       <CabeceraInstrumental titulo="Reconócelo">
-        <p>Mira el instrumento en 3D, gíralo y elige su nombre. Fíjate en las mandíbulas, las puntas y el largo del mango.</p>
+        <p>Mira el instrumento en 3D, gíralo y elige su nombre. Fíjate en las mandíbulas, las puntas y el largo del mango.
+          Cada ronda tiene {PREGUNTAS_POR_RONDA} preguntas y queda guardada en <Link to="/progreso" className="underline">Mi progreso</Link>.
+        </p>
       </CabeceraInstrumental>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
@@ -57,7 +79,7 @@ export default function ReconocerInstrumentoPage() {
         <section aria-live="polite" className="space-y-3 rounded-2xl border border-quirofano-100 bg-white p-5">
           <div className="flex items-baseline justify-between">
             <h2 className="font-semibold text-quirofano-900">¿Qué instrumento es?</h2>
-            <span className="text-xs text-acero">{puntos.bien} de {puntos.total}</span>
+            <span className="text-xs text-acero">Pregunta {numero} de {ronda.total}</span>
           </div>
           <ul className="space-y-2">
             {opciones.map((o) => {
@@ -89,9 +111,15 @@ export default function ReconocerInstrumentoPage() {
               <p className={acierto ? 'text-quirofano-800' : 'text-red-800'}>
                 {acierto ? '¡Correcto!' : `Es ${ficha.nombre}.`} {ficha.resumen}
               </p>
+              {terminada && (
+                <p className="rounded-xl bg-quirofano-50 px-4 py-3 text-quirofano-900">
+                  <strong>Ronda terminada:</strong> {contarAciertos(ronda)} de {ronda.total} aciertos.{' '}
+                  <Link to="/progreso" className="underline">Ver mi progreso</Link>
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={siguiente} className="rounded-full bg-quirofano-600 px-4 py-1.5 text-white hover:bg-quirofano-800">
-                  Otro instrumento
+                  {terminada ? 'Otra ronda' : 'Siguiente'}
                 </button>
                 <Link to={`/instrumental?instrumento=${ficha.id}`} className="rounded-full px-4 py-1.5 text-quirofano-700 ring-1 ring-quirofano-200 hover:bg-quirofano-50">
                   Ver su ficha
