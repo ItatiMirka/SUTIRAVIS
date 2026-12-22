@@ -27,5 +27,7 @@ export const PESTANAS_INSTRUMENTAL = [
 
 export const PESTANAS_NUDOS = [
   { a: '/nudos-y-suturas', texto: 'Animaciones' },
+  { a: '/nudos-y-suturas/practicar', texto: 'Practicar con cámara' },
+  { a: '/nudos-y-suturas/medir', texto: 'Medir con foto' },
   { a: '/nudos-y-suturas/revision', texto: 'Revisión cuadro a cuadro' },
 ]

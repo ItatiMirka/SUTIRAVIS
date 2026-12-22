@@ -19,6 +19,11 @@ import ProgresoPage from './pages/ProgresoPage'
 // Estas dos páginas calculan las animaciones (y la de grabación dibuja 3D): se descargan aparte.
 const RevisionNudosPage = lazy(() => import('./pages/RevisionNudosPage'))
 const GrabarNudoPage = lazy(() => import('./pages/GrabarNudoPage'))
+// La práctica con cámara y la medición por foto también se descargan aparte.
+const PracticarPage = lazy(() => import('./pages/PracticarPage'))
+const MedirPage = lazy(() => import('./pages/MedirPage'))
+const ValidacionPage = lazy(() => import('./pages/ValidacionPage'))
+const MarcadorPage = lazy(() => import('./pages/MarcadorPage'))
 const cargando = <p className="p-6 text-sm text-acero">Cargando…</p>
 
 const rutas = [
@@ -45,6 +50,10 @@ const rutas = [
           ),
         },
         { path: 'progreso', element: <ProgresoPage /> },
+        { path: 'nudos-y-suturas/practicar', element: <Suspense fallback={cargando}><PracticarPage /></Suspense> },
+        { path: 'nudos-y-suturas/medir', element: <Suspense fallback={cargando}><MedirPage /></Suspense> },
+        { path: 'nudos-y-suturas/validacion', element: <Suspense fallback={cargando}><ValidacionPage /></Suspense> },
+        { path: 'nudos-y-suturas/marcador', element: <Suspense fallback={cargando}><MarcadorPage /></Suspense> },
         ...MODULOS.filter((m) => !m.disponible).map((m) => ({
           path: m.ruta,
           element: <ModulePlaceholder modulo={m} />,

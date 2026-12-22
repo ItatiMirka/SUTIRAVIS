@@ -64,9 +64,9 @@ export function guardarRegistro(r: Registro) {
   escribir(antes.some((x) => x.id === valido.id) ? antes.map((x) => (x.id === valido.id ? valido : x)) : [...antes, valido])
 }
 
-/** Guarda el resumen de una práctica con cámara al terminarla. */
-export function registrarPractica(datos: DatosPractica) {
-  guardarRegistro({ ...DatosPractica.parse(datos), tipo: 'practica', id: nuevoId() })
+/** Guarda el resumen de una práctica con cámara al terminarla. Con el mismo id, la corrección reemplaza a la anterior. */
+export function registrarPractica(datos: DatosPractica, id = nuevoId()) {
+  guardarRegistro({ ...DatosPractica.parse(datos), tipo: 'practica', id })
 }
 
 export const borrarHistorial = () => escribir([])

@@ -610,3 +610,19 @@ export const NOMBRE_TIPO_TECNICA: Record<FichaTecnica['tipo'], string> = {
   nudo: 'Nudos',
   sutura: 'Suturas de piel',
 }
+
+// ─── Módulo 5: práctica con cámara ─────────────────────────────────────────
+
+/** Un criterio de la autoevaluación. Vale para las técnicas que aparecen en `pasos`. */
+export const CriterioRubrica = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  nombre: z.string().min(1),
+  ayuda: z.string().min(1),
+  /** Técnica → paso donde se mira (los mismos ids que tecnicas.json). */
+  pasos: z.record(z.string(), z.string()),
+  fuentes: z.array(z.string()).min(1),
+})
+export type CriterioRubrica = z.infer<typeof CriterioRubrica>
+
+export const Rubrica = z.object({ revision: Revision, criterios: z.array(CriterioRubrica).min(1) })
+export type Rubrica = z.infer<typeof Rubrica>

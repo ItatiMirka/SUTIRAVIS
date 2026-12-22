@@ -1,0 +1,285 @@
+{
+  "revision": {
+    "estado": "borrador",
+    "revisadoPor": null,
+    "fecha": null
+  },
+  "criterios": [
+    {
+      "id": "toma-aguja",
+      "nombre": "Tomé la aguja con el portaagujas a unos 2/3 de la punta, perpendicular a las mandíbulas",
+      "ayuda": "Pausa el video justo antes de entrar en la piel. La aguja se carga con el instrumento, no con los dedos.",
+      "pasos": {
+        "punto-simple": "cargar",
+        "colchonero-vertical": "cargar",
+        "colchonero-horizontal": "cargar",
+        "intradermica": "cargar",
+        "continua-simple": "anclaje",
+        "continua-bloqueada": "anclaje"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "uspal-osats-2019",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "entrada-90",
+      "nombre": "La aguja entró perpendicular a la piel (90°)",
+      "ayuda": "Mira la punta en el momento en que toca la piel. Si entra acostada, se toma menos tejido en la profundidad.",
+      "pasos": {
+        "punto-simple": "entrar",
+        "colchonero-vertical": "lejos-lejos",
+        "colchonero-horizontal": "primera-pasada",
+        "continua-simple": "anclaje",
+        "continua-bloqueada": "anclaje"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "uspal-osats-2019",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "curva-aguja",
+      "nombre": "Pasé y extraje la aguja siguiendo su curva, girando la muñeca",
+      "ayuda": "La aguja no se empuja ni se tira en línea recta: el movimiento es de la muñeca.",
+      "pasos": {
+        "punto-simple": "atravesar",
+        "colchonero-vertical": "extraer-lejos",
+        "colchonero-horizontal": "primera-pasada",
+        "continua-simple": "pasada-2",
+        "continua-bloqueada": "pasada-2",
+        "intradermica": "primera-mordida"
+      },
+      "fuentes": [
+        "uspal-osats-2019",
+        "msd-punto-simple",
+        "uw-simple-continua"
+      ]
+    },
+    {
+      "id": "simetria",
+      "nombre": "Entré y salí a la misma distancia del borde en los dos lados",
+      "ayuda": "Compara la entrada con la salida. Con una foto y la tarjeta se puede medir.",
+      "pasos": {
+        "punto-simple": "atravesar",
+        "colchonero-horizontal": "segunda-pasada",
+        "continua-simple": "pasada-3",
+        "continua-bloqueada": "pasada-4",
+        "colchonero-vertical": "extraer-lejos"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "cerca-cerca",
+      "nombre": "La pasada cerca-cerca fue superficial y en el mismo plano que la lejos-lejos",
+      "ayuda": "A 1 o 2 mm del borde. Los cuatro puntos quedan en una misma línea, perpendicular a la herida.",
+      "pasos": {
+        "colchonero-vertical": "cerca-cerca"
+      },
+      "fuentes": [
+        "aafp-colchoneros",
+        "msd-colchonero-vertical"
+      ]
+    },
+    {
+      "id": "paralelas",
+      "nombre": "La segunda pasada quedó paralela a la primera",
+      "ayuda": "Las dos pasadas forman una U pareja, a la misma distancia del borde.",
+      "pasos": {
+        "colchonero-horizontal": "segunda-pasada"
+      },
+      "fuentes": [
+        "aafp-colchoneros",
+        "msd-colchonero-horizontal"
+      ]
+    },
+    {
+      "id": "separacion-pareja",
+      "nombre": "Las pasadas quedaron a la misma distancia una de otra",
+      "ayuda": "Compara la separación a lo largo de toda la herida, desde el primer punto hasta el último.",
+      "pasos": {
+        "continua-simple": "resultado",
+        "continua-bloqueada": "resultado"
+      },
+      "fuentes": [
+        "adams-tecnicas-2003",
+        "kudur-suturas-piel"
+      ]
+    },
+    {
+      "id": "tension-continua",
+      "nombre": "Ajusté el hilo después de cada pasada, sin que se aflojaran las anteriores",
+      "ayuda": "La otra mano mantiene el hilo tenso mientras cargas la aguja.",
+      "pasos": {
+        "continua-simple": "pasada-4",
+        "continua-bloqueada": "pasada-4"
+      },
+      "fuentes": [
+        "adams-tecnicas-2003",
+        "uw-simple-continua"
+      ]
+    },
+    {
+      "id": "traba",
+      "nombre": "Pasé el hilo por debajo del tramo anterior en cada pasada",
+      "ayuda": "Es lo que traba la sutura. Si se olvida en una pasada, esa queda como una continua simple.",
+      "pasos": {
+        "continua-bloqueada": "pasada-3"
+      },
+      "fuentes": [
+        "adams-tecnicas-2003"
+      ]
+    },
+    {
+      "id": "mismo-plano",
+      "nombre": "Todas las mordidas quedaron en la dermis, a la misma profundidad",
+      "ayuda": "A 1 o 2 mm bajo la superficie y paralelas a la piel.",
+      "pasos": {
+        "intradermica": "mordidas"
+      },
+      "fuentes": [
+        "msd-intradermica",
+        "uw-intradermica"
+      ]
+    },
+    {
+      "id": "retroceso",
+      "nombre": "Empecé cada mordida 1 a 2 mm por detrás de la salida del lado opuesto",
+      "ayuda": "Así las entradas y las salidas no quedan enfrentadas.",
+      "pasos": {
+        "intradermica": "mordidas"
+      },
+      "fuentes": [
+        "msd-intradermica"
+      ]
+    },
+    {
+      "id": "lazada-doble",
+      "nombre": "La primera lazada fue doble y la apoyé sin apretar de más",
+      "ayuda": "Solo hasta que los bordes se toquen. Las siguientes lazadas son simples.",
+      "pasos": {
+        "nudo-cirujano": "lazada-1",
+        "punto-simple": "lazada-1",
+        "colchonero-vertical": "lazada-1",
+        "colchonero-horizontal": "lazada-1",
+        "continua-simple": "nudo-inicial-1",
+        "continua-bloqueada": "nudo-inicial-1"
+      },
+      "fuentes": [
+        "usask-nudos",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "alternancia",
+      "nombre": "Alterné el sentido en cada lazada",
+      "ayuda": "Mira hacia qué lado enrollas el hilo y hacia dónde tiras de los cabos: tiene que cambiar cada vez.",
+      "pasos": {
+        "nudo-instrumental": "lazada-2",
+        "nudo-cirujano": "lazada-2",
+        "punto-simple": "lazada-2",
+        "colchonero-vertical": "lazada-2",
+        "colchonero-horizontal": "lazada-2",
+        "continua-simple": "nudo-inicial-2",
+        "continua-bloqueada": "nudo-inicial-2"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "uspal-osats-2019",
+        "usask-nudos"
+      ]
+    },
+    {
+      "id": "nudo-plano",
+      "nombre": "Apreté con tensión pareja, en el plano de la piel, y el nudo quedó plano",
+      "ayuda": "Si levantas las manos o tiras de un solo cabo, el nudo se corre.",
+      "pasos": {
+        "nudo-instrumental": "lazada-3",
+        "nudo-cirujano": "lazada-3",
+        "punto-simple": "lazada-3",
+        "colchonero-vertical": "lazada-3",
+        "colchonero-horizontal": "lazada-3",
+        "continua-simple": "nudo-final-3",
+        "continua-bloqueada": "nudo-final-3"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "uspal-osats-2019",
+        "usask-nudos-consejos"
+      ]
+    },
+    {
+      "id": "nudo-lado",
+      "nombre": "El nudo quedó a un lado de la herida, no encima",
+      "ayuda": "Llévalo sobre la entrada o la salida: encima de la herida irrita y cuesta más retirarlo.",
+      "pasos": {
+        "nudo-instrumental": "resultado",
+        "nudo-cirujano": "resultado",
+        "punto-simple": "resultado",
+        "colchonero-vertical": "resultado",
+        "colchonero-horizontal": "resultado"
+      },
+      "fuentes": [
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "cabos",
+      "nombre": "Dejé cabos de unos 5 a 10 mm",
+      "ayuda": "Lo suficiente para tomarlos al retirar el punto.",
+      "pasos": {
+        "nudo-instrumental": "cortar",
+        "nudo-cirujano": "cortar",
+        "punto-simple": "cortar",
+        "colchonero-vertical": "cortar",
+        "colchonero-horizontal": "cortar",
+        "continua-simple": "cortar",
+        "continua-bloqueada": "cortar"
+      },
+      "fuentes": [
+        "usask-nudos",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "bordes",
+      "nombre": "Los bordes quedaron juntos, sin fruncirse ni blanquearse",
+      "ayuda": "Los bordes se tocan y quedan apenas evertidos. Demasiada tensión daña la piel.",
+      "pasos": {
+        "punto-simple": "resultado",
+        "continua-simple": "resultado",
+        "colchonero-vertical": "resultado",
+        "colchonero-horizontal": "resultado",
+        "continua-bloqueada": "resultado",
+        "intradermica": "resultado"
+      },
+      "fuentes": [
+        "uspal-osats-2019",
+        "msd-punto-simple"
+      ]
+    },
+    {
+      "id": "cuidado-tejido",
+      "nombre": "Sostuve bien la pinza y traté el tejido con cuidado, sin arrastrar la aguja",
+      "ayuda": "Pinza como un lápiz, sin aplastar la piel y sin desgarrarla.",
+      "pasos": {
+        "punto-simple": "extraer",
+        "colchonero-vertical": "extraer-lejos",
+        "colchonero-horizontal": "primera-pasada",
+        "continua-simple": "pasada-2",
+        "continua-bloqueada": "pasada-2",
+        "intradermica": "primera-mordida"
+      },
+      "fuentes": [
+        "sundhagen-suturas-2017",
+        "uspal-osats-2019",
+        "uw-simple-continua"
+      ]
+    }
+  ]
+}

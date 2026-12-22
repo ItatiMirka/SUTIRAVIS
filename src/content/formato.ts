@@ -26,3 +26,6 @@ export const PROPIEDADES: { etiqueta: string; valor: (h: FichaHilo) => string }[
   { etiqueta: 'Memoria', valor: (h) => (h.memoria ? NOMBRE_NIVEL[h.memoria] : '—') },
   { etiqueta: 'Manejo', valor: (h) => h.manejo },
 ]
+
+/** Una medida en milímetros, con un decimal. */
+export const formatoMm = (mm: number) => `${mm.toFixed(1).replace('.', ',')} mm`
