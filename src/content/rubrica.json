@@ -15,7 +15,15 @@
         "colchonero-horizontal": "cargar",
         "intradermica": "cargar",
         "continua-simple": "anclaje",
-        "continua-bloqueada": "anclaje"
+        "continua-bloqueada": "anclaje",
+        "dermico-invertido": "cargar",
+        "colchonero-semienterrado": "cargar",
+        "colchonero-continuo": "anclaje",
+        "lejos-cerca-cerca-lejos": "cargar",
+        "ocho-alveolo": "cargar",
+        "suspensorio": "cargar",
+        "lembert": "cargar",
+        "bolsa-tabaco": "cargar"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -32,7 +40,8 @@
         "colchonero-vertical": "lejos-lejos",
         "colchonero-horizontal": "primera-pasada",
         "continua-simple": "anclaje",
-        "continua-bloqueada": "anclaje"
+        "continua-bloqueada": "anclaje",
+        "colchonero-continuo": "anclaje"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -50,7 +59,15 @@
         "colchonero-horizontal": "primera-pasada",
         "continua-simple": "pasada-2",
         "continua-bloqueada": "pasada-2",
-        "intradermica": "primera-mordida"
+        "intradermica": "primera-mordida",
+        "dermico-invertido": "primer-borde",
+        "colchonero-semienterrado": "entrada-piel",
+        "colchonero-continuo": "pasada-2",
+        "lejos-cerca-cerca-lejos": "lejos-cerca",
+        "ocho-alveolo": "vestibular-1",
+        "suspensorio": "primera-papila",
+        "lembert": "primer-lado",
+        "bolsa-tabaco": "primera-mordida"
       },
       "fuentes": [
         "uspal-osats-2019",
@@ -67,7 +84,8 @@
         "colchonero-horizontal": "segunda-pasada",
         "continua-simple": "pasada-3",
         "continua-bloqueada": "pasada-4",
-        "colchonero-vertical": "extraer-lejos"
+        "colchonero-vertical": "extraer-lejos",
+        "colchonero-continuo": "pasada-3"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -104,7 +122,9 @@
       "ayuda": "Compara la separación a lo largo de toda la herida, desde el primer punto hasta el último.",
       "pasos": {
         "continua-simple": "resultado",
-        "continua-bloqueada": "resultado"
+        "continua-bloqueada": "resultado",
+        "colchonero-continuo": "resultado",
+        "lembert": "resultado"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -117,7 +137,8 @@
       "ayuda": "La otra mano mantiene el hilo tenso mientras cargas la aguja.",
       "pasos": {
         "continua-simple": "pasada-4",
-        "continua-bloqueada": "pasada-4"
+        "continua-bloqueada": "pasada-4",
+        "colchonero-continuo": "pasada-4"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -168,7 +189,13 @@
         "colchonero-vertical": "lazada-1",
         "colchonero-horizontal": "lazada-1",
         "continua-simple": "nudo-inicial-1",
-        "continua-bloqueada": "nudo-inicial-1"
+        "continua-bloqueada": "nudo-inicial-1",
+        "colchonero-semienterrado": "lazada-1",
+        "colchonero-continuo": "nudo-inicial-1",
+        "lejos-cerca-cerca-lejos": "lazada-1",
+        "ocho-alveolo": "lazada-1",
+        "suspensorio": "lazada-1",
+        "bolsa-tabaco": "lazada-1"
       },
       "fuentes": [
         "usask-nudos",
@@ -186,7 +213,16 @@
         "colchonero-vertical": "lazada-2",
         "colchonero-horizontal": "lazada-2",
         "continua-simple": "nudo-inicial-2",
-        "continua-bloqueada": "nudo-inicial-2"
+        "continua-bloqueada": "nudo-inicial-2",
+        "nudo-corredizo": "lazada-3",
+        "dermico-invertido": "lazada-2",
+        "colchonero-semienterrado": "lazada-2",
+        "colchonero-continuo": "nudo-inicial-2",
+        "lejos-cerca-cerca-lejos": "lazada-2",
+        "ocho-alveolo": "lazada-2",
+        "suspensorio": "lazada-2",
+        "lembert": "lazada-2",
+        "bolsa-tabaco": "lazada-2"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -205,7 +241,16 @@
         "colchonero-vertical": "lazada-3",
         "colchonero-horizontal": "lazada-3",
         "continua-simple": "nudo-final-3",
-        "continua-bloqueada": "nudo-final-3"
+        "continua-bloqueada": "nudo-final-3",
+        "nudo-corredizo": "lazada-4",
+        "dermico-invertido": "lazada-3",
+        "colchonero-semienterrado": "lazada-3",
+        "colchonero-continuo": "nudo-final-3",
+        "lejos-cerca-cerca-lejos": "lazada-3",
+        "ocho-alveolo": "lazada-3",
+        "suspensorio": "lazada-3",
+        "lembert": "lazada-3",
+        "bolsa-tabaco": "lazada-3"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -222,7 +267,10 @@
         "nudo-cirujano": "resultado",
         "punto-simple": "resultado",
         "colchonero-vertical": "resultado",
-        "colchonero-horizontal": "resultado"
+        "colchonero-horizontal": "resultado",
+        "nudo-corredizo": "resultado",
+        "colchonero-semienterrado": "resultado",
+        "lejos-cerca-cerca-lejos": "resultado"
       },
       "fuentes": [
         "msd-punto-simple"
@@ -239,7 +287,11 @@
         "colchonero-vertical": "cortar",
         "colchonero-horizontal": "cortar",
         "continua-simple": "cortar",
-        "continua-bloqueada": "cortar"
+        "continua-bloqueada": "cortar",
+        "nudo-corredizo": "cortar",
+        "colchonero-semienterrado": "cortar",
+        "colchonero-continuo": "cortar",
+        "lejos-cerca-cerca-lejos": "cortar"
       },
       "fuentes": [
         "usask-nudos",
@@ -256,7 +308,11 @@
         "colchonero-vertical": "resultado",
         "colchonero-horizontal": "resultado",
         "continua-bloqueada": "resultado",
-        "intradermica": "resultado"
+        "intradermica": "resultado",
+        "dermico-invertido": "resultado",
+        "colchonero-semienterrado": "resultado",
+        "colchonero-continuo": "resultado",
+        "lejos-cerca-cerca-lejos": "resultado"
       },
       "fuentes": [
         "uspal-osats-2019",

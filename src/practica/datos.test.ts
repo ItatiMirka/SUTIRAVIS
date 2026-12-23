@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rubrica, tecnicas } from '../content'
+import { practicables, rubrica, tecnicas } from '../content'
 import { medir } from '../medicion/medidas'
 import { contar, criteriosDe, practicaDeFoto, practicaDeVideo } from './datos'
 
@@ -14,8 +14,8 @@ describe('rúbrica de autoevaluación', () => {
       }
   })
 
-  it('cada técnica tiene entre 4 y 13 criterios, en el orden de sus pasos', () => {
-    for (const t of tecnicas) {
+  it('cada técnica que se practica tiene entre 4 y 13 criterios, en el orden de sus pasos', () => {
+    for (const t of practicables) {
       const pasos = t.pasos.map((p) => p.id)
       const cs = criteriosDe(rubrica.criterios, t.id, pasos)
       expect(cs.length, t.id).toBeGreaterThanOrEqual(4)

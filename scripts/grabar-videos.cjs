@@ -32,6 +32,16 @@ const TODAS = [
   'colchonero-horizontal',
   'continua-bloqueada',
   'intradermica',
+  'nudo-corredizo',
+  'nudo-abuela',
+  'dermico-invertido',
+  'colchonero-semienterrado',
+  'colchonero-continuo',
+  'lejos-cerca-cerca-lejos',
+  'ocho-alveolo',
+  'suspensorio',
+  'lembert',
+  'bolsa-tabaco',
 ]
 const ids = args.filter((a) => !a.startsWith('--'))
 const DESTINO = path.join(__dirname, '..', 'public', 'videos')
@@ -47,7 +57,7 @@ async function grabar(navegador, id) {
   const ffmpeg = spawn(
     'ffmpeg',
     ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', salida],
+      '-c:v', 'libx264', '-preset', 'slow', '-vf', 'hqdn3d=1.5:1.5:4:4', '-crf', '32', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', salida],
     { stdio: ['pipe', 'inherit', 'inherit'] },
   )
   const terminado = new Promise((ok, mal) => ffmpeg.on('close', (c) => (c === 0 ? ok() : mal(new Error(`ffmpeg salió con ${c}`)))))

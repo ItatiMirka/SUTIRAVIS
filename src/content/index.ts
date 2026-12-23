@@ -21,6 +21,10 @@ export const evaluador = Evaluador.parse(evaluadorJson)
 export const casosEvaluador = z.array(CasoPrueba).parse(casosJson)
 export const instrumentos = z.array(FichaInstrumento).parse(instrumentosJson)
 export const tecnicas = z.array(FichaTecnica).parse(tecnicasJson)
+/** Las que se practican: sin los errores que solo se muestran para reconocerlos. */
+export const practicables = tecnicas.filter((t) => !t.esError)
+/** Las técnicas de una lista, agrupadas por tipo y en el orden en que se muestran. */
+export const porTipo = (lista: FichaTecnica[]) => FichaTecnica.shape.tipo.options.map((tipo) => ({ tipo, items: lista.filter((t) => t.tipo === tipo) }))
 /** Criterios de autoevaluación de la práctica con cámara. */
 export const rubrica = Rubrica.parse(rubricaJson)
 

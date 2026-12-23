@@ -83,9 +83,22 @@ export const Luces = memo(function Luces() {
   return (
     <>
       <color attach="background" args={['#eef3f1']} />
-      <ambientLight intensity={0.65} />
-      <directionalLight position={[-20, 40, 15]} intensity={1.5} />
-      <directionalLight position={[30, 20, -20]} intensity={0.5} />
+      <hemisphereLight args={['#ffffff', '#a58f86', 0.62]} />
+      <directionalLight
+        position={[-14, 46, 26]}
+        intensity={1.75}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-36}
+        shadow-camera-right={36}
+        shadow-camera-top={36}
+        shadow-camera-bottom={-36}
+        shadow-camera-near={5}
+        shadow-camera-far={120}
+        shadow-normalBias={0.12}
+        shadow-radius={3}
+      />
+      <directionalLight position={[40, 22, -18]} intensity={0.45} />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
@@ -106,15 +119,13 @@ interface Props {
   /** Segundo en que empieza (por ejemplo, desde la revisión cuadro a cuadro). */
   tInicial?: number
   camaraInicial?: NombreCamara
-  /** Dirección del video MP4 de esta técnica. */
-  video: string
 }
 
 /**
  * Reproductor de una técnica: la animación 3D con controles de reproducción,
  * pasos, velocidad, avance cuadro a cuadro, cámaras y marcas de medida.
  */
-export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'sigue', video }: Props) {
+export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'sigue' }: Props) {
   const a: Animacion = useMemo(() => obtenerAnimacion(ficha.id), [ficha.id])
   const webgl = useMemo(() => soportaWebGL(), [])
   const t0 = Math.min(tInicial, a.duracion)
@@ -181,6 +192,7 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             aria-label={`Animación 3D: ${ficha.nombre}`}
             role="img"
             dpr={[1, 2]}
+            shadows
             camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }}
             gl={{ antialias: true }}
           >
@@ -198,9 +210,9 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             <Camaras pedido={pedidoCamara} animacion={a} reloj={reloj} />
           </Canvas>
         ) : (
-          <video src={video} controls className="h-full w-full bg-black object-contain">
-            Este dispositivo no muestra 3D ni este video.
-          </video>
+          <p className="flex h-full items-center justify-center px-6 text-center text-sm text-slate-700">
+            Este dispositivo no puede mostrar el 3D. Puedes seguir la técnica con el texto de cada paso, aquí abajo.
+          </p>
         )}
         <div className="pointer-events-none absolute top-2 left-2 rounded-lg bg-white/90 px-2.5 py-1 text-xs text-quirofano-900 shadow-sm">
           Paso {iPaso + 1} de {a.pasos.length}
@@ -298,9 +310,6 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             <input type="checkbox" checked={vista.marcas} onChange={(e) => setVista((v) => ({ ...v, marcas: e.target.checked }))} />
             Medidas
           </label>
-          <a href={video} download className="text-xs text-quirofano-600 underline">
-            Descargar video MP4
-          </a>
         </div>
       </div>
 

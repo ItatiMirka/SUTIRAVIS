@@ -1,12 +1,14 @@
 import { Html, Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Matrix4, Plane, Vector3, type Group, type Mesh } from 'three'
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Matrix4, Plane, SphereGeometry, Vector3, type Group, type Material, type Mesh } from 'three'
 import { instrumentos } from '../content'
-import { remuestrear } from '../nudos/geometria'
-import { evaluar, type Animacion, type Cierre, type Escena, type Herida, type Marca } from '../nudos/motor'
-import { construirInstrumento, matrizPose } from './instrumentoGeometry'
+import { remuestrear, suavizar } from '../nudos/geometria'
+import { evaluar, type Animacion, type Cierre, type Diente, type Escena, type Herida, type Marca, type Porta } from '../nudos/motor'
+import { moverHilo } from '../nudos/tejido'
+import { construirInstrumento, matrizPose, type InstrumentoConstruido } from './instrumentoGeometry'
 import { geometriaAguja } from './needleGeometry'
+import { construirTejido, deformarMalla, moverCorte, texturaCampo, texturaCapas, texturaSuperficie } from './tejidoGeometry'
 
 /** Reloj compartido entre la escena y los controles del reproductor. */
 export interface Reloj {
@@ -22,89 +24,17 @@ export interface OpcionesVista {
   marcas: boolean
 }
 
-// ─── Herida que se cierra ───────────────────────────────────────────────────
-
-const ANCHO_Z = 22
-/** Ancho de la franja de piel que se quita en el corte (mm). */
-const ANCHO_CORTE = 7
-const CAPAS = [
-  { desde: 0, hasta: -0.5, color: '#f0c7b2' }, // epidermis
-  { desde: -0.5, hasta: -3, color: '#df9a8e' }, // dermis
-  { desde: -3, hasta: -10, color: '#f1d996' }, // tejido subcutáneo
-]
-
-function envolvente(h: Herida, x: number) {
-  const extremo = 2.5
-  return Math.sqrt(Math.min(1, Math.max(0, (x - h.desde) / extremo), Math.max(0, (h.hasta - x) / extremo)))
-}
-
-function cerrado(cierre: Cierre[], x: number) {
-  let c = 0
-  for (const k of cierre) c = Math.max(c, k.f * Math.exp(-(((x - k.x) / 5.5) ** 2)))
-  return c
-}
-
-/** Qué tan abierta está la herida en x (0 = cerrada o fuera de la herida, 1 = abierta). */
-export function abierta(h: Herida, cierre: Cierre[], x: number): number {
-  return envolvente(h, x) * (1 - cerrado(cierre, x))
-}
-
-interface Bloque {
-  geometria: BufferGeometry
-  base: Float32Array
-  lado: 1 | -1
-  color: string
-}
-
-function construirPiel(h: Herida): Bloque[] {
-  const x0 = h.desde - 14
-  const x1 = h.hasta + 14
-  const l: Bloque[] = []
-  for (const capa of CAPAS) {
-    for (const lado of [1, -1] as const) {
-      const g = new BoxGeometry(x1 - x0, capa.desde - capa.hasta, ANCHO_Z, Math.ceil((x1 - x0) * 1.5), 1, 44)
-      g.translate((x0 + x1) / 2, (capa.desde + capa.hasta) / 2, ANCHO_Z / 2)
-      // El lado −1 se refleja en z: se invierte el orden de los triángulos para que las normales miren afuera.
-      if (lado === -1) {
-        const idx = g.getIndex()!.array as Uint16Array | Uint32Array
-        for (let i = 0; i < idx.length; i += 3) [idx[i + 1], idx[i + 2]] = [idx[i + 2], idx[i + 1]]
-      }
-      const pos = g.getAttribute('position') as BufferAttribute
-      l.push({ geometria: g, base: Float32Array.from(pos.array as Float32Array), lado, color: capa.color })
-    }
-  }
-  return l
-}
-
-/** Altura máxima de la eversión de los bordes (mm). */
-const EVERSION = 0.55
-
-function deformarPiel(b: Bloque, h: Herida, cierre: Cierre[]) {
-  const pos = b.geometria.getAttribute('position') as BufferAttribute
-  const a = pos.array as Float32Array
-  const g = h.apertura / 2
-  for (let i = 0; i < a.length; i += 3) {
-    const z0 = b.base[i + 2]
-    const y0 = b.base[i + 1]
-    a[i] = b.base[i]
-    // Donde la herida ya se cerró, los bordes quedan levemente evertidos (más altos junto a la línea).
-    const ev = EVERSION * envolvente(h, b.base[i]) * cerrado(cierre, b.base[i]) * Math.exp(-((z0 / 1.6) ** 2)) * Math.max(0, 1 + y0 / 3)
-    a[i + 1] = y0 + ev
-    a[i + 2] = b.lado * (z0 + g * abierta(h, cierre, b.base[i]) * (1 - z0 / ANCHO_Z))
-  }
-  pos.needsUpdate = true
-  b.geometria.computeVertexNormals()
-  b.geometria.computeBoundingSphere()
-}
+/** Ancho de la franja de tejido que se quita en el corte (mm). */
+const ANCHO_CORTE = 8
 
 // ─── Hilo ───────────────────────────────────────────────────────────────────
 
-const N_HILO = 480
+const N_HILO = 900
 const LADOS = 8
 /** El hilo se dibuja más grueso que uno 4-0 real para que se vea. */
 const RADIO_HILO = 0.16
-const MAX_TROZOS = 3
-const COLOR_HILO = new Color('#1f3f8f')
+const MAX_TROZOS = 4
+const COLOR_HILO = new Color('#2450c4')
 const COLOR_RESALTE = new Color('#f59e0b')
 
 function geometriaTubo(): BufferGeometry {
@@ -174,51 +104,127 @@ function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8Array) 
   g.computeBoundingSphere()
 }
 
-/** Los puntos del hilo que van en la piel se mueven con ella cuando la herida se cierra. */
+const punto = new Vector3()
+
+/** Los puntos del hilo que van en el tejido se mueven con él cuando la herida se cierra. */
 function cerrarHilo(pts: Float32Array, h: Herida, cierre: Cierre[]) {
-  const g = h.apertura / 2
   for (let i = 0; i < N_HILO; i++) {
-    const x = pts[i * 3]
-    const y = pts[i * 3 + 1]
-    const z = pts[i * 3 + 2]
-    const peso = y < 1 ? 1 : Math.max(0, 1 - (y - 1) / 3)
-    if (peso <= 0 || Math.abs(z) > ANCHO_Z) continue
-    const c = envolvente(h, x) * cerrado(cierre, x)
-    if (c <= 0) continue
-    pts[i * 3 + 2] = z - Math.sign(z) * g * c * (1 - Math.abs(z) / ANCHO_Z) * peso
+    moverHilo(h, cierre, punto.fromArray(pts, i * 3)).toArray(pts, i * 3)
   }
 }
 
-// ─── Portaagujas ────────────────────────────────────────────────────────────
+// ─── Instrumentos ───────────────────────────────────────────────────────────
 
-const FICHA_PORTA = instrumentos.find((i) => i.id === 'portaagujas-mayo-hegar')!
-const ACERO = { color: '#d4d9dd', metalness: 0.45, roughness: 0.32, envMapIntensity: 1.6 }
+const ACERO = { color: '#d3d9de', metalness: 0.55, roughness: 0.33, envMapIntensity: 1.5 }
+const OSCURO = { color: '#7d868e', metalness: 0.6, roughness: 0.45, envMapIntensity: 1 }
 
-const FICHA_PINZA = instrumentos.find((i) => i.id === 'pinza-adson')!
-
-function usePinza() {
-  return useMemo(() => {
-    const m = construirInstrumento(FICHA_PINZA.modelo)
-    const punta = m.anclas['puntas'].pos
-    // Punto entre las dos puntas, que es el que toma el borde.
-    return { m, agarre: new Vector3(punta[0] + 1, 0, punta[2]) }
-  }, [])
+interface Herramienta {
+  m: InstrumentoConstruido
+  /** Punto del instrumento que va donde dice la pose. */
+  agarre: Vector3
+  escala: number
 }
 
-function usePortaagujas() {
-  return useMemo(() => {
-    const m = construirInstrumento(FICHA_PORTA.modelo)
-    let zMin = Infinity
-    let zMax = -Infinity
-    for (const p of m.piezas) {
-      p.geometria.computeBoundingBox()
-      zMin = Math.min(zMin, p.geometria.boundingBox!.min.z)
-      zMax = Math.max(zMax, p.geometria.boundingBox!.max.z)
+function modeloDe(id: string) {
+  return instrumentos.find((i) => i.id === id)!.modelo
+}
+
+/** Portaagujas de tipo Mayo-Hegar, de tamaño chico para que se vea lo que pasa detrás. */
+function hacerPortaagujas(): Herramienta {
+  const m = construirInstrumento(modeloDe('portaagujas-mayo-hegar'))
+  let zMin = Infinity
+  let zMax = -Infinity
+  for (const p of m.piezas) {
+    p.geometria.computeBoundingBox()
+    zMin = Math.min(zMin, p.geometria.boundingBox!.min.z)
+    zMax = Math.max(zMax, p.geometria.boundingBox!.max.z)
+  }
+  const punta = m.anclas['punta'].pos
+  // Punto de las mandíbulas que toma la aguja: un poco antes de la punta, en medio del espesor.
+  return { m, agarre: new Vector3(punta[0] - 1.4, punta[1], (zMin + zMax) / 2), escala: 0.7 }
+}
+
+function hacerPinza(): Herramienta {
+  const m = construirInstrumento(modeloDe('pinza-adson'))
+  const punta = m.anclas['puntas'].pos
+  return { m, agarre: new Vector3(punta[0] + 1, 0, punta[2]), escala: 1 }
+}
+
+function hacerTijera(): Herramienta {
+  const modelo = modeloDe('tijera-hilo')
+  const m = construirInstrumento(modelo)
+  const hoja = modelo.tipo === 'anillas' ? modelo.largoMandibulaMm : 40
+  // El hilo queda cerca de la punta de las hojas.
+  return { m, agarre: new Vector3(hoja * 0.88, 0, 0), escala: 0.62 }
+}
+
+/** Un instrumento que sigue la pose que le da la escena en cada cuadro. */
+function Instrumento({ h, mover }: { h: Herramienta; mover: React.RefObject<((p: Porta | null) => void) | null> }) {
+  const raiz = useRef<Group>(null)
+  const grupos = useRef<Record<string, Group | null>>({})
+  useEffect(() => {
+    const matriz = new Matrix4()
+    mover.current = (p) => {
+      const g = raiz.current
+      if (!g) return
+      g.visible = p !== null
+      if (!p) return
+      g.quaternion.copy(p.q)
+      g.position.copy(h.agarre).multiplyScalar(-h.escala).applyQuaternion(p.q).add(p.p)
+      const poses = h.m.pose(p.apertura)
+      for (const k of h.m.grupos) {
+        const o = grupos.current[k]
+        if (!o) continue
+        o.matrix.copy(matrizPose(poses[k], matriz))
+        o.matrixWorldNeedsUpdate = true
+      }
     }
-    const punta = m.anclas['punta'].pos
-    // Punto de las mandíbulas que toma la aguja: un poco antes de la punta, en medio del espesor.
-    return { m, agarre: new Vector3(punta[0] - 1.4, punta[1], (zMin + zMax) / 2) }
-  }, [])
+    return () => {
+      mover.current = null
+    }
+  }, [h, mover])
+  useEffect(() => () => h.m.piezas.forEach((p) => p.geometria.dispose()), [h])
+  return (
+    <group ref={raiz} scale={h.escala} visible={false}>
+      {h.m.grupos.map((g) => (
+        <group key={g} ref={(o) => { grupos.current[g] = o }} matrixAutoUpdate={false}>
+          {h.m.piezas
+            .filter((p) => p.grupo === g)
+            .map((p, i) => (
+              <mesh key={i} geometry={p.geometria} castShadow>
+                <meshStandardMaterial {...(p.material === 'oscuro' ? OSCURO : ACERO)} />
+              </mesh>
+            ))}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** Corona de un diente: un bloque redondeado, más ancho arriba que en el cuello. */
+function Corona({ d }: { d: Diente }) {
+  const g = useMemo(() => {
+    const e = new SphereGeometry(1, 36, 28)
+    const pos = e.getAttribute('position') as BufferAttribute
+    const cuadrar = (v: number, k: number) => Math.sign(v) * Math.abs(v) ** k
+    for (let i = 0; i < pos.count; i++) {
+      const y = cuadrar(pos.getY(i), 0.55)
+      const cuello = 0.8 + 0.2 * Math.min(1, Math.max(0, y + 0.6))
+      const x = cuadrar(pos.getX(i), 0.62) * cuello
+      const z = cuadrar(pos.getZ(i), 0.62) * cuello
+      // Surco en la cara de arriba.
+      const surco = y > 0.8 ? 0.16 * Math.exp(-((z / 0.3) ** 2)) + 0.08 * Math.exp(-((x / 0.25) ** 2)) : 0
+      pos.setXYZ(i, (x * d.ancho) / 2, (y - surco) * (d.alto / 2 + 1), (z * d.fondo) / 2)
+    }
+    e.computeVertexNormals()
+    return e
+  }, [d])
+  useEffect(() => () => g.dispose(), [g])
+  return (
+    <mesh geometry={g} position={[d.x, d.alto / 2 - 1, d.z]} castShadow receiveShadow>
+      <meshPhysicalMaterial color="#efe6d2" roughness={0.32} clearcoat={0.5} clearcoatRoughness={0.25} envMapIntensity={0.8} />
+    </mesh>
+  )
 }
 
 // ─── Escena ─────────────────────────────────────────────────────────────────
@@ -233,34 +239,43 @@ interface Props {
 
 /**
  * La animación de una técnica: bloque de piel con sus capas y la herida, la
- * aguja, el portaagujas Mayo-Hegar y el hilo. Todo sale de evaluar(t).
+ * aguja, el portaagujas, la pinza, la tijera y el hilo. Todo sale de evaluar(t).
  */
 export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Props) {
-  const piel = useMemo(() => construirPiel(animacion.herida), [animacion.herida])
-  useEffect(() => () => piel.forEach((b) => b.geometria.dispose()), [piel])
+  const herida = animacion.herida
+  const tipo = herida.tejido ?? 'piel'
+  const tejido = useMemo(() => construirTejido(herida), [herida])
+  useEffect(() => () => [...tejido.superficies, ...tejido.paredes, ...tejido.corte].forEach((m) => m.geometria.dispose()), [tejido])
+  const tex = useMemo(() => ({ capas: texturaCapas(tipo), sup: texturaSuperficie(tipo) }), [tipo])
+  useEffect(() => () => [tex.capas, tex.sup.color, tex.sup.relieve].forEach((x) => x.dispose()), [tex])
+  const campo = useMemo(() => {
+    const c = texturaCampo()
+    c.repeat.set(26, 26)
+    return c
+  }, [])
+  useEffect(() => () => campo.dispose(), [campo])
   const aguja = useMemo(() => geometriaAguja(animacion.aguja), [animacion.aguja])
   useEffect(() => () => aguja.dispose(), [aguja])
   const tubos = useMemo(() => Array.from({ length: MAX_TROZOS }, geometriaTubo), [])
   useEffect(() => () => tubos.forEach((t) => t.dispose()), [tubos])
-  const porta = usePortaagujas()
-  const pinza = usePinza()
-  const refPinza = useRef<Group>(null)
-  const refGruposPinza = useRef<Record<string, Group | null>>({})
+  const herramientas = useMemo(() => ({ porta: hacerPortaagujas(), pinza: hacerPinza(), tijera: hacerTijera() }), [])
+  const moverPorta = useRef<((p: Porta | null) => void) | null>(null)
+  const moverPinza = useRef<((p: Porta | null) => void) | null>(null)
+  const moverTijera = useRef<((p: Porta | null) => void) | null>(null)
 
   const refAguja = useRef<Group>(null)
-  const refPorta = useRef<Group>(null)
-  const refGrupos = useRef<Record<string, Group | null>>({})
   const refTubos = useRef<(Mesh | null)[]>([])
-  const refTapas = useRef<(Mesh | null)[]>([])
+  const refCorte = useRef<Group>(null)
+  const refTejido = useRef<Group>(null)
   const buffers = useMemo(() => ({ pts: new Float32Array(N_HILO * 3), marcas: new Uint8Array(N_HILO) }), [])
   const ultimoCierre = useRef('sin dibujar')
+  const ultimoCorte = useRef('')
+  const ultimaTenue = useRef(0)
   const ultimoAviso = useRef(0)
   const [marcas, setMarcas] = useState<Marca[]>([])
   const firmaMarcas = useRef('')
-  const matriz = useMemo(() => new Matrix4(), [])
   // Corte: se quita una franja de piel delante del plano de la pasada (hacia +X, donde está la cámara).
   const planos = useMemo(() => [new Plane(new Vector3(-1, 0, 0), 0), new Plane(new Vector3(1, 0, 0), 0)], [])
-  const xCorte = useRef((animacion.herida.desde + animacion.herida.hasta) / 2)
   const gl = useThree((st) => st.gl)
   useEffect(() => {
     gl.localClippingEnabled = true
@@ -283,26 +298,45 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
     }
   })
 
+  const transparente = vista.transparente
+
   function aplicar(e: Escena) {
-    const clave = e.cierre.map((c) => `${c.x.toFixed(1)}:${c.f.toFixed(3)}`).join('|')
-    if (clave !== ultimoCierre.current) {
+    const clave = `${e.cierre.map((c) => `${c.x.toFixed(1)}:${c.f.toFixed(3)}`).join('|')}/${e.empuje.map((c) => `${c.x.toFixed(1)}:${c.f.toFixed(2)}`).join('|')}`
+    const cambio = clave !== ultimoCierre.current
+    if (cambio) {
       ultimoCierre.current = clave
-      for (const b of piel) deformarPiel(b, animacion.herida, e.cierre)
+      for (const m of tejido.superficies) deformarMalla(m, herida, e.cierre, e.empuje)
+      for (const m of tejido.paredes) deformarMalla(m, herida, e.cierre, e.empuje)
     }
 
-    if (e.aguja) xCorte.current = e.aguja.p.x
-    planos[0].constant = xCorte.current - 0.8
-    planos[1].constant = -(xCorte.current + ANCHO_CORTE)
-    // Tapas del corte: la cara de cada capa en el plano de corte.
-    const xc = xCorte.current - 0.8
-    const zIn = (animacion.herida.apertura / 2) * abierta(animacion.herida, e.cierre, xc)
-    refTapas.current.forEach((m, k) => {
-      if (!m) return
-      const capa = CAPAS[k >> 1]
-      const lado = k % 2 ? -1 : 1
-      m.position.set(xc, (capa.desde + capa.hasta) / 2, (lado * (zIn + ANCHO_Z)) / 2)
-      m.scale.set(ANCHO_Z - zIn, capa.desde - capa.hasta, 1)
-    })
+    // Corte: se quita una franja delante del plano de la pasada y se dibuja la cara con sus capas.
+    const x = e.corte.x - 0.6
+    const franja = vista.corte ? ANCHO_CORTE * e.corte.f : 0
+    planos[0].constant = x
+    planos[1].constant = -(x + franja)
+    if (refCorte.current) refCorte.current.visible = franja > 0.05
+    const tenue = transparente ? 1 : vista.corte ? (e.corte.tenue ?? 0) : 0
+    if (tenue !== ultimaTenue.current) {
+      ultimaTenue.current = tenue
+      refTejido.current?.traverse((o) => {
+        const m = (o as Mesh).material as Material | undefined
+        if (!m) return
+        const cambia = m.transparent !== tenue > 0.01
+        m.transparent = tenue > 0.01
+        m.opacity = 1 - 0.64 * tenue
+        m.depthWrite = tenue < 0.5
+        o.renderOrder = tenue > 0.01 ? 2 : 0
+        if (cambia) m.needsUpdate = true
+      })
+    }
+    const claveCorte = `${clave}@${x.toFixed(2)}`
+    if (franja > 0.05 && claveCorte !== ultimoCorte.current) {
+      ultimoCorte.current = claveCorte
+      for (const m of tejido.corte) {
+        moverCorte(m, x)
+        deformarMalla(m, herida, e.cierre, e.empuje)
+      }
+    }
 
     const ga = refAguja.current
     if (ga) {
@@ -313,38 +347,9 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
       }
     }
 
-    // La pose del portaagujas dice dónde está el punto de agarre de sus mandíbulas.
-    const gp = refPorta.current
-    if (gp) {
-      gp.visible = e.porta !== null
-      if (e.porta) {
-        gp.quaternion.copy(e.porta.q)
-        gp.position.copy(porta.agarre).negate().applyQuaternion(e.porta.q).add(e.porta.p)
-        const poses = porta.m.pose(e.porta.apertura)
-        for (const g of porta.m.grupos) {
-          const o = refGrupos.current[g]
-          if (!o) continue
-          o.matrix.copy(matrizPose(poses[g], matriz))
-          o.matrixWorldNeedsUpdate = true
-        }
-      }
-    }
-
-    const gz = refPinza.current
-    if (gz) {
-      gz.visible = e.pinza !== null
-      if (e.pinza) {
-        gz.quaternion.copy(e.pinza.q)
-        gz.position.copy(pinza.agarre).negate().applyQuaternion(e.pinza.q).add(e.pinza.p)
-        const poses = pinza.m.pose(e.pinza.apertura)
-        for (const g of pinza.m.grupos) {
-          const o = refGruposPinza.current[g]
-          if (!o) continue
-          o.matrix.copy(matrizPose(poses[g], matriz))
-          o.matrixWorldNeedsUpdate = true
-        }
-      }
-    }
+    moverPorta.current?.(e.porta)
+    moverPinza.current?.(e.pinza)
+    moverTijera.current?.(e.tijera)
 
     for (let k = 0; k < MAX_TROZOS; k++) {
       const malla = refTubos.current[k]
@@ -352,8 +357,9 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
       const trozo = e.hilo[k]
       malla.visible = Boolean(trozo && trozo.p.length > 1)
       if (!trozo || trozo.p.length < 2) continue
-      remuestrear(trozo.p, trozo.r, N_HILO, buffers.pts, buffers.marcas)
-      cerrarHilo(buffers.pts, animacion.herida, e.cierre)
+      const liso = suavizar(trozo.p, trozo.r)
+      remuestrear(liso.p, liso.r, N_HILO, buffers.pts, buffers.marcas)
+      cerrarHilo(buffers.pts, herida, e.cierre)
       escribirTubo(tubos[k], buffers.pts, buffers.marcas)
     }
 
@@ -365,79 +371,74 @@ export default function SuturaEscena({ animacion, reloj, vista, onTiempo }: Prop
     }
   }
 
-  const transparente = vista.transparente
-  const x0 = animacion.herida.desde - 14
-  const x1 = animacion.herida.hasta + 14
+  const { x0, x1 } = tejido
+  const humedo = tipo !== 'piel'
 
   return (
     <>
-      {/* Campo quirúrgico debajo del bloque de piel. */}
-      <mesh rotation-x={-Math.PI / 2} position={[(x0 + x1) / 2, -10.05, 0]}>
-        <planeGeometry args={[(x1 - x0) * 3, 170]} />
-        <meshLambertMaterial color="#5d9c92" />
+      {/* Campo quirúrgico debajo del bloque de tejido. */}
+      <mesh rotation-x={-Math.PI / 2} position={[(x0 + x1) / 2, -10.05, 0]} receiveShadow>
+        <planeGeometry args={[400, 400]} />
+        <meshLambertMaterial map={campo} />
+      </mesh>
+      {/* Lo que hay más abajo: se ve en el fondo de la herida y a través de la superficie traslúcida. */}
+      <mesh position={[(x0 + x1) / 2, tipo === 'intestino' ? -7.1 : -8.6, 0]} receiveShadow>
+        <boxGeometry args={[x1 - x0 - 0.1, tipo === 'intestino' ? 5.8 : 2.8, 43.8]} />
+        <meshLambertMaterial color={tipo === 'intestino' ? '#7f2f2c' : tipo === 'encia' ? '#d9c79c' : '#c9973a'} clippingPlanes={tipo === 'intestino' ? null : planos} clipIntersection />
       </mesh>
 
-      {piel.map((b, i) => (
-        <mesh key={i} geometry={b.geometria} renderOrder={transparente ? 2 : 0}>
-          {/* Lambert y Phong no usan el mapa de entorno: la piel, que llena la pantalla, se dibuja mucho más rápido. */}
-          <meshLambertMaterial
-            color={b.color}
-            transparent={transparente}
-            opacity={transparente ? 0.38 : 1}
-            depthWrite={!transparente}
+      {/* Phong y Lambert no usan el mapa de entorno: el tejido, que llena la pantalla, se dibuja mucho más rápido. */}
+      <group ref={refTejido}>
+      {tejido.superficies.map((m, i) => (
+        <mesh key={i} geometry={m.geometria} receiveShadow>
+          <meshPhongMaterial
+            map={tex.sup.color}
+            bumpMap={tex.sup.relieve}
+            bumpScale={tipo === 'piel' ? 1.6 : 0.9}
+            specular={humedo ? '#6b5a5a' : '#2a211d'}
+            shininess={humedo ? 55 : 18}
             side={DoubleSide}
-            clippingPlanes={vista.corte ? planos : null}
+            clippingPlanes={planos}
             clipIntersection
           />
         </mesh>
       ))}
-
-      {vista.corte &&
-        !transparente &&
-        CAPAS.flatMap((capa, i) => [0, 1].map((j) => (
-          <mesh key={`tapa-${i}-${j}`} ref={(o) => { refTapas.current[i * 2 + j] = o }} rotation-y={Math.PI / 2}>
-            <planeGeometry args={[1, 1]} />
-            <meshLambertMaterial color={capa.color} emissive={capa.color} emissiveIntensity={0.18} />
+      {tejido.paredes.map((m, i) => (
+        <mesh key={`p${i}`} geometry={m.geometria} receiveShadow>
+          <meshLambertMaterial map={tex.capas} side={DoubleSide} clippingPlanes={planos} clipIntersection />
+        </mesh>
+      ))}
+      <group ref={refCorte} visible={false}>
+        {tejido.corte.map((m, i) => (
+          <mesh key={`c${i}`} geometry={m.geometria}>
+            <meshLambertMaterial map={tex.capas} side={DoubleSide} emissive="#ffffff" emissiveMap={tex.capas} emissiveIntensity={0.16} />
           </mesh>
-        )))}
+        ))}
+      </group>
+
+      </group>
+
+      {herida.coagulo !== undefined && (
+        <mesh position={[(herida.desde + herida.hasta) / 2, herida.coagulo - 1.5, 0]} scale={[(herida.hasta - herida.desde) / 2 + 0.4, 1.7, herida.apertura / 2 + 0.4]}>
+          <sphereGeometry args={[1, 28, 16]} />
+          <meshPhongMaterial color="#6d0f16" specular="#8a4a4a" shininess={70} />
+        </mesh>
+      )}
+      {herida.dientes?.map((d, i) => <Corona key={i} d={d} />)}
 
       <group ref={refAguja}>
-        <mesh geometry={aguja}>
-          <meshStandardMaterial color="#c9cfd4" metalness={0.6} roughness={0.25} envMapIntensity={1.6} />
+        <mesh geometry={aguja} castShadow>
+          <meshStandardMaterial color="#dfe5ea" metalness={0.7} roughness={0.2} envMapIntensity={1.8} />
         </mesh>
       </group>
 
-      <group ref={refPorta}>
-        {porta.m.grupos.map((g) => (
-          <group key={g} ref={(o) => { refGrupos.current[g] = o }} matrixAutoUpdate={false}>
-            {porta.m.piezas
-              .filter((p) => p.grupo === g)
-              .map((p, i) => (
-                <mesh key={i} geometry={p.geometria}>
-                  <meshStandardMaterial {...ACERO} />
-                </mesh>
-              ))}
-          </group>
-        ))}
-      </group>
-
-      <group ref={refPinza}>
-        {pinza.m.grupos.map((g) => (
-          <group key={g} ref={(o) => { refGruposPinza.current[g] = o }} matrixAutoUpdate={false}>
-            {pinza.m.piezas
-              .filter((p) => p.grupo === g)
-              .map((p, i) => (
-                <mesh key={i} geometry={p.geometria}>
-                  <meshStandardMaterial {...ACERO} />
-                </mesh>
-              ))}
-          </group>
-        ))}
-      </group>
+      <Instrumento h={herramientas.porta} mover={moverPorta} />
+      <Instrumento h={herramientas.pinza} mover={moverPinza} />
+      <Instrumento h={herramientas.tijera} mover={moverTijera} />
 
       {tubos.map((g, k) => (
-        <mesh key={k} geometry={g} ref={(o) => { refTubos.current[k] = o }} frustumCulled={false}>
-          <meshPhongMaterial vertexColors shininess={40} specular="#555555" />
+        <mesh key={k} geometry={g} ref={(o) => { refTubos.current[k] = o }} frustumCulled={false} castShadow>
+          <meshPhongMaterial vertexColors shininess={60} specular="#7788bb" />
         </mesh>
       ))}
 

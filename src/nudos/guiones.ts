@@ -1,19 +1,21 @@
 import type { Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
-import { modeloAguja, pasada, V } from './geometria'
+import { largo, modeloAguja, pasada, recortar, V } from './geometria'
 import {
-  anudar,
   contexto,
   Guion,
   mirar,
   pasarAguja,
+  apartarHilo,
+  rodear,
   type Animacion,
   type Contexto,
+  type Diente,
   type Herida,
-  type Lazada,
   type Pasada,
   type ResultadoPasada,
 } from './motor'
+import { anudar, type Lazada } from './anudar'
 
 // Guiones de las animaciones del primer lote. Cada uno describe con medidas
 // lo que hace la mano: dónde entra la aguja, a qué distancia del borde,
@@ -47,6 +49,13 @@ function deBordeABorde(x: number, d: number, profundidad = d + BORDE, sentido: 1
   return pasada(V(x, 0, z), V(x, 0, -z), ABAJO, profundidad)
 }
 
+/** Hilo apoyado sobre la superficie entre dos puntos por los que entra y sale. */
+function porEncima(a: Vector3, b: Vector3): Vector3[] {
+  const d = b.clone().sub(a)
+  const l = d.length()
+  return [0.5 / l, 0.25, 0.5, 0.75, 1 - 0.5 / l].map((k) => a.clone().addScaledVector(d, k).setY(0.2))
+}
+
 /** Lazadas de un nudo: la primera puede ser doble; las demás alternan el sentido. */
 function lazadas(n: number, primeraDoble: boolean, prefijo = 'lazada'): Lazada[] {
   return Array.from({ length: n }, (_, i) => ({
@@ -64,7 +73,7 @@ function primeraPasada(cx: Contexto, x: number, d: number, pasos: Partial<typeof
   const P = deBordeABorde(x, d)
   const r = pasarAguja(cx, P, {
     pasos,
-    cola: { direccion: V(-0.25, 0, 1), largoInicial: 45, largoFinal: 18 },
+    cola: { direccion: V(-0.25, 0, 1), largoInicial: 45, largoFinal: 14 },
     marcas: !rapido,
     criticos: rapido ? undefined : { angulo: 90, distancia: d },
     tiempos: rapido ? RAPIDO : undefined,
@@ -75,7 +84,7 @@ function primeraPasada(cx: Contexto, x: number, d: number, pasos: Partial<typeof
 /** Nudo sobre un punto simple ya pasado (cabo corto a la derecha). */
 function nudoSobrePunto(cx: Contexto, P: Pasada, r: ResultadoPasada, lz: Lazada[], ritmoLazadas = 1) {
   return anudar(cx, {
-    en: V(P.entrada.x, 0.7, BORDE + 2.6),
+    en: V(P.entrada.x, 0.45, BORDE + 2.6),
     ladoCorto: 1,
     lazadas: lz,
     corto: { tipo: 'cabo', entrada: P.entrada },
@@ -127,13 +136,13 @@ function continua(id: string, bloqueada: boolean): Animacion {
   const P0 = deBordeABorde(xs[0], d)
   const r0 = pasarAguja(cx, P0, {
     pasos: { cargar: 'anclaje', entrar: 'anclaje', extraer: 'anclaje' },
-    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 18 },
+    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 14 },
     marcas: true,
     criticos: { angulo: 90, distancia: d },
     tiempos: { cargar: 1.4, entrar: 1.8, atravesar: 2, soltar: 1.2, extraer: 1.6, tirar: 1.6 },
   })
   const nudo = anudar(cx, {
-    en: V(xs[0], 0.7, BORDE + 2.2),
+    en: V(xs[0], 0.45, BORDE + 2.2),
     ladoCorto: 1,
     lazadas: lazadas(3, true, 'nudo-inicial'),
     corto: { tipo: 'cabo', entrada: P0.entrada },
@@ -162,7 +171,7 @@ function continua(id: string, bloqueada: boolean): Animacion {
       via = [V(xs[i] - 1, 0.35, -z - 0.6), V(xs[i], 0.85, -z + 0.6), V(xs[i], 0.7, 0)]
     } else {
       // Continua simple: el hilo cruza la herida en diagonal por encima.
-      via = [V((xs[i - 1] + xs[i]) / 2, 0.6, 0)]
+      via = porEncima(V(xs[i - 1], 0, -z), V(xs[i], 0, z))
     }
     const previo = cx.mundo.hilo.slice()
     const paso = ultimo ? 'ultima-pasada' : `pasada-${i + 1}`
@@ -180,7 +189,7 @@ function continua(id: string, bloqueada: boolean): Animacion {
     desde = r.final
     if (ultimo) {
       anudar(cx, {
-        en: V(xs[i] - 1, 0.7, BORDE + 2.2),
+        en: V(xs[i] - 1, 0.45, BORDE + 2.2),
         ladoCorto: 1,
         lazadas: lazadas(3, true, 'nudo-final'),
         corto: { tipo: 'asa', desde: salidaAnterior, entrada: P.entrada },
@@ -209,7 +218,7 @@ function colchoneroVertical(): Animacion {
   const lejos = pasada(V(0, 0, BORDE + 6), V(0, 0, -(BORDE + 6)), ABAJO, 6.8)
   const r1 = pasarAguja(cx, lejos, {
     pasos: { cargar: 'cargar', entrar: 'lejos-lejos', extraer: 'extraer-lejos' },
-    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 18 },
+    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 14 },
     marcas: true,
     criticos: { angulo: 90, distancia: 6 },
     destino: V(-6, 12, -16),
@@ -227,7 +236,7 @@ function colchoneroVertical(): Animacion {
     cierre: 0.5,
   })
   anudar(cx, {
-    en: V(0.3, 0.8, BORDE + 3.6),
+    en: V(0.3, 0.45, BORDE + 3.6),
     ladoCorto: 1,
     lazadas: lazadas(3, true),
     corto: { tipo: 'cabo', entrada: lejos.entrada },
@@ -269,7 +278,7 @@ function colchoneroHorizontal(): Animacion {
   })
   g.critico({ tipo: 'separacion', texto: 'Las dos pasadas son paralelas y están separadas 6 mm a lo largo del borde.', medido: vuelta.entrada.x - ida.entrada.x, objetivo: 6, tolerancia: 0.5, unidad: 'mm' }, g.t - 6)
   anudar(cx, {
-    en: V(0, 0.7, BORDE + 5),
+    en: V(0, 0.45, BORDE + 5),
     ladoCorto: -1,
     ejeLados: V(1, 0, 0),
     lazadas: lazadas(3, true),
@@ -304,7 +313,7 @@ function intradermica(): Animacion {
   const inicio = pasada(e0, s0, ABAJO, flecha(e0.distanceTo(s0)))
   let r = pasarAguja(cx, inicio, {
     pasos: { cargar: 'cargar', entrar: 'entrada-vertice', extraer: 'entrada-vertice' },
-    cola: { direccion: V(-1, 0, 0.3), largoInicial: 30, largoFinal: 18 },
+    cola: { direccion: V(-1, 0, 0.3), largoInicial: 26, largoFinal: 7 },
     destino: V(herida.desde - 2, 10, 8),
     tiempos: { atravesar: 2.4, tirar: 1.6 },
   })
@@ -345,17 +354,529 @@ function intradermica(): Animacion {
   })
 
   // Ajustar: se tira de los dos extremos y los bordes se juntan en toda la herida.
-  const e = g.clips[g.clips.length - 1].f(1)
+  const antes = g.clips[g.clips.length - 1].f(1)
+  const e = { ...antes, porta: null }
   const xs = [-10, -5, 0, 5, 10]
   g.empezar('ajustar')
   g.clip(2.5, (u) => ({ ...e, porta: null, cierre: [...e.cierre, ...xs.map((xx) => ({ x: xx, f: u }))] }))
-  const cerrado = { ...e, porta: null, cierre: [...e.cierre, ...xs.map((xx) => ({ x: xx, f: 1 }))] }
+  // Para el resultado se corta el hilo al ras de lo que sobra.
+  const hilo = e.hilo[0]
+  const recto = recortar(hilo.p, largo(hilo.p) - e.aguja!.p.distanceTo(s1) + 7)
+  const listo = { ...g.clips[g.clips.length - 1].f(1), aguja: null, hilo: [{ p: recto, r: recto.map(() => 0) }] }
   g.empezar('resultado')
-  g.clip(3, () => cerrado)
+  g.clip(0.5, () => listo)
+  mirar(cx, 'resultado', 3, 'tenue')
   return g.terminar('intradermica', herida, AGUJA_PIEL)
 }
 
-/** Las animaciones del primer lote, por id de técnica. */
+// ─── Segundo lote ───────────────────────────────────────────────────────────
+
+/** Media circunferencia de 11 mm: para mordidas cortas y profundas. */
+export const AGUJA_CORTA: ParametrosAguja = { ...AGUJA_PIEL, forma: '1/2', largoMm: 11, diametroMm: 0.4 }
+/** Media circunferencia de 10 mm y punta cónica: tejidos blandos que se desgarran con un filo. */
+export const AGUJA_INTESTINO: ParametrosAguja = { forma: '1/2', largoMm: 10, diametroMm: 0.35, punta: 'conica', cuerpo: 'redondo', union: 'engarzada' }
+/** 3/8 de 16 mm: mordidas lejanas de unos 7 mm. */
+export const AGUJA_MEDIANA: ParametrosAguja = { ...AGUJA_PIEL, largoMm: 16, diametroMm: 0.5 }
+
+/**
+ * Pasada que sigue la curva de la aguja: el arco sale de su radio (un poco más
+ * cerrado, por el giro de muñeca) y de la distancia entre la entrada y la salida.
+ */
+function arcoDe(aguja: ParametrosAguja, a: Vector3, b: Vector3, hacia: Vector3, k = 0.85): Pasada {
+  const c = a.distanceTo(b) / 2
+  const R = Math.max(modeloAguja(aguja).radio * k, c * 1.005)
+  return pasada(a, b, hacia, R - Math.sqrt(R * R - c * c))
+}
+
+const RITMO_CORTO = { cargar: 1.6, entrar: 1.6, atravesar: 1.9, soltar: 1.2, extraer: 1.6, tirar: 1.5 }
+
+// ─── 9. Nudo de abuela ──────────────────────────────────────────────────────
+
+function nudoAbuela(): Animacion {
+  const g = new Guion()
+  const cx = contexto(g, AGUJA_PIEL, HERIDA_CORTA)
+  const { P, r } = primeraPasada(cx, 0, 5, { cargar: 'preparar', entrar: 'preparar', extraer: 'preparar' }, true)
+  anudar(cx, {
+    en: V(0, 0.45, BORDE + 2.6),
+    ladoCorto: 1,
+    lazadas: [
+      { vueltas: 1, sentido: 1, paso: 'lazada-1' },
+      { vueltas: 1, sentido: 1, paso: 'lazada-2', repite: true },
+    ],
+    corto: { tipo: 'cabo', entrada: P.entrada },
+    tejido: r.tejido,
+    salida: P.salida,
+    aguja: r.final,
+    cierre: [0.85, 1],
+    correr: { paso: 'se-corre', cierre: 0 },
+  })
+  mirar(cx, 'resultado', 3.5, null)
+  return g.terminar('nudo-abuela', HERIDA_CORTA, AGUJA_PIEL)
+}
+
+// ─── 10. Nudo corredizo asegurado ───────────────────────────────────────────
+
+function nudoCorredizo(): Animacion {
+  const g = new Guion()
+  const cx = contexto(g, AGUJA_PIEL, HERIDA_CORTA)
+  const { P, r } = primeraPasada(cx, 0, 5, { cargar: 'preparar', entrar: 'preparar', extraer: 'preparar' }, true)
+  anudar(cx, {
+    en: V(0, 0.45, BORDE + 2.6),
+    ladoCorto: 1,
+    lazadas: [
+      { vueltas: 1, sentido: 1, paso: 'lazada-1' },
+      { vueltas: 1, sentido: 1, paso: 'lazada-2', repite: true },
+      { vueltas: 1, sentido: -1, paso: 'lazada-3' },
+      { vueltas: 1, sentido: 1, paso: 'lazada-4' },
+    ],
+    corto: { tipo: 'cabo', entrada: P.entrada },
+    tejido: r.tejido,
+    salida: P.salida,
+    aguja: r.final,
+    cierre: [0, 0, 1, 1],
+    bajar: { paso: 'bajar', altura: 4.5, cierre: 0.95 },
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 6 },
+    ritmoLazadas: 0.85,
+  })
+  mirar(cx, 'resultado', 3)
+  return g.terminar('nudo-corredizo', HERIDA_CORTA, AGUJA_PIEL)
+}
+
+// ─── 11. Punto dérmico invertido ────────────────────────────────────────────
+
+function dermicoInvertido(): Animacion {
+  const g = new Guion()
+  const apertura = 5
+  const b = apertura / 2
+  const herida: Herida = { desde: -11, hasta: 11, apertura, fondoHerida: -8, relieve: 0.8, vista: V(1, 0.75, 0.45).normalize(), vistas: { 'lazada-1': V(1, 1.35, 0.55).normalize(), 'lazada-2': V(1, 1.35, 0.55).normalize(), 'lazada-3': V(1, 1.35, 0.55).normalize() } }
+  const cx = contexto(g, AGUJA_INTESTINO, herida)
+  const hondo = -3.6
+  const alto = -0.9
+  // Primer borde: de la profundidad hacia la unión dermoepidérmica.
+  const sube = arcoDe(AGUJA_INTESTINO, V(0, hondo, b), V(0, alto, b), V(0, 0, 1))
+  const r1 = pasarAguja(cx, sube, {
+    pasos: { cargar: 'cargar', entrar: 'primer-borde', extraer: 'primer-borde' },
+    cola: { direccion: V(-1, 0, 0), largoInicial: 26, largoFinal: 14 },
+    destino: V(3, 9, -6),
+    sinPinza: true,
+  })
+  // Segundo borde: entra enfrente, superficial, y sale en la profundidad.
+  const baja = arcoDe(AGUJA_INTESTINO, V(0, alto, -b), V(0, hondo, -b), V(0, 0, -1))
+  const r2 = pasarAguja(cx, baja, {
+    pasos: { cargar: 'segundo-borde', entrar: 'segundo-borde', extraer: 'segundo-borde' },
+    desde: r1.final,
+    destino: V(7, 9, 4),
+    sinPinza: true,
+  })
+  g.critico({ tipo: 'profundidad', texto: 'Los dos bordes se toman a la misma altura: la mordida alta queda bajo la unión dermoepidérmica.', medido: -baja.entrada.y, objetivo: -sube.salida.y, tolerancia: 0.3, unidad: 'mm' }, g.t - 5)
+  anudar(cx, {
+    en: V(0, hondo - 0.4, 0),
+    ladoCorto: -1,
+    ejeLados: V(1, 0, 0),
+    alturaCabos: 2.4,
+    lazadas: lazadas(3, false),
+    corto: { tipo: 'cabo', entrada: sube.entrada },
+    tejido: [...r1.tejido, ...r2.tejido],
+    salida: baja.salida,
+    aguja: r2.final,
+    cierre: [0.6, 0.9, 1],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 3 },
+    ritmoLazadas: 0.7,
+  })
+  mirar(cx, 'resultado', 3, 0)
+  return g.terminar('dermico-invertido', herida, AGUJA_INTESTINO)
+}
+
+// ─── 12. Colchonero horizontal semienterrado ────────────────────────────────
+
+function semienterrado(): Animacion {
+  const g = new Guion()
+  const herida: Herida = { ...HERIDA_CORTA, vista: V(0.8, 1.05, 0.85).normalize() }
+  const cx = contexto(g, AGUJA_CORTA, herida)
+  const prof = 1.9
+  const d = 4.6
+  const x = 2.4
+  const P1 = arcoDe(AGUJA_CORTA, V(-x, 0, BORDE + d), V(-x, -prof, BORDE), ABAJO, 0.82)
+  const r1 = pasarAguja(cx, P1, {
+    pasos: { cargar: 'cargar', entrar: 'entrada-piel', extraer: 'entrada-piel' },
+    cola: { direccion: V(-1, 0, 0.5), largoInicial: 36, largoFinal: 13 },
+    marcas: true,
+    criticos: { distancia: d },
+    destino: V(-5, 9, 5),
+  })
+  // Del otro lado solo se toma la dermis: la aguja no sale a la piel.
+  const P2 = arcoDe(AGUJA_CORTA, V(-x, -prof, -BORDE), V(x, -prof, -BORDE), V(0, 0, -1), 0.82)
+  const r2 = pasarAguja(cx, P2, {
+    pasos: { cargar: 'mordida-dermica', entrar: 'mordida-dermica', extraer: 'mordida-dermica' },
+    desde: r1.final,
+    criticos: { profundidad: prof },
+    destino: V(5, 9, -6),
+    sinPinza: true,
+  })
+  const P3 = arcoDe(AGUJA_CORTA, V(x, -prof, BORDE), V(x, 0, BORDE + d), ABAJO, 0.82)
+  const r3 = pasarAguja(cx, P3, {
+    pasos: { cargar: 'salida-piel', entrar: 'salida-piel', extraer: 'salida-piel' },
+    desde: r2.final,
+    cierre: 0.5,
+    destino: V(7, 11, 15),
+  })
+  g.critico({ tipo: 'separacion', texto: 'La salida queda a la misma distancia del borde que la entrada, unos milímetros más allá.', medido: P3.salida.x - P1.entrada.x, objetivo: 5, tolerancia: 0.5, unidad: 'mm' }, g.t - 1)
+  anudar(cx, {
+    en: V(0, 0.45, BORDE + d),
+    ladoCorto: -1,
+    ejeLados: V(1, 0, 0),
+    lazadas: lazadas(3, true),
+    corto: { tipo: 'cabo', entrada: P1.entrada },
+    tejido: [...r1.tejido, ...r2.tejido, ...r3.tejido],
+    salida: P3.salida,
+    aguja: r3.final,
+    cierre: [0.85, 1, 1],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 6 },
+    ritmoLazadas: 0.7,
+  })
+  mirar(cx, 'resultado', 3, 'tenue')
+  return g.terminar('colchonero-semienterrado', herida, AGUJA_CORTA)
+}
+
+// ─── 13. Colchonero horizontal continuo ─────────────────────────────────────
+
+function colchoneroContinuo(): Animacion {
+  const g = new Guion()
+  const herida: Herida = { ...HERIDA_LARGA, relieve: 1 }
+  const cx = contexto(g, AGUJA_PIEL, herida)
+  const d = 4
+  const z = BORDE + d
+  const xs = [-12, -7, -2, 3, 8]
+  const P0 = deBordeABorde(xs[0], d)
+  const r0 = pasarAguja(cx, P0, {
+    pasos: { cargar: 'anclaje', entrar: 'anclaje', extraer: 'anclaje' },
+    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 14 },
+    marcas: true,
+    criticos: { angulo: 90, distancia: d },
+    tiempos: RITMO_CORTO,
+  })
+  const nudo = anudar(cx, {
+    en: V(xs[0], 0.45, BORDE + 2.2),
+    ladoCorto: 1,
+    lazadas: lazadas(3, true, 'nudo-inicial'),
+    corto: { tipo: 'cabo', entrada: P0.entrada },
+    tejido: r0.tejido,
+    salida: P0.salida,
+    aguja: r0.final,
+    cierre: [0.85, 1, 1],
+    cortar: { paso: 'nudo-inicial-3', corto: true, largo: false, largoCabo: 6 },
+    ritmoLazadas: 0.6,
+  })
+  let desde = nudo.aguja
+  let salidaAnterior = V(xs[0], 0, BORDE + 2.2)
+  cx.ritmo = 0.75
+  for (let i = 1; i < xs.length; i++) {
+    const ultimo = i === xs.length - 1
+    // Cada pasada vuelve por donde llegó la anterior: el hilo de afuera corre paralelo a la herida.
+    const sentido = (i % 2 === 1 ? 1 : -1) as 1 | -1
+    const P = deBordeABorde(xs[i], d, undefined, sentido)
+    const via = ultimo
+      ? [V(xs[i] - 4, 4, sentido * (z + 1)), V(xs[i] - 2.5, 7, sentido * (z + 4)), V(xs[i] - 0.6, 2, sentido * (z + 0.8))]
+      : porEncima(salidaAnterior, P.entrada)
+    const previo = cx.mundo.hilo.slice()
+    const paso = ultimo ? 'ultima-pasada' : `pasada-${i + 1}`
+    const r = pasarAguja(cx, P, {
+      pasos: { cargar: paso, entrar: paso, extraer: paso },
+      via,
+      desde,
+      cierre: ultimo ? 0.6 : 0.95,
+      marcas: i <= 2,
+      criticos: i === 2 ? { angulo: 90, distancia: d } : undefined,
+      tiempos: RITMO_CORTO,
+    })
+    if (i === 2) g.critico({ tipo: 'separacion', texto: 'Tramo de hilo por fuera, paralelo a la herida, entre una pasada y la siguiente.', medido: xs[2] - xs[1], objetivo: 5, tolerancia: 0.5, unidad: 'mm' }, g.t - 4)
+    desde = r.final
+    if (ultimo) {
+      anudar(cx, {
+        en: V(xs[i] - 0.5, 0.45, sentido * (BORDE + 2.2)),
+        ladoCorto: sentido,
+        lazadas: lazadas(3, true, 'nudo-final'),
+        corto: { tipo: 'asa', desde: salidaAnterior, entrada: P.entrada },
+        previo,
+        tejido: r.tejido,
+        salida: P.salida,
+        aguja: r.final,
+        cierre: [0.9, 1, 1],
+        cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 6 },
+        ritmoLazadas: 0.6,
+      })
+    }
+    salidaAnterior = P.salida
+  }
+  mirar(cx, 'resultado', 3, 'tenue')
+  return g.terminar('colchonero-continuo', herida, AGUJA_PIEL)
+}
+
+// ─── 14. Lejos-cerca-cerca-lejos ────────────────────────────────────────────
+
+function lejosCerca(): Animacion {
+  const g = new Guion()
+  const cx = contexto(g, AGUJA_MEDIANA, HERIDA_CORTA)
+  const lejos = 6.5
+  const cerca = 3
+  const x = 1.4
+  const P1 = arcoDe(AGUJA_MEDIANA, V(-x, 0, BORDE + lejos), V(-x, 0, -(BORDE + cerca)), ABAJO)
+  const r1 = pasarAguja(cx, P1, {
+    pasos: { cargar: 'cargar', entrar: 'lejos-cerca', extraer: 'lejos-cerca' },
+    cola: { direccion: V(-0.25, 0, 1), largoInicial: 40, largoFinal: 12 },
+    marcas: true,
+    criticos: { distancia: lejos },
+    destino: V(1, 12, -10),
+  })
+  const P2 = arcoDe(AGUJA_MEDIANA, V(x, 0, BORDE + cerca), V(x, 0, -(BORDE + lejos)), ABAJO)
+  const via = porEncima(P1.salida, P2.entrada)
+  const r2 = pasarAguja(cx, P2, {
+    pasos: { cargar: 'volver', entrar: 'cerca-lejos', extraer: 'cerca-lejos' },
+    via,
+    desde: r1.final,
+    marcas: true,
+    criticos: { distancia: cerca },
+    cierre: 0.7,
+  })
+  anudar(cx, {
+    en: V(0, 0.45, BORDE + 3.4),
+    ladoCorto: 1,
+    lazadas: lazadas(3, true),
+    corto: { tipo: 'cabo', entrada: P1.entrada },
+    tejido: [...r1.tejido, ...via, ...r2.tejido],
+    salida: P2.salida,
+    aguja: r2.final,
+    cierre: [0.9, 1, 1],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 6 },
+    ritmoLazadas: 0.7,
+  })
+  mirar(cx, 'resultado', 3, 'tenue')
+  return g.terminar('lejos-cerca-cerca-lejos', HERIDA_CORTA, AGUJA_MEDIANA)
+}
+
+// ─── 15. Punto en ocho sobre el alvéolo ─────────────────────────────────────
+
+const diente = (x: number, z: number, ancho: number, fondo: number, alto = 7): Diente => ({ x, z, ancho, fondo, alto })
+
+function ochoAlveolo(): Animacion {
+  const g = new Guion()
+  const herida: Herida = {
+    desde: -4.4, hasta: 4.4, apertura: 7, tejido: 'encia', forma: 'ovalada', fondoHerida: -8, coagulo: -2, relieve: 0.1,
+    dientes: [diente(-9.6, 0, 8, 9), diente(9.9, 0, 8.4, 9)],
+    vista: V(0.28, 1.25, 1).normalize(),
+  }
+  const cx = contexto(g, AGUJA_CORTA, herida, V(1, 0, 0))
+  const x = 2.4
+  const b = (herida.apertura / 2) * Math.sqrt(1 - (x / 4.4) ** 2)
+  const d = 3
+  const prof = 1.7
+  const mitad = (xx: number, lado: 1 | -1, haciaAdentro: boolean) => {
+    const piel = V(xx, 0, lado * (b + d))
+    const pared = V(xx, -prof, lado * b)
+    return arcoDe(AGUJA_CORTA, haciaAdentro ? piel : pared, haciaAdentro ? pared : piel, ABAJO, 0.82)
+  }
+  const V1 = mitad(-x, 1, true)
+  const L1 = mitad(-x, -1, false)
+  const V2 = mitad(x, 1, true)
+  const L2 = mitad(x, -1, false)
+  const base = { tiempos: RITMO_CORTO, sinPinza: true }
+  const r1 = pasarAguja(cx, V1, { ...base, pasos: { cargar: 'cargar', entrar: 'vestibular-1', extraer: 'vestibular-1' }, cola: { direccion: V(-0.2, 0, 1), largoInicial: 34, largoFinal: 12 }, marcas: true, criticos: { distancia: d }, destino: V(-2, 11, 0) })
+  const r2 = pasarAguja(cx, L1, { ...base, pasos: { cargar: 'lingual-1', entrar: 'lingual-1', extraer: 'lingual-1' }, desde: r1.final, destino: V(1, 12, -8) })
+  const cruza = porEncima(L1.salida, V2.entrada)
+  const r3 = pasarAguja(cx, V2, { ...base, pasos: { cargar: 'cruzar', entrar: 'cruzar', extraer: 'cruzar' }, via: cruza, desde: r2.final, marcas: true, destino: V(4, 11, 0) })
+  const r4 = pasarAguja(cx, L2, { ...base, pasos: { cargar: 'lingual-2', entrar: 'lingual-2', extraer: 'lingual-2' }, desde: r3.final, destino: V(4, 13, -12) })
+  anudar(cx, {
+    en: V(-3.5, 0.45, b + 1.9),
+    ejeLados: V(1, 0, 0),
+    ladoCorto: -1,
+    lazadas: lazadas(3, true),
+    corto: { tipo: 'cabo', entrada: V1.entrada },
+    tejido: [...r1.tejido, ...r2.tejido, ...cruza, ...r3.tejido, ...r4.tejido],
+    salida: L2.salida,
+    aguja: r4.final,
+    cierre: [0.25, 0.32, 0.32],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 4 },
+    ritmoLazadas: 0.7,
+  })
+  mirar(cx, 'resultado', 4, 'tenue')
+  return g.terminar('ocho-alveolo', herida, AGUJA_CORTA)
+}
+
+// ─── 16. Suspensorio (alrededor de un diente) ───────────────────────────────
+
+function suspensorio(): Animacion {
+  const g = new Guion()
+  // La línea de la herida es el margen del colgajo vestibular; los dientes quedan por detrás.
+  const herida: Herida = {
+    desde: -13, hasta: 13, apertura: 1.6, tejido: 'encia', relieve: 0.15, fondoHerida: -4,
+    dientes: [diente(0, -4.6, 7.4, 7), diente(-10.6, -4.6, 8, 7), diente(10.8, -4.6, 8.2, 7)],
+    vista: V(0.25, 1.05, 1).normalize(),
+    vistas: { rodear: V(0.35, 1.7, 0.25).normalize(), volver: V(0.35, 1.7, 0.25).normalize() },
+  }
+  const cx = contexto(g, AGUJA_CORTA, herida)
+  const x = 5.1
+  const d = 3
+  const prof = 1.7
+  const P1 = arcoDe(AGUJA_CORTA, V(-x, 0, BORDE + d), V(-x, -prof, BORDE), ABAJO, 0.82)
+  const r1 = pasarAguja(cx, P1, {
+    pasos: { cargar: 'cargar', entrar: 'primera-papila', extraer: 'primera-papila' },
+    cola: { direccion: V(-0.3, 0, 1), largoInicial: 34, largoFinal: 12 },
+    marcas: true,
+    criticos: { distancia: d },
+    destino: V(-x, 10, 3),
+    sinPinza: true,
+    tiempos: RITMO_CORTO,
+  })
+  const atras = (s: 1 | -1) => [V(s * x, 0.3, -1.2), V(s * 4.7, 1, -4.6), V(s * 4.3, 1, -8), V(s * 2.6, 1, -8.9), V(0, 1, -9)]
+  const ida = [...atras(-1), ...atras(1).reverse().slice(1)]
+  const a1 = rodear(cx, r1.final, ida, { paso: 'rodear', dur: 5.5, altura: 7.5 })
+  // Se toma la segunda papila de adentro hacia afuera.
+  const P2 = arcoDe(AGUJA_CORTA, V(x, -prof, BORDE), V(x, 0, BORDE + d), ABAJO, 0.82)
+  const r2 = pasarAguja(cx, P2, {
+    pasos: { cargar: 'segunda-papila', entrar: 'segunda-papila', extraer: 'segunda-papila' },
+    desde: a1,
+    destino: V(x, 9, 9),
+    sinPinza: true,
+    tiempos: RITMO_CORTO,
+  })
+  const vuelta = [...porEncima(P2.salida, V(x + 0.2, 0, 0)), ...ida.slice().reverse(), V(-x, 0.3, 0.6)]
+  const a2 = rodear(cx, r2.final, vuelta, { paso: 'volver', dur: 6, altura: 7.5, cierre: { x: 0, f: 0.7 } })
+  anudar(cx, {
+    en: V(-x, 0.45, BORDE + 2),
+    ejeLados: V(1, 0, 0),
+    ladoCorto: -1,
+    lazadas: lazadas(3, true),
+    corto: { tipo: 'cabo', entrada: P1.entrada },
+    tejido: [...r1.tejido, ...ida, ...r2.tejido, ...vuelta],
+    salida: V(-x, 0.3, 0.6),
+    aguja: a2,
+    cierre: [0.85, 1, 1],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 4 },
+    ritmoLazadas: 0.7,
+  })
+  const e = g.clips[g.clips.length - 1].f(1)
+  g.empezar('resultado')
+  // El diente sostiene todo el colgajo: los bordes quedan apoyados también en la segunda papila.
+  g.clip(4, () => e)
+  return g.terminar('suspensorio', herida, AGUJA_CORTA)
+}
+
+// ─── 17. Lembert ────────────────────────────────────────────────────────────
+
+function lembert(): Animacion {
+  const g = new Guion()
+  const herida: Herida = { desde: -14, hasta: 14, apertura: 0.5, tejido: 'intestino', relieve: -1.9, fondoHerida: -3.6 }
+  const b = herida.apertura / 2
+  const cx = contexto(g, AGUJA_INTESTINO, herida)
+  const lejos = 5.4
+  const cerca = 1.2
+  const xs = [-4, 0, 4]
+  xs.forEach((x, i) => {
+    const primero = i === 0
+    const paso = (id: string) => (primero ? id : 'siguientes')
+    cx.ritmo = primero ? 1 : 0.55
+    const D = arcoDe(AGUJA_INTESTINO, V(x, 0, b + lejos), V(x, 0, b + cerca), ABAJO, 0.82)
+    const r1 = pasarAguja(cx, D, {
+      pasos: { cargar: paso('cargar'), entrar: paso('primer-lado'), extraer: paso('primer-lado') },
+      cola: { direccion: V(-0.3, 0, 1), largoInicial: 34, largoFinal: 11 },
+      marcas: primero,
+      criticos: primero ? { distancia: lejos, profundidad: 1.2, tolerancia: 5 } : undefined,
+      destino: V(x + 2, 11, 2),
+      tiempos: RITMO_CORTO,
+    })
+    const I = arcoDe(AGUJA_INTESTINO, V(x, 0, -(b + cerca)), V(x, 0, -(b + lejos)), ABAJO, 0.82)
+    const via = porEncima(D.salida, I.entrada)
+    const r2 = pasarAguja(cx, I, {
+      pasos: { cargar: paso('segundo-lado'), entrar: paso('segundo-lado'), extraer: paso('segundo-lado') },
+      via,
+      desde: r1.final,
+      marcas: primero,
+      tiempos: RITMO_CORTO,
+    })
+    anudar(cx, {
+      en: V(x, 0.45, b + 3.6),
+      ladoCorto: 1,
+      lazadas: lazadas(3, false).map((l) => ({ ...l, paso: paso(l.paso) })),
+      corto: { tipo: 'cabo', entrada: D.entrada },
+      tejido: [...r1.tejido, ...via, ...r2.tejido],
+      salida: I.salida,
+      aguja: r2.final,
+      cierre: [0.8, 1, 1],
+      cortar: { paso: paso('cortar'), corto: true, largo: true, largoCabo: 3.5 },
+      ritmoLazadas: 0.7,
+    })
+    if (i === 1) g.critico({ tipo: 'separacion', texto: 'Separación entre un punto y el siguiente.', medido: xs[1] - xs[0], objetivo: 4, tolerancia: 1, unidad: 'mm' }, g.t - 1)
+    // El punto terminado queda aparte y el siguiente empieza con otro hilo.
+    apartarHilo(cx)
+  })
+  // El corte va por el último punto, así no deja a ninguno en el aire.
+  mirar(cx, 'resultado', 4, xs[2])
+  return g.terminar('lembert', herida, AGUJA_INTESTINO)
+}
+
+// ─── 18. Bolsa de tabaco ────────────────────────────────────────────────────
+
+function bolsaTabaco(): Animacion {
+  const g = new Guion()
+  const R = 4
+  const herida: Herida = { desde: -R, hasta: R, apertura: 2 * R, tejido: 'intestino', forma: 'circular', fondoHerida: -4, vista: V(0.75, 1.5, 0.75).normalize() }
+  const cx = contexto(g, AGUJA_INTESTINO, herida)
+  const n = 6
+  const rr = R + 3
+  const en = (ang: number, y = 0) => V(Math.cos(ang) * rr, y, Math.sin(ang) * rr)
+  const paso = (2 * Math.PI) / n
+  const mordida = 2 * Math.asin(4.3 / 2 / rr)
+  // Empieza a la derecha de quien sutura y da la vuelta completa.
+  const a0 = Math.PI / 2 + mordida / 2 + 0.15
+  let desde: ResultadoPasada['final'] | null = null
+  let anterior: Vector3 | null = null
+  const tejido: Vector3[] = []
+  let primera: Vector3 | null = null
+  let r!: ResultadoPasada
+  for (let i = 0; i < n; i++) {
+    const a = a0 + i * paso
+    const P = arcoDe(AGUJA_INTESTINO, en(a), en(a + mordida), ABAJO, 0.82)
+    const id = i === 0 ? 'primera-mordida' : i === n - 1 ? 'ultima-mordida' : 'alrededor'
+    const radial = V(Math.cos(a), 0, Math.sin(a))
+    const via: Vector3[] = anterior ? porEncima(anterior, P.entrada) : []
+    cx.ritmo = i === 0 ? 1 : 0.62
+    r = pasarAguja(cx, P, {
+      pasos: { cargar: i === 0 ? 'cargar' : id, entrar: id, extraer: id },
+      cola: i === 0 ? { direccion: V(-0.2, 0, 1), largoInicial: 60, largoFinal: 14 } : undefined,
+      via,
+      desde,
+      preferencia: radial.multiplyScalar(-1),
+      sinPinza: true,
+      criticos: i === 0 ? { profundidad: 1.2 } : undefined,
+      destino: en(a + paso).multiplyScalar(1.1).setY(10),
+      tiempos: RITMO_CORTO,
+    })
+    if (i === 1) g.critico({ tipo: 'distancia', texto: 'Todas las mordidas van a la misma distancia del borde.', medido: P.entrada.length() - R, objetivo: 3, tolerancia: 0.5, unidad: 'mm' }, g.t - 4)
+    if (i === 0) primera = P.entrada
+    tejido.push(...via, ...r.tejido)
+    anterior = P.salida
+    desde = r.final
+  }
+  cx.ritmo = 1
+  // Al ajustar la primera lazada la bolsa se cierra: el nudo queda donde terminan los dos cabos.
+  anudar(cx, {
+    en: V(-0.4, 0.45, rr + 1),
+    ladoCorto: -1,
+    ejeLados: V(1, 0, 0),
+    lazadas: lazadas(3, true),
+    corto: { tipo: 'cabo', entrada: primera! },
+    tejido,
+    salida: anterior!,
+    aguja: r.final,
+    cierre: [0.9, 1, 1],
+    cortar: { paso: 'cortar', corto: true, largo: true, largoCabo: 5 },
+    ritmoLazadas: 0.7,
+  })
+  mirar(cx, 'resultado', 4, 'tenue')
+  return g.terminar('bolsa-tabaco', herida, AGUJA_INTESTINO)
+}
+
+/** Todas las animaciones, por id de técnica. */
 export const GUIONES: Record<string, () => Animacion> = {
   'nudo-instrumental': () => nudoInstrumental('nudo-instrumental', false),
   'nudo-cirujano': () => nudoInstrumental('nudo-cirujano', true),
@@ -365,6 +886,16 @@ export const GUIONES: Record<string, () => Animacion> = {
   'colchonero-horizontal': colchoneroHorizontal,
   'continua-bloqueada': () => continua('continua-bloqueada', true),
   intradermica,
+  'nudo-corredizo': nudoCorredizo,
+  'nudo-abuela': nudoAbuela,
+  'dermico-invertido': dermicoInvertido,
+  'colchonero-semienterrado': semienterrado,
+  'colchonero-continuo': colchoneroContinuo,
+  'lejos-cerca-cerca-lejos': lejosCerca,
+  'ocho-alveolo': ochoAlveolo,
+  suspensorio,
+  lembert,
+  'bolsa-tabaco': bolsaTabaco,
 }
 
 const cache = new Map<string, Animacion>()

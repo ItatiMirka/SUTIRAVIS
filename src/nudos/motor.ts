@@ -1,11 +1,11 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
+import { mediaApertura } from './tejido'
 import {
   ARRIBA,
   arcoPasada,
   anguloEntrada,
   avancePasada,
-  helice,
   hiloLibre,
   largo as largoPoli,
   lerp,
@@ -13,6 +13,7 @@ import {
   modeloAguja,
   puntoPasada,
   recortar,
+  suavizar,
   tramo,
   ubicarAguja,
   V,
@@ -50,6 +51,21 @@ export interface Cierre {
   f: number
 }
 
+/** Hundimiento (f < 0) o carpa (f > 0) que hace la aguja al empujar la superficie (mm). */
+export interface Empuje {
+  x: number
+  z: number
+  f: number
+}
+
+/** Corte del tejido delante de un plano x, para ver las capas: f = 0 cerrado, 1 = franja completa. */
+export interface Corte {
+  x: number
+  f: number
+  /** 1 = superficie traslúcida: en las pasadas que corren a lo largo del borde un corte no las mostraría. */
+  tenue?: number
+}
+
 /** Un trozo de hilo: polilínea y, por punto, 1 si va resaltado. */
 export interface TrozoHilo {
   p: Vector3[]
@@ -61,9 +77,13 @@ export interface Escena {
   porta: Porta | null
   /** Pinza de disección (Adson) en la otra mano, que toma y evierte el borde. */
   pinza: Porta | null
+  /** Tijera de hilo, al cortar los cabos. */
+  tijera: Porta | null
   /** El hilo, desde el cabo corto hasta el engarce de la aguja (más de un trozo si se cortó). */
   hilo: TrozoHilo[]
   cierre: Cierre[]
+  empuje: Empuje[]
+  corte: Corte
   marcas: Marca[]
 }
 
@@ -99,12 +119,38 @@ export interface Critico {
   unidad: string
 }
 
+export type Tejido = 'piel' | 'encia' | 'intestino'
+
+/** Corona de un diente, apoyada en la encía (mm). */
+export interface Diente {
+  x: number
+  z: number
+  /** Medidas en X (mesiodistal), Z (vestibulolingual) y altura. */
+  ancho: number
+  fondo: number
+  alto: number
+}
+
 export interface Herida {
   /** Extremos de la herida sobre el eje X (mm). */
   desde: number
   hasta: number
   /** Separación de los bordes antes de suturar (mm). */
   apertura: number
+  tejido?: Tejido
+  /** Lineal (por defecto), ovalada (un alvéolo) o circular (bolsa de tabaco: se frunce hacia el centro). */
+  forma?: 'lineal' | 'ovalada' | 'circular'
+  /** Altura de los bordes al cerrar: > 0 se evierten, < 0 se invierten (mm). */
+  relieve?: number
+  /** Profundidad a la que los bordes ya están juntos (mm, negativa). */
+  fondoHerida?: number
+  dientes?: Diente[]
+  /** Coágulo en el fondo de la herida, a esta altura (mm, negativa). */
+  coagulo?: number
+  /** Desde dónde mira la cámara que sigue el paso. */
+  vista?: Vector3
+  /** Otra dirección para pasos concretos. */
+  vistas?: Record<string, Vector3>
 }
 
 export interface Animacion {
@@ -177,15 +223,29 @@ export interface Mundo {
   hilo: Vector3[]
   resaltado: number[]
   cierre: Cierre[]
+  corte: Corte
+  /** Puntos separados ya terminados y cortados. */
+  sueltos: Vector3[][]
 }
 
 function copia(m: Mundo): Mundo {
-  return { hilo: m.hilo.slice(), resaltado: m.resaltado.slice(), cierre: m.cierre.map((c) => ({ ...c })) }
+  return { hilo: m.hilo.slice(), resaltado: m.resaltado.slice(), cierre: m.cierre.map((c) => ({ ...c })), corte: { ...m.corte }, sueltos: m.sueltos.slice() }
+}
+
+/** Los puntos ya terminados, como trozos de hilo aparte. */
+export const trozosSueltos = (m: Mundo): TrozoHilo[] => m.sueltos.map((p) => ({ p, r: p.map(() => 0) }))
+
+/** El punto que se acaba de cortar queda fijo y el próximo empieza con otro hilo. */
+export function apartarHilo(cx: Contexto) {
+  const e = cx.g.clips[cx.g.clips.length - 1].f(1)
+  cx.mundo.sueltos = e.hilo.map((h) => h.p)
+  cx.mundo.hilo = []
+  cx.mundo.resaltado = []
 }
 
 function escena(
   m: Mundo,
-  o: { aguja?: Transformacion | null; porta?: Porta | null; pinza?: Porta | null; antes?: Vector3[]; despues?: Vector3[]; cierreExtra?: Cierre | null; marcas?: Marca[] },
+  o: { aguja?: Transformacion | null; porta?: Porta | null; pinza?: Porta | null; antes?: Vector3[]; despues?: Vector3[]; cierreExtra?: Cierre | null; empuje?: Empuje[]; corte?: Corte; marcas?: Marca[] },
 ): Escena {
   const antes = o.antes ?? []
   const despues = o.despues ?? []
@@ -193,8 +253,11 @@ function escena(
     aguja: o.aguja ?? null,
     porta: o.porta ?? null,
     pinza: o.pinza ?? null,
-    hilo: [{ p: [...antes, ...m.hilo, ...despues], r: [...antes.map(() => 0), ...m.resaltado, ...despues.map(() => 0)] }],
+    tijera: null,
+    hilo: [{ p: [...antes, ...m.hilo, ...despues], r: [...antes.map(() => 0), ...m.resaltado, ...despues.map(() => 0)] }, ...trozosSueltos(m)],
     cierre: o.cierreExtra ? [...m.cierre, o.cierreExtra] : m.cierre,
+    empuje: o.empuje ?? [],
+    corte: o.corte ?? m.corte,
     marcas: o.marcas ?? [],
   }
 }
@@ -202,7 +265,7 @@ function escena(
 // ─── Portaagujas ────────────────────────────────────────────────────────────
 
 /** Orientación del portaagujas: X hacia la punta, Y en el sentido en que cierran las mandíbulas. */
-function orientacion(x: Vector3, y: Vector3): Quaternion {
+export function orientacion(x: Vector3, y: Vector3): Quaternion {
   const X = x.clone().normalize()
   const Y = y.clone().sub(X.clone().multiplyScalar(y.dot(X))).normalize()
   const Z = X.clone().cross(Y)
@@ -213,23 +276,27 @@ function orientacion(x: Vector3, y: Vector3): Quaternion {
 export const Q_PORTA = orientacion(V(1, 0, 0), V(0, 1, 0))
 
 /** El portaagujas tomando la aguja a la fracción f (0 = unión, 1 = punta). */
-function portaEnAguja(a: AgujaUbicada, f: number, preferencia: Vector3, apertura = 0): Porta {
+function portaEnAguja(a: AgujaUbicada, f: number, preferencia: Vector3, desdeArriba = false): Porta {
   const g = a.punto(f)
   const x = a.eje.clone()
   if (x.dot(preferencia) < 0) x.negate()
-  return { p: g, q: orientacion(x, g.clone().sub(a.centro)), apertura }
+  // En las pasadas horizontales el portaagujas no queda parado: se inclina hacia quien sutura.
+  if (Math.abs(x.y) > 0.8) x.add(V(1.1, 0, 0)).normalize()
+  // En la boca el mango llega desde arriba, por encima de los dientes.
+  if (desdeArriba) x.addScaledVector(ARRIBA, -0.95).normalize()
+  return { p: g, q: orientacion(x, g.clone().sub(a.centro)), apertura: 0 }
 }
 
-function mezclaPorta(a: Porta, b: Porta, t: number): Porta {
+export function mezclaPorta(a: Porta, b: Porta, t: number): Porta {
   return { p: lerpV(a.p, b.p, t), q: a.q.clone().slerp(b.q, t), apertura: lerp(a.apertura, b.apertura, t) }
 }
 
-function portaLibre(p: Vector3, apertura = 0, q = Q_PORTA): Porta {
+export function portaLibre(p: Vector3, apertura = 0, q = Q_PORTA): Porta {
   return { p, q: q.clone(), apertura }
 }
 
 /** La misma aguja, trasladada. */
-function trasladar(a: AgujaUbicada, d: Vector3): AgujaUbicada {
+export function trasladar(a: AgujaUbicada, d: Vector3): AgujaUbicada {
   return {
     t: { p: a.t.p.clone().add(d), q: a.t.q },
     centro: a.centro.clone().add(d),
@@ -269,7 +336,7 @@ export interface Contexto {
 }
 
 export function contexto(g: Guion, aguja: ParametrosAguja, herida: Herida, preferencia = V(1, 0, 0)): Contexto {
-  return { g, mundo: { hilo: [], resaltado: [], cierre: [] }, aguja: modeloAguja(aguja), herida, preferencia, ritmo: 1 }
+  return { g, mundo: { hilo: [], resaltado: [], cierre: [], corte: { x: (herida.desde + herida.hasta) / 2, f: 0 }, sueltos: [] }, aguja: modeloAguja(aguja), herida, preferencia, ritmo: 1 }
 }
 
 /** Se toma la aguja a 1/3 de su largo desde la unión (2/3 desde la punta). */
@@ -291,6 +358,10 @@ export interface OpcionesPasada {
   marcas?: boolean
   /** Puntos críticos a registrar: valores esperados. */
   criticos?: { angulo?: number; distancia?: number; profundidad?: number; tolerancia?: number }
+  /** Hacia dónde apunta el portaagujas en esta pasada (por defecto, la del contexto). */
+  preferencia?: Vector3
+  /** Sin pinza de disección (cuando taparía lo que se quiere mostrar). */
+  sinPinza?: boolean
   /** Pose de la aguja de la que se parte (la de la pasada anterior). */
   desde?: AgujaUbicada | null
   tiempos?: Partial<Record<'cargar' | 'entrar' | 'atravesar' | 'soltar' | 'extraer' | 'tirar', number>>
@@ -304,11 +375,16 @@ export interface ResultadoPasada {
   tejido: Vector3[]
 }
 
-/** Cabo corto apoyado sobre la piel, que termina en la entrada. */
+/** Cabo corto apoyado sobre la piel, que termina en la entrada (o que sale de la herida, si la entrada está dentro). */
 function cola(entrada: Vector3, dir: Vector3, l: number): Vector3[] {
   const d = dir.clone().setY(0).normalize()
+  if (entrada.y < -1) {
+    const fin = V(entrada.x, 1.4, 0).addScaledVector(d, l)
+    const boca = V(entrada.x, entrada.y * 0.3, 0).addScaledVector(d, Math.min(4, l * 0.3))
+    return [...hiloLibre(fin, boca, null, null, 8), entrada.clone()]
+  }
   const fin = entrada.clone().addScaledVector(d, l).setY(0.22)
-  const medio = entrada.clone().addScaledVector(d, Math.min(3, l * 0.3)).setY(0.22)
+  const medio = entrada.clone().addScaledVector(d, Math.min(1.2, l * 0.3)).setY(0.22)
   return [...hiloLibre(fin, medio, null, d.clone().negate(), 10), entrada.clone()]
 }
 
@@ -335,10 +411,11 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     const q = puntoPasada(P, phi)
     return ubicarAguja(m, q, avancePasada(P, phi), P.centro.clone().sub(q))
   }
-  const pref = cx.preferencia
+  const pref = o.preferencia ?? cx.preferencia
+  const boca = Boolean(cx.herida.dientes)
   const vertical = esVertical(P)
   const normalEntrada = vertical ? ARRIBA : V(0, 0, Math.sign(P.entrada.z) || 1)
-  const borde = cx.herida.apertura / 2
+  const borde = mediaApertura(cx.herida, [], P.entrada.x, 0)
   const colaInicial = o.cola?.largoInicial ?? 0
   const via = o.via ?? []
 
@@ -406,16 +483,47 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     return m
   }
 
+  const conPinza = (p: Porta) => (o.sinPinza ? null : p)
+
+  // El corte de la piel acompaña a la pasada: quieto si cruza la herida, o detrás de la punta si corre a lo largo.
+  const aLoLargo = Math.abs(P.salida.x - P.entrada.x) > 1
+  const corteEn = (phi: number): Corte => ({ x: aLoLargo ? puntoPasada(P, Math.min(P.barrido, Math.max(0, phi))).x : P.entrada.x, f: aLoLargo || boca ? 0 : 1, tenue: aLoLargo || boca ? 1 : 0 })
+  const corte0 = cx.mundo.corte
+  const cortePrevio = (u: number): Corte => {
+    const c = corteEn(0)
+    const k = tramo(u, 0.1, 0.9)
+    return { x: corte0.f > 0.01 && c.f > 0 ? lerp(corte0.x, c.x, k) : corte0.f > 0.01 ? corte0.x : c.x, f: lerp(corte0.f, c.f, k), tenue: lerp(corte0.tenue ?? 0, c.tenue ?? 0, k) }
+  }
+
+  // La superficie se hunde donde apoya la punta y se levanta donde está por asomar.
+  const enSuperficie = (q: Vector3) => vertical && q.y > -0.3
+  const empujeEn = (phi: number): Empuje[] => {
+    const l: Empuje[] = []
+    if (enSuperficie(P.entrada)) {
+      const d = phi * P.radio
+      const f = d < 0 ? -0.55 * tramo(d, -0.7, 0) : -0.55 * (1 - tramo(d, 0, 1.6))
+      if (f < -0.01) l.push({ x: P.entrada.x, z: P.entrada.z, f })
+    }
+    if (enSuperficie(P.salida)) {
+      const d = (phi - P.barrido) * P.radio
+      const f = d < 0 ? 0.75 * tramo(d, -2, 0) : lerp(0.75, 0.2, tramo(d, 0, 1.2)) * (1 - tramo(d, m.abarca * m.radio - 1, m.abarca * m.radio + 1))
+      if (f > 0.01) l.push({ x: P.salida.x, z: P.salida.z, f })
+    }
+    return l
+  }
+
   // 1. Cargar la aguja en el portaagujas (o traerla desde la pasada anterior).
   const inicio = enPhi(phi0)
   const desde = o.desde ?? null
   if (o.pasos.cargar) g.empezar(o.pasos.cargar)
   g.clip(T('cargar'), (u) => {
     const k = tramo(u, 0, 0.9)
-    const a = desde ? mezclaAguja(desde, inicio, k) : inicio
+    let a = desde ? mezclaAguja(desde, inicio, k) : inicio
+    // La aguja viaja por encima de la piel.
+    if (desde) a = trasladar(a, V(0, Math.sin(k * Math.PI) * 5, 0))
     const h = hiloEn(a, -10)
     const pz = pinzaEntre(pinza(reposo, dirE, 0.6), pinzaE(0.6), tramo(u, 0.3, 1))
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas: u > 0.4 ? marcasEntrada(false) : [] })
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref, boca), pinza: conPinza(pz), antes: h.antes, despues: h.despues, corte: cortePrevio(u), marcas: u > 0.4 ? marcasEntrada(false) : [] })
   })
 
   // 2. Entrar: la punta toca la piel y entra.
@@ -426,7 +534,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     const a = enPhi(phi)
     const h = hiloEn(a, phi)
     const pz = pinzaE(0.6 * (1 - tramo(u, 0, 0.15)), 0.8 * tramo(u, 0.15, 0.5))
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas: marcasEntrada(phi >= -0.06) })
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref, boca), pinza: conPinza(pz), antes: h.antes, despues: h.despues, empuje: empujeEn(phi), corte: corteEn(phi), marcas: marcasEntrada(phi >= -0.06) })
   })
   // Instante en que la punta cruza la superficie.
   const tEntrada = g.t - T('entrar') + T('entrar') * cruce(phi0, phiE, 0, 0.85)
@@ -462,7 +570,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
     if (u < 0.45) pz = pinzaE(0, 0.8)
     else if (u < 0.75) pz = pinzaEntre(pinzaE(0.6, 0.8), pinzaS(0.6), tramo(u, 0.45, 0.75))
     else pz = pinzaS(0.6 * (1 - tramo(u, 0.75, 0.9)), 0.6 * tramo(u, 0.8, 1))
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref), pinza: pz, antes: h.antes, despues: h.despues, marcas })
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE, pref, boca), pinza: conPinza(pz), antes: h.antes, despues: h.despues, empuje: empujeEn(phi), corte: corteEn(phi), marcas })
   })
   if (o.criticos?.profundidad !== undefined) {
     g.critico({
@@ -478,27 +586,27 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   // 4. Soltar, tomar la punta y extraer siguiendo la curva.
   g.empezar(o.pasos.extraer)
   const a1 = enPhi(phi1)
-  const portaAtras = portaEnAguja(a1, AGARRE, pref)
-  const portaPunta = portaEnAguja(a1, AGARRE_PUNTA, pref)
+  const portaAtras = portaEnAguja(a1, AGARRE, pref, boca)
+  const portaPunta = portaEnAguja(a1, AGARRE_PUNTA, pref, boca)
   g.clip(T('soltar'), (u) => {
     const viaje = tramo(u, 0.2, 0.8)
     const p = mezclaPorta(portaAtras, portaPunta, viaje)
     p.p.addScaledVector(ARRIBA, Math.sin(viaje * Math.PI) * 4)
     p.apertura = 0.45 * (tramo(u, 0, 0.25) - tramo(u, 0.75, 1))
     const h = hiloEn(a1, phi1)
-    return escena(mundo, { aguja: a1.t, porta: p, pinza: pinzaS(0, 0.6), antes: h.antes, despues: h.despues })
+    return escena(mundo, { aguja: a1.t, porta: p, pinza: conPinza(pinzaS(0, 0.6)), antes: h.antes, despues: h.despues, empuje: empujeEn(phi1), corte: corteEn(phi1) })
   })
   g.clip(T('extraer'), (u) => {
     const phi = lerp(phi1, phi2, tramo(u, 0, 1))
     const a = enPhi(phi)
     const h = hiloEn(a, phi)
     const pz = pinzaEntre(pinzaS(0, 0.6), pinza(bordeS.clone().add(V(-20, 14, ladoS * 8)), dirS, 0.6), tramo(u, 0.55, 1))
-    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE_PUNTA, pref), pinza: pz, antes: h.antes, despues: h.despues })
+    return escena(mundo, { aguja: a.t, porta: portaEnAguja(a, AGARRE_PUNTA, pref, boca), pinza: conPinza(pz), antes: h.antes, despues: h.despues, empuje: empujeEn(phi), corte: corteEn(phi) })
   })
 
   // 5. Tirar del hilo hasta dejar el cabo corto o hasta que el punto quede justo.
   const a2 = enPhi(phi2)
-  const portaFin = portaEnAguja(a2, AGARRE_PUNTA, pref)
+  const portaFin = portaEnAguja(a2, AGARRE_PUNTA, pref, boca)
   const destino = o.destino ?? P.salida.clone().add(V(-4, 16, 14 * (Math.sign(P.salida.z) || 1)))
   const delta = destino.clone().sub(a2.punto(0))
   const tejido = arcoPasada(P, 0, P.barrido, 24)
@@ -516,6 +624,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
       porta: p,
       antes,
       despues: [...via, ...tejido, ...salida],
+      corte: corteEn(phi2),
       cierreExtra: cierreFinal > 0 ? { x: xCierre, f: cierreFinal * tramo(u, 0.5, 1) } : null,
     })
   })
@@ -525,6 +634,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   cx.mundo.hilo.push(...fijo)
   cx.mundo.resaltado.push(...fijo.map(() => 0))
   if (cierreFinal > 0) cx.mundo.cierre.push({ x: xCierre, f: cierreFinal })
+  cx.mundo.corte = corteEn(phi2)
   return { final: trasladar(a2, delta), porta: { ...portaFin, p: portaFin.p.clone().add(delta) }, tejido }
 }
 
@@ -547,328 +657,67 @@ export function fmt(n: number) {
   return (Math.round(n * 10) / 10).toString().replace('.', ',')
 }
 
-// ─── Nudo instrumental ──────────────────────────────────────────────────────
-
-export interface Lazada {
-  /** 1 = lazada simple; 2 = doble (lazada de cirujano). */
-  vueltas: 1 | 2
-  /** Sentido del enrollado alrededor del portaagujas: +1 o −1. */
-  sentido: 1 | -1
-  paso: string
+/**
+ * Rodea algo con el hilo (un diente): el engarce recorre `puntos`, un poco por
+ * encima, y el hilo va quedando apoyado detrás.
+ */
+export function rodear(cx: Contexto, desde: AgujaUbicada, puntos: Vector3[], o: { paso: string; dur: number; altura?: number; cierre?: Cierre }): AgujaUbicada {
+  const { g } = cx
+  const mundo = copia(cx.mundo)
+  const camino = suavizar(puntos, puntos.map(() => 0), 3).p
+  const total = largoPoli(camino)
+  const e0 = desde.punto(0)
+  const alto = o.altura ?? 4
+  const porta = (a: AgujaUbicada) => portaEnAguja(a, AGARRE_PUNTA, cx.preferencia, Boolean(cx.herida.dientes))
+  g.empezar(o.paso)
+  const pose = (u: number) => {
+    // Primero va hasta el comienzo del camino, y después lo recorre.
+    const llega = tramo(u, 0, 0.15)
+    const k = tramo(u, 0.12, 1)
+    const puesto = recortar(camino, Math.max(1e-3, total * k))
+    const cabeza = puesto[puesto.length - 1]
+    const guia = cabeza.clone().addScaledVector(ARRIBA, alto)
+    const a = trasladar(desde, lerpV(e0, guia, llega).sub(e0))
+    return { a, puesto: k > 0 ? puesto : [camino[0]] }
+  }
+  g.clip(o.dur * cx.ritmo, (u) => {
+    const { a, puesto } = pose(u)
+    const cierreExtra = o.cierre ? { x: o.cierre.x, f: o.cierre.f * tramo(u, 0.6, 1) } : null
+    const despues = [...puesto, ...hiloLibre(puesto[puesto.length - 1], a.punto(0), null, null, 10).slice(1)]
+    return escena(mundo, { aguja: a.t, porta: porta(a), despues, cierreExtra, corte: apagar(mundo.corte, tramo(u, 0, 0.3)) })
+  })
+  cx.mundo.hilo.push(...camino)
+  cx.mundo.resaltado.push(...camino.map(() => 0))
+  if (o.cierre) cx.mundo.cierre.push(o.cierre)
+  cx.mundo.corte = apagar(mundo.corte, 1)
+  return pose(1).a
 }
 
-export interface OpcionesNudo {
-  /** Dónde queda el nudo (sobre la piel, a un lado de la herida). */
-  en: Vector3
-  /** Lado (signo de z) donde está el cabo corto al empezar. */
-  ladoCorto: 1 | -1
-  lazadas: Lazada[]
-  /** El cabo corto: un extremo libre que sale de la entrada, o un asa del hilo anterior. */
-  corto: { tipo: 'cabo'; entrada: Vector3 } | { tipo: 'asa'; desde: Vector3; entrada: Vector3 }
-  /** Hilo fijo antes del cabo corto (en las continuas). */
-  previo?: Vector3[]
-  /** Recorrido del hilo dentro del tejido entre el cabo corto y el largo. */
-  tejido: Vector3[]
-  salida: Vector3
-  /** La aguja que cuelga del cabo largo (la sostiene la otra mano). */
-  aguja: AgujaUbicada
-  /** Cierre de la herida después de cada lazada. */
-  cierre: number[]
-  cortar?: { paso: string; corto: boolean; largo: boolean; largoCabo: number }
-  /** Registra la alternancia de lazadas como punto crítico. */
-  criticos?: boolean
-  /** Duración de las lazadas después de la primera (más rápidas). */
-  ritmoLazadas?: number
-  /** Eje sobre el que están los dos cabos, uno a cada lado (por defecto Z: un borde y el otro). */
-  ejeLados?: Vector3
+/** El corte (o la transparencia) que se va cerrando. */
+export function apagar(c: Corte, k: number): Corte {
+  return { x: c.x, f: c.f * (1 - k), tenue: (c.tenue ?? 0) * (1 - k) }
 }
-
-export interface ResultadoNudo {
-  /** Hilo fijo hasta la salida del nudo por el cabo largo (para seguir suturando). */
-  hiloHastaNudo: Vector3[]
-  aguja: AgujaUbicada
-  mano: Vector3
-}
-
-const R_ANILLO = 0.62
-const SEP = 0.95
 
 /**
- * Nudo instrumental: el cabo largo se enrolla alrededor del portaagujas, el
- * portaagujas toma el cabo corto y lo pasa por la lazada mientras las manos
- * se cruzan; cada lazada se ajusta plana y la siguiente se enrolla en sentido
- * contrario (así se forma un nudo cuadrado y no uno «de abuela»).
- *
- * Dibujo: cada lazada es un anillo del cabo largo alrededor del cabo corto;
- * los anillos se apilan y el cabo corto los atraviesa yendo y viniendo.
+ * Escena final: primero el resultado como se ve por fuera y después, con
+ * `corteX`, el corte (o la piel traslúcida) que muestra por dónde quedó el hilo.
  */
-export function anudar(cx: Contexto, o: OpcionesNudo): ResultadoNudo {
-  const { g } = cx
-  const cierreMundo = cx.mundo.cierre.map((c) => ({ ...c }))
-  const K = o.en
-  const Z = (o.ejeLados ?? V(0, 0, 1)).clone().normalize()
-  // El portaagujas queda acostado, perpendicular a los cabos.
-  const P = ARRIBA.clone().cross(Z).normalize()
-  const qPorta = orientacion(P, ARRIBA)
-  const xCierre = K.x
-  const asa = o.corto.tipo === 'asa'
-  const tiempos = { enrollar: 2.6, tomar: 1.8, pasar: 2.4, ajustar: 1.6 }
-  const T = (k: keyof typeof tiempos, i: number) =>
-    tiempos[k] * cx.ritmo * (k === 'enrollar' ? 0.75 + 0.25 * o.lazadas[i].vueltas : 1) * (i > 0 ? (o.ritmoLazadas ?? 1) : 1)
-
-  const centro = (i: number) => K.clone().add(V(0, i * SEP, 0))
-  /** Hacia dónde atraviesa el cabo corto el anillo i (cada lazada lo lleva al otro lado). */
-  const dir = (i: number) => Z.clone().multiplyScalar(-o.ladoCorto * (i % 2 === 0 ? 1 : -1))
-  const base = K.clone().add(V(0, -0.35, 0)).addScaledVector(dir(0), -2.2)
-  const radioAsa = asa ? 0.5 : 0
-
-  const anillo = (i: number, radio: number) =>
-    helice(centro(i), dir(i), ARRIBA, radio + radioAsa, o.lazadas[i].vueltas, o.lazadas[i].sentido, 0.55, o.lazadas[i].vueltas * 20)
-
-  const nucleo = (n: number, desvio = 0): Vector3[] => {
-    const l: Vector3[] = [base.clone().addScaledVector(P, desvio)]
-    for (let i = 0; i < n; i++) {
-      const c = centro(i).addScaledVector(P, desvio)
-      l.push(c.clone().addScaledVector(dir(i), -1.4), c, c.clone().addScaledVector(dir(i), 1.4))
-    }
-    return l
-  }
-
-  /** La lazada i enrollada en el portaagujas, cerca de la punta. */
-  const helicePorta = (p: Porta, i: number, progreso: number) => {
-    const X = P.clone()
-    const lz = o.lazadas[i]
-    const pr = Math.max(0.03, progreso)
-    return helice(p.p.clone().addScaledVector(X, -3), X, ARRIBA, 1.5, lz.vueltas * pr, lz.sentido, 0.9, Math.max(4, Math.ceil(lz.vueltas * 20 * pr)))
-  }
-
-  interface Estado {
-    hechas: number
-    /** Anillo en curso (en el portaagujas o deslizándose al nudo). */
-    enCurso: Vector3[] | null
-    /** El cabo corto ya pasa por el anillo en curso. */
-    nucleoEnCurso: boolean
-    extremoCorto: Vector3
-    mano: Vector3
-    cortarCorto?: number
-    cortarLargo?: number
-  }
-
-  /** Hilo completo para un estado del nudo. */
-  const armar = (s: Estado): { trozos: TrozoHilo[]; hastaNudo: Vector3[] } => {
-    const n = s.hechas + (s.nucleoEnCurso ? 1 : 0)
-    // Cabo largo: de la salida a los anillos y de ahí a la mano.
-    const largo: Vector3[] = [o.salida.clone()]
-    const marcaL: number[] = [0]
-    let ultimo = o.salida.clone()
-    const agregar = (pts: Vector3[], r: number) => {
-      const puente = hiloLibre(ultimo, pts[0], largo.length === 1 ? ARRIBA : null, null, 8).slice(1, -1)
-      largo.push(...puente, ...pts)
-      marcaL.push(...puente.map(() => r), ...pts.map(() => r))
-      ultimo = pts[pts.length - 1]
-    }
-    for (let i = 0; i < s.hechas; i++) agregar(anillo(i, R_ANILLO), 0)
-    if (s.enCurso) agregar(s.enCurso, 1)
-    const hastaNudo = largo.slice()
-    const hastaMano = hiloLibre(ultimo, s.mano, null, null, 14).slice(1)
-    let largoFinal = [...largo, ...hastaMano]
-    let marcaFinal = [...marcaL, ...hastaMano.map(() => (s.enCurso ? 1 : 0))]
-    if (s.cortarLargo !== undefined) {
-      largoFinal = recortar(largoFinal, largoPoli(largo) + s.cortarLargo)
-      marcaFinal = largoFinal.map(() => 0)
-    }
-
-    // Cabo corto: sube desde la entrada, atraviesa los anillos y sale hacia su extremo.
-    const nuc = nucleo(n, asa ? 0.45 : 0)
-    const salidaNucleo = nuc[nuc.length - 1]
-    const direccionSalida = n > 0 ? dir(n - 1) : null
-    let extremo = hiloLibre(salidaNucleo, s.extremoCorto, direccionSalida, null, 12).slice(1)
-    if (s.cortarCorto !== undefined) extremo = recortar([salidaNucleo, ...extremo], s.cortarCorto).slice(1)
-    const previo = o.previo ?? []
-    const tejidoYLargo = [...o.tejido, ...largoFinal.slice(1)]
-    const marcaTL = [...o.tejido.map(() => 0), ...marcaFinal.slice(1)]
-    const cero = (l: Vector3[]) => l.map(() => 0)
-
-    if (o.corto.tipo === 'cabo') {
-      const subida = hiloLibre(o.corto.entrada, nuc[0], ARRIBA, null, 8).slice(0, -1)
-      const corto = [...subida, ...nuc, ...extremo].reverse()
-      return {
-        trozos: [{ p: [...previo, ...corto, ...tejidoYLargo], r: [...cero(previo), ...cero(corto), ...marcaTL] }],
-        hastaNudo: [...previo, ...corto, ...o.tejido, ...hastaNudo.slice(1)],
-      }
-    }
-    // Asa: el hilo anterior sube, atraviesa los anillos hasta el extremo del asa y vuelve a la entrada.
-    const subida = hiloLibre(o.corto.desde, nuc[0], ARRIBA, null, 8).slice(1, -1)
-    const nuc2 = nucleo(n, -0.45)
-    const bajada = hiloLibre(nuc2[0], o.corto.entrada, null, ARRIBA.clone().negate(), 8).slice(1)
-    if (s.cortarCorto !== undefined) {
-      // Al cortar el asa quedan dos trozos.
-      const vuelta = recortar([nuc2[nuc2.length - 1], ...hiloLibre(nuc2[nuc2.length - 1], s.extremoCorto, direccionSalida, null, 12).slice(1)], s.cortarCorto).reverse()
-      const ida = [...previo, ...subida, ...nuc, ...extremo]
-      const vuelta2 = [...vuelta, ...nuc2.slice().reverse().slice(1), ...bajada, ...tejidoYLargo]
-      return {
-        trozos: [
-          { p: ida, r: cero(ida) },
-          { p: vuelta2, r: [...cero(vuelta), ...cero(nuc2.slice(1)), ...cero(bajada), ...marcaTL] },
-        ],
-        hastaNudo: [],
-      }
-    }
-    const vuelta = hiloLibre(s.extremoCorto, nuc2[nuc2.length - 1], null, direccionSalida ? direccionSalida.clone().negate() : null, 12).slice(1)
-    const todo = [...previo, ...subida, ...nuc, ...extremo, ...vuelta, ...nuc2.slice().reverse().slice(1), ...bajada]
-    return { trozos: [{ p: [...todo, ...tejidoYLargo], r: [...cero(todo), ...marcaTL] }], hastaNudo: [] }
-  }
-
-  // Posiciones de referencia.
-  const alto = K.y + 7
-  const enEjes = (lado: number, porta: number, y: number) => K.clone().setY(y).addScaledVector(Z, lado).addScaledVector(P, porta)
-  const puntoCorto = (lado: number) => enEjes(lado * 15, -2, 0.22)
-  const manoEn = (lado: number) => enEjes(lado * 20, -8, K.y + 12)
-  const portaCentro = portaLibre(enEjes(0, 3, alto), 0, qPorta)
-  const conAguja = (mano: Vector3): Transformacion => {
-    const d = mano.clone().sub(o.aguja.punto(0))
-    return { p: o.aguja.t.p.clone().add(d), q: o.aguja.t.q }
-  }
-  const escenaNudo = (s: Estado, porta: Porta | null, cierre: number, marcas: Marca[], aguja = true): Escena => ({
-    aguja: aguja ? conAguja(s.mano) : null,
-    porta,
-    pinza: null,
-    hilo: armar(s).trozos,
-    cierre: [...cierreMundo, { x: xCierre, f: cierre }],
-    marcas,
-  })
-
-  let ladoCorto: 1 | -1 = o.ladoCorto
-  let cierre = 0
-  let mano = o.aguja.punto(0)
-  let porta: Porta = portaLibre(enEjes(-ladoCorto * 6, -6, alto + 10), 0, qPorta)
-
-  o.lazadas.forEach((lz, i) => {
-    g.empezar(lz.paso)
-    const ladoC = ladoCorto
-    const c0 = cierre
-    const c1 = Math.max(cierre, o.cierre[i] ?? cierre)
-    const p0 = porta
-    const m0 = mano
-    const pc = portaLibre(portaCentro.p.clone(), 0, qPorta)
-    const ejeGiro = pc.p.clone().addScaledVector(P, -3)
-    const anterior = o.lazadas[i - 1]
-    const giro: Marca = {
-      tipo: 'giro',
-      centro: ejeGiro,
-      eje: P.clone(),
-      radio: 4.2,
-      sentido: lz.sentido,
-      texto: `Lazada ${i + 1}${lz.vueltas === 2 ? ' doble' : ''}${anterior ? (anterior.sentido !== lz.sentido ? ': sentido contrario a la anterior' : ': mismo sentido que la anterior') : ''}`,
-      color: i % 2 === 0 ? '#d97706' : '#2563eb',
-    }
-
-    // a) Enrollar el cabo largo alrededor del portaagujas.
-    const mFin = manoEn(-ladoC)
-    const durEnrollar = T('enrollar', i)
-    g.clip(durEnrollar, (u) => {
-      const llegar = tramo(u, 0, 0.3)
-      const p = mezclaPorta(p0, pc, llegar)
-      const w = tramo(u, 0.3, 0.85)
-      // La mano lleva el cabo largo en un círculo corto alrededor de la punta del portaagujas
-      // (siempre por encima de la piel) y después vuelve a su lado.
-      const radial = mFin.clone().sub(ejeGiro)
-      radial.addScaledVector(P, -radial.dot(P)).normalize().multiplyScalar(5.5)
-      const enCirculo = ejeGiro.clone().add(radial.applyAxisAngle(P, lz.sentido * w * lz.vueltas * 2 * Math.PI))
-      const inicioCirculo = ejeGiro.clone().add(mFin.clone().sub(ejeGiro).projectOnPlane(P).normalize().multiplyScalar(5.5))
-      const manoAhora = u < 0.3 ? lerpV(m0, inicioCirculo, llegar) : u < 0.85 ? enCirculo : lerpV(inicioCirculo, mFin, tramo(u, 0.85, 1))
-      return escenaNudo(
-        { hechas: i, enCurso: w > 0.01 ? helicePorta(p, i, w) : null, nucleoEnCurso: false, extremoCorto: puntoCorto(ladoC), mano: manoAhora },
-        p,
-        c0,
-        w > 0.02 ? [giro] : [],
-      )
-    })
-    if (o.criticos !== false && anterior) {
-      g.critico({
-        tipo: 'alternancia',
-        texto: `La lazada ${i + 1} se enrolla en sentido contrario a la ${i}.`,
-        medido: anterior.sentido !== lz.sentido ? 1 : 0,
-        objetivo: 1,
-        tolerancia: 0,
-        unidad: '',
-      }, g.t - durEnrollar * 0.3)
-    }
-
-    // b) Tomar el cabo corto con la punta del portaagujas.
-    const pTomar = portaLibre(puntoCorto(ladoC).add(V(0, 0.4, 0)), 0, qPorta)
-    g.clip(T('tomar', i), (u) => {
-      const k = tramo(u, 0, 0.7)
-      const p = mezclaPorta(pc, pTomar, k)
-      p.p.addScaledVector(ARRIBA, Math.sin(k * Math.PI) * 3)
-      p.apertura = 0.5 * (tramo(u, 0.1, 0.5) - tramo(u, 0.75, 1))
-      return escenaNudo({ hechas: i, enCurso: helicePorta(p, i, 1), nucleoEnCurso: false, extremoCorto: puntoCorto(ladoC), mano: mFin }, p, c0, [giro])
-    })
-
-    // c) Pasar el cabo corto por la lazada mientras las manos se cruzan.
-    const pDestino = portaLibre(puntoCorto(-ladoC).add(V(0, 3, 0)), 0, qPorta)
-    const manoCruzada = manoEn(ladoC)
-    g.clip(T('pasar', i), (u) => {
-      const k = tramo(u, 0, 1)
-      const p = mezclaPorta(pTomar, pDestino, k)
-      p.p.addScaledVector(ARRIBA, Math.sin(k * Math.PI) * 5)
-      const enPorta = helicePorta(p, i, 1)
-      const enNudo = anillo(i, lerp(1.6, 1.15, k))
-      const desliz = tramo(u, 0.15, 0.85)
-      const actual = enPorta.map((q, j) => lerpV(q, enNudo[Math.min(j, enNudo.length - 1)], desliz))
-      const manoAhora = lerpV(mFin, manoCruzada, k).add(V(0, Math.sin(k * Math.PI) * 6, 0))
-      return escenaNudo({ hechas: i, enCurso: actual, nucleoEnCurso: desliz > 0.35, extremoCorto: p.p.clone(), mano: manoAhora }, p, c0, [giro])
-    })
-
-    // d) Ajustar: lazada plana, tensión pareja, manos bajas.
-    const manoBaja = manoCruzada.clone().setY(K.y + 4)
-    const pSuelta = portaLibre(pDestino.p.clone().addScaledVector(P, -4).add(V(0, 8, 0)), 0, qPorta)
-    g.clip(T('ajustar', i), (u) => {
-      const k = tramo(u, 0, 0.7)
-      const p = mezclaPorta(pDestino, pSuelta, tramo(u, 0.65, 1))
-      p.apertura = 0.5 * tramo(u, 0.6, 0.8)
-      return escenaNudo(
-        { hechas: i, enCurso: anillo(i, lerp(1.15, R_ANILLO, k)), nucleoEnCurso: true, extremoCorto: lerpV(pDestino.p, puntoCorto(-ladoC), k), mano: lerpV(manoCruzada, manoBaja, k) },
-        p,
-        lerp(c0, c1, k),
-        [],
-      )
-    })
-
-    cierre = c1
-    ladoCorto = -ladoC as 1 | -1
-    mano = manoBaja
-    porta = pSuelta
-  })
-
-  const n = o.lazadas.length
-  const final: Estado = { hechas: n, enCurso: null, nucleoEnCurso: false, extremoCorto: puntoCorto(ladoCorto), mano }
-  const cierreFinal = cierre
-  const portaFinal = porta
-  if (o.cortar) {
-    const c = o.cortar
-    g.empezar(c.paso)
-    g.clip(2.4 * cx.ritmo, (u) => {
-      const cortado = u > 0.45
-      const s: Estado = { ...final, cortarCorto: c.corto && cortado ? c.largoCabo : undefined, cortarLargo: c.largo && cortado ? c.largoCabo : undefined }
-      return escenaNudo(s, u < 0.3 ? portaFinal : null, cierreFinal, u > 0.45 ? [{ tipo: 'nota', en: K.clone().add(V(0, 5, 0)), texto: `Cabos de ${fmt(c.largoCabo)} mm` }] : [], !(c.largo && cortado))
-    })
-  }
-
-  cx.mundo.cierre.push({ x: xCierre, f: cierreFinal })
-  const fijo = armar({ ...final, cortarCorto: o.cortar?.corto ? o.cortar.largoCabo : undefined })
-  cx.mundo.hilo = fijo.hastaNudo
-  cx.mundo.resaltado = fijo.hastaNudo.map(() => 0)
-  const d = mano.clone().sub(o.aguja.punto(0))
-  return { hiloHastaNudo: fijo.hastaNudo, aguja: trasladar(o.aguja, d), mano }
-}
-
-/** Escena final para mirar el resultado: la última del guion, quieta. */
-export function mirar(cx: Contexto, paso: string, dur: number, marcas: Marca[] = []) {
+export function mirar(cx: Contexto, paso: string, dur: number, corteX: number | 'tenue' | null = cx.mundo.corte.x, marcas: Marca[] = []) {
   const ultimo = cx.g.clips[cx.g.clips.length - 1]
   const e = ultimo.f(1)
   cx.g.empezar(paso)
-  cx.g.clip(dur, () => ({ ...e, porta: null, marcas }))
+  cx.g.clip(corteX === null ? dur : dur + 3, (u) => ({
+    ...e,
+    porta: null,
+    pinza: null,
+    tijera: null,
+    empuje: [],
+    corte:
+      corteX === null ? apagar(e.corte, tramo(u, 0, 0.3))
+      : corteX === 'tenue' ? { x: e.corte.x, f: 0, tenue: Math.max((e.corte.tenue ?? 0) * (1 - tramo(u, 0, 0.15)), tramo(u, 0.5, 0.7)) }
+      : { x: corteX, f: tramo(u, 0.5, 0.7) },
+    marcas,
+  }))
 }
 
 export type { AgujaUbicada, Pasada }

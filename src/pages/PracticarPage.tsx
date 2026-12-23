@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { tecnicas } from '../content'
+import { porTipo, practicables } from '../content'
 import { NOMBRE_TIPO_TECNICA, type FichaTecnica } from '../content/schema'
 import { usePantallaEncendida, useCamara } from '../practica/camara'
 import type { Practica } from '../practica/datos'
@@ -193,11 +193,12 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
   )
 }
 
+const GRUPOS = porTipo(practicables)
+
 export default function PracticarPage() {
   const [q, setQ] = useSearchParams()
-  const ficha = tecnicas.find((t) => t.id === q.get('tecnica')) ?? tecnicas.find((t) => t.id === 'punto-simple') ?? tecnicas[0]
+  const ficha = practicables.find((t) => t.id === q.get('tecnica')) ?? practicables.find((t) => t.id === 'punto-simple') ?? practicables[0]
   const [video, setVideo] = useState<VideoPractica | null>(null)
-  const grupos = useMemo(() => (['nudo', 'sutura'] as const).map((tipo) => ({ tipo, items: tecnicas.filter((t) => t.tipo === tipo) })), [])
   useEffect(() => () => {
     if (video) URL.revokeObjectURL(video.url)
   }, [video])
@@ -212,7 +213,7 @@ export default function PracticarPage() {
       <label className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-medium text-quirofano-800">Técnica</span>
         <select value={ficha.id} disabled={video !== null} onChange={(e) => setQ({ tecnica: e.target.value })} className="rounded-lg border border-quirofano-200 bg-white px-3 py-2 disabled:opacity-60">
-          {grupos.map((g) => (
+          {GRUPOS.map((g) => (
             <optgroup key={g.tipo} label={NOMBRE_TIPO_TECNICA[g.tipo]}>
               {g.items.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
             </optgroup>
