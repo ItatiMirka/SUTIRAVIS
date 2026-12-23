@@ -5,8 +5,8 @@ import { GRUPOS_INSTRUMENTO } from './schema'
 import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
 
 describe('instrumental', () => {
-  it('hay al menos 30 instrumentos con id único y de todos los grupos', () => {
-    expect(instrumentos.length).toBeGreaterThanOrEqual(30)
+  it('hay al menos 60 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBeGreaterThanOrEqual(60)
     expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
     expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
   })
@@ -57,6 +57,37 @@ describe('instrumental', () => {
     const [a1, b1] = ['a', 'b'].map((g) => punta.clone().applyMatrix4(matrizPose(m.pose(1)[g])))
     expect(a0.distanceTo(b0)).toBeLessThan(0.01)
     expect(a1.distanceTo(b1)).toBeGreaterThan(10)
+  })
+
+  it('las mandíbulas curvas se levantan del plano en que se abren', () => {
+    const recta = construirInstrumento(instrumentos.find((i) => i.id === 'portaagujas-mayo-hegar')!.modelo)
+    const curva = construirInstrumento(instrumentos.find((i) => i.id === 'pinza-kelly')!.modelo)
+    expect(curva.anclas.punta.pos[1]).toBeCloseTo(0)
+    expect(curva.anclas.punta.pos[2]).toBeGreaterThan(recta.anclas.punta.pos[2] + 5)
+  })
+
+  it('los picos del fórceps se cierran juntos y se abren al separar los mangos', () => {
+    for (const f of instrumentos.filter((i) => i.modelo.tipo === 'forceps')) {
+      const m = construirInstrumento(f.modelo)
+      const y = (ancla: string, ap: number) => new Vector3(...m.anclas[ancla].pos).applyMatrix4(matrizPose(m.pose(ap).a)).y
+      expect(Math.abs(y('punta', 0)), f.id).toBeLessThan(3.5)
+      expect(y('punta', 1), f.id).toBeLessThan(y('punta', 0) - 3)
+      expect(y('mangos', 1), f.id).toBeGreaterThan(y('mangos', 0) + 3)
+    }
+  })
+
+  it('los picos del fórceps 150 suben y los del 151 bajan', () => {
+    const alto = (id: string) => construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo).anclas.punta.pos[2]
+    expect(alto('forceps-150')).toBeGreaterThan(5)
+    expect(alto('forceps-151')).toBeLessThan(-5)
+  })
+
+  it('ninguna pieza de los instrumentos con mango atraviesa la mesa', () => {
+    for (const f of instrumentos.filter((i) => i.modelo.tipo === 'mango' || i.modelo.tipo === 'canula')) {
+      const m = construirInstrumento(f.modelo)
+      const min = Math.min(...m.piezas.map((p) => { p.geometria.computeBoundingBox(); return p.geometria.boundingBox!.min.y }))
+      expect(min + m.elevacion, f.id).toBeCloseTo(0)
+    }
   })
 
   it('un separador autoestático abre las puntas al juntar las anillas', () => {

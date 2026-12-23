@@ -1,0 +1,291 @@
+import {
+  BoxGeometry,
+  BufferGeometry,
+  CatmullRomCurve3,
+  Float32BufferAttribute,
+  TorusGeometry,
+  Vector3,
+} from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+
+// Piezas básicas con las que se arma todo el instrumental en 3D (en mm).
+
+export type Material = 'acero' | 'hoja' | 'filo' | 'oscuro' | 'espejo' | 'goma' | 'plastico' | 'vidrio'
+
+export interface Pieza {
+  grupo: string
+  material: Material
+  geometria: BufferGeometry
+}
+
+/** Un punto del instrumento donde se señala una parte o se apoya un dedo. */
+export interface Ancla {
+  grupo: string
+  pos: [number, number, number]
+}
+
+export interface Pose {
+  pivote: [number, number]
+  angulo: number
+  escala?: [number, number, number]
+  desplazamiento?: [number, number, number]
+}
+
+export interface InstrumentoConstruido {
+  piezas: Pieza[]
+  anclas: Record<string, Ancla>
+  grupos: string[]
+  pose: (apertura: number) => Record<string, Pose>
+  /** Giro del conjunto para apoyarlo sobre la mesa. */
+  rotacionBase: [number, number, number]
+  /** Altura a la que se levanta para que no atraviese la mesa. */
+  elevacion: number
+  /** Qué hace el control de apertura; null si el instrumento no se mueve. */
+  movimiento: string | null
+  /** Apertura con la que se muestra al abrir la ficha. */
+  aperturaInicial: number
+}
+
+export type V2 = [number, number]
+export type V3 = [number, number, number]
+
+// ─── Piezas básicas ─────────────────────────────────────────────────────────
+
+/**
+ * Barre un rectángulo a lo largo de una línea en el plano XY.
+ * `anchoN` es la medida perpendicular a la línea (en el plano) y `altoZ` la
+ * medida en Z; ambas pueden variar a lo largo del recorrido (s de 0 a 1).
+ */
+export function barrido(
+  n: number,
+  centro: (s: number) => V2,
+  anchoN: (s: number) => number,
+  altoZ: (s: number) => number,
+  zCentro = 0,
+): BufferGeometry {
+  const pts: V2[] = []
+  for (let i = 0; i <= n; i++) pts.push(centro(i / n))
+  return barridoPuntos(pts, pts.map((_, i) => anchoN(i / n)), pts.map((_, i) => altoZ(i / n)), zCentro)
+}
+
+export function barridoPuntos(pts: V2[], anchos: number[], altos: number[], zCentro = 0): BufferGeometry {
+  const m = pts.length
+  // Normal en el plano de cada punto: perpendicular a la tangente media.
+  const normales: V2[] = pts.map((_, i) => {
+    const a = pts[Math.max(0, i - 1)]
+    const b = pts[Math.min(m - 1, i + 1)]
+    const dx = b[0] - a[0]
+    const dy = b[1] - a[1]
+    const l = Math.hypot(dx, dy) || 1
+    return [-dy / l, dx / l]
+  })
+  // Las cuatro esquinas de cada sección: (+n,+z) (−n,+z) (−n,−z) (+n,−z).
+  const esquinas = pts.map((p, i) => {
+    const [nx, ny] = normales[i]
+    const w = Math.max(anchos[i], 1e-3) / 2
+    const h = Math.max(altos[i], 1e-3) / 2
+    return [
+      [p[0] + nx * w, p[1] + ny * w, zCentro + h],
+      [p[0] - nx * w, p[1] - ny * w, zCentro + h],
+      [p[0] - nx * w, p[1] - ny * w, zCentro - h],
+      [p[0] + nx * w, p[1] + ny * w, zCentro - h],
+    ]
+  })
+  const pos: number[] = []
+  const idx: number[] = []
+  // Cada cara lateral tiene sus propios vértices: así el sombreado queda
+  // suave a lo largo y con arista viva entre caras.
+  for (let c = 0; c < 4; c++) {
+    const c2 = (c + 1) % 4
+    const base = pos.length / 3
+    for (let i = 0; i < m; i++) pos.push(...esquinas[i][c], ...esquinas[i][c2])
+    for (let i = 0; i < m - 1; i++) {
+      const a = base + i * 2
+      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3)
+    }
+  }
+  // Tapas en los extremos.
+  for (const [i, sentido] of [[0, -1], [m - 1, 1]] as const) {
+    const base = pos.length / 3
+    for (const e of esquinas[i]) pos.push(...e)
+    if (sentido > 0) idx.push(base, base + 1, base + 2, base, base + 2, base + 3)
+    else idx.push(base, base + 2, base + 1, base, base + 3, base + 2)
+  }
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}
+
+/** Ancho de un extremo redondeado: 1 lejos de la punta y cae como un círculo al final. */
+export function redondeo(s: number, inicio: number): number {
+  if (s <= inicio) return 1
+  const d = (s - inicio) / (1 - inicio)
+  return Math.sqrt(Math.max(0, 1 - d * d)) * 0.85 + 0.15 * (1 - d)
+}
+
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+export const suave = (t: number) => t * t * (3 - 2 * t)
+
+/** Interpola por tramos: [[s, valor], ...] ordenados por s. */
+export function tramos(puntos: [number, number][]): (s: number) => number {
+  return (s) => {
+    if (s <= puntos[0][0]) return puntos[0][1]
+    for (let i = 1; i < puntos.length; i++) {
+      const [s1, v1] = puntos[i]
+      const [s0, v0] = puntos[i - 1]
+      if (s <= s1) return lerp(v0, v1, suave((s - s0) / (s1 - s0 || 1)))
+    }
+    return puntos[puntos.length - 1][1]
+  }
+}
+
+export function caja(ancho: number, alto: number, prof: number, x: number, y: number, z: number, giroZ = 0): BufferGeometry {
+  const g = new BoxGeometry(ancho, alto, prof)
+  if (giroZ) g.rotateZ(giroZ)
+  g.translate(x, y, z)
+  return g
+}
+
+export function anillo(radio: number, tubo: number, x: number, y: number, z: number, aplanado = 0.75): BufferGeometry {
+  const g = new TorusGeometry(radio, tubo, 12, 44)
+  g.scale(1, 1, aplanado)
+  g.translate(x, y, z)
+  return g
+}
+
+/** Junta piezas del mismo grupo y material en una sola malla (menos llamadas de dibujo). */
+function juntar(geos: BufferGeometry[]): BufferGeometry {
+  if (geos.length === 1) return geos[0]
+  for (const g of geos) if (g.hasAttribute('uv')) g.deleteAttribute('uv')
+  // Las piezas extruidas vienen sin índice y no se pueden juntar con las demás.
+  const mixtas = geos.some((g) => !g.index) && geos.some((g) => g.index)
+  const r = mergeGeometries(mixtas ? geos.map((g) => (g.index ? g.toNonIndexed() : g)) : geos, false)
+  if (!r) throw new Error('No se pudieron juntar las piezas del instrumento')
+  geos.forEach((g) => g.dispose())
+  return r
+}
+
+export class Armado {
+  private porClave = new Map<string, BufferGeometry[]>()
+  anclas: Record<string, Ancla> = {}
+
+  agregar(grupo: string, material: Material, ...geos: BufferGeometry[]) {
+    const k = `${grupo}|${material}`
+    const l = this.porClave.get(k) ?? []
+    l.push(...geos)
+    this.porClave.set(k, l)
+  }
+
+  ancla(id: string, grupo: string, x: number, y: number, z: number) {
+    this.anclas[id] = { grupo, pos: [x, y, z] }
+  }
+
+  piezas(): Pieza[] {
+    return [...this.porClave.entries()].map(([k, geos]) => {
+      const [grupo, material] = k.split('|') as [string, Material]
+      return { grupo, material, geometria: juntar(geos) }
+    })
+  }
+}
+
+// ─── Barras en el espacio ───────────────────────────────────────────────────
+
+/** Sección circular (o elíptica, según el tamaño) de radio 1. */
+export function circulo(lados = 16): V2[] {
+  return Array.from({ length: lados }, (_, i) => {
+    const t = (i / lados) * Math.PI * 2
+    return [Math.cos(t), Math.sin(t)]
+  })
+}
+
+/** Sección rectangular de semilados 1. */
+export const CUADRADA: V2[] = [[1, -1], [1, 1], [-1, 1], [-1, -1]]
+
+/** Media caña: cara plana de un lado y lomo redondeado hacia el otro (`lado` ±1 sobre el segundo eje). */
+export function mediaCana(lado: 1 | -1, n = 10): V2[] {
+  const pts: V2[] = Array.from({ length: n + 1 }, (_, i) => {
+    const t = (i / n) * Math.PI
+    return [Math.cos(t), Math.sin(t) * lado]
+  })
+  return lado > 0 ? pts : pts.reverse()
+}
+
+/** Línea suave que pasa por los puntos dados, con puntos repartidos de forma pareja. */
+export function camino(control: V3[], n: number): V3[] {
+  return new CatmullRomCurve3(control.map((p) => new Vector3(...p)), false, 'centripetal')
+    .getSpacedPoints(n)
+    .map((v) => [v.x, v.y, v.z])
+}
+
+interface OpcionesBarra {
+  /** Contorno convexo de la sección, en sentido antihorario y de tamaño 1. */
+  perfil?: V2[]
+  /** Dirección del primer eje de la sección al comienzo. */
+  ref?: V3
+  /** Aristas vivas entre las caras de la sección. */
+  aristas?: boolean
+  /** Giro de la sección a lo largo del recorrido, en radianes. */
+  torsion?: (s: number) => number
+}
+
+/**
+ * Barre una sección a lo largo de una línea en el espacio. `tam` da los
+ * semiejes de la sección en cada punto (s de 0 a 1): el primero sigue a
+ * `ref` y el segundo es perpendicular a él.
+ */
+export function barra(pts: V3[], tam: (s: number) => [number, number], op: OpcionesBarra = {}): BufferGeometry {
+  const { perfil = circulo(), ref = [0, 0, 1], aristas = false, torsion } = op
+  const m = pts.length
+  const k = perfil.length
+  const P = pts.map((p) => new Vector3(...p))
+  const N = new Vector3(...ref)
+  const anillos = P.map((p, i) => {
+    const T = P[Math.min(m - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize()
+    // La sección acompaña a la línea sin girar sobre sí misma.
+    N.addScaledVector(T, -N.dot(T)).normalize()
+    const B = new Vector3().crossVectors(T, N)
+    const s = i / (m - 1)
+    const [w, h] = tam(s).map((x) => Math.max(x, 5e-3))
+    const giro = torsion?.(s) ?? 0
+    const [c, sn] = [Math.cos(giro), Math.sin(giro)]
+    return perfil.map(([u, v]) => {
+      const a = (u * c - v * sn) * w
+      const b = (u * sn + v * c) * h
+      return p.clone().addScaledVector(N, a).addScaledVector(B, b)
+    })
+  })
+
+  const pos: number[] = []
+  const idx: number[] = []
+  if (aristas) {
+    for (let j = 0; j < k; j++) {
+      const base = pos.length / 3
+      for (const r of anillos) pos.push(...r[j].toArray(), ...r[(j + 1) % k].toArray())
+      for (let i = 0; i < m - 1; i++) {
+        const a = base + i * 2
+        idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
+      }
+    }
+  } else {
+    for (const r of anillos) for (const v of r) pos.push(...v.toArray())
+    for (let i = 0; i < m - 1; i++) {
+      for (let j = 0; j < k; j++) {
+        const a = i * k + j
+        const b = i * k + ((j + 1) % k)
+        idx.push(a, b, a + k, b, b + k, a + k)
+      }
+    }
+  }
+  for (const [i, alFinal] of [[0, false], [m - 1, true]] as const) {
+    const base = pos.length / 3
+    for (const v of anillos[i]) pos.push(...v.toArray())
+    for (let j = 1; j < k - 1; j++) idx.push(base, ...(alFinal ? [base + j, base + j + 1] : [base + j + 1, base + j]))
+  }
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}

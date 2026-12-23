@@ -15,7 +15,7 @@ import {
   type HojaBisturi,
 } from '../content/schema'
 import { COLOR_DEDO, LETRA_DEDO } from '../data/dedos'
-import { APERTURA_INICIAL, MOVIMIENTO } from '../data/instrumental'
+import { anclaDeCerca, APERTURA_INICIAL, MOVIMIENTO } from '../data/instrumental'
 import { PESTANAS_INSTRUMENTAL } from '../data/secciones'
 import type { ControlApertura } from '../three/InstrumentoMesh'
 
@@ -26,6 +26,12 @@ const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number
   pinza: [0, 16, 32],
   resorte: [0, 16, 32],
   separador: [10, 26, 30],
+  mango: [6, 20, 32],
+  // Los fórceps se reconocen por el ángulo de sus picos: se miran más de costado.
+  forceps: [12, 26, 34],
+  jeringa: [0, 24, 30],
+  canula: [0, 26, 30],
+  bloque: [14, 16, 32],
 }
 
 // El motor 3D se descarga solo al abrir un visor.
@@ -50,18 +56,21 @@ interface VisorProps {
   onParte?: (i: number) => void
   toma?: string | null
   hoja?: HojaBisturi
+  cerca?: string | null
   control: React.RefObject<ControlApertura>
   alto?: string
   etiqueta?: string
 }
 
 /** Visor 3D de un instrumento. Se reutiliza en «Reconócelo». */
-export function VisorInstrumento({ ficha, partes = false, parteActiva = null, onParte, toma = null, hoja, control, alto = 'h-[42vh] min-h-[280px]', etiqueta }: VisorProps) {
+export function VisorInstrumento({ ficha, partes = false, parteActiva = null, onParte, toma = null, hoja, cerca = null, control, alto = 'h-[42vh] min-h-[280px]', etiqueta }: VisorProps) {
+  // En una pantalla angosta los instrumentos largos necesitan más margen para no cortarse.
+  const margen = window.matchMedia('(max-width: 640px)').matches ? 1.15 : 0.85
   return (
     <div className={`${alto} overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]`}>
       <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-acero">Cargando 3D…</div>}>
-        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={0.85} distanciaMax={600} camara={CAMARA[ficha.modelo.tipo]}>
-          <InstrumentoMesh ficha={ficha} control={control} partes={partes} parteActiva={parteActiva} onParte={onParte} toma={toma} hoja={hoja} />
+        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={margen} distanciaMax={600} camara={CAMARA[ficha.modelo.tipo]}>
+          <InstrumentoMesh ficha={ficha} control={control} partes={partes} parteActiva={parteActiva} onParte={onParte} toma={toma} hoja={hoja} cerca={cerca} />
         </Viewer3D>
       </Suspense>
     </div>
@@ -146,6 +155,12 @@ function secciones(vista: Vista): Seccion[] {
   return l.filter((x) => x.items.length > 0)
 }
 
+/** Una especialidad con muchos instrumentos se divide por lo que hacen. */
+function subsecciones(vista: Vista, items: FichaInstrumento[]): Seccion[] {
+  if (vista === 'categoria' || items.length <= 12) return [{ id: 'todos', titulo: '', items }]
+  return FUNCIONES.map((f) => ({ id: f, titulo: NOMBRE_FUNCION[f], items: items.filter((i) => i.funcion === f) })).filter((x) => x.items.length > 0)
+}
+
 const NOMBRE_VISTA: Record<Vista, string> = { categoria: 'Por categoría', especialidad: 'Por especialidad' }
 
 function NavInstrumentos({ actual, vista, elegir, cambiarVista }: { actual: string; vista: Vista; elegir: (id: string) => void; cambiarVista: (v: Vista) => void }) {
@@ -174,22 +189,27 @@ function NavInstrumentos({ actual, vista, elegir, cambiarVista }: { actual: stri
             <span className="rounded-full bg-quirofano-50 px-2 text-xs text-quirofano-700">{sec.items.length}</span>
           </summary>
           {sec.texto && <p className="px-3 pb-1 text-xs text-acero">{sec.texto}</p>}
-          <ul className="flex flex-wrap gap-1.5 px-2 pb-2 lg:flex-col lg:gap-0.5">
-            {sec.items.map((i) => (
-              <li key={i.id}>
-                <button
-                  type="button"
-                  aria-current={i.id === actual ? 'true' : undefined}
-                  onClick={() => elegir(i.id)}
-                  className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
-                    i.id === actual ? 'bg-quirofano-900 text-white' : 'bg-white text-slate-700 ring-1 ring-quirofano-100 hover:bg-quirofano-50 lg:ring-0'
-                  }`}
-                >
-                  {i.nombre}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {subsecciones(vista, sec.items).map((sub) => (
+            <div key={sub.id} className="px-2 pb-2">
+              {sub.titulo && <h3 className="px-1 pt-1 pb-1.5 text-xs font-semibold text-acero lg:px-3">{sub.titulo}</h3>}
+              <ul className="flex flex-wrap gap-1.5 lg:flex-col lg:gap-0.5">
+                {sub.items.map((i) => (
+                  <li key={i.id}>
+                    <button
+                      type="button"
+                      aria-current={i.id === actual ? 'true' : undefined}
+                      onClick={() => elegir(i.id)}
+                      className={`w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
+                        i.id === actual ? 'bg-quirofano-900 text-white' : 'bg-white text-slate-700 ring-1 ring-quirofano-100 hover:bg-quirofano-50 lg:ring-0'
+                      }`}
+                    >
+                      {i.nombre}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </details>
       ))}
     </nav>
@@ -206,6 +226,8 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
   const [parteActiva, setParteActiva] = useState<number | null>(null)
   const [toma, setToma] = useState<string | null>(null)
   const [hoja, setHoja] = useState<HojaBisturi | undefined>(ficha.modelo.tipo === 'bisturi' ? ficha.modelo.hoja : undefined)
+  const [deCerca, setDeCerca] = useState(false)
+  const puntaDeCerca = anclaDeCerca(ficha)
   const tomaActual = ficha.tomas.find((t) => t.id === toma) ?? null
 
   const mover = (v: number) => {
@@ -233,6 +255,7 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
             onParte={(i) => setParteActiva(i === parteActiva ? null : i)}
             toma={toma}
             hoja={hoja}
+            cerca={deCerca ? puntaDeCerca : null}
           />
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-quirofano-100 bg-white px-4 py-3 text-sm">
@@ -263,6 +286,16 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
               <input type="checkbox" checked={partes} onChange={(e) => setPartes(e.target.checked)} className="accent-quirofano-600" />
               Partes
             </label>
+            {puntaDeCerca && (
+              <button
+                type="button"
+                aria-pressed={deCerca}
+                onClick={() => setDeCerca(!deCerca)}
+                className={`shrink-0 rounded-full px-3 py-1 ring-1 ${deCerca ? 'bg-quirofano-900 text-white ring-quirofano-900' : 'text-quirofano-700 ring-quirofano-200 hover:bg-quirofano-50'}`}
+              >
+                {deCerca ? 'Ver entero' : 'Ver la punta de cerca'}
+              </button>
+            )}
             <label className="flex items-center gap-2">
               <span className="text-acero">Toma</span>
               <select
