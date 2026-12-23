@@ -27,17 +27,18 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   muestra el aviso de uso educativo. Datos en `src/content/evaluador.json`.
 - **Reglas y casos de prueba** (`/evaluador/reglas`): las reglas con sus fuentes y 31 casos con el resultado esperado
   (`src/content/evaluador-casos.json`). Las pruebas automáticas los corren en cada cambio.
-- **Instrumental** (`/instrumental`): 31 instrumentos de la caja básica y de cirugía general (portaagujas, pinzas de
-  disección, tijeras, mangos de bisturí 3 y 4, hemostáticas, pinzas de prensión como Allis, Babcock, Kocher y Doyen,
-  pinzas de campo y Foerster, separadores manuales y autoestáticos). La lista se ve por categoría (diéresis,
-  hemostasia, prensión, separación, síntesis, auxiliares) o por especialidad. Cada uno en 3D con sus partes numeradas,
-  la apertura animada (o el montaje de la hoja) y los puntos donde va cada dedo en cada forma de tomarlo. Cada ficha
-  admite una foto real de Wikimedia Commons, con su atribución, al lado del 3D. Fichas en
-  `src/content/instrumentos.json`.
-- **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): cinco familias (con anillas, de resorte, pinza de
-  disección, bisturí y separador) construidas por código a partir de medidas; cada modelo pesa unos pocos kB y no se
-  descarga nada. Las pruebas exigen que cada parte y cada dedo de la ficha señalen un punto que existe en el 3D.
-- **Reconócelo** (`/instrumental/reconocer`): rondas de 10 instrumentos en 3D, con cuatro nombres para elegir.
+- **Instrumental** (`/instrumental`): 65 instrumentos: la caja básica, cirugía general y 30 propios de odontología y
+  cirugía bucal (exploración, anestesia, exodoncia, periodoncia, operatoria y endodoncia). La lista se ve por categoría
+  (lo que hace cada uno) o por especialidad; una especialidad con muchos instrumentos se divide por categoría. Cada uno
+  en 3D con sus partes numeradas, la apertura animada (o el montaje de la hoja, o el émbolo de la jeringa), un botón
+  para ver la punta de cerca y los puntos donde va cada dedo en cada forma de tomarlo. Cada ficha admite una foto real
+  de Wikimedia Commons, con su atribución, al lado del 3D. Fichas en `src/content/instrumentos.json`.
+- **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): diez familias construidas por código a partir de
+  medidas. Las dentales (con mango, fórceps, jeringa, cánula, bloque de goma) están en `src/three/instrumentoDental.ts` y
+  las piezas básicas en `src/three/instrumentoPiezas.ts`. No se descarga ningún modelo. Las pruebas exigen que cada parte
+  y cada dedo de la ficha señalen un punto que existe en el 3D.
+- **Reconócelo** (`/instrumental/reconocer`): rondas de 10 instrumentos en 3D, con cuatro nombres para elegir, de toda
+  la biblioteca o de una especialidad.
 - **Mi progreso** (`/progreso`): aciertos por ronda y por grupo, confusiones más frecuentes e historial de quizzes y
   prácticas. No hay cuentas: todo queda en el navegador del estudiante (`localStorage`, clave `suturavis:progreso`) y
   se puede borrar desde la misma página. Los datos se validan con Zod (`src/progreso/registros.ts`); la práctica con

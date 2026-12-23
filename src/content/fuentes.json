@@ -280,6 +280,182 @@
     "url": "https://wcvm.usask.ca/vsac205/Lab1/towel-clamps.php"
   },
   {
+    "id": "statpearls-instrumental-oral",
+    "titulo": "Oral Surgery, Instruments. StatPearls (NCBI Bookshelf)",
+    "autoria": "Bhatia K, Aruede G.",
+    "tipo": "revision",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK585063/"
+  },
+  {
+    "id": "msd-extraccion",
+    "titulo": "How To Do an Emergency Tooth Extraction (Manual MSD, versión para profesionales)",
+    "autoria": "Powers DB; revisión por pares: Murchison DF",
+    "tipo": "libro",
+    "fecha": "2025-05",
+    "url": "https://www.msdmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-do-an-emergency-tooth-extraction"
+  },
+  {
+    "id": "msd-bloqueo-alveolar",
+    "titulo": "How To Do an Inferior Alveolar Nerve Block (Manual MSD, versión para profesionales)",
+    "autoria": "Powers DB; revisión por pares: Murchison DF",
+    "tipo": "libro",
+    "fecha": "2025-05",
+    "url": "https://www.msdmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-do-an-inferior-alveolar-nerve-block"
+  },
+  {
+    "id": "usmf-instrumental-maxilofacial",
+    "titulo": "Oral and Maxillofacial Surgery Instruments (capítulo 11 de un libro de texto)",
+    "autoria": "Autoría no indicada en el archivo; publicado por la Universidad de Medicina y Farmacia Nicolae Testemițanu (Moldavia)",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://anatomiaomului.usmf.md/sites/default/files/inline-files/Instruments%20for%20Oral%20and%20Maxillofacial%20Surgery.%20Capitol..pdf"
+  },
+  {
+    "id": "basora-instrumental-oral",
+    "titulo": "Instrumentation for Basic Oral Surgery",
+    "autoria": "Abdul Wadood S. College of Dentistry, University of Basrah",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://faculty.uobasrah.edu.iq/uploads/teaching/1662323939.pdf"
+  },
+  {
+    "id": "basora-equipo-oral",
+    "titulo": "Equipment and Instruments for Basic Oral Surgical Procedure",
+    "autoria": "Al-Marashi A. University of Basrah",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://faculty.uobasrah.edu.iq/uploads/teaching/1663569394.pdf"
+  },
+  {
+    "id": "basora-elevadores",
+    "titulo": "Dental Elevators",
+    "autoria": "Al-Marashi A. University of Basrah",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://faculty.uobasrah.edu.iq/uploads/teaching/1663569373.pdf"
+  },
+  {
+    "id": "svu-forceps-elevadores",
+    "titulo": "Extraction forceps and elevators",
+    "autoria": "Faculty of Dentistry, South Valley University (Egipto)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.svu.edu.eg/faculties/dent/wp-content/uploads/2020/03/extraction-forceps-and-elevators-final.pdf"
+  },
+  {
+    "id": "iowa-bandeja-exodoncia",
+    "titulo": "Extraction Tray (Frequent Use). Iowa Head and Neck Protocols",
+    "autoria": "University of Iowa Health Care",
+    "tipo": "docencia",
+    "fecha": "2017-04-26",
+    "url": "https://iowaprotocols.medicine.uiowa.edu/protocols/extraction-tray-frequent-use"
+  },
+  {
+    "id": "ehu-exodoncia-material",
+    "titulo": "Cirugía Bucal, tema 5: Exodoncia, material e instrumental (OpenCourseWare)",
+    "autoria": "Arteagoitia I, Álvarez J, Barbier L, Santamaría J, Santamaría G. Universidad del País Vasco (UPV/EHU)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://ocw.ehu.eus/mod/resource/view.php?id=33712"
+  },
+  {
+    "id": "ehu-exodoncia-tecnicas",
+    "titulo": "Cirugía Bucal: Técnicas de exodoncia dentaria (OpenCourseWare)",
+    "autoria": "Santamaría G, Barbier L, Arteagoitia I, Álvarez J, Santamaría J. Universidad del País Vasco (UPV/EHU)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://ocw.ehu.eus/mod/resource/view.php?id=33745"
+  },
+  {
+    "id": "ksu-instrumental-periodontal",
+    "titulo": "Periodontal Hand Instruments",
+    "autoria": "Alharbi H. King Saud University",
+    "tipo": "docencia",
+    "fecha": "2016-2017",
+    "url": "https://faculty.ksu.edu.sa/sites/default/files/hand_instruments_pdf.pdf"
+  },
+  {
+    "id": "uq-ergonomia-dental",
+    "titulo": "Ergonomics: Instrumentation (libro abierto del entorno clínico dental)",
+    "autoria": "Stormon N, Shetty S. University of Queensland",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://uq.pressbooks.pub/dentistryenvironment/?p=152"
+  },
+  {
+    "id": "uq-clinica-dental",
+    "titulo": "Introduction to the dental clinic (libro abierto del entorno clínico dental)",
+    "autoria": "Stormon N, Shetty S. University of Queensland",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://uq.pressbooks.pub/dentistryenvironment/?p=49"
+  },
+  {
+    "id": "osu-instrumental-dental",
+    "titulo": "Identifying Instrumentation for Dental Charting",
+    "autoria": "Voss A, McCready S. The Ohio State University, College of Veterinary Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://ohiostate.pressbooks.pub/osuvcpslhandbook/?p=414"
+  },
+  {
+    "id": "asistencia-dental-cap19",
+    "titulo": "Instruments, Handpieces, and Accessories (capítulo 19 de Essentials of Dental Assisting)",
+    "autoria": "Pocket Dentistry",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://pocketdentistry.com/19-instruments-handpieces-and-accessories/"
+  },
+  {
+    "id": "mhcc-amalgama",
+    "titulo": "Amalgam Set Up",
+    "autoria": "Mt. Hood Community College",
+    "tipo": "docencia",
+    "fecha": "2021-09",
+    "url": "https://mhcc.pressbooks.pub/app/uploads/sites/33/2021/09/4-Amalgam-Set-Up.pdf"
+  },
+  {
+    "id": "citytech-jeringa",
+    "titulo": "Local Anesthesia Delivery Devices (clase 10, DEN 2318)",
+    "autoria": "New York City College of Technology (CUNY)",
+    "tipo": "docencia",
+    "fecha": "2024-08",
+    "url": "https://openlab.citytech.cuny.edu/den2318fall24/files/2024/08/Lecture-Session-10-Local-Anesthesia-Armenmentarium-Power-Point.pdf"
+  },
+  {
+    "id": "citytech-instrumentacion",
+    "titulo": "Instrumentation Final (criterios de evaluación, DEN 1100)",
+    "autoria": "New York City College of Technology (CUNY)",
+    "tipo": "docencia",
+    "fecha": "2024-08",
+    "url": "https://openlab.citytech.cuny.edu/den1100faculty24/files/2024/08/Instrumentation-Final.pdf"
+  },
+  {
+    "id": "columbia-endodoncia",
+    "titulo": "Endodontic Instruments and Their Uses",
+    "autoria": "Columbia University, College of Dental Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.columbia.edu/itc/hs/dental/endo/client_edit/lectures/Instruments.html"
+  },
+  {
+    "id": "bdj-endodoncia-5",
+    "titulo": "Endodontics: Part 5 Basic instruments and materials for root canal treatment. Br Dent J. 2004;197(8):455-464",
+    "autoria": "Carrotte P",
+    "tipo": "revision",
+    "fecha": "2004-10",
+    "url": "https://www.nature.com/articles/4811738"
+  },
+  {
+    "id": "wistech-aspiracion",
+    "titulo": "Nursing Skills 2e, 22.4: Oropharyngeal and Nasopharyngeal Suctioning",
+    "autoria": "WisTech Open (Open RN)",
+    "tipo": "docencia",
+    "fecha": "2023",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/22-4-oropharyngeal-and-nasopharyngeal-suctioning-checklist-and-sample-documentation/"
+  },
+  {
     "id": "msd-punto-simple",
     "titulo": "How To Repair a Laceration With Simple Interrupted Sutures (Manual MSD, versión para profesionales)",
     "autoria": "Streitz MJ; revisión por pares: Birnbaumer DM",
