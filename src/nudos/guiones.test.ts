@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { anguloEntrada, modeloAguja, pasada, V, vueltasEntre } from './geometria'
 import { animacion, AGUJA_PIEL, GUIONES } from './guiones'
+import type { Vector3 } from 'three'
+import { capsulas } from './contacto'
 import { manoEn, puntoMano } from './mano'
+import { RADIO_CORDON } from './manual'
 import { evaluar, pasoEn } from './motor'
 import { CAPAS } from './tejido'
 
@@ -145,6 +148,61 @@ describe('nudos a mano', () => {
     const primera = vueltas('lazada-2-asa')
     expect(vueltas('lazada-2-pasar') - primera).toBeGreaterThan(0.6)
     expect(vueltas('lazada-2-ajustar') - primera).toBeGreaterThan(0.6)
+  })
+
+  // Itati (2026-12-23): «debes mejorar el movimiento de los dedos que no atraviesen el hilo».
+  describe.each(manuales)('%s: los dedos no atraviesan el hilo', (id) => {
+    const a = animacion(id)
+    const aTramo = (q: Vector3, p: Vector3, r: Vector3): [distancia: number, f: number] => {
+      const [x, y, z] = [r.x - p.x, r.y - p.y, r.z - p.z]
+      const f = Math.min(1, Math.max(0, ((q.x - p.x) * x + (q.y - p.y) * y + (q.z - p.z) * z) / (x * x + y * y + z * z || 1)))
+      return [Math.hypot(q.x - p.x - f * x, q.y - p.y - f * y, q.z - p.z - f * z), f]
+    }
+
+    it('el hilo se apoya sobre la piel y nunca se hunde en un dedo ni en la palma', { timeout: 60_000 }, () => {
+      for (let t = 0; t <= a.duracion; t += 1 / 12) {
+        const e = evaluar(a, t)
+        const huesos = (['izq', 'der'] as const).flatMap((l) => capsulas(e.manos![l], l).map((c) => {
+          const centro = c.a.clone().add(c.b).multiplyScalar(0.5)
+          return { ...c, l, centro, cerca: (centro.distanceTo(c.a) + Math.max(c.ra, c.rb)) ** 2 }
+        }))
+        // Entre las yemas que lo pinzan y dentro del puño va apretado: ahí no se mide.
+        const yemas = (['izq', 'der'] as const).flatMap((l) => (['pinza', 'pinzaMedio'] as const).map((p) => puntoMano(e.manos![l], l, p)))
+        const puno = (['punoBoca', 'punoMedio', 'punoMenique', 'punoSale'] as const).map((p) => puntoMano(e.manos!.izq, 'izq', p))
+        for (const h of e.hilo) for (const q of h.p) {
+          for (const c of huesos) {
+            if (q.distanceToSquared(c.centro) > c.cerca) continue
+            const [d, f] = aTramo(q, c.a, c.b)
+            if (c.ra + (c.rb - c.ra) * f + RADIO_CORDON - d < 0.35) continue
+            const apretado = yemas.some((y) => y.distanceTo(q) < 1.15) || puno.some((p, i) => i > 0 && aTramo(q, puno[i - 1], p)[0] < 1.1)
+            expect(apretado, `t = ${t.toFixed(2)}: el hilo entra en ${c.l} ${c.hueso}`).toBe(true)
+          }
+        }
+      }
+    })
+
+    it('entre un cuadro y el siguiente el hilo no salta al otro lado de un dedo', { timeout: 60_000 }, () => {
+      // El dedo más fino, con el hilo a cada lado, mide unas 2,3 unidades.
+      let antes: Vector3[][] | undefined
+      for (let t = 0; t <= a.duracion; t += 1 / 30) {
+        const ahora = evaluar(a, t).hilo.map((h) => h.p)
+        antes?.forEach((viejo, k) => {
+          let j = 1
+          for (const q of ahora[k]) {
+            // El más cercano suele estar al lado del anterior; si no, se busca en todo el hilo.
+            let d = Infinity
+            for (let i = Math.max(1, j - 4); i < Math.min(viejo.length, j + 8); i++) {
+              const x = aTramo(q, viejo[i - 1], viejo[i])[0]
+              if (x < d) [d, j] = [x, i]
+            }
+            if (d > 0.5) for (let i = 1; i < viejo.length; i++) d = Math.min(d, aTramo(q, viejo[i - 1], viejo[i])[0])
+            if (d > 1.6) expect(d, `t = ${t.toFixed(2)}, cabo ${k}`).toBeLessThan(1.6)
+          }
+        })
+        antes = ahora
+      }
+      expect(antes).toBeDefined()
+    })
   })
 
   it('cada mano se coloca con el punto pedido exactamente en su lugar', () => {

@@ -1132,7 +1132,7 @@
     ],
     "tipo": "mano",
     "nivel": "basico",
-    "resumen": "El nudo de base para anudar sin instrumentos. La mano izquierda guarda el cabo largo en el puño y trabaja con el pulgar y el índice; la derecha lleva el cabo corto y lo vuelve a tomar. La primera lazada se hace con el pulgar y la segunda, con el índice: por ser espejo una de otra, el nudo queda cuadrado.",
+    "resumen": "El nudo de base para anudar sin instrumentos. La mano izquierda guarda el cabo largo en el puño y trabaja con el pulgar y el índice; la derecha lleva el cabo corto y lo vuelve a tomar. La primera lazada se hace con el índice y la segunda, con el pulgar: por ser espejo una de otra, el nudo queda cuadrado.",
     "indicaciones": [
       "Ligaduras y puntos en los que se dispone de hilo largo y lugar para las dos manos.",
       "Primer nudo manual que conviene dominar, antes del nudo a una mano."
@@ -1159,13 +1159,13 @@
       },
       {
         "id": "lazada-1-asa",
-        "titulo": "Primera lazada: formar el asa con el pulgar",
-        "texto": "El pulgar izquierdo se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
       },
       {
         "id": "lazada-1-pasar",
         "titulo": "Primera lazada: pasar el cabo por el asa",
-        "texto": "El índice izquierdo se junta con el pulgar y entre los dos pinzan el cabo corto. La derecha lo suelta, la izquierda gira y lo pasa por dentro del asa, y la derecha lo vuelve a tomar del otro lado."
+        "texto": "La izquierda sale del asa y recibe el cabo corto entre las yemas del pulgar y el índice. La derecha lo suelta, la izquierda entra en el asa con la punta por delante, y la derecha la toma del otro lado."
       },
       {
         "id": "lazada-1-ajustar",
@@ -1174,13 +1174,13 @@
       },
       {
         "id": "lazada-2-asa",
-        "titulo": "Segunda lazada: formar el asa con el índice",
-        "texto": "Ahora es el índice izquierdo el que se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
       },
       {
         "id": "lazada-2-pasar",
         "titulo": "Segunda lazada: pasar el cabo por el asa",
-        "texto": "El pulgar se junta con el índice y pinzan el cabo corto. La mano gira en sentido contrario al de la primera lazada, lo pasa por dentro del asa y la derecha lo retoma."
+        "texto": "El cabo corto espera ahora del lado alejado. El pulgar y el índice izquierdos lo pinzan, lo pasan por dentro del asa y la derecha lo retoma."
       },
       {
         "id": "lazada-2-ajustar",
@@ -1190,7 +1190,7 @@
       {
         "id": "lazada-3",
         "titulo": "Tercera lazada",
-        "texto": "Se repite el gesto de la primera, con el pulgar. Cada lazada nueva es siempre la contraria de la anterior."
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
       },
       {
         "id": "resultado",
@@ -1293,13 +1293,13 @@
       },
       {
         "id": "lazada-1-asa",
-        "titulo": "Primera lazada: el índice empuja el cabo",
-        "texto": "El índice derecho empuja el cabo corto hacia la izquierda, por encima del largo. Al cruzarse los dos cabos se forma el asa."
+        "titulo": "Primera lazada: formar el asa",
+        "texto": "La mano derecha lleva el cabo corto por encima del largo, hacia quien opera. Al cruzarse los dos cabos se forma el asa, y el índice se estira frente a ella."
       },
       {
         "id": "lazada-1-pasar",
         "titulo": "Primera lazada: el índice lo saca por el asa",
-        "texto": "El índice se flexiona, entra en el asa y rueda por detrás del cabo corto. Al estirarse lo levanta por dentro del asa; el pulgar suelta la punta y el medio la aprieta contra el índice para terminar de sacarla."
+        "texto": "El índice entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta la punta, el índice la saca por dentro del asa y el pulgar la vuelve a tomar."
       },
       {
         "id": "lazada-1-ajustar",
@@ -1309,12 +1309,12 @@
       {
         "id": "lazada-2-asa",
         "titulo": "Segunda lazada: preparar el dedo medio",
-        "texto": "El cabo corto quedó cerca de quien opera. Se lo toma entre el pulgar y el índice, con el medio y el anular estirados por detrás, y los dos cabos se cruzan para formar el asa nueva."
+        "texto": "El cabo corto quedó cerca de quien opera. Se lo toma entre el pulgar y el índice, la palma se vuelve hacia arriba y los dos cabos se cruzan para formar el asa nueva. El medio queda estirado frente a ella."
       },
       {
         "id": "lazada-2-pasar",
         "titulo": "Segunda lazada: el medio lo saca por el asa",
-        "texto": "El dedo medio se flexiona por encima del cabo largo, pasa por detrás del corto y lo levanta por dentro del asa. El pulgar suelta y el anular lo aprieta contra el medio para sacarlo."
+        "texto": "El dedo medio entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta, el medio lo saca por dentro del asa y el pulgar lo vuelve a tomar contra él."
       },
       {
         "id": "lazada-2-ajustar",
@@ -1354,9 +1354,9 @@
         "prevencion": "Alternar índice y medio, y contar las lazadas en voz alta al practicar."
       },
       {
-        "error": "Soltar la punta antes de que el otro dedo la apriete.",
+        "error": "Soltar la punta antes de tener el hilo enganchado.",
         "consecuencia": "El cabo se escapa del asa y hay que empezar de nuevo.",
-        "prevencion": "El pulgar suelta recién cuando el hilo está enganchado; el dedo vecino lo aprieta enseguida."
+        "prevencion": "El pulgar suelta recién cuando el hilo está enganchado; apenas sale del asa, lo vuelve a tomar."
       }
     ],
     "videoReal": {
@@ -1423,8 +1423,8 @@
       },
       {
         "id": "lazada-1-asa",
-        "titulo": "Primera lazada: formar el asa con el pulgar",
-        "texto": "El pulgar izquierdo se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
       },
       {
         "id": "lazada-1-pasar",
@@ -1438,13 +1438,13 @@
       },
       {
         "id": "lazada-2-asa",
-        "titulo": "Segunda lazada: formar el asa con el índice",
-        "texto": "Ahora es el índice izquierdo el que se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
       },
       {
         "id": "lazada-2-pasar",
         "titulo": "Segunda lazada: una sola pasada",
-        "texto": "Desde aquí las lazadas son simples: el cabo corto pasa una sola vez, con el giro de la mano en sentido contrario al de la primera."
+        "texto": "Desde aquí las lazadas son simples: el cabo corto pasa una sola vez, y se lo recoge del lado contrario al de la primera."
       },
       {
         "id": "lazada-2-ajustar",
@@ -1454,7 +1454,7 @@
       {
         "id": "lazada-3",
         "titulo": "Tercera lazada",
-        "texto": "Se repite el gesto de la primera, con el pulgar. Cada lazada nueva es siempre la contraria de la anterior."
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
       },
       {
         "id": "resultado",

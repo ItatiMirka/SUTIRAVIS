@@ -4,7 +4,7 @@ import { REPOSO } from './manoReposo'
 
 // Manos articuladas, sin dibujar nada: dados los ángulos de los dedos y dónde
 // está la mano, calcula cada articulación y los puntos por donde pasa el hilo
-// (yemas, dorso de un dedo, palma). El modelo 3D solo copia estas matrices.
+// (yemas, dedo en gancho, puño). El modelo 3D solo copia estas matrices.
 
 export type Lado = 'izq' | 'der'
 export type Dedo = 'indice' | 'medio' | 'anular' | 'menique'
@@ -35,7 +35,7 @@ const PREFIJO: Record<Dedo, string> = { indice: 'index-finger', medio: 'middle-f
 const DEDOS = Object.keys(PREFIJO) as Dedo[]
 const RAD = Math.PI / 180
 
-const posicion = (n: string) => new Vector3(REPOSO[n][0], REPOSO[n][1], REPOSO[n][2])
+export const posicion = (n: string) => new Vector3(REPOSO[n][0], REPOSO[n][1], REPOSO[n][2])
 const giro = (n: string) => new Quaternion(REPOSO[n][3], REPOSO[n][4], REPOSO[n][5], REPOSO[n][6]).normalize()
 const MUNECA = posicion('wrist')
 
@@ -114,34 +114,35 @@ const PUNTOS = {
   yemaPulgar: yema('thumb', -8),
   yemaIndice: yema('index-finger'),
   yemaMedio: yema('middle-finger'),
-  yemaAnular: yema('ring-finger'),
-  /** Dorso de la última falange: donde el dedo empuja el hilo. */
-  dorsoPulgar: { a: 'thumb-phalanx-distal', b: 'thumb-tip', f: 0.1, dorso: 10.5 },
-  dorsoIndice: { a: 'index-finger-phalanx-distal', b: 'index-finger-tip', f: 0.15, dorso: 8.5 },
-  dorsoMedio: { a: 'middle-finger-phalanx-distal', b: 'middle-finger-tip', f: 0.15, dorso: 8.5 },
-  /** Lado de la yema por donde el hilo se apoya al empujarlo. */
-  puntaPulgar: { a: 'thumb-phalanx-distal', b: 'thumb-tip', f: 1.05, dorso: 0 },
-  puntaIndice: { a: 'index-finger-phalanx-distal', b: 'index-finger-tip', f: 1.05, dorso: 0 },
-  puntaMedio: { a: 'middle-finger-phalanx-distal', b: 'middle-finger-tip', f: 1.05, dorso: 0 },
-  /** El hilo dentro del puño, bajo el medio y el anular. */
-  puno: { a: 'middle-finger-phalanx-intermediate', b: 'middle-finger-phalanx-distal', f: 0.5, dorso: -9 },
-  punoFin: { a: 'pinky-finger-phalanx-intermediate', b: 'pinky-finger-phalanx-distal', f: 0.5, dorso: -8 },
+  /** Donde el dedo doblado lleva enganchado el hilo. */
+  ganchoIndice: { a: 'index-finger-phalanx-intermediate', b: 'index-finger-phalanx-distal', f: 0.55, dorso: -10.5 },
+  ganchoMedio: { a: 'middle-finger-phalanx-intermediate', b: 'middle-finger-phalanx-distal', f: 0.5, dorso: -10.5 },
 } satisfies Record<string, Punto>
 
-export type NombrePunto = keyof typeof PUNTOS | 'pinza' | 'pinzaMedio' | 'tijera' | 'pinzaAnular'
+/** Por dónde entra y sale el hilo del puño cerrado: hacia los dedos, hacia la palma y hacia el pulgar (unidades de la escena). */
+const PUNO = {
+  punoBoca: [4, -0.5, 0.5],
+  punoMedio: [3.6, -0.9, -1.2],
+  punoMenique: [1.6, -0.6, -5.2],
+  punoSale: [1.4, -0.5, -7.8],
+} satisfies Record<string, [number, number, number]>
+
+export type NombrePunto = keyof typeof PUNTOS | keyof typeof PUNO | 'pinza' | 'pinzaMedio'
 
 /** Pares de yemas que sostienen el hilo entre las dos. */
 const PARES: Partial<Record<NombrePunto, [keyof typeof PUNTOS, keyof typeof PUNTOS]>> = {
   pinza: ['yemaPulgar', 'yemaIndice'],
   pinzaMedio: ['yemaPulgar', 'yemaMedio'],
-  tijera: ['yemaIndice', 'dorsoMedio'],
-  pinzaAnular: ['yemaAnular', 'dorsoMedio'],
 }
 
 /** Punto en el sistema del modelo. */
 export function puntoLocal(g: Gesto, nombre: NombrePunto, art = articular(g)): Vector3 {
   const par = PARES[nombre]
   if (par) return puntoLocal(g, par[0], art).add(puntoLocal(g, par[1], art)).multiplyScalar(0.5)
+  if (nombre in PUNO) {
+    const [d, p, t] = PUNO[nombre as keyof typeof PUNO]
+    return new Vector3(p, -d, -t).divideScalar(ESCALA_MANO)
+  }
   const d: Punto = PUNTOS[nombre as keyof typeof PUNTOS]
   const q = giro(d.a)
   return lerpV(posicion(d.a), posicion(d.b), d.f)
@@ -153,6 +154,14 @@ export function puntoLocal(g: Gesto, nombre: NombrePunto, art = articular(g)): V
 /** Punto de la mano en la escena. */
 export function puntoMano(m: Mano, lado: Lado, nombre: NombrePunto): Vector3 {
   return puntoLocal(m.gesto, nombre).applyMatrix4(matrizMano(m, lado))
+}
+
+/** Desplazamiento en la escena a partir de los ejes de la mano: hacia los dedos, hacia donde mira la palma y hacia el pulgar. */
+export function haciaMano(m: Mano, lado: Lado, [d, p, t]: [number, number, number]): Vector3 {
+  const D = new Vector3(1, 0, 0).applyQuaternion(m.q)
+  const N = new Vector3(0, 1, 0).applyQuaternion(m.q)
+  const R = lado === 'izq' ? N.clone().cross(D) : D.clone().cross(N)
+  return D.multiplyScalar(d).addScaledVector(N, p).addScaledVector(R, t)
 }
 
 /** Coloca la mano de modo que uno de sus puntos quede exactamente en `en`. */
@@ -174,6 +183,11 @@ export function mezclaGesto(a: Gesto, b: Gesto, k: number): Gesto {
   }
 }
 
-export function mezclaMano(a: Mano, b: Mano, k: number): Mano {
-  return { gesto: mezclaGesto(a.gesto, b.gesto, k), p: lerpV(a.p, b.p, k), q: a.q.clone().slerp(b.q, k) }
+/** Paso de una pose a otra: la yema del pulgar (y no la muñeca) es la que va en línea recta, como cuando se lleva un hilo. */
+export function mezclaMano(a: Mano, b: Mano, k: number, lado: Lado, desvio?: Vector3): Mano {
+  const m: Mano = { gesto: mezclaGesto(a.gesto, b.gesto, k), p: new Vector3(), q: a.q.clone().slerp(b.q, k) }
+  const en = lerpV(puntoMano(a, lado, 'yemaPulgar'), puntoMano(b, lado, 'yemaPulgar'), k)
+  if (desvio) en.addScaledVector(desvio, Math.sin(k * Math.PI))
+  m.p.subVectors(en, puntoMano(m, lado, 'yemaPulgar'))
+  return m
 }
