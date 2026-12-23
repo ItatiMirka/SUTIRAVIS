@@ -42,6 +42,9 @@ const TODAS = [
   'suspensorio',
   'lembert',
   'bolsa-tabaco',
+  'mano-dos-manos',
+  'mano-una-mano',
+  'mano-cirujano',
 ]
 const ids = args.filter((a) => !a.startsWith('--'))
 const DESTINO = path.join(__dirname, '..', 'public', 'videos')

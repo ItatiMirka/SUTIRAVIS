@@ -9,6 +9,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
+  // El modelo de la mano va dentro del código, para que funcione también donde la página no puede descargar archivos.
+  build: { assetsInlineLimit: (archivo) => (archivo.endsWith('.glb') ? true : undefined) },
   test: {
     environment: 'node',
   },

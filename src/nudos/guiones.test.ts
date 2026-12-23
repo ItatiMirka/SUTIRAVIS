@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { anguloEntrada, modeloAguja, pasada, V } from './geometria'
+import { anguloEntrada, modeloAguja, pasada, V, vueltasEntre } from './geometria'
 import { animacion, AGUJA_PIEL, GUIONES } from './guiones'
+import { manoEn, puntoMano } from './mano'
 import { evaluar, pasoEn } from './motor'
 import { CAPAS } from './tejido'
 
@@ -116,3 +117,43 @@ describe('la aguja sigue su propia curva', () => {
   }
 })
 
+
+describe('nudos a mano', () => {
+  const manuales = ids.filter((id) => animacion(id).aMano)
+
+  it.each(manuales)('%s: las lazadas se alternan y las manos no dejan de sostener el hilo', (id) => {
+    const a = animacion(id)
+    expect(a.criticos.filter((c) => c.tipo === 'alternancia').map((c) => c.medido)).toEqual([1, 1])
+    for (let t = 0; t <= a.duracion; t += 0.25) {
+      const e = evaluar(a, t)
+      expect(e.manos).toBeDefined()
+      expect(e.hilo.length).toBe(2)
+      for (const h of e.hilo) for (const q of h.p) expect(Number.isFinite(q.x + q.y + q.z)).toBe(true)
+    }
+  })
+
+  it.each(manuales)('%s: el cabo pasa por el asa hacia el mismo lado con que después se aprieta la lazada', (id) => {
+    const a = animacion(id)
+    const vueltas = (paso: string) => {
+      const p = a.pasos.find((x) => x.id === paso)!
+      const [corto, largo] = evaluar(a, p.fin - 0.01).hilo
+      return vueltasEntre(corto.p, largo.p)
+    }
+    const antes = vueltas('posicion')
+    expect(vueltas('lazada-1-pasar') - antes).toBeLessThan(-0.6)
+    expect(vueltas('lazada-1-ajustar') - antes).toBeLessThan(-0.6)
+    const primera = vueltas('lazada-2-asa')
+    expect(vueltas('lazada-2-pasar') - primera).toBeGreaterThan(0.6)
+    expect(vueltas('lazada-2-ajustar') - primera).toBeGreaterThan(0.6)
+  })
+
+  it('cada mano se coloca con el punto pedido exactamente en su lugar', () => {
+    const e = evaluar(animacion('mano-dos-manos'), 0)
+    for (const lado of ['izq', 'der'] as const) {
+      const m = e.manos![lado]
+      const donde = V(1, 2, 3)
+      const movida = manoEn(lado, m.gesto, 'pinza', donde, V(1, 0, 0), V(0, -1, 0))
+      expect(puntoMano(movida, lado, 'pinza').distanceTo(donde)).toBeLessThan(1e-6)
+    }
+  })
+})

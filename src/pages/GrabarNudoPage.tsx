@@ -145,7 +145,7 @@ export default function GrabarNudoPage() {
   const ficha = tecnicas.find((t) => t.id === q.get('tecnica')) ?? tecnicas[0]
   const a = useMemo(() => obtenerAnimacion(ficha.id), [ficha.id])
   const reloj = useRef<Reloj>({ t: 0, reproduciendo: false, velocidad: 1 })
-  const c0 = camara('cirujano', a.herida)
+  const c0 = camara('cirujano', a)
 
   return (
     <div className="relative overflow-hidden bg-[#eef3f1]" style={{ width: ANCHO, height: ALTO }}>

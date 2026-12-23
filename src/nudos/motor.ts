@@ -1,5 +1,6 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
+import type { Mano } from './mano'
 import { mediaApertura } from './tejido'
 import {
   ARRIBA,
@@ -85,6 +86,8 @@ export interface Escena {
   empuje: Empuje[]
   corte: Corte
   marcas: Marca[]
+  /** En los nudos a mano: las manos de quien anuda (el primer trozo de hilo es el cabo corto y el segundo, el largo). */
+  manos?: { izq: Mano; der: Mano }
 }
 
 // ─── Guion ──────────────────────────────────────────────────────────────────
@@ -163,6 +166,8 @@ export interface Animacion {
   pasadas: { paso: string; radioPasada: number; radioAguja: number }[]
   herida: Herida
   aguja: ParametrosAguja
+  /** Se anuda a mano sobre un tubo de práctica, sin aguja ni tejido. */
+  aMano?: boolean
 }
 
 export class Guion {

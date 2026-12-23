@@ -180,6 +180,49 @@
       ]
     },
     {
+      "id": "mano-asa",
+      "nombre": "Crucé el cabo corto por encima del largo y se formó un asa clara",
+      "ayuda": "Pausa el video antes de pasar el cabo: el asa tiene que verse abierta, con un dedo adentro.",
+      "fuentes": [
+        "bu-dos-manos",
+        "bu-una-mano",
+        "acs-ase-nudos-2019"
+      ],
+      "pasos": {
+        "mano-dos-manos": "lazada-1-asa",
+        "mano-una-mano": "lazada-1-asa",
+        "mano-cirujano": "lazada-1-asa"
+      }
+    },
+    {
+      "id": "mano-pinza",
+      "nombre": "Controlé el cabo con las yemas, con movimientos cortos",
+      "ayuda": "Los dedos pinzan el hilo, no lo enganchan. Las manos quedan cerca del nudo, sin gestos amplios.",
+      "fuentes": [
+        "acs-ase-nudos-2019"
+      ],
+      "pasos": {
+        "mano-dos-manos": "lazada-1-pasar",
+        "mano-una-mano": "lazada-1-pasar",
+        "mano-cirujano": "lazada-1-pasar"
+      }
+    },
+    {
+      "id": "mano-cruce",
+      "nombre": "Llevé cada cabo al lado contrario del que empezó",
+      "ayuda": "En la primera lazada, el corto viene hacia ti y el largo se aleja. En la segunda es al revés.",
+      "fuentes": [
+        "bu-dos-manos",
+        "bu-una-mano",
+        "uw-nudo-dos-manos"
+      ],
+      "pasos": {
+        "mano-dos-manos": "lazada-1-ajustar",
+        "mano-una-mano": "lazada-1-ajustar",
+        "mano-cirujano": "lazada-1-ajustar"
+      }
+    },
+    {
       "id": "lazada-doble",
       "nombre": "La primera lazada fue doble y la apoyé sin apretar de más",
       "ayuda": "Solo hasta que los bordes se toquen. Las siguientes lazadas son simples.",
@@ -195,7 +238,8 @@
         "lejos-cerca-cerca-lejos": "lazada-1",
         "ocho-alveolo": "lazada-1",
         "suspensorio": "lazada-1",
-        "bolsa-tabaco": "lazada-1"
+        "bolsa-tabaco": "lazada-1",
+        "mano-cirujano": "lazada-1-ajustar"
       },
       "fuentes": [
         "usask-nudos",
@@ -222,7 +266,10 @@
         "ocho-alveolo": "lazada-2",
         "suspensorio": "lazada-2",
         "lembert": "lazada-2",
-        "bolsa-tabaco": "lazada-2"
+        "bolsa-tabaco": "lazada-2",
+        "mano-dos-manos": "lazada-2-ajustar",
+        "mano-una-mano": "lazada-2-ajustar",
+        "mano-cirujano": "lazada-2-ajustar"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -250,7 +297,10 @@
         "ocho-alveolo": "lazada-3",
         "suspensorio": "lazada-3",
         "lembert": "lazada-3",
-        "bolsa-tabaco": "lazada-3"
+        "bolsa-tabaco": "lazada-3",
+        "mano-dos-manos": "lazada-3",
+        "mano-una-mano": "lazada-3",
+        "mano-cirujano": "lazada-3"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
