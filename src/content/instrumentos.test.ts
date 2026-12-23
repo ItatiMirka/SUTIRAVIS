@@ -5,8 +5,8 @@ import { GRUPOS_INSTRUMENTO } from './schema'
 import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
 
 describe('instrumental', () => {
-  it('hay al menos 60 instrumentos con id único y de todos los grupos', () => {
-    expect(instrumentos.length).toBeGreaterThanOrEqual(60)
+  it('hay al menos 100 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBeGreaterThanOrEqual(100)
     expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
     expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
   })
@@ -69,7 +69,7 @@ describe('instrumental', () => {
   it('los picos del fórceps se cierran juntos y se abren al separar los mangos', () => {
     for (const f of instrumentos.filter((i) => i.modelo.tipo === 'forceps')) {
       const m = construirInstrumento(f.modelo)
-      const y = (ancla: string, ap: number) => new Vector3(...m.anclas[ancla].pos).applyMatrix4(matrizPose(m.pose(ap).a)).y
+      const y = (ancla: string, ap: number) => new Vector3(...m.anclas[ancla].pos).applyMatrix4(matrizPose(m.pose(ap)[m.anclas[ancla].grupo])).y
       expect(Math.abs(y('punta', 0)), f.id).toBeLessThan(3.5)
       expect(y('punta', 1), f.id).toBeLessThan(y('punta', 0) - 3)
       expect(y('mangos', 1), f.id).toBeGreaterThan(y('mangos', 0) + 3)
@@ -99,6 +99,29 @@ describe('instrumental', () => {
     const aa = (ap: number) => anilla.clone().applyMatrix4(matrizPose(m.pose(ap).a))
     expect(pa(1).y).toBeGreaterThan(pa(0).y)
     expect(aa(1).y).toBeLessThan(aa(0).y)
+  })
+
+  it('los instrumentos que se abren separan sus extremos al abrir', () => {
+    // Pieza que se mueve y pieza contra la que cierra, en cada instrumento de forma especial.
+    const pares: Record<string, [string, string]> = {
+      'especulo-graves': ['valva-anterior', 'valva-posterior'],
+      'separador-finochietto': ['brazo-movil', 'brazo-fijo'],
+      'separador-balfour': ['brazo-movil', 'valva-central'],
+      'clamp-bulldog': ['apoyo-pulgar', 'apoyo-indice'],
+      'blefarostato-barraquer': ['asas', 'punta-trabajo'],
+      'pinza-kerrison': ['gatillo', 'mango'],
+      'pinza-blakesley': ['anilla-pulgar', 'anilla-dedos'],
+    }
+    for (const [id, [x, y]] of Object.entries(pares)) {
+      const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
+      const distancia = (ap: number) => {
+        const punto = (ancla: string) => new Vector3(...m.anclas[ancla].pos).applyMatrix4(matrizPose(m.pose(ap)[m.anclas[ancla].grupo]))
+        return punto(x).distanceTo(punto(y))
+      }
+      // En el bulldog se aprietan las aletas para abrir las mandíbulas.
+      if (id === 'clamp-bulldog') expect(distancia(1), id).toBeLessThan(distancia(0))
+      else expect(distancia(1), id).toBeGreaterThan(distancia(0) + 0.5)
+    }
   })
 
   it('cada ficha tiene una especialidad y no repite ninguna', () => {

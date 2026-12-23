@@ -11,7 +11,7 @@ const MATERIALES: Record<Material, MeshStandardMaterialParameters> = {
   hoja: { color: '#9aa5ae', metalness: 0.9, roughness: 0.18, envMapIntensity: 1.4 },
   filo: { color: '#aab6be', metalness: 0.6, roughness: 0.32, envMapIntensity: 1.5 },
   oscuro: { color: '#737d86', metalness: 0.55, roughness: 0.5, envMapIntensity: 0.9 },
-  espejo: { color: '#eef6fb', metalness: 1, roughness: 0.03, envMapIntensity: 1.6 },
+  espejo: { color: '#eef6fb', metalness: 0.75, roughness: 0.08, envMapIntensity: 1.8 },
   goma: { color: '#3d6f8e', metalness: 0, roughness: 0.75, envMapIntensity: 0.6 },
   plastico: { color: '#2f9e44', metalness: 0, roughness: 0.4, envMapIntensity: 0.8 },
   vidrio: { color: '#d8ecf5', metalness: 0, roughness: 0.08, envMapIntensity: 1.2, transparent: true, opacity: 0.4, depthWrite: false },

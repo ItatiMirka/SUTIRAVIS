@@ -27,14 +27,15 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   muestra el aviso de uso educativo. Datos en `src/content/evaluador.json`.
 - **Reglas y casos de prueba** (`/evaluador/reglas`): las reglas con sus fuentes y 31 casos con el resultado esperado
   (`src/content/evaluador-casos.json`). Las pruebas automáticas los corren en cada cambio.
-- **Instrumental** (`/instrumental`): 65 instrumentos: la caja básica, cirugía general y 30 propios de odontología y
-  cirugía bucal (exploración, anestesia, exodoncia, periodoncia, operatoria y endodoncia). La lista se ve por categoría
+- **Instrumental** (`/instrumental`): 105 instrumentos: la caja básica, cirugía general, odontología y cirugía
+  bucal, ginecología, traumatología, neurocirugía, oftalmología, otorrinolaringología, tórax y vascular, y plástica. La lista se ve por categoría
   (lo que hace cada uno) o por especialidad; una especialidad con muchos instrumentos se divide por categoría. Cada uno
   en 3D con sus partes numeradas, la apertura animada (o el montaje de la hoja, o el émbolo de la jeringa), un botón
   para ver la punta de cerca y los puntos donde va cada dedo en cada forma de tomarlo. Cada ficha admite una foto real
   de Wikimedia Commons, con su atribución, al lado del 3D. Fichas en `src/content/instrumentos.json`.
-- **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): diez familias construidas por código a partir de
-  medidas. Las dentales (con mango, fórceps, jeringa, cánula, bloque de goma) están en `src/three/instrumentoDental.ts` y
+- **Generador de instrumental** (`src/three/instrumentoGeometry.ts`): dieciocho familias construidas por código a partir de
+  medidas. Las dentales (con mango, fórceps, jeringa, cánula, bloque de goma) están en `src/three/instrumentoDental.ts`, las de otras
+  especialidades (espéculos, tipo pistola, fórceps obstétrico, separadores de marco) en `src/three/instrumentoEspecial.ts` y
   las piezas básicas en `src/three/instrumentoPiezas.ts`. No se descarga ningún modelo. Las pruebas exigen que cada parte
   y cada dedo de la ficha señalen un punto que existe en el 3D.
 - **Reconócelo** (`/instrumental/reconocer`): rondas de 10 instrumentos en 3D, con cuatro nombres para elegir, de toda

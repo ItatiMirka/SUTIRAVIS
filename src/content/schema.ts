@@ -356,7 +356,7 @@ export type CasoPrueba = z.infer<typeof CasoPrueba>
 
 // ─── Módulo 4: instrumental ─────────────────────────────────────────────────
 
-export const GRUPOS_INSTRUMENTO = ['portaagujas', 'pinza_diseccion', 'tijera', 'bisturi', 'hemostatica', 'pinza_prension', 'pinza_campo', 'separador', 'autoestatico', 'forceps_dental', 'elevador', 'hueso', 'cureta', 'exploracion', 'restauracion', 'endodoncia', 'anestesia', 'aspiracion', 'abrebocas'] as const
+export const GRUPOS_INSTRUMENTO = ['portaagujas', 'pinza_diseccion', 'tijera', 'bisturi', 'hemostatica', 'pinza_prension', 'pinza_campo', 'separador', 'autoestatico', 'forceps_dental', 'elevador', 'hueso', 'cureta', 'exploracion', 'restauracion', 'endodoncia', 'anestesia', 'aspiracion', 'abrebocas', 'especulo', 'uterino', 'obstetrico', 'vascular', 'disector'] as const
 export const GrupoInstrumento = z.enum(GRUPOS_INSTRUMENTO)
 export type GrupoInstrumento = z.infer<typeof GrupoInstrumento>
 export const NOMBRE_GRUPO_INSTRUMENTO: Record<GrupoInstrumento, string> = {
@@ -379,10 +379,15 @@ export const NOMBRE_GRUPO_INSTRUMENTO: Record<GrupoInstrumento, string> = {
   anestesia: 'Anestesia dental',
   aspiracion: 'Aspiración',
   abrebocas: 'Abrebocas',
+  especulo: 'Espéculos y espejos',
+  uterino: 'Cuello y cavidad uterina',
+  obstetrico: 'Fórceps obstétrico',
+  vascular: 'Clamps vasculares',
+  disector: 'Disectores y ganchos',
 }
 
 /** Clasificación clásica del instrumental por su función en el tiempo quirúrgico. */
-export const FUNCIONES = ['dieresis', 'hemostasia', 'prension', 'separacion', 'sintesis', 'auxiliar', 'exploracion', 'anestesia', 'exodoncia', 'raspado', 'restauracion'] as const
+export const FUNCIONES = ['dieresis', 'hemostasia', 'prension', 'separacion', 'sintesis', 'auxiliar', 'exploracion', 'anestesia', 'exodoncia', 'raspado', 'restauracion', 'dilatacion'] as const
 export const Funcion = z.enum(FUNCIONES)
 export type Funcion = z.infer<typeof Funcion>
 export const NOMBRE_FUNCION: Record<Funcion, string> = {
@@ -392,11 +397,12 @@ export const NOMBRE_FUNCION: Record<Funcion, string> = {
   separacion: 'Separación',
   sintesis: 'Síntesis (sutura)',
   auxiliar: 'Auxiliares (campo, gasas y aspiración)',
-  exploracion: 'Exploración dental',
+  exploracion: 'Exploración',
   anestesia: 'Anestesia dental',
   exodoncia: 'Exodoncia (extracción)',
   raspado: 'Raspado y legrado',
   restauracion: 'Operatoria y endodoncia',
+  dilatacion: 'Dilatación',
 }
 export const TEXTO_FUNCION: Record<Funcion, string> = {
   dieresis: 'Cortan o dividen los tejidos: bisturí, tijeras e instrumentos para periostio y hueso.',
@@ -405,11 +411,12 @@ export const TEXTO_FUNCION: Record<Funcion, string> = {
   separacion: 'Apartan los bordes y los órganos para ver el campo.',
   sintesis: 'Unen los tejidos: portaagujas y lo que ayuda a suturar.',
   auxiliar: 'Fijan los campos, sostienen gasas, aspiran o mantienen la boca abierta.',
-  exploracion: 'Permiten ver, palpar y medir dientes y encías.',
+  exploracion: 'Permiten ver, palpar y medir: dientes, oído, nariz, laringe, cuello uterino.',
   anestesia: 'Llevan el anestésico local al tejido.',
   exodoncia: 'Aflojan el diente o la raíz y lo retiran del alvéolo.',
-  raspado: 'Retiran cálculo, tejido de granulación o dentina cariada.',
+  raspado: 'Retiran cálculo, tejido de granulación, dentina cariada, hueso enfermo o restos de la cavidad uterina.',
   restauracion: 'Preparan el conducto y colocan, compactan y dan forma al material.',
+  dilatacion: 'Ensanchan un conducto natural de a poco, para poder pasar otro instrumento.',
 }
 
 export const ESPECIALIDADES = [
@@ -420,6 +427,8 @@ export const ESPECIALIDADES = [
   'neurocirugia',
   'oftalmologia',
   'plastica',
+  'otorrinolaringologia',
+  'toracica_vascular',
   'odontologia',
 ] as const
 export const Especialidad = z.enum(ESPECIALIDADES)
@@ -432,6 +441,8 @@ export const NOMBRE_ESPECIALIDAD: Record<Especialidad, string> = {
   neurocirugia: 'Neurocirugía',
   oftalmologia: 'Oftalmología y oculoplástica',
   plastica: 'Cirugía plástica',
+  otorrinolaringologia: 'Otorrinolaringología',
+  toracica_vascular: 'Cirugía de tórax y vascular',
   odontologia: 'Odontología y cirugía maxilofacial',
 }
 
@@ -452,9 +463,13 @@ export const MANDIBULAS = [
   'rastrillo',
   'gelpi',
   'abrebocas',
+  'tenaculo',
+  'reduccion',
+  'satinsky',
+  'angulo-recto',
 ] as const
 
-/** Extremos de trabajo de los instrumentos con mango (dentales y de cirugía bucal). */
+/** Extremos de trabajo de los instrumentos con mango. */
 export const EXTREMOS_MANGO = [
   'espejo',
   'explorador',
@@ -474,12 +489,26 @@ export const EXTREMOS_MANGO = [
   'elevador-bandera',
   'elevador-apical',
   'lima-k',
+  'histerometro',
+  'cureta-asa',
+  'dilatador',
+  'osteotomo',
+  'cobb',
+  'penfield',
+  'gancho-nervio',
+  'gancho-muscular',
+  'gancho-traqueal',
+  'gancho-piel',
+  'desmarres',
+  'freer-romo',
+  'freer-filo',
+  'espejo-laringeo',
 ] as const
 export type ExtremoMango = (typeof EXTREMOS_MANGO)[number]
 
 /**
  * Medidas y rasgos con los que el generador construye cada instrumento en 3D.
- * Hay diez familias de forma; dentro de cada una, los parámetros distinguen
+ * Hay dieciocho familias de forma; dentro de cada una, los parámetros distinguen
  * un instrumento de otro (largo, mandíbula, curva, puntas…).
  */
 export const ModeloInstrumento = z.discriminatedUnion('tipo', [
@@ -499,6 +528,8 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     estrias: z.enum(['completas', 'distales']).nullable().default(null),
     /** Diente 1 × 2 en la punta de las mandíbulas (Kocher). */
     dientePunta: z.boolean().default(false),
+    /** Solo tijeras: hojas dobladas respecto de los mangos (Potts, episiotomía). */
+    anguloGrados: z.number().min(0).max(75).default(0),
   }),
   z.object({
     /** Dos hojas de resorte unidas atrás, con traba y mandíbulas finas (Castroviejo). */
@@ -507,14 +538,16 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     largoMandibulaMm: z.number().min(4).max(30),
     curva: z.boolean(),
     traba: z.boolean(),
+    /** Las mandíbulas son hojas de tijera (Westcott). */
+    tijera: z.boolean().default(false),
   }),
   z.object({
     /** Pinza de disección: dos ramas unidas atrás que se cierran al apretarlas. */
     tipo: z.literal('pinza'),
     largoMm: z.number().min(80).max(300),
     puntas: z.enum(['lisas', 'dientes', 'atraumaticas', 'multidientes']),
-    /** acodada: puntas finas en ángulo (pinza algodonera). */
-    estilo: z.enum(['estandar', 'adson', 'acodada']),
+    /** acodada: puntas finas en ángulo (algodonera); bayoneta: ramas en dos niveles; colibri: puntas curvas como un pico. */
+    estilo: z.enum(['estandar', 'adson', 'acodada', 'bayoneta', 'colibri']),
   }),
   z.object({
     tipo: z.literal('bisturi'),
@@ -530,30 +563,30 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
      * Separador manual. doble: lámina con una valva en cada extremo (Farabeuf, Army-Navy, Senn);
      * mango: mango con una valva en ángulo (Langenbeck, Richardson); curva: cinta curvada (Deaver);
      * cinta: lámina recta que se dobla a mano (maleable); minnesota: lámina ancha con los extremos
-     * curvados; austin: lámina en ángulo recto con un extremo bifurcado.
+     * curvados; austin: lámina en ángulo recto con un extremo bifurcado; hohmann: palanca con pico.
      */
     tipo: z.literal('separador'),
-    forma: z.enum(['doble', 'mango', 'curva', 'cinta', 'minnesota', 'austin']).default('doble'),
+    forma: z.enum(['doble', 'mango', 'curva', 'cinta', 'minnesota', 'austin', 'hohmann']).default('doble'),
     largoMm: z.number().min(60).max(350),
     anchoMm: z.number().min(5).max(80),
     valvaCortaMm: z.number().min(5).max(60),
     valvaLargaMm: z.number().min(5).max(90),
-    /** El extremo corto es un rastrillo de tres puntas (Senn). */
+    /** Rastrillo en lugar de una valva: tres púas en el extremo corto (Senn) o cuatro al final del mango (Volkmann). */
     rastrillo: z.boolean().default(false),
   }),
   z.object({
-    /** Mango con un extremo de trabajo en una punta o en las dos (la mayoría de los instrumentos dentales). */
+    /** Mango con un extremo de trabajo en una punta o en las dos (dentales, curetas, disectores, ganchos). */
     tipo: z.literal('mango'),
-    largoMm: z.number().min(25).max(220),
-    /** fino: como un lápiz; grueso: hueco y más ancho; plano: aplanado; pera: mango de elevador; t: barra en T; lima: mango corto de plástico. */
-    mango: z.enum(['fino', 'grueso', 'plano', 'pera', 't', 'lima']),
+    largoMm: z.number().min(25).max(320),
+    /** fino: como un lápiz; grueso: hueco y más ancho; plano: aplanado; pera: mango de elevador; t: barra en T; lima: mango corto de plástico; varilla: barra lisa; cincel: cuerpo macizo que se golpea; largo: cabo largo y moleteado. */
+    mango: z.enum(['fino', 'grueso', 'plano', 'pera', 't', 'lima', 'varilla', 'cincel', 'largo']),
     extremos: z.array(z.enum(EXTREMOS_MANGO)).min(1).max(2),
   }),
   z.object({
-    /** Dos ramas cruzadas sin anillas: fórceps de extracción y gubia. */
+    /** Dos ramas cruzadas sin anillas: fórceps de extracción, gubias y cizallas. Las «-doble» son de doble acción. */
     tipo: z.literal('forceps'),
-    largoMm: z.number().min(120).max(220),
-    pico: z.enum(['superior', 'inferior', 'molar-superior', 'cuerno', 'raices', 'gubia']),
+    largoMm: z.number().min(120).max(300),
+    pico: z.enum(['superior', 'inferior', 'molar-superior', 'cuerno', 'raices', 'gubia', 'gubia-doble', 'cizalla-doble']),
   }),
   z.object({
     /** Jeringa dental de cartucho, con émbolo y arpón. */
@@ -570,6 +603,49 @@ export const ModeloInstrumento = z.discriminatedUnion('tipo', [
     /** Bloque de goma para mantener la boca abierta. */
     tipo: z.literal('bloque'),
     largoMm: z.number().min(25).max(60),
+  }),
+  z.object({
+    /** Espéculo de dos valvas que se separan: vaginal (Graves) o nasal. */
+    tipo: z.literal('especulo'),
+    forma: z.enum(['graves', 'nasal']),
+    largoMm: z.number().min(100).max(200),
+  }),
+  z.object({
+    /** Espéculo ótico: un cono hueco. */
+    tipo: z.literal('cono'),
+    largoMm: z.number().min(25).max(60),
+  }),
+  z.object({
+    /** Instrumento de vástago largo que se acciona con mangos en ángulo: Kerrison y Blakesley. */
+    tipo: z.literal('pistola'),
+    forma: z.enum(['kerrison', 'blakesley']),
+    largoMm: z.number().min(120).max(300),
+  }),
+  z.object({
+    /** Fórceps obstétrico de dos ramas que se cruzan, con cucharas fenestradas. */
+    tipo: z.literal('obstetrico'),
+    largoMm: z.number().min(280).max(420),
+  }),
+  z.object({
+    /** Separador autoestático de marco: abdominal (Balfour) o costal (Finochietto). */
+    tipo: z.literal('marco'),
+    forma: z.enum(['balfour', 'finochietto']),
+    largoMm: z.number().min(120).max(320),
+  }),
+  z.object({
+    /** Piezas pequeñas de resorte: blefaróstato de alambre y clamp bulldog. */
+    tipo: z.literal('muelle'),
+    forma: z.enum(['blefarostato', 'bulldog']),
+    largoMm: z.number().min(25).max(80),
+  }),
+  z.object({
+    tipo: z.literal('martillo'),
+    largoMm: z.number().min(150).max(300),
+  }),
+  z.object({
+    /** Sierra de alambre con dos mangos (Gigli). `largoMm` es el ancho con que se dibuja. */
+    tipo: z.literal('sierra'),
+    largoMm: z.number().min(150).max(320),
   }),
 ])
 export type ModeloInstrumento = z.infer<typeof ModeloInstrumento>

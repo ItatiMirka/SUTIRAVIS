@@ -25,13 +25,22 @@ const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number
   bisturi: [0, 42, 26],
   pinza: [0, 16, 32],
   resorte: [0, 16, 32],
-  separador: [10, 26, 30],
+  separador: [100, 260, 300],
   mango: [6, 20, 32],
   // Los fórceps se reconocen por el ángulo de sus picos: se miran más de costado.
   forceps: [12, 26, 34],
   jeringa: [0, 24, 30],
   canula: [0, 26, 30],
   bloque: [14, 16, 32],
+  // Estos no descansan en el centro de la escena: la cámara arranca lejos para que la dirección sea la escrita.
+  especulo: [110, 160, 320],
+  cono: [140, 160, 320],
+  pistola: [60, 100, 360],
+  obstetrico: [100, 300, 300],
+  marco: [120, 340, 260],
+  muelle: [80, 300, 260],
+  martillo: [100, 240, 300],
+  sierra: [0, 400, 220],
 }
 
 // El motor 3D se descarga solo al abrir un visor.
@@ -62,14 +71,19 @@ interface VisorProps {
   etiqueta?: string
 }
 
+/** El espéculo nasal se abre hacia los lados: se mira desde arriba. */
+function camaraDe({ modelo }: FichaInstrumento): [number, number, number] {
+  return modelo.tipo === 'especulo' && modelo.forma === 'nasal' ? [90, 300, 180] : CAMARA[modelo.tipo]
+}
+
 /** Visor 3D de un instrumento. Se reutiliza en «Reconócelo». */
 export function VisorInstrumento({ ficha, partes = false, parteActiva = null, onParte, toma = null, hoja, cerca = null, control, alto = 'h-[42vh] min-h-[280px]', etiqueta }: VisorProps) {
   // En una pantalla angosta los instrumentos largos necesitan más margen para no cortarse.
-  const margen = window.matchMedia('(max-width: 640px)').matches ? 1.15 : 0.85
+  const margen = window.matchMedia('(max-width: 640px)').matches ? 1.15 : ficha.modelo.tipo === 'especulo' ? 1.1 : 0.85
   return (
     <div className={`${alto} overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]`}>
       <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-acero">Cargando 3D…</div>}>
-        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={margen} distanciaMax={600} camara={CAMARA[ficha.modelo.tipo]}>
+        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={margen} distanciaMax={600} camara={camaraDe(ficha)}>
           <InstrumentoMesh ficha={ficha} control={control} partes={partes} parteActiva={parteActiva} onParte={onParte} toma={toma} hoja={hoja} cerca={cerca} />
         </Viewer3D>
       </Suspense>
