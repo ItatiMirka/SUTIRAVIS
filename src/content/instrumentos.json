@@ -4,7 +4,8 @@
     "grupo": "portaagujas",
     "funcion": "sintesis",
     "especialidades": [
-      "basico"
+      "basico",
+      "odontologia"
     ],
     "nombre": "Portaagujas Mayo-Hegar",
     "otrosNombres": [
@@ -131,7 +132,8 @@
     "fuentes": [
       "usask-portaagujas",
       "schuth-portaagujas",
-      "bristol-instrumentos"
+      "bristol-instrumentos",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -553,7 +555,8 @@
     "funcion": "prension",
     "especialidades": [
       "basico",
-      "plastica"
+      "plastica",
+      "odontologia"
     ],
     "nombre": "Pinza de Adson",
     "otrosNombres": [
@@ -644,7 +647,8 @@
     "fuentes": [
       "acs-instrumentos-estudiantes",
       "usask-pinzas",
-      "eyerounds-bandeja-oculoplastica"
+      "eyerounds-bandeja-oculoplastica",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -758,7 +762,8 @@
     "funcion": "dieresis",
     "especialidades": [
       "basico",
-      "cirugia_general"
+      "cirugia_general",
+      "odontologia"
     ],
     "nombre": "Tijera de Metzenbaum",
     "otrosNombres": [
@@ -880,7 +885,8 @@
       "acs-instrumentos-estudiantes",
       "usask-tijeras",
       "eyerounds-bandeja-oculoplastica",
-      "bristol-instrumentos"
+      "bristol-instrumentos",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -992,7 +998,8 @@
     "grupo": "bisturi",
     "funcion": "dieresis",
     "especialidades": [
-      "basico"
+      "basico",
+      "odontologia"
     ],
     "nombre": "Mango de bisturí n.º 3",
     "otrosNombres": [
@@ -1125,7 +1132,8 @@
     ],
     "notas": [
       "Al cargar la hoja, se lee el número del mango y la ranura de la hoja se alinea con el riel del encastre.",
-      "La hoja 12, en forma de media luna con filo por dentro, también va en el mango n.º 3; el 3D muestra la 10, la 11 y la 15."
+      "La hoja 12, en forma de media luna con filo por dentro, también va en el mango n.º 3; el 3D muestra la 10, la 11 y la 15.",
+      "En cirugía bucal, la hoja 15 es la más usada; la 12, en forma de gancho, llega a la cara distal de los últimos molares."
     ],
     "modelo": {
       "tipo": "bisturi",
@@ -1135,6 +1143,7 @@
       "hojasCompatibles": [
         "10",
         "11",
+        "12",
         "15"
       ]
     },
@@ -1149,7 +1158,8 @@
       "jomi-bisturies",
       "crumplin-bisturi",
       "acs-instrumentos-estudiantes",
-      "acs-objetos-punzantes"
+      "acs-objetos-punzantes",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -1273,7 +1283,8 @@
     "grupo": "hemostatica",
     "funcion": "hemostasia",
     "especialidades": [
-      "basico"
+      "basico",
+      "odontologia"
     ],
     "nombre": "Pinza mosquito",
     "otrosNombres": [
@@ -1371,7 +1382,8 @@
     },
     "fuentes": [
       "usask-hemostaticas",
-      "acs-instrumentos-estudiantes"
+      "acs-instrumentos-estudiantes",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -1687,7 +1699,8 @@
     "grupo": "pinza_prension",
     "funcion": "prension",
     "especialidades": [
-      "basico"
+      "basico",
+      "odontologia"
     ],
     "nombre": "Pinza Allis",
     "otrosNombres": [
@@ -1783,7 +1796,8 @@
     "fuentes": [
       "oxford-nds-instrumentos",
       "melbourne-vvs-prension",
-      "amboss-atlas"
+      "amboss-atlas",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -1902,7 +1916,8 @@
     "grupo": "pinza_campo",
     "funcion": "auxiliar",
     "especialidades": [
-      "basico"
+      "basico",
+      "odontologia"
     ],
     "nombre": "Pinza de campo Backhaus",
     "otrosNombres": [
@@ -2001,7 +2016,8 @@
     "fuentes": [
       "usask-campo",
       "melbourne-vvs-prension",
-      "oxford-nds-instrumentos"
+      "oxford-nds-instrumentos",
+      "basora-instrumental-oral"
     ]
   },
   {
@@ -3224,6 +3240,3282 @@
     },
     "fuentes": [
       "melbourne-vvs-separadores"
+    ]
+  },
+  {
+    "id": "espejo-bucal",
+    "grupo": "exploracion",
+    "funcion": "exploracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Espejo bucal",
+    "otrosNombres": [
+      "Espejo dental",
+      "Mouth mirror"
+    ],
+    "resumen": "Espejo redondo y pequeño, en ángulo sobre un mango fino. Con él se mira por reflejo lo que no se ve de forma directa.",
+    "medidas": "El 3D muestra uno de 16,5 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "espejo",
+        "nombre": "Espejo",
+        "descripcion": "Disco con la cara reflectante; refleja también la luz hacia la zona que se examina."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Ver por reflejo (visión indirecta), sobre todo en el maxilar superior.",
+      "Llevar luz a una zona oscura.",
+      "Separar el carrillo o la lengua y protegerlos."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "Lo sostiene la mano no dominante."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar el borde del disco sobre la encía al separar: duele."
+    ],
+    "notas": [
+      "La imagen se ve invertida: los movimientos se practican antes de trabajar con visión indirecta."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 165,
+      "mango": "fino",
+      "extremos": [
+        "espejo"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "uq-ergonomia-dental",
+      "asistencia-dental-cap19",
+      "basora-instrumental-oral"
+    ]
+  },
+  {
+    "id": "explorador-dental",
+    "grupo": "exploracion",
+    "funcion": "exploracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Explorador dental",
+    "otrosNombres": [
+      "Sonda de caries",
+      "Explorer"
+    ],
+    "resumen": "Punta de acero muy fina y curvada, que transmite a los dedos la textura de la superficie del diente.",
+    "medidas": "El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Fina y aguda; el último tramo es el que toca el diente."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Palpar la superficie del diente para distinguir tejido sano de enfermo.",
+      "Detectar cálculo.",
+      "Revisar el margen de una restauración."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "El costado de la punta se mantiene en contacto con el diente; se trabaja con movimientos cortos y superpuestos."
+        ]
+      }
+    ],
+    "errores": [
+      "Hundir la punta con fuerza en una lesión inicial: puede romper el esmalte debilitado.",
+      "Clavar la punta en la encía al entrar."
+    ],
+    "notas": [
+      "El 3D muestra la forma en cayado; hay otras, con distintos ángulos."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "fino",
+      "extremos": [
+        "explorador"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "asistencia-dental-cap19",
+      "osu-instrumental-dental",
+      "citytech-instrumentacion"
+    ]
+  },
+  {
+    "id": "sonda-periodontal",
+    "grupo": "exploracion",
+    "funcion": "exploracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Sonda periodontal",
+    "otrosNombres": [
+      "Sonda UNC-15",
+      "Periodontal probe"
+    ],
+    "resumen": "Varilla fina y calibrada en milímetros que mide la profundidad del surco o de la bolsa entre el diente y la encía.",
+    "medidas": "La parte activa de la UNC-15 está marcada cada milímetro, hasta 15 mm. El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Roma, para no lastimar el fondo del surco."
+      },
+      {
+        "ancla": "marcas",
+        "nombre": "Marcas",
+        "descripcion": "Una por milímetro; las bandas anchas ayudan a leer 5, 10 y 15 mm."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Medir la profundidad del surco o de la bolsa periodontal.",
+      "Medir el tamaño de una lesión."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "La sonda entra paralela al eje largo del diente, con presión suave y firme, hasta el fondo del surco."
+        ]
+      }
+    ],
+    "errores": [
+      "Inclinarla: la medida deja de ser real.",
+      "Empujar con fuerza: atraviesa el fondo del surco y mide de más."
+    ],
+    "notas": [
+      "Existen otras calibraciones, como la de Marquis (bandas de 3 mm). La sonda de Nabers, curva, es para las furcaciones."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "fino",
+      "extremos": [
+        "sonda"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ksu-instrumental-periodontal",
+      "osu-instrumental-dental",
+      "uq-clinica-dental"
+    ]
+  },
+  {
+    "id": "pinza-algodonera",
+    "grupo": "exploracion",
+    "funcion": "exploracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Pinza algodonera",
+    "otrosNombres": [
+      "Pinza College",
+      "Pinza de curación",
+      "College pliers, cotton pliers"
+    ],
+    "resumen": "Pinza de resorte con las puntas finas dobladas en ángulo, para llevar objetos pequeños a la boca y retirarlos.",
+    "medidas": "El 3D muestra uno de 15 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "puntas",
+        "nombre": "Puntas",
+        "descripcion": "Finas; se juntan al apretar."
+      },
+      {
+        "ancla": "codo",
+        "nombre": "Ángulo",
+        "descripcion": "Deja ver lo que se toma sin que la mano tape la boca."
+      },
+      {
+        "ancla": "agarre",
+        "nombre": "Zona de agarre",
+        "descripcion": "Estriada, para el pulgar y el índice."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "Las dos ramas unidas atrás hacen de resorte."
+      }
+    ],
+    "usos": [
+      "Llevar y retirar bolitas y rollos de algodón o gasa.",
+      "Tomar objetos pequeños, como un fragmento de diente o de amalgama."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma en lápiz",
+        "cuando": "Como cualquier pinza de resorte.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-a"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-b-atras"
+          }
+        ],
+        "pasos": [
+          "El pulgar va sobre una rama y el índice sobre la otra.",
+          "El medio sostiene por debajo.",
+          "Se aprieta para cerrar y se afloja para soltar."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla para sostener el colgajo: no es una pinza de tejidos."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "pinza",
+      "largoMm": 150,
+      "puntas": "lisas",
+      "estilo": "acodada"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-instrumental-oral",
+      "asistencia-dental-cap19",
+      "mhcc-amalgama"
+    ]
+  },
+  {
+    "id": "jeringa-carpule",
+    "grupo": "anestesia",
+    "funcion": "anestesia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Jeringa carpule",
+    "otrosNombres": [
+      "Jeringa dental de cartucho",
+      "Jeringa con aspiración",
+      "Aspirating syringe"
+    ],
+    "resumen": "Jeringa metálica que se carga por el costado con un cartucho de anestésico. Un arpón se clava en el tapón y permite aspirar antes de inyectar.",
+    "medidas": "Viene en varios largos y tamaños de aro. El 3D muestra una de 18 cm con la aguja puesta.",
+    "partes": [
+      {
+        "ancla": "aro",
+        "nombre": "Aro del pulgar",
+        "descripcion": "Con él se empuja y también se tira hacia atrás para aspirar."
+      },
+      {
+        "ancla": "embolo",
+        "nombre": "Émbolo",
+        "descripcion": "Vástago que empuja el tapón del cartucho."
+      },
+      {
+        "ancla": "aletas",
+        "nombre": "Apoyo de los dedos",
+        "descripcion": "Aletas para el índice y el medio."
+      },
+      {
+        "ancla": "arpon",
+        "nombre": "Arpón",
+        "descripcion": "Punta del émbolo que se clava en el tapón de goma."
+      },
+      {
+        "ancla": "cartucho",
+        "nombre": "Cartucho",
+        "descripcion": "Tubo de vidrio con el anestésico."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Abierto por un lado, para cargar el cartucho y verlo."
+      },
+      {
+        "ancla": "adaptador",
+        "nombre": "Adaptador de la aguja",
+        "descripcion": "Donde se enrosca la aguja."
+      },
+      {
+        "ancla": "aguja",
+        "nombre": "Aguja",
+        "descripcion": "Descartable, de calibre 25 o 27 para el bloqueo del nervio alveolar inferior."
+      }
+    ],
+    "usos": [
+      "Inyectar anestésico local en la boca: infiltración y bloqueos nerviosos."
+    ],
+    "tomas": [
+      {
+        "id": "jeringa",
+        "nombre": "Toma de la jeringa",
+        "cuando": "Para inyectar despacio y poder aspirar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar entra en el aro.",
+          "El índice y el medio se apoyan en las aletas.",
+          "Se aspira tirando del aro: si entra sangre al cartucho, la aguja está en un vaso; se retira 2 o 3 mm y se vuelve a aspirar.",
+          "Se inyecta lento, en unos 30 a 60 segundos."
+        ]
+      }
+    ],
+    "errores": [
+      "Inyectar sin aspirar.",
+      "Doblar la aguja o introducirla hasta el cono: se puede romper.",
+      "Volver a tapar la aguja con las dos manos."
+    ],
+    "notas": [
+      "La aguja se tapa con una sola mano o con un dispositivo, y va directo al recipiente de cortopunzantes."
+    ],
+    "modelo": {
+      "tipo": "jeringa",
+      "largoMm": 180
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-bloqueo-alveolar",
+      "citytech-jeringa"
+    ]
+  },
+  {
+    "id": "forceps-150",
+    "grupo": "forceps_dental",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Fórceps 150 (universal superior)",
+    "otrosNombres": [
+      "Fórceps superior universal",
+      "Upper universal forceps"
+    ],
+    "resumen": "Fórceps para dientes superiores: los picos suben apenas respecto de los mangos y sirven a los dos lados.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se cruzan en la articulación; no llevan anillas ni cremallera."
+      },
+      {
+        "ancla": "estriado",
+        "nombre": "Estriado",
+        "descripcion": "Evita que el instrumento resbale en la palma."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas y separa los mangos de los picos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Picos (bocados)",
+        "descripcion": "Lisos en el borde y cóncavos por dentro; se adaptan a las dos caras de la raíz."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de los picos",
+        "descripcion": "Se lleva por debajo de la encía, sobre la raíz, lo más hacia apical posible."
+      }
+    ],
+    "usos": [
+      "Extraer incisivos, caninos y premolares superiores."
+    ],
+    "tomas": [
+      {
+        "id": "forceps",
+        "nombre": "Toma del fórceps",
+        "cuando": "Para sujetar el diente y llevarlo con movimientos controlados.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "menique",
+            "ancla": "apoyo-menique"
+          }
+        ],
+        "pasos": [
+          "Los mangos descansan en la palma, tomados lo más atrás posible.",
+          "El pulgar apoya en la articulación.",
+          "El meñique va por dentro de los mangos para abrirlos; cuando el diente está sujeto, pasa afuera.",
+          "Se presiona hacia apical y se mueve hacia vestibular y palatino, o en rotación, según el diente.",
+          "La otra mano sostiene el hueso a ambos lados del diente, con el pulgar y el índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar los picos sobre la corona en lugar de la raíz: la corona se puede fracturar.",
+      "Usar fuerza excesiva o sin control: puede fracturar la tabla ósea.",
+      "Traccionar antes de que el diente esté flojo."
+    ],
+    "notas": [
+      "Los fórceps se eligen por la arcada y por el diente. El 151 es su equivalente para los inferiores."
+    ],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 170,
+      "pico": "superior"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "msd-extraccion",
+      "svu-forceps-elevadores",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "forceps-151",
+    "grupo": "forceps_dental",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Fórceps 151 (universal inferior)",
+    "otrosNombres": [
+      "Fórceps inferior universal",
+      "Lower universal forceps"
+    ],
+    "resumen": "Fórceps para dientes inferiores: los picos bajan en ángulo respecto de los mangos.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se cruzan en la articulación; no llevan anillas ni cremallera."
+      },
+      {
+        "ancla": "estriado",
+        "nombre": "Estriado",
+        "descripcion": "Evita que el instrumento resbale en la palma."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas y separa los mangos de los picos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Picos (bocados)",
+        "descripcion": "Cóncavos por dentro y doblados hacia abajo, para llegar a los dientes inferiores."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de los picos",
+        "descripcion": "Se lleva por debajo de la encía, sobre la raíz, lo más hacia apical posible."
+      }
+    ],
+    "usos": [
+      "Extraer incisivos, caninos y premolares inferiores."
+    ],
+    "tomas": [
+      {
+        "id": "forceps",
+        "nombre": "Toma del fórceps",
+        "cuando": "Para sujetar el diente y llevarlo con movimientos controlados.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "menique",
+            "ancla": "apoyo-menique"
+          }
+        ],
+        "pasos": [
+          "Los mangos descansan en la palma, tomados lo más atrás posible.",
+          "El pulgar apoya en la articulación.",
+          "El meñique va por dentro de los mangos para abrirlos; cuando el diente está sujeto, pasa afuera.",
+          "Se presiona hacia apical y se mueve hacia vestibular y lingual, o en rotación, según el diente.",
+          "La otra mano sostiene el hueso a ambos lados del diente, con el pulgar y el índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar los picos sobre la corona en lugar de la raíz: la corona se puede fracturar.",
+      "Usar fuerza excesiva o sin control: puede fracturar la tabla ósea.",
+      "Traccionar antes de que el diente esté flojo.",
+      "No sostener la mandíbula: la fuerza llega a la articulación temporomandibular."
+    ],
+    "notas": [
+      "Se distingue del 150 por el ángulo: en el 151 los picos bajan; en el 150 suben.",
+      "Un bloque de mordida ayuda a proteger la articulación."
+    ],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 170,
+      "pico": "inferior"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "msd-extraccion",
+      "svu-forceps-elevadores",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "forceps-53",
+    "grupo": "forceps_dental",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Fórceps 53 (molares superiores)",
+    "otrosNombres": [
+      "Fórceps 53R y 53L",
+      "Fórceps en bayoneta para molares"
+    ],
+    "resumen": "Fórceps en bayoneta para molares superiores. Un pico es redondeado y el otro termina en una punta que entra entre las dos raíces vestibulares.",
+    "medidas": "El 3D muestra uno de 18 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se cruzan en la articulación; no llevan anillas ni cremallera."
+      },
+      {
+        "ancla": "estriado",
+        "nombre": "Estriado",
+        "descripcion": "Evita que el instrumento resbale en la palma."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas y separa los mangos de los picos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Picos (bocados)",
+        "descripcion": "El de la punta va por vestibular; el redondeado abraza la raíz palatina."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de los picos",
+        "descripcion": "Se lleva por debajo de la encía, sobre la raíz, lo más hacia apical posible."
+      },
+      {
+        "ancla": "picos-b",
+        "nombre": "Pico palatino",
+        "descripcion": "Redondeado y sin punta."
+      }
+    ],
+    "usos": [
+      "Extraer primeros y segundos molares superiores."
+    ],
+    "tomas": [
+      {
+        "id": "forceps",
+        "nombre": "Toma del fórceps",
+        "cuando": "Para sujetar el diente y llevarlo con movimientos controlados.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "menique",
+            "ancla": "apoyo-menique"
+          }
+        ],
+        "pasos": [
+          "Los mangos descansan en la palma, tomados lo más atrás posible.",
+          "El pulgar apoya en la articulación.",
+          "El meñique va por dentro de los mangos para abrirlos; cuando el diente está sujeto, pasa afuera.",
+          "Se presiona hacia apical, con la punta en la furcación vestibular, y se mueve hacia vestibular y palatino.",
+          "La otra mano sostiene el hueso a ambos lados del diente, con el pulgar y el índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar el del lado contrario: la punta queda del lado palatino, donde hay una sola raíz.",
+      "Usar fuerza excesiva o sin control: puede fracturar la tabla ósea.",
+      "Traccionar antes de que el diente esté flojo."
+    ],
+    "notas": [
+      "Viene en par, uno para cada lado. El 3D muestra uno solo.",
+      "Los molares superiores pueden tener sus raíces cerca del seno maxilar."
+    ],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 180,
+      "pico": "molar-superior"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "msd-extraccion",
+      "svu-forceps-elevadores",
+      "ehu-exodoncia-material"
+    ]
+  },
+  {
+    "id": "forceps-23",
+    "grupo": "forceps_dental",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Fórceps 23 (cuerno de vaca)",
+    "otrosNombres": [
+      "Cowhorn"
+    ],
+    "resumen": "Fórceps para molares inferiores con dos picos redondos y agudos, como cuernos, que entran en la furcación.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se cruzan en la articulación; no llevan anillas ni cremallera."
+      },
+      {
+        "ancla": "estriado",
+        "nombre": "Estriado",
+        "descripcion": "Evita que el instrumento resbale en la palma."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas y separa los mangos de los picos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Picos (bocados)",
+        "descripcion": "Dos cuernos que se afinan y se curvan uno hacia el otro."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de los picos",
+        "descripcion": "Se lleva por debajo de la encía, sobre la raíz, lo más hacia apical posible."
+      }
+    ],
+    "usos": [
+      "Extraer molares inferiores con raíces separadas.",
+      "Separar las raíces de un molar para retirarlas una por una."
+    ],
+    "tomas": [
+      {
+        "id": "forceps",
+        "nombre": "Toma del fórceps",
+        "cuando": "Para sujetar el diente y llevarlo con movimientos controlados.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "menique",
+            "ancla": "apoyo-menique"
+          }
+        ],
+        "pasos": [
+          "Los mangos descansan en la palma, tomados lo más atrás posible.",
+          "El pulgar apoya en la articulación.",
+          "El meñique va por dentro de los mangos para abrirlos; cuando el diente está sujeto, pasa afuera.",
+          "Las puntas se ubican en la furcación, por vestibular y lingual. Al cerrar, el diente tiende a subir.",
+          "La otra mano sostiene el hueso a ambos lados del diente, con el pulgar y el índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyar las puntas fuera de la furcación.",
+      "Usar fuerza excesiva o sin control: puede fracturar la tabla ósea.",
+      "Traccionar antes de que el diente esté flojo.",
+      "No sostener la mandíbula con la otra mano."
+    ],
+    "notas": [
+      "En los otros fórceps los picos abrazan la raíz; en este, las puntas entran entre las raíces."
+    ],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 170,
+      "pico": "cuerno"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "msd-extraccion",
+      "svu-forceps-elevadores",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "forceps-65",
+    "grupo": "forceps_dental",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Fórceps 65 (restos radiculares)",
+    "otrosNombres": [
+      "Fórceps en bayoneta para raíces"
+    ],
+    "resumen": "Fórceps en bayoneta con picos largos y muy finos, para tomar raíces y dientes apiñados.",
+    "medidas": "El 3D muestra uno de 18 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se cruzan en la articulación; no llevan anillas ni cremallera."
+      },
+      {
+        "ancla": "estriado",
+        "nombre": "Estriado",
+        "descripcion": "Evita que el instrumento resbale en la palma."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas y separa los mangos de los picos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Picos (bocados)",
+        "descripcion": "Largos, finos y casi juntos en la punta."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Punta de los picos",
+        "descripcion": "Se lleva por debajo de la encía, sobre la raíz, lo más hacia apical posible."
+      }
+    ],
+    "usos": [
+      "Retirar restos radiculares superiores.",
+      "Extraer dientes anteriores apiñados, donde no entra un pico más ancho."
+    ],
+    "tomas": [
+      {
+        "id": "forceps",
+        "nombre": "Toma del fórceps",
+        "cuando": "Para sujetar el diente y llevarlo con movimientos controlados.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "menique",
+            "ancla": "apoyo-menique"
+          }
+        ],
+        "pasos": [
+          "Los mangos descansan en la palma, tomados lo más atrás posible.",
+          "El pulgar apoya en la articulación.",
+          "El meñique va por dentro de los mangos para abrirlos; cuando el diente está sujeto, pasa afuera.",
+          "Los picos se deslizan entre la raíz y el hueso, y se mueve en rotación suave.",
+          "La otra mano sostiene el hueso a ambos lados del diente, con el pulgar y el índice."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarlo como palanca sobre un diente entero: sus picos son finos.",
+      "Usar fuerza excesiva o sin control: puede fracturar la tabla ósea.",
+      "Traccionar antes de que el diente esté flojo."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 180,
+      "pico": "raices"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "msd-extraccion",
+      "svu-forceps-elevadores"
+    ]
+  },
+  {
+    "id": "elevador-recto",
+    "grupo": "elevador",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Elevador recto 301",
+    "otrosNombres": [
+      "Botador recto",
+      "Straight elevator"
+    ],
+    "resumen": "Hoja recta y acanalada sobre un cabo grueso. Afloja el diente antes de usar el fórceps.",
+    "medidas": "El 301 mide 14,6 cm (5 ¾ pulgadas). Los rectos vienen con hojas de distinto ancho: el 301 es angosto y el 34, más ancho.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Acanalada: la cara cóncava mira hacia el diente que se extrae."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Entra entre la raíz y el hueso."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Transmite la fuerza del cabo a la hoja; sobre él se apoya el índice."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Cabo",
+        "descripcion": "Grueso, para llenar la palma y controlar la fuerza."
+      }
+    ],
+    "usos": [
+      "Romper el ligamento periodontal y aflojar el diente antes del fórceps.",
+      "Movilizar raíces."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para aplicar fuerza sin perder el control de la punta.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El cabo descansa en la palma de la mano dominante.",
+          "El índice se extiende sobre el tallo, cerca de la hoja: hace de tope si el instrumento resbala.",
+          "La hoja entra perpendicular al diente, en el espacio interdental, y se apoya en la cresta del hueso.",
+          "Se gira: un borde hace apoyo en el hueso y el otro empuja el diente."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyarse en el diente vecino: se afloja. Solo se acepta si también se va a extraer.",
+      "No proteger con el dedo: si resbala, lastima tejidos blandos.",
+      "Usar fuerza excesiva: puede fracturar el hueso."
+    ],
+    "notas": [
+      "Actúa como palanca, como cuña o como rueda y eje, según cómo se use."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 146,
+      "mango": "pera",
+      "extremos": [
+        "elevador-recto"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-elevadores",
+      "svu-forceps-elevadores",
+      "statpearls-instrumental-oral",
+      "msd-extraccion",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "elevador-cryer",
+    "grupo": "elevador",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Elevador Cryer",
+    "otrosNombres": [
+      "Botador en bandera",
+      "Cryer, flag elevator"
+    ],
+    "resumen": "Hoja triangular y puntiaguda, en ángulo con el tallo, como una bandera. Viene en par, derecho e izquierdo.",
+    "medidas": "15,9 cm (6 ¼ pulgadas).",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Triangular, en ángulo con el tallo."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Entra entre la raíz y el hueso."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Transmite la fuerza del cabo a la hoja; sobre él se apoya el índice."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Cabo",
+        "descripcion": "Grueso, para llenar la palma y controlar la fuerza."
+      }
+    ],
+    "usos": [
+      "Retirar la raíz que queda de un molar inferior cuando el alvéolo de la otra raíz está vacío."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para aplicar fuerza sin perder el control de la punta.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El cabo descansa en la palma de la mano dominante.",
+          "El índice se extiende sobre el tallo, cerca de la hoja: hace de tope si el instrumento resbala.",
+          "La punta entra en el alvéolo vacío y se dirige hacia la raíz que queda.",
+          "Se gira el cabo: la hoja saca la raíz con un movimiento de rueda y eje."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyarse en el diente vecino: se afloja. Solo se acepta si también se va a extraer.",
+      "No proteger con el dedo: si resbala, lastima tejidos blandos.",
+      "Usar fuerza excesiva: puede fracturar el hueso."
+    ],
+    "notas": [
+      "El lado se elige según la raíz que se quiere retirar. El 3D muestra uno solo del par."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 159,
+      "mango": "pera",
+      "extremos": [
+        "elevador-bandera"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-elevadores",
+      "svu-forceps-elevadores",
+      "statpearls-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "elevador-winter",
+    "grupo": "elevador",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Elevador de Winter",
+    "otrosNombres": [
+      "Botador en T",
+      "Winter T-bar"
+    ],
+    "resumen": "Elevador de hoja triangular con el cabo atravesado, en forma de T. Multiplica mucho la fuerza de la mano.",
+    "medidas": "El 3D muestra uno de 11 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Triangular y en ángulo, parecida a la del Cryer."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Entra entre la raíz y el hueso."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Transmite la fuerza del cabo a la hoja; sobre él se apoya el índice."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Cabo",
+        "descripcion": "Grueso, para llenar la palma y controlar la fuerza."
+      }
+    ],
+    "usos": [
+      "Retirar raíces de molares inferiores.",
+      "Movilizar terceros molares inferiores."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para aplicar fuerza sin perder el control de la punta.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El cabo descansa en la palma de la mano dominante.",
+          "El índice se extiende sobre el tallo, cerca de la hoja: hace de tope si el instrumento resbala.",
+          "La barra en T cruza la palma y el índice acompaña el tallo.",
+          "Se gira con suavidad, controlando la fuerza en todo momento."
+        ]
+      }
+    ],
+    "errores": [
+      "Girarlo con toda la fuerza de la mano: puede fracturar la mandíbula.",
+      "Apoyarse en el diente vecino: se afloja. Solo se acepta si también se va a extraer.",
+      "No proteger con el dedo: si resbala, lastima tejidos blandos."
+    ],
+    "notas": [
+      "Por el cabo en T genera una fuerza muy grande: se usa con mucha precaución."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 110,
+      "mango": "t",
+      "extremos": [
+        "elevador-bandera"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-elevadores",
+      "svu-forceps-elevadores",
+      "statpearls-instrumental-oral",
+      "ehu-exodoncia-tecnicas"
+    ]
+  },
+  {
+    "id": "elevador-apical",
+    "grupo": "elevador",
+    "funcion": "exodoncia",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Elevador apical",
+    "otrosNombres": [
+      "Botador de ápices",
+      "Root tip pick"
+    ],
+    "resumen": "Punta delgada y aguda para retirar fragmentos pequeños de raíz.",
+    "medidas": "15,9 cm (6 ¼ pulgadas). Hay rectos y acodados a cada lado.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Fina y aguda; entra entre el fragmento y el hueso."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Delgado; sobre él se apoya el índice."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Cabo",
+        "descripcion": "Se apoya en la palma."
+      }
+    ],
+    "usos": [
+      "Retirar ápices y fragmentos pequeños de raíz."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para mover el fragmento con precisión; el gesto es delicado, no de fuerza.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El cabo descansa en la palma de la mano dominante.",
+          "El índice se extiende sobre el tallo, cerca de la hoja: hace de tope si el instrumento resbala.",
+          "La punta se desliza entre el fragmento y la pared del alvéolo.",
+          "El fragmento se desplaza con movimientos pequeños."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarlo como palanca, igual que un elevador recto: la punta se dobla o se rompe.",
+      "Empujar el fragmento hacia apical: puede irse a un espacio vecino."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 159,
+      "mango": "pera",
+      "extremos": [
+        "elevador-apical"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usmf-instrumental-maxilofacial",
+      "basora-elevadores",
+      "statpearls-instrumental-oral",
+      "iowa-bandeja-exodoncia"
+    ]
+  },
+  {
+    "id": "periostotomo-molt",
+    "grupo": "hueso",
+    "funcion": "dieresis",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Periostótomo Molt n.º 9",
+    "otrosNombres": [
+      "Elevador de periostio",
+      "Legra",
+      "Molt 9"
+    ],
+    "resumen": "Instrumento de dos extremos, uno en punta y otro ancho y redondeado, que despega la encía y el periostio del hueso.",
+    "medidas": "El 3D muestra uno de 18 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "extremo-punta",
+        "nombre": "Extremo en punta",
+        "descripcion": "Inicia el despegue y levanta las papilas entre los dientes."
+      },
+      {
+        "ancla": "extremo-ancho-2",
+        "nombre": "Extremo ancho",
+        "descripcion": "Redondeado; continúa el despegue del colgajo."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Aplanado, para que no gire en la mano."
+      }
+    ],
+    "usos": [
+      "Levantar un colgajo mucoperióstico.",
+      "Despegar la encía del cuello del diente antes de colocar el fórceps.",
+      "Sostener el colgajo ya levantado."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para despegar el colgajo con control.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice-tallo"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar-lado"
+          }
+        ],
+        "pasos": [
+          "El mango descansa en la palma y el índice se extiende hacia el extremo de trabajo.",
+          "Se empieza con el extremo en punta, en las papilas.",
+          "Se sigue con el extremo ancho, siempre apoyado contra el hueso."
+        ]
+      }
+    ],
+    "errores": [
+      "Perder el contacto con el hueso: se rompe el periostio o se perfora el colgajo."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 180,
+      "mango": "plano",
+      "extremos": [
+        "perio-punta",
+        "perio-ancha"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-instrumental-oral",
+      "basora-equipo-oral",
+      "msd-extraccion",
+      "osu-instrumental-dental"
+    ]
+  },
+  {
+    "id": "gubia-blumenthal",
+    "grupo": "hueso",
+    "funcion": "dieresis",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Gubia Blumenthal",
+    "otrosNombres": [
+      "Pinza gubia",
+      "Alveolótomo",
+      "Rongeur"
+    ],
+    "resumen": "Pinza de mangos con resorte y puntas cóncavas y filosas, que corta hueso de a pequeños mordiscos.",
+    "medidas": "El 3D muestra uno de 15,5 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta",
+        "nombre": "Puntas",
+        "descripcion": "Cóncavas por dentro y filosas; cortan de costado, por el extremo o por los dos."
+      },
+      {
+        "ancla": "picos",
+        "nombre": "Ramas de corte",
+        "descripcion": "Llevan las puntas al alvéolo."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une las dos ramas."
+      },
+      {
+        "ancla": "resorte",
+        "nombre": "Resorte",
+        "descripcion": "Vuelve a abrir los mangos después de cada corte."
+      },
+      {
+        "ancla": "mangos",
+        "nombre": "Mangos",
+        "descripcion": "Se aprietan con toda la mano."
+      }
+    ],
+    "usos": [
+      "Regularizar bordes de hueso filosos después de una extracción.",
+      "Retirar hueso o irregularidades óseas."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para cortar hueso de a poco.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          }
+        ],
+        "pasos": [
+          "Un mango descansa en la palma y los dedos rodean el otro.",
+          "Se aprieta para cortar un trozo pequeño.",
+          "Al aflojar, el resorte abre las puntas.",
+          "Las puntas se limpian con gasa entre un corte y otro."
+        ]
+      }
+    ],
+    "errores": [
+      "Morder trozos grandes: se gasta el filo y un fragmento puede caer a la garganta.",
+      "Usarla para extraer dientes."
+    ],
+    "notas": [
+      "Después se alisa con la lima para hueso."
+    ],
+    "modelo": {
+      "tipo": "forceps",
+      "largoMm": 155,
+      "pico": "gubia"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-equipo-oral",
+      "basora-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "ehu-exodoncia-tecnicas"
+    ]
+  },
+  {
+    "id": "lima-hueso",
+    "grupo": "hueso",
+    "funcion": "dieresis",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Lima para hueso",
+    "otrosNombres": [
+      "Bone file"
+    ],
+    "resumen": "Instrumento de dos extremos con filos paralelos que alisan el hueso.",
+    "medidas": "El 3D muestra uno de 18 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "filos",
+        "nombre": "Filos",
+        "descripcion": "Hojas pequeñas y paralelas; cortan solo al tirar."
+      },
+      {
+        "ancla": "filos-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "En muchos modelos, un extremo es más grande que el otro."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Aplanado, para que no gire en la mano."
+      }
+    ],
+    "usos": [
+      "Alisar el hueso después de usar la gubia y antes de suturar."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para tirar con presión pareja.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice-tallo"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar-lado"
+          }
+        ],
+        "pasos": [
+          "El mango descansa en la palma y el índice acompaña el tallo.",
+          "Se apoya la cara con filos sobre el hueso.",
+          "Se tira hacia uno, en un solo sentido, y se vuelve a empezar."
+        ]
+      }
+    ],
+    "errores": [
+      "Limar de ida y vuelta: solo corta al tirar; al empujar, aplasta el hueso.",
+      "Dejar restos de hueso entre los filos: deja de cortar."
+    ],
+    "notas": [
+      "Al terminar se lava la zona para retirar las limaduras."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 180,
+      "mango": "plano",
+      "extremos": [
+        "lima-hueso",
+        "lima-hueso"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-equipo-oral",
+      "basora-instrumental-oral",
+      "usmf-instrumental-maxilofacial"
+    ]
+  },
+  {
+    "id": "cureta-alveolar",
+    "grupo": "cureta",
+    "funcion": "raspado",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Cureta alveolar",
+    "otrosNombres": [
+      "Cucharilla alveolar",
+      "Cureta de Lucas",
+      "Surgical curette"
+    ],
+    "resumen": "Instrumento de dos extremos en forma de cuchara pequeña, en ángulo, para limpiar el alvéolo.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "cuchara",
+        "nombre": "Cuchara",
+        "descripcion": "Cóncava y de borde filoso."
+      },
+      {
+        "ancla": "cuchara-2",
+        "nombre": "Segunda cuchara",
+        "descripcion": "Mira hacia el lado opuesto, para llegar a todas las paredes."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Retirar tejido de granulación, granulomas y quistes pequeños del alvéolo.",
+      "Retirar restos después de una extracción."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "La cuchara se apoya en el fondo y se tira hacia afuera, contra la pared del hueso."
+        ]
+      }
+    ],
+    "errores": [
+      "Raspar con fuerza el fondo del alvéolo cerca del seno maxilar o del nervio alveolar inferior."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 170,
+      "mango": "grueso",
+      "extremos": [
+        "cuchara",
+        "cuchara"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-instrumental-oral",
+      "usmf-instrumental-maxilofacial",
+      "ehu-exodoncia-tecnicas"
+    ]
+  },
+  {
+    "id": "separador-minnesota",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Separador Minnesota",
+    "otrosNombres": [
+      "Minnesota"
+    ],
+    "resumen": "Lámina ancha, corrida hacia un lado y curvada en los extremos, que separa el carrillo y el colgajo a la vez.",
+    "medidas": "El 3D muestra uno de 15 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "extremo-carrillo",
+        "nombre": "Extremo ancho",
+        "descripcion": "Separa el carrillo."
+      },
+      {
+        "ancla": "extremo-colgajo",
+        "nombre": "Extremo menor",
+        "descripcion": "Sostiene el colgajo contra el hueso."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Por donde se toma, fuera de la boca."
+      }
+    ],
+    "usos": [
+      "Separar el carrillo y el colgajo en cirugía bucal."
+    ],
+    "tomas": [
+      {
+        "id": "mano",
+        "nombre": "Toma con pulgar arriba",
+        "cuando": "Para sostener la separación sin cansar la mano.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar va sobre el cuerpo y los otros dedos por debajo.",
+          "El borde se apoya en el hueso, no sobre el tejido blando.",
+          "Se tracciona con suavidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Apoyarlo sobre el colgajo en lugar del hueso: lo aplasta."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "minnesota",
+      "largoMm": 150,
+      "anchoMm": 26,
+      "valvaCortaMm": 9,
+      "valvaLargaMm": 26
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-instrumental-oral",
+      "basora-equipo-oral",
+      "ehu-exodoncia-tecnicas"
+    ]
+  },
+  {
+    "id": "separador-austin",
+    "grupo": "separador",
+    "funcion": "separacion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Separador Austin",
+    "otrosNombres": [
+      "Austin"
+    ],
+    "resumen": "Lámina pequeña en ángulo recto, con un extremo redondeado y el otro bifurcado.",
+    "medidas": "El 3D muestra uno de 10 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "valva",
+        "nombre": "Valva",
+        "descripcion": "En ángulo recto; separa el carrillo o el colgajo."
+      },
+      {
+        "ancla": "horquilla",
+        "nombre": "Extremo bifurcado",
+        "descripcion": "Dos puntas romas."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Por donde se toma."
+      }
+    ],
+    "usos": [
+      "Separar el carrillo y el colgajo en zonas pequeñas."
+    ],
+    "tomas": [
+      {
+        "id": "mano",
+        "nombre": "Toma digital",
+        "cuando": "Para una separación liviana.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice toman el cuerpo; el resto de la mano lo acompaña.",
+          "La valva se apoya en el hueso y se tracciona hacia afuera."
+        ]
+      }
+    ],
+    "errores": [
+      "Traccionar con fuerza sobre la comisura de los labios."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "separador",
+      "forma": "austin",
+      "largoMm": 100,
+      "anchoMm": 12,
+      "valvaCortaMm": 10,
+      "valvaLargaMm": 38
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-instrumental-oral",
+      "basora-equipo-oral",
+      "usmf-instrumental-maxilofacial"
+    ]
+  },
+  {
+    "id": "abrebocas-molt",
+    "grupo": "abrebocas",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Abrebocas de Molt",
+    "otrosNombres": [
+      "Abrebocas lateral",
+      "Side-action mouth prop"
+    ],
+    "resumen": "Instrumento con anillas y cremallera que se coloca a un costado de la boca y la mantiene abierta.",
+    "medidas": "El 3D muestra uno de 14 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "gomas",
+        "nombre": "Almohadillas de goma",
+        "descripcion": "Protegen los dientes sobre los que se apoya."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Brazos",
+        "descripcion": "Se separan al juntar las anillas."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde giran las dos ramas."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Mantiene la apertura sin que la mano apriete."
+      },
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Para el pulgar y el anular."
+      }
+    ],
+    "usos": [
+      "Mantener la boca abierta en procedimientos largos.",
+      "Pacientes sedados o que no pueden colaborar.",
+      "Lograr más apertura que con un bloque de goma."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode, para colocarlo",
+        "cuando": "Al colocarlo y al retirarlo; una vez trabado, se sostiene solo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce las puntas del pulgar y del anular en las anillas.",
+          "Con las gomas juntas, colócalas entre los dientes de arriba y los de abajo, de un solo lado.",
+          "Junta las anillas: las gomas se separan y la cremallera mantiene la boca abierta.",
+          "Para retirarlo, destraba la cremallera y deja que las gomas se junten."
+        ]
+      }
+    ],
+    "errores": [
+      "Abrir de más o de golpe: lastima la articulación temporomandibular.",
+      "Usarlo sin las gomas: daña los dientes."
+    ],
+    "notas": [
+      "Es autoestático, igual que el Weitlaner: al juntar las anillas, los brazos se separan."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "abrebocas",
+      "largoMandibulaMm": 42,
+      "curva": false,
+      "cremallera": true
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-equipo-oral",
+      "basora-instrumental-oral",
+      "usmf-instrumental-maxilofacial"
+    ]
+  },
+  {
+    "id": "bloque-mordida",
+    "grupo": "abrebocas",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Bloque de mordida",
+    "otrosNombres": [
+      "Abrebocas de goma",
+      "Bite block"
+    ],
+    "resumen": "Cuña de goma que se coloca entre los dientes para que la boca quede abierta sin esfuerzo.",
+    "medidas": "Viene en varios tamaños, para niños y adultos. El 3D muestra uno de 4 cm.",
+    "partes": [
+      {
+        "ancla": "cara-apoyo",
+        "nombre": "Cara de apoyo",
+        "descripcion": "Con canales, para que los dientes no resbalen."
+      },
+      {
+        "ancla": "extremo-angosto",
+        "nombre": "Lado angosto",
+        "descripcion": "Va hacia los molares."
+      },
+      {
+        "ancla": "extremo-ancho",
+        "nombre": "Lado ancho",
+        "descripcion": "Queda hacia adelante."
+      },
+      {
+        "ancla": "orificio",
+        "nombre": "Orificio",
+        "descripcion": "Permite atar un hilo para retirarlo con seguridad."
+      }
+    ],
+    "usos": [
+      "Mantener la boca abierta mientras el paciente descansa la mandíbula.",
+      "Proteger la articulación temporomandibular al extraer dientes inferiores."
+    ],
+    "tomas": [
+      {
+        "id": "digital",
+        "nombre": "Toma digital",
+        "cuando": "Para colocarlo y retirarlo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Se toma por el lado ancho.",
+          "Con la boca abierta, se lleva hacia los molares con el lado angosto primero.",
+          "Se pide al paciente que muerda suave y descanse."
+        ]
+      }
+    ],
+    "errores": [
+      "Elegir un tamaño muy grande: fuerza la articulación."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "bloque",
+      "largoMm": 40
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "basora-equipo-oral",
+      "basora-instrumental-oral",
+      "msd-extraccion"
+    ]
+  },
+  {
+    "id": "raspador-hoz",
+    "grupo": "cureta",
+    "funcion": "raspado",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Raspador en hoz",
+    "otrosNombres": [
+      "Hoz",
+      "Sickle scaler"
+    ],
+    "resumen": "Hoja de sección triangular que termina en punta, para retirar cálculo por encima de la encía.",
+    "medidas": "El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "De sección triangular, con dos bordes cortantes."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Aguda: por eso no se usa por debajo de la encía."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Retirar cálculo supragingival."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "El tercio final de la hoja se adapta al diente, en un ángulo de 70 a 80 grados.",
+          "Los movimientos son cortos y controlados."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarlo por debajo de la encía: la punta y el lomo en ángulo la lastiman."
+    ],
+    "notas": [
+      "Se distingue de la cureta por la punta: la hoz termina en punta y la cureta es redondeada."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "grueso",
+      "extremos": [
+        "hoz"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ksu-instrumental-periodontal",
+      "citytech-instrumentacion",
+      "osu-instrumental-dental"
+    ]
+  },
+  {
+    "id": "cureta-gracey",
+    "grupo": "cureta",
+    "funcion": "raspado",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Cureta de Gracey",
+    "otrosNombres": [
+      "Cureta específica",
+      "Gracey curette"
+    ],
+    "resumen": "Cureta de punta y lomo redondeados, con un solo borde cortante. Cada número está hecho para una zona de la boca.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "De sección semicircular, con la cara inclinada 60 grados respecto del tallo y un solo borde cortante."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta redondeada",
+        "descripcion": "Permite trabajar por debajo de la encía."
+      },
+      {
+        "ancla": "tallo-terminal",
+        "nombre": "Tallo terminal",
+        "descripcion": "Último tramo del tallo: se mantiene paralelo a la superficie del diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      },
+      {
+        "ancla": "hoja-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "El par del primero, en espejo."
+      }
+    ],
+    "usos": [
+      "Raspado por debajo de la encía.",
+      "Alisado de la raíz."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "La hoja entra cerrada, con la cara contra el diente, y el tallo terminal paralelo a su superficie."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar el borde equivocado: solo corta uno.",
+      "Usar un número en una zona que no le corresponde."
+    ],
+    "notas": [
+      "Números más usados: 3/4 en dientes anteriores; 9/10 en posteriores, caras vestibular y lingual; 11/12 en posteriores, cara mesial; 13/14 en posteriores, cara distal.",
+      "La cureta universal tiene dos bordes cortantes y la cara a 90 grados: una sola sirve para todas las zonas."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 170,
+      "mango": "grueso",
+      "extremos": [
+        "gracey",
+        "gracey"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ksu-instrumental-periodontal",
+      "citytech-instrumentacion",
+      "osu-instrumental-dental"
+    ]
+  },
+  {
+    "id": "excavador-dentina",
+    "grupo": "restauracion",
+    "funcion": "raspado",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Excavador de dentina",
+    "otrosNombres": [
+      "Cucharilla de dentina",
+      "Spoon excavator"
+    ],
+    "resumen": "Cucharita muy pequeña y filosa para retirar a mano la dentina ablandada por la caries.",
+    "medidas": "Viene en tamaños grande, mediano y pequeño. El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "cuchara",
+        "nombre": "Cucharita",
+        "descripcion": "Borde filoso y redondeado."
+      },
+      {
+        "ancla": "cuchara-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "Mira hacia el lado opuesto."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Retirar dentina blanda y restos de una cavidad."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "Se corta con el borde de la cucharita, con movimientos cortos."
+        ]
+      }
+    ],
+    "errores": [
+      "Presionar en el fondo de una cavidad profunda: puede exponer la pulpa."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "fino",
+      "extremos": [
+        "excavador",
+        "excavador"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "asistencia-dental-cap19",
+      "uq-clinica-dental"
+    ]
+  },
+  {
+    "id": "condensador-amalgama",
+    "grupo": "restauracion",
+    "funcion": "restauracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Condensador de amalgama",
+    "otrosNombres": [
+      "Atacador",
+      "Amalgam condenser, plugger"
+    ],
+    "resumen": "Extremo cilíndrico de punta plana que compacta el material dentro de la cavidad.",
+    "medidas": "El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "cabeza",
+        "nombre": "Cabeza",
+        "descripcion": "Cilíndrica, de extremo plano."
+      },
+      {
+        "ancla": "cabeza-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "Suele ser de otro tamaño."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Compactar la amalgama en la cavidad."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "Se presiona con el extremo plano, por capas, contra el fondo y las paredes."
+        ]
+      }
+    ],
+    "errores": [
+      "Cargar demasiado material de una vez: quedan espacios vacíos."
+    ],
+    "notas": [
+      "Se distingue del bruñidor por la punta: plana en el condensador, redonda en el bruñidor."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "fino",
+      "extremos": [
+        "condensador",
+        "condensador"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "mhcc-amalgama",
+      "asistencia-dental-cap19",
+      "uq-clinica-dental"
+    ]
+  },
+  {
+    "id": "brunidor-bola",
+    "grupo": "restauracion",
+    "funcion": "restauracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Bruñidor de bola",
+    "otrosNombres": [
+      "Ball burnisher"
+    ],
+    "resumen": "Extremo esférico y liso para alisar la amalgama antes de que endurezca.",
+    "medidas": "El 3D muestra uno de 16 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "bola",
+        "nombre": "Bola",
+        "descripcion": "Lisa y sin filo."
+      },
+      {
+        "ancla": "bola-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "Suele ser de otro tamaño o en forma de huevo."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Alisar la amalgama y adaptarla a los bordes de la cavidad.",
+      "Empezar a dar forma a la superficie."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "Se frota con la bola, del material hacia el borde del diente."
+        ]
+      }
+    ],
+    "errores": [
+      "Bruñir cuando el material ya endureció."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 160,
+      "mango": "fino",
+      "extremos": [
+        "brunidor",
+        "brunidor"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "mhcc-amalgama",
+      "asistencia-dental-cap19",
+      "uq-clinica-dental"
+    ]
+  },
+  {
+    "id": "tallador-hollenback",
+    "grupo": "restauracion",
+    "funcion": "restauracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Tallador Hollenback",
+    "otrosNombres": [
+      "Hollenback ½",
+      "Hollenback carver"
+    ],
+    "resumen": "Hoja fina y angosta que da forma a la amalgama todavía blanda.",
+    "medidas": "El 3D muestra uno de 16,5 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Delgada, con borde filoso."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Llega a los espacios entre los dientes."
+      },
+      {
+        "ancla": "hoja-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "Con la hoja orientada hacia el otro lado."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Tallar la amalgama, sobre todo en las caras entre dientes.",
+      "Retirar excesos del borde."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "La hoja se apoya en el diente y en el material a la vez: el diente guía la forma."
+        ]
+      }
+    ],
+    "errores": [
+      "Tallar sin apoyar en el diente: se retira material de más."
+    ],
+    "notas": [
+      "Para la cara oclusal se usa otro tallador, el discoide-cleoide."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 165,
+      "mango": "fino",
+      "extremos": [
+        "tallador",
+        "tallador"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "asistencia-dental-cap19",
+      "mhcc-amalgama",
+      "uq-clinica-dental"
+    ]
+  },
+  {
+    "id": "espatula-resina",
+    "grupo": "restauracion",
+    "funcion": "restauracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Espátula para resina",
+    "otrosNombres": [
+      "Instrumento para composite",
+      "Composite instrument"
+    ],
+    "resumen": "Extremos planos y lisos para llevar la resina a la cavidad y darle forma.",
+    "medidas": "El 3D muestra uno de 16,5 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja plana",
+        "descripcion": "Lisa; suele tener un recubrimiento para que la resina no se pegue."
+      },
+      {
+        "ancla": "hoja-2",
+        "nombre": "Segundo extremo",
+        "descripcion": "Muchos modelos combinan dos formas distintas."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Une el mango con la parte activa; sus ángulos permiten llegar al diente."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Por donde se toma; las estrías evitan que resbale."
+      }
+    ],
+    "usos": [
+      "Llevar resina compuesta a la cavidad y adaptarla."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Lapicero modificado",
+        "cuando": "La toma habitual de los instrumentos dentales finos: da control con poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Pulgar e índice toman el mango, enfrentados.",
+          "El costado del dedo medio se apoya sobre el tallo.",
+          "El anular busca un punto de apoyo firme, por ejemplo un diente vecino.",
+          "Se sostiene con la menor presión posible.",
+          "Se lleva una porción pequeña y se adapta con la cara plana."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar una espátula rayada o con restos: la resina se pega y arrastra."
+    ],
+    "notas": [
+      "Los recubrimientos habituales son de teflón o dorados."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 165,
+      "mango": "fino",
+      "extremos": [
+        "espatula",
+        "espatula"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "uq-clinica-dental",
+      "asistencia-dental-cap19"
+    ]
+  },
+  {
+    "id": "lima-k",
+    "grupo": "endodoncia",
+    "funcion": "restauracion",
+    "especialidades": [
+      "odontologia"
+    ],
+    "nombre": "Lima K",
+    "otrosNombres": [
+      "Lima tipo K",
+      "K-file"
+    ],
+    "resumen": "Alambre de acero torcido en espiral, con mango de plástico, para limpiar y ensanchar el conducto de la raíz.",
+    "medidas": "Conicidad del 2 %: el diámetro crece 0,02 mm por milímetro. El 3D muestra una n.º 35 de 25 mm, muy ampliada.",
+    "partes": [
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "De plástico; su color indica el tamaño."
+      },
+      {
+        "ancla": "tope",
+        "nombre": "Tope de goma",
+        "descripcion": "Se corre para marcar hasta dónde entra."
+      },
+      {
+        "ancla": "parte-activa",
+        "nombre": "Parte activa",
+        "descripcion": "Vástago cuadrado o triangular torcido en espiral; los filos quedan casi perpendiculares al eje."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Su diámetro da el número: 0,35 mm en la n.º 35."
+      }
+    ],
+    "usos": [
+      "Limpiar y dar forma al conducto radicular."
+    ],
+    "tomas": [
+      {
+        "id": "digital",
+        "nombre": "Toma digital",
+        "cuando": "Se gira entre las yemas, con muy poca fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El mango se toma entre las yemas del pulgar y del índice.",
+          "Se lleva hasta la longitud marcada con el tope.",
+          "Se gira entre un cuarto y media vuelta en sentido horario y se retira apoyada en una pared.",
+          "Se repite en cada pared y se limpia la lima seguido."
+        ]
+      }
+    ],
+    "errores": [
+      "Pasar a un número mayor antes de que el anterior trabaje suelto.",
+      "Girarla cuando está trabada: se puede romper dentro del conducto."
+    ],
+    "notas": [
+      "La técnica de fuerzas balanceadas es hoy una de las preferidas para usarla."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 38,
+      "mango": "lima",
+      "extremos": [
+        "lima-k"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "columbia-endodoncia",
+      "bdj-endodoncia-5"
+    ]
+  },
+  {
+    "id": "tijera-iris",
+    "grupo": "tijera",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico",
+      "oftalmologia",
+      "plastica",
+      "odontologia"
+    ],
+    "nombre": "Tijera de iris",
+    "otrosNombres": [
+      "Iris scissors"
+    ],
+    "resumen": "Tijera corta, de hojas finas y puntas agudas, para trabajos delicados.",
+    "medidas": "De 8 a 11,5 cm. El 3D muestra una curva de 11 cm.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas",
+        "descripcion": "Cortas y delgadas."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Tornillo que une las dos hojas."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Cortas y finas, rectas o curvas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas",
+        "descripcion": "Agudas."
+      }
+    ],
+    "usos": [
+      "Disección fina.",
+      "Cortar hilos finos.",
+      "Recortar bordes de piel o de encía."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "La toma habitual de una tijera.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Apoya el dedo medio por fuera de la anilla del anular.",
+          "Extiende el índice hacia la articulación: estabiliza la punta."
+        ]
+      }
+    ],
+    "errores": [
+      "Cortar gasas o hilos gruesos: pierde el filo.",
+      "Perder de vista las puntas: son agudas."
+    ],
+    "notas": [
+      "Nació para la cirugía del ojo; hoy se usa en muchas especialidades."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 110,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 26,
+      "curva": true,
+      "cremallera": false,
+      "puntas": "aguda-aguda"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes",
+      "eyerounds-bandeja-oculoplastica",
+      "basora-instrumental-oral",
+      "usmf-instrumental-maxilofacial"
+    ]
+  },
+  {
+    "id": "canula-yankauer",
+    "grupo": "aspiracion",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico",
+      "cirugia_general",
+      "odontologia"
+    ],
+    "nombre": "Cánula Yankauer",
+    "otrosNombres": [
+      "Aspirador Yankauer",
+      "Punta de aspiración"
+    ],
+    "resumen": "Tubo rígido y curvo que termina en una oliva con varios orificios, para aspirar sangre y secreciones.",
+    "medidas": "El 3D muestra uno de 27 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "oliva",
+        "nombre": "Oliva",
+        "descripcion": "Redondeada y con varios orificios, para no lastimar ni succionar tejido."
+      },
+      {
+        "ancla": "tubo",
+        "nombre": "Tubo",
+        "descripcion": "Rígido y curvo."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Grueso, para sostenerlo con firmeza."
+      },
+      {
+        "ancla": "conexion",
+        "nombre": "Conexión",
+        "descripcion": "Donde se une la manguera de aspiración."
+      }
+    ],
+    "usos": [
+      "Aspirar la superficie del campo quirúrgico y, a veces, el abdomen.",
+      "Aspirar secreciones de la boca y la faringe."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma en lápiz",
+        "cuando": "Para dirigir la punta con precisión.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice toman el mango cerca del tubo.",
+          "El medio sostiene por debajo.",
+          "La punta se mantiene en movimiento, sin apoyarla fija sobre el tejido."
+        ]
+      }
+    ],
+    "errores": [
+      "Dejar la punta fija sobre la mucosa: la succiona y la lastima.",
+      "En un paciente despierto, aspirar más de 15 segundos seguidos."
+    ],
+    "notas": [
+      "Existe en metal y en plástico descartable."
+    ],
+    "modelo": {
+      "tipo": "canula",
+      "forma": "yankauer",
+      "largoMm": 270
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes",
+      "wistech-aspiracion"
+    ]
+  },
+  {
+    "id": "canula-frazier",
+    "grupo": "aspiracion",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "neurocirugia",
+      "oftalmologia",
+      "plastica",
+      "odontologia"
+    ],
+    "nombre": "Cánula Frazier",
+    "otrosNombres": [
+      "Aspirador Frazier"
+    ],
+    "resumen": "Tubo fino y acodado con un orificio en el mango: al taparlo con el dedo, aumenta la succión.",
+    "medidas": "El 3D muestra uno de 19 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Fina, para espacios estrechos."
+      },
+      {
+        "ancla": "tubo",
+        "nombre": "Tubo",
+        "descripcion": "Delgado y en ángulo."
+      },
+      {
+        "ancla": "orificio-control",
+        "nombre": "Orificio de control",
+        "descripcion": "Destapado, succiona poco; tapado con el índice, succiona con toda la fuerza."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Placa plana donde apoyan los dedos."
+      },
+      {
+        "ancla": "conexion",
+        "nombre": "Conexión",
+        "descripcion": "Donde se une la manguera."
+      }
+    ],
+    "usos": [
+      "Aspirar sangre o restos en espacios pequeños y profundos, como la órbita, la nariz o el alvéolo."
+    ],
+    "tomas": [
+      {
+        "id": "lapiz",
+        "nombre": "Toma en lápiz, índice en el orificio",
+        "cuando": "Para regular la succión con el dedo.",
+        "dedos": [
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el medio sostienen la placa por los lados.",
+          "El índice queda sobre el orificio de control.",
+          "Se tapa para succionar y se destapa para soltar el tejido."
+        ]
+      }
+    ],
+    "errores": [
+      "Tapar el orificio junto a un nervio o una mucosa delicada."
+    ],
+    "notas": [
+      "Trae un estilete para destaparla cuando se obstruye."
+    ],
+    "modelo": {
+      "tipo": "canula",
+      "forma": "frazier",
+      "largoMm": 190
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "eyerounds-bandeja-oculoplastica",
+      "basora-equipo-oral"
+    ]
+  },
+  {
+    "id": "cureta-osea",
+    "grupo": "cureta",
+    "funcion": "raspado",
+    "especialidades": [
+      "traumatologia"
+    ],
+    "nombre": "Cureta ósea",
+    "otrosNombres": [
+      "Cucharilla ósea",
+      "Bone curette"
+    ],
+    "resumen": "Cuchara filosa sobre un mango firme, para raspar cavidades de hueso.",
+    "medidas": "El 3D muestra uno de 17 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "cuchara",
+        "nombre": "Cuchara",
+        "descripcion": "Cóncava y de borde filoso."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Corto y rígido."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Grueso, para hacer fuerza."
+      }
+    ],
+    "usos": [
+      "Raspar cavidades óseas y retirar tejido enfermo, por ejemplo en la osteomielitis."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para raspar hueso con fuerza y control.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice-tallo"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar-lado"
+          }
+        ],
+        "pasos": [
+          "El mango descansa en la palma.",
+          "El índice se extiende hacia la cuchara.",
+          "Se raspa hacia uno, contra la pared de la cavidad."
+        ]
+      }
+    ],
+    "errores": [
+      "Raspar sin ver el fondo de la cavidad."
+    ],
+    "notas": [
+      "La cureta alveolar es parecida, pero más pequeña y de dos extremos."
+    ],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 170,
+      "mango": "grueso",
+      "extremos": [
+        "cuchara"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "amboss-atlas"
     ]
   }
 ]

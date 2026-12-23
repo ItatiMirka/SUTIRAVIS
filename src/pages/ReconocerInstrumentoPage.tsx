@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { instrumentos } from '../content'
+import { ESPECIALIDADES, NOMBRE_ESPECIALIDAD, type Especialidad } from '../content/schema'
 import { APERTURA_INICIAL } from '../data/instrumental'
 import { guardarRegistro, nuevoId } from '../progreso/almacen'
 import { contarAciertos, type RegistroQuiz } from '../progreso/registros'
@@ -28,17 +29,24 @@ function mezclar<T>(l: T[]): T[] {
   return r
 }
 
-/** Elige un instrumento y tres opciones más, priorizando los del mismo grupo (los que se confunden). */
-function nuevaPregunta(yaVistos: string[] = []) {
-  const ficha = mezclar(instrumentos.filter((i) => !yaVistos.includes(i.id)))[0]
+type Tema = Especialidad | 'todos'
+
+/** Especialidades con instrumentos suficientes para una ronda sin repetir. */
+const TEMAS = ESPECIALIDADES.filter((e) => instrumentos.filter((i) => i.especialidades.includes(e)).length >= PREGUNTAS_POR_RONDA)
+
+/** Elige un instrumento del tema y tres opciones más, priorizando los del mismo grupo (los que se confunden). */
+function nuevaPregunta(tema: Tema, yaVistos: string[] = []) {
+  const delTema = tema === 'todos' ? instrumentos : instrumentos.filter((i) => i.especialidades.includes(tema))
+  const ficha = mezclar(delTema.filter((i) => !yaVistos.includes(i.id)))[0]
   const parecidos = mezclar(instrumentos.filter((i) => i.id !== ficha.id && i.grupo === ficha.grupo))
-  const otros = mezclar(instrumentos.filter((i) => i.id !== ficha.id && i.grupo !== ficha.grupo))
+  const otros = mezclar(delTema.filter((i) => i.id !== ficha.id && i.grupo !== ficha.grupo))
   const opciones = mezclar([ficha, ...[...parecidos, ...otros].slice(0, 3)])
   return { ficha, opciones }
 }
 
 export default function ReconocerInstrumentoPage() {
-  const [pregunta, setPregunta] = useState(() => nuevaPregunta())
+  const [tema, setTema] = useState<Tema>('todos')
+  const [pregunta, setPregunta] = useState(() => nuevaPregunta('todos'))
   const [elegida, setElegida] = useState<string | null>(null)
   const [ronda, setRonda] = useState(nuevaRonda)
   const { ficha, opciones } = pregunta
@@ -56,12 +64,20 @@ export default function ReconocerInstrumentoPage() {
     setRonda(r)
     guardarRegistro(r)
   }
-  const siguiente = () => {
-    if (terminada) setRonda(nuevaRonda())
-    const p = nuevaPregunta(terminada ? [ficha.id] : ronda.respuestas.map((r) => r.pregunta))
+  const mostrar = (p: ReturnType<typeof nuevaPregunta>) => {
     control.current = { valor: APERTURA_INICIAL[p.ficha.modelo.tipo], animar: true }
     setPregunta(p)
     setElegida(null)
+  }
+  const siguiente = () => {
+    if (terminada) setRonda(nuevaRonda())
+    mostrar(nuevaPregunta(tema, terminada ? [ficha.id] : ronda.respuestas.map((r) => r.pregunta)))
+  }
+  // Cambiar de tema empieza una ronda nueva.
+  const cambiarTema = (t: Tema) => {
+    setTema(t)
+    setRonda(nuevaRonda())
+    mostrar(nuevaPregunta(t))
   }
   const etiqueta = useMemo(() => 'Instrumento a reconocer, en 3D', [])
 
@@ -72,6 +88,14 @@ export default function ReconocerInstrumentoPage() {
           Cada ronda tiene {PREGUNTAS_POR_RONDA} preguntas y queda guardada en <Link to="/progreso" className="underline">Mi progreso</Link>.
         </p>
       </CabeceraInstrumental>
+
+      <label className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-acero">Instrumentos de la ronda</span>
+        <select value={tema} onChange={(e) => cambiarTema(e.target.value as Tema)} className="rounded-lg border border-quirofano-200 bg-white px-2 py-1">
+          <option value="todos">Todos</option>
+          {TEMAS.map((e) => <option key={e} value={e}>{NOMBRE_ESPECIALIDAD[e]}</option>)}
+        </select>
+      </label>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <VisorInstrumento key={ficha.id} ficha={ficha} control={control} etiqueta={etiqueta} alto="h-[46vh] min-h-[300px]" />
