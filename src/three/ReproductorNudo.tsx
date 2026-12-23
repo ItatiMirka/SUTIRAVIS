@@ -119,15 +119,13 @@ interface Props {
   /** Segundo en que empieza (por ejemplo, desde la revisión cuadro a cuadro). */
   tInicial?: number
   camaraInicial?: NombreCamara
-  /** Dirección del video MP4 de esta técnica. */
-  video: string
 }
 
 /**
  * Reproductor de una técnica: la animación 3D con controles de reproducción,
  * pasos, velocidad, avance cuadro a cuadro, cámaras y marcas de medida.
  */
-export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'sigue', video }: Props) {
+export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = 'sigue' }: Props) {
   const a: Animacion = useMemo(() => obtenerAnimacion(ficha.id), [ficha.id])
   const webgl = useMemo(() => soportaWebGL(), [])
   const t0 = Math.min(tInicial, a.duracion)
@@ -212,9 +210,9 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             <Camaras pedido={pedidoCamara} animacion={a} reloj={reloj} />
           </Canvas>
         ) : (
-          <video src={video} controls className="h-full w-full bg-black object-contain">
-            Este dispositivo no muestra 3D ni este video.
-          </video>
+          <p className="flex h-full items-center justify-center px-6 text-center text-sm text-slate-700">
+            Este dispositivo no puede mostrar el 3D. Puedes seguir la técnica con el texto de cada paso, aquí abajo.
+          </p>
         )}
         <div className="pointer-events-none absolute top-2 left-2 rounded-lg bg-white/90 px-2.5 py-1 text-xs text-quirofano-900 shadow-sm">
           Paso {iPaso + 1} de {a.pasos.length}
@@ -312,9 +310,6 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             <input type="checkbox" checked={vista.marcas} onChange={(e) => setVista((v) => ({ ...v, marcas: e.target.checked }))} />
             Medidas
           </label>
-          <a href={video} download className="text-xs text-quirofano-600 underline">
-            Descargar video MP4
-          </a>
         </div>
       </div>
 

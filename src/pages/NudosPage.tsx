@@ -13,11 +13,6 @@ const ReproductorNudo = lazy(() => import('../three/ReproductorNudo'))
 
 const CAMARAS: NombreCamara[] = ['sigue', 'cirujano', 'lateral', 'arriba']
 
-/** Dirección del video MP4 de una técnica (se genera con scripts/grabar-videos.mjs). */
-export function urlVideo(id: string) {
-  return `${import.meta.env.BASE_URL}videos/${id}.mp4`
-}
-
 export function CabeceraNudos({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <header className="space-y-3">
@@ -256,7 +251,6 @@ export default function NudosPage() {
             ficha={ficha}
             tInicial={tInicial}
             camaraInicial={camaraInicial}
-            video={urlVideo(ficha.id)}
           />
         </Suspense>
         {ficha.videoReal && <PanelVideoReal v={ficha.videoReal} />}
