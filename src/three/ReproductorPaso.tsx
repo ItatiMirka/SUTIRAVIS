@@ -59,7 +59,7 @@ export default function ReproductorPaso({ tecnica, nombre, iPaso, velocidad, rep
   const c0 = camara('cirujano', a.herida)
   return (
     <div className="h-full w-full" style={invertida ? { transform: 'scaleX(-1)' } : undefined}>
-      <Canvas aria-label={`Animación 3D: ${nombre}`} role="img" dpr={[1, 1.5]} camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }} gl={{ antialias: true }}>
+      <Canvas aria-label={`Animación 3D: ${nombre}`} role="img" dpr={[1, 1.5]} shadows camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }} gl={{ antialias: true }}>
         <Luces />
         {/* Invertida no lleva marcas: sus textos se leerían al revés. */}
         <SuturaEscena animacion={a} reloj={reloj} vista={{ transparente: false, corte: false, marcas: !invertida }} onTiempo={alTiempo} />

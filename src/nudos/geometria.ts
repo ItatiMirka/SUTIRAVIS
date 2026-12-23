@@ -223,31 +223,6 @@ export function hiloLibre(a: Vector3, b: Vector3, da?: Vector3 | null, db?: Vect
   return bezier(a, c1, c2, b, n)
 }
 
-/**
- * Vueltas de hilo alrededor de un eje: hélice de `vueltas` giros alrededor de
- * la recta (centro, eje), de radio `radio` y que avanza `paso` por vuelta.
- * `sentido` +1 gira a la derecha alrededor del eje (regla de la mano derecha)
- * y −1 a la izquierda. `fase` señala dónde empieza.
- */
-export function helice(centro: Vector3, eje: Vector3, fase: Vector3, radio: number, vueltas: number, sentido: 1 | -1, paso: number, n?: number): Vector3[] {
-  const e = eje.clone().normalize()
-  const a = fase.clone().sub(e.clone().multiplyScalar(fase.dot(e))).normalize()
-  const b = e.clone().cross(a)
-  const m = n ?? Math.max(8, Math.ceil(vueltas * 28))
-  const l: Vector3[] = []
-  for (let i = 0; i <= m; i++) {
-    const t = i / m
-    const ang = sentido * t * vueltas * 2 * Math.PI
-    l.push(
-      centro.clone()
-        .addScaledVector(a, Math.cos(ang) * radio)
-        .addScaledVector(b, Math.sin(ang) * radio)
-        .addScaledVector(e, (t - 0.5) * paso * vueltas),
-    )
-  }
-  return l
-}
-
 /** Largo de una polilínea. */
 export function largo(l: Vector3[]): number {
   let s = 0
@@ -272,12 +247,88 @@ export function recortar(l: Vector3[], max: number): Vector3[] {
 }
 
 /**
- * Reparte n puntos a igual distancia sobre la polilínea y los escribe en
- * `destino` (x, y, z seguidos). `marca` acompaña a cada punto (resaltado).
+ * Una hebra que se retuerce con otra: hélice que avanza por `eje` (de −w a +w
+ * alrededor de `centro`), da `vueltas` giros y empieza abajo. La quiralidad
+ * depende solo de `sentido`. Dos hebras que recorren el mismo eje en sentidos
+ * contrarios, con un número de vueltas terminado en ½, quedan siempre opuestas:
+ * es la forma real de una media lazada.
+ */
+export function trenza(centro: Vector3, eje: Vector3, arriba: Vector3, radio: number, vueltas: number, w: number, sentido: 1 | -1, desvio = 0): Vector3[] {
+  const e = eje.clone().normalize()
+  const b = arriba.clone().sub(e.clone().multiplyScalar(arriba.dot(e))).normalize()
+  const a = b.clone().cross(e)
+  const m = Math.max(10, Math.ceil(vueltas * 22))
+  const l: Vector3[] = []
+  for (let i = 0; i <= m; i++) {
+    const s = i / m
+    const ang = -Math.PI / 2 + sentido * s * vueltas * 2 * Math.PI
+    const c = Math.cos(ang)
+    const n = Math.sin(ang)
+    l.push(
+      centro.clone()
+        .addScaledVector(e, (2 * s - 1) * w)
+        .addScaledVector(a, c * radio - n * desvio)
+        .addScaledVector(b, n * radio + c * desvio),
+    )
+  }
+  return l
+}
+
+/** Redondea las esquinas de una polilínea (Chaikin); los extremos no se mueven. */
+export function suavizar(l: Vector3[], marca: number[], pasadas = 2): { p: Vector3[]; r: number[] } {
+  let p = l
+  let r = marca
+  for (let k = 0; k < pasadas; k++) {
+    if (p.length < 3) break
+    const q: Vector3[] = [p[0]]
+    const s: number[] = [r[0]]
+    for (let i = 0; i < p.length - 1; i++) {
+      if (i > 0) {
+        q.push(lerpV(p[i], p[i + 1], 0.25))
+        s.push(r[i])
+      }
+      if (i < p.length - 2) {
+        q.push(lerpV(p[i], p[i + 1], 0.75))
+        s.push(r[i + 1])
+      }
+    }
+    q.push(p[p.length - 1])
+    s.push(r[r.length - 1])
+    p = q
+    r = s
+  }
+  return { p, r }
+}
+
+/** Milímetros de recta que «valen» lo mismo que un radián de curva al repartir los puntos. */
+const PESO_CURVA = 0.45
+
+/**
+ * Reparte n puntos sobre la polilínea, más juntos donde se curva (los nudos), y
+ * los escribe en `destino` (x, y, z seguidos). `marca` acompaña a cada punto.
  */
 export function remuestrear(l: Vector3[], marca: Uint8Array | number[], n: number, destino: Float32Array, marcas: Uint8Array) {
   const acum = new Float64Array(l.length)
-  for (let i = 1; i < l.length; i++) acum[i] = acum[i - 1] + l[i].distanceTo(l[i - 1])
+  let ax = 0
+  let ay = 0
+  let az = 0
+  for (let i = 1; i < l.length; i++) {
+    let x = l[i].x - l[i - 1].x
+    let y = l[i].y - l[i - 1].y
+    let z = l[i].z - l[i - 1].z
+    const d = Math.hypot(x, y, z)
+    let giro = 0
+    if (d > 1e-9) {
+      x /= d
+      y /= d
+      z /= d
+      if (ax || ay || az) giro = Math.acos(Math.min(1, Math.max(-1, x * ax + y * ay + z * az)))
+      ax = x
+      ay = y
+      az = z
+    }
+    acum[i] = acum[i - 1] + d + PESO_CURVA * giro
+  }
   const total = acum[l.length - 1] || 1
   let j = 0
   for (let i = 0; i < n; i++) {

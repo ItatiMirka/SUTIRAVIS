@@ -83,9 +83,22 @@ export const Luces = memo(function Luces() {
   return (
     <>
       <color attach="background" args={['#eef3f1']} />
-      <ambientLight intensity={0.65} />
-      <directionalLight position={[-20, 40, 15]} intensity={1.5} />
-      <directionalLight position={[30, 20, -20]} intensity={0.5} />
+      <hemisphereLight args={['#ffffff', '#a58f86', 0.62]} />
+      <directionalLight
+        position={[-14, 46, 26]}
+        intensity={1.75}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-36}
+        shadow-camera-right={36}
+        shadow-camera-top={36}
+        shadow-camera-bottom={-36}
+        shadow-camera-near={5}
+        shadow-camera-far={120}
+        shadow-normalBias={0.12}
+        shadow-radius={3}
+      />
+      <directionalLight position={[40, 22, -18]} intensity={0.45} />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
@@ -181,6 +194,7 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
             aria-label={`Animación 3D: ${ficha.nombre}`}
             role="img"
             dpr={[1, 2]}
+            shadows
             camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }}
             gl={{ antialias: true }}
           >

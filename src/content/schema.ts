@@ -588,8 +588,10 @@ export const FichaTecnica = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   nombre: z.string().min(1),
   otrosNombres: z.array(z.string()).default([]),
-  tipo: z.enum(['nudo', 'sutura']),
+  tipo: z.enum(['nudo', 'sutura', 'boca', 'intestino']),
   nivel: z.enum(['basico', 'avanzado']),
+  /** Es un error que se muestra para reconocerlo: no se practica. */
+  esError: z.boolean().default(false),
   resumen: z.string().min(1),
   indicaciones: z.array(z.string().min(1)).min(1),
   ventajas: z.array(z.string().min(1)),
@@ -609,6 +611,8 @@ export type FichaTecnica = z.infer<typeof FichaTecnica>
 export const NOMBRE_TIPO_TECNICA: Record<FichaTecnica['tipo'], string> = {
   nudo: 'Nudos',
   sutura: 'Suturas de piel',
+  boca: 'Boca y encía',
+  intestino: 'Intestino',
 }
 
 // ─── Módulo 5: práctica con cámara ─────────────────────────────────────────

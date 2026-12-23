@@ -32,6 +32,16 @@ const TODAS = [
   'colchonero-horizontal',
   'continua-bloqueada',
   'intradermica',
+  'nudo-corredizo',
+  'nudo-abuela',
+  'dermico-invertido',
+  'colchonero-semienterrado',
+  'colchonero-continuo',
+  'lejos-cerca-cerca-lejos',
+  'ocho-alveolo',
+  'suspensorio',
+  'lembert',
+  'bolsa-tabaco',
 ]
 const ids = args.filter((a) => !a.startsWith('--'))
 const DESTINO = path.join(__dirname, '..', 'public', 'videos')

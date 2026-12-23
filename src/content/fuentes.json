@@ -398,5 +398,85 @@
     "tipo": "revision",
     "fecha": "2017-12-04",
     "url": "https://doi.org/10.1007/s00238-017-1378-8"
+  },
+  {
+    "id": "bristol-nudos-lazadas",
+    "titulo": "Knots and Throws (guía del laboratorio de habilidades clínicas)",
+    "autoria": "Bristol Veterinary School, University of Bristol",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bristol.ac.uk/media-library/sites/vetscience/documents/clinical-skills/Knots%20and%20Throws.pdf"
+  },
+  {
+    "id": "wu-nudos-2017",
+    "titulo": "Comparing the tensile strength of square and reversing half-hitch alternating post knots. Can J Surg. 2017;60(3):179-185",
+    "autoria": "Wu V, Sykes EA, Mercer D, Hopman WM, Tang E.",
+    "tipo": "revision",
+    "fecha": "2017",
+    "url": "https://doi.org/10.1503/cjs.009716"
+  },
+  {
+    "id": "kurtzman-suturas-2005",
+    "titulo": "Suturing for Surgical Success. Dentistry Today, octubre de 2005",
+    "autoria": "Kurtzman G, Silverstein L, Shatz P, Kurtzman D.",
+    "tipo": "revision",
+    "fecha": "2005-10-01",
+    "url": "https://www.dentistrytoday.com/suturing-for-surgical-success/"
+  },
+  {
+    "id": "reznick-colgajos",
+    "titulo": "Principles of Flap Design and Closure ",
+    "autoria": "Reznick JB. Dentaltown",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.dentaltown.com/Dentaltown/Article.aspx?aid=5845"
+  },
+  {
+    "id": "park-x-oculta-2016",
+    "titulo": "The hidden X suture: a technical note on a novel suture technique for alveolar ridge preservation. J Periodontal Implant Sci. 2016;46(6):415-425",
+    "autoria": "Park JC, Koo KT, Lim HC.",
+    "tipo": "revision",
+    "fecha": "2016",
+    "url": "https://synapse.koreamed.org/articles/1082533"
+  },
+  {
+    "id": "msd-dermico-profundo",
+    "titulo": "How To Repair a Laceration With Buried Deep Dermal Sutures (Manual MSD, versión para profesionales)",
+    "autoria": "Manual MSD",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-buried-deep-dermal-sutures"
+  },
+  {
+    "id": "usask-patrones-separados",
+    "titulo": "VSAC 205, laboratorio 3: Interrupted Suture Patterns",
+    "autoria": "Western College of Veterinary Medicine, University of Saskatchewan",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://wcvm.usask.ca/vsac205/Lab3/interrupted-suture-patterns.php"
+  },
+  {
+    "id": "davis-anastomosis",
+    "titulo": "Intestinal Anastomosis (Open Manual of Surgery in Resource-Limited Settings)",
+    "autoria": "Davis R. Vanderbilt University Medical Center, Global Surgical Atlas",
+    "tipo": "libro",
+    "fecha": "2023-01",
+    "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Intestinal%20anastomosis.pdf"
+  },
+  {
+    "id": "varela-anastomosis-2022",
+    "titulo": "Double-layered hand-sewn anastomosis: a valuable resource for the colorectal surgeon. Ann Coloproctol. 2022;38(3):271-275",
+    "autoria": "Varela C, Nassr M, Razak A, Kim NK.",
+    "tipo": "revision",
+    "fecha": "2022-03-17",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9263307"
+  },
+  {
+    "id": "zuiki-munon-2017",
+    "titulo": "Appendiceal stump inversion with a purse-string suture in laparoscopic appendectomy. Ann Laparosc Endosc Surg. 2017;2(4)",
+    "autoria": "Zuiki T, Ohki J, Miyahara Y, Hosoya Y, Lefor AK.",
+    "tipo": "revision",
+    "fecha": "2017-04",
+    "url": "https://ales.amegroups.org/article/view/3907/html"
   }
 ]

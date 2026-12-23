@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import EstadoRevision from '../components/EstadoRevision'
 import ListaFuentes from '../components/ListaFuentes'
 import Pestanas from '../components/Pestanas'
-import { fuentesDe, hilos, tecnicas } from '../content'
+import { fuentesDe, hilos, porTipo, tecnicas } from '../content'
 import { NOMBRE_TIPO_TECNICA, type FichaTecnica, type VideoReal } from '../content/schema'
 import { PESTANAS_NUDOS } from '../data/secciones'
 import type { NombreCamara } from '../three/ReproductorNudo'
@@ -162,7 +162,7 @@ function FichaTexto({ ficha }: { ficha: FichaTecnica }) {
 
       <p className="rounded-xl bg-papel px-4 py-3 text-xs text-slate-600">
         La animación es un esquema: las medidas (distancia al borde, profundidad, separación) siguen las fuentes, pero el
-        tejido no se deforma como la piel real ni se ven las manos. Sirve para entender la secuencia, no reemplaza la
+        tejido se deforma de forma simplificada y no se ven las manos. Sirve para entender la secuencia, no reemplaza la
         práctica supervisada.
       </p>
     </div>
@@ -170,12 +170,12 @@ function FichaTexto({ ficha }: { ficha: FichaTecnica }) {
 }
 
 export default function NudosPage() {
-  const [q] = useSearchParams()
+  const [q, setQ] = useSearchParams()
   const ficha = tecnicas.find((t) => t.id === q.get('tecnica')) ?? tecnicas[0]
   const tInicial = Number(q.get('t')) || 0
   const camaraQ = q.get('camara') as NombreCamara | null
   const camaraInicial = camaraQ && CAMARAS.includes(camaraQ) ? camaraQ : 'sigue'
-  const grupos = (['nudo', 'sutura'] as const).map((tipo) => ({ tipo, items: tecnicas.filter((t) => t.tipo === tipo) }))
+  const grupos = porTipo(tecnicas)
 
   return (
     <div className="space-y-6">
@@ -186,24 +186,46 @@ export default function NudosPage() {
         </p>
       </CabeceraNudos>
 
-      <nav aria-label="Técnicas" className="space-y-3">
+      {/* En el celular la lista completa empujaría el 3D fuera de la pantalla. */}
+      <label className="flex flex-wrap items-center gap-2 text-sm md:hidden">
+        <span className="font-medium text-quirofano-800">Técnica</span>
+        <select
+          value={ficha.id}
+          onChange={(e) => setQ({ tecnica: e.target.value })}
+          className="w-full rounded-lg border border-quirofano-200 bg-white px-3 py-2"
+        >
+          {grupos.map((g) => (
+            <optgroup key={g.tipo} label={NOMBRE_TIPO_TECNICA[g.tipo]}>
+              {g.items.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.nombre}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+
+      <nav aria-label="Técnicas" className="hidden space-y-3 md:block">
         {grupos.map((g) => (
-          <div key={g.tipo} className="flex flex-wrap items-center gap-2">
-            <span className="w-32 text-sm font-medium text-quirofano-800">{NOMBRE_TIPO_TECNICA[g.tipo]}</span>
-            {g.items.map((t) => (
-              <Link
-                key={t.id}
-                to={`?tecnica=${t.id}`}
-                aria-current={t.id === ficha.id ? 'page' : undefined}
-                className={`rounded-full px-3 py-1 text-sm ${
-                  t.id === ficha.id
-                    ? 'bg-quirofano-600 text-white'
-                    : 'bg-white text-quirofano-800 ring-1 ring-quirofano-200 hover:bg-quirofano-50'
-                }`}
-              >
-                {t.nombre}
-              </Link>
-            ))}
+          <div key={g.tipo} className="flex gap-2">
+            <span className="w-32 shrink-0 py-1 text-sm font-medium text-quirofano-800">{NOMBRE_TIPO_TECNICA[g.tipo]}</span>
+            <div className="flex flex-wrap gap-2">
+              {g.items.map((t) => (
+                <Link
+                  key={t.id}
+                  to={`?tecnica=${t.id}`}
+                  aria-current={t.id === ficha.id ? 'page' : undefined}
+                  className={`rounded-full px-3 py-1 text-sm ${
+                    t.id === ficha.id
+                      ? 'bg-quirofano-600 text-white'
+                      : 'bg-white text-quirofano-800 ring-1 ring-quirofano-200 hover:bg-quirofano-50'
+                  }`}
+                >
+                  {t.nombre}
+                </Link>
+              ))}
+            </div>
           </div>
         ))}
       </nav>
@@ -212,6 +234,11 @@ export default function NudosPage() {
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-xl font-semibold text-quirofano-900">{ficha.nombre}</h2>
           <EstadoRevision revision={ficha.revision} />
+          {ficha.esError && (
+            <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 ring-1 ring-rose-200">
+              Error: no usar
+            </span>
+          )}
           <span className="rounded-full bg-white px-2.5 py-0.5 text-xs text-slate-600 ring-1 ring-quirofano-100">
             Nivel {ficha.nivel === 'basico' ? 'básico' : 'avanzado'}
           </span>

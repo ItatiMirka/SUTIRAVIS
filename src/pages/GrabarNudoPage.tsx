@@ -152,6 +152,7 @@ export default function GrabarNudoPage() {
       <Canvas
         frameloop="never"
         dpr={1}
+        shadows
         gl={{ antialias: false, preserveDrawingBuffer: true }}
         camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }}
         onCreated={({ camera }) => camera.lookAt(c0.mira)}

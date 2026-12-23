@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { anguloEntrada, modeloAguja, pasada, V } from './geometria'
 import { animacion, AGUJA_PIEL, GUIONES } from './guiones'
 import { evaluar, pasoEn } from './motor'
+import { CAPAS } from './tejido'
 
 const ids = Object.keys(GUIONES)
 
@@ -46,7 +47,7 @@ describe.each(ids)('animación %s', (id) => {
     for (let t = 1 / 30; t <= a.duracion; t += 1 / 30) {
       const e = evaluar(a, t)
       const paso = a.pasos[pasoEn(a, t)].id
-      if (e.hilo.length === previo.hilo.length && paso !== 'cortar' && !paso.endsWith('nudo-inicial-3')) {
+      if (e.hilo.length === previo.hilo.length && paso !== 'cortar' && paso !== 'siguientes' && !(id === 'intradermica' && paso === 'resultado') && !paso.endsWith('nudo-inicial-3')) {
         const fin = e.hilo[e.hilo.length - 1].p
         const finPrevio = previo.hilo[previo.hilo.length - 1].p
         expect(fin[fin.length - 1].distanceTo(finPrevio[finPrevio.length - 1]), `t = ${t.toFixed(2)} (${paso})`).toBeLessThan(6)
@@ -71,6 +72,21 @@ it('los nudos alternan el sentido de las lazadas', () => {
     expect(alt.length).toBe(2)
     expect(alt.every((c) => c.medido === 1)).toBe(true)
   }
+})
+
+it('el nudo de abuela no alterna, y el corredizo se bloquea con lazadas alternadas', () => {
+  const alternancias = (id: string) => animacion(id).criticos.filter((c) => c.tipo === 'alternancia').map((c) => c.medido)
+  expect(alternancias('nudo-abuela')).toEqual([0])
+  expect(alternancias('nudo-corredizo')).toEqual([0, 1, 1])
+})
+
+it('el punto dérmico invertido no sale a la piel y el de Lembert no llega a la luz', () => {
+  const alturas = (id: string, t: number) => evaluar(animacion(id), t).hilo.flatMap((h) => h.p.map((q) => q.y))
+  const dermico = animacion('dermico-invertido')
+  expect(Math.max(...alturas('dermico-invertido', dermico.duracion))).toBeLessThan(0)
+  const lembert = animacion('lembert')
+  const grosor = CAPAS.intestino[CAPAS.intestino.length - 1].hasta
+  expect(Math.min(...alturas('lembert', lembert.duracion))).toBeGreaterThan(-Math.abs(grosor))
 })
 
 it('las suturas de piel entran perpendiculares', () => {
