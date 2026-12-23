@@ -82,6 +82,28 @@ describe('leer el texto de un envase', () => {
     expect(valores([l('LOTTGBHML', 10, 5), l('82013-12', 10, 20), l('CE0086', 40, 5), l('E2797', 40, 10)])).toEqual({ lote: 'TGBHML', caducidad: '2013-12' })
   })
 
+  // Envases que mandó Itati; el texto es el que leyó la web en sus fotos.
+  it('no confunde al fabricante Ethicon con la marca Ethilon', () => {
+    const { datos, avisos } = interpretar([l('SEDA/', 30, 10), l('SILK', 30, 14), l("ETHICON'", 30, 30), l('X-20', 10, 20), l('D 2763', 45, 10)])
+    expect(datos.marca).toBeUndefined()
+    expect(datos).toMatchObject({ hilo: { valor: 'seda', origen: 'leido' }, codigoAguja: { valor: 'X-20' }, referencia: { valor: 'D 2763' } })
+    expect(avisos).toEqual([])
+  })
+
+  it('lee el calibre 0, el símbolo de punta pegado a los números y el lote sin su etiqueta', () => {
+    const v = valores([
+      l('0', 10, 8, 5), l('(3.5Metric)', 10, 14), l('70cm', 10, 18), l('SH', 12, 23), l('1/2026mm', 10, 28), l('VICRYLM', 30, 10, 4), l('J318', 60, 10, 3),
+      { ...l('AJ4183', 90, 15), caja: { x: 90, y: 12, ancho: 2, alto: 9 } }, { ...l('2022-07', 93, 15), caja: { x: 93, y: 12, ancho: 2, alto: 9 } },
+    ])
+    expect(v).toMatchObject({ marca: 'Vicryl', usp: '0', metrico: '3.5', largoHilo: '70', codigoAguja: 'SH', largoAguja: '26', curvatura: '1/2', referencia: 'J318', lote: 'AJ4183', caducidad: '2022-07' })
+  })
+
+  it('un envase de hebras sin aguja', () => {
+    const { datos } = interpretar([l('1', 20, 10, 6), l('(4 Metric)', 18, 20), l('10x75cm', 16, 24), l('SEDA-SILK', 45, 20), l('SA87T', 70, 10, 3), l('LLOTE', 10, 45), l('AJ3229', 16, 45)])
+    expect(datos).toMatchObject({ usp: { valor: '1', origen: 'leido' }, hilo: { valor: 'seda' }, lote: { valor: 'AJ3229' }, referencia: { valor: 'SA87T' }, largoHilo: { valor: '75', nota: 'Trae 10 hebras de este largo.' } })
+    expect(datos.largoAguja).toBeUndefined()
+  })
+
   it('un envase sin texto útil no da datos', () => {
     expect(interpretar([])).toEqual({ datos: {}, avisos: [] })
   })

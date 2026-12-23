@@ -64,7 +64,7 @@ const DESVIO = [0.229, 0.224, 0.225]
 /** La foto entera, reducida, como la espera el detector (canales en orden BGR). */
 export function tensorDeteccion(f: Foto): { datos: Float32Array; ancho: number; alto: number } {
   // Las fotos pequeñas se amplían: el detector pierde las letras de pocos píxeles.
-  const k = Math.min(2, LADO_DETECCION / Math.max(f.width, f.height))
+  const k = Math.min(3, LADO_DETECCION / Math.max(f.width, f.height))
   const ancho = Math.max(32, Math.round((f.width * k) / 32) * 32)
   const alto = Math.max(32, Math.round((f.height * k) / 32) * 32)
   const datos = new Float32Array(3 * ancho * alto)

@@ -77,6 +77,11 @@ function distancia(a: string, b: string): number {
   return fila[b.length]
 }
 
+/** Palabras que el léxico ya conoce: bien escritas, no son una versión mal leída de otra (ETHICON no es ETHILON). */
+const CONOCIDAS = new Set(
+  [...lexicoEnvases.marcas, ...lexicoEnvases.materiales, ...lexicoEnvases.fabricantes].flatMap((e) => e.textos).flatMap((x) => x.split(' ')),
+)
+
 /** ¿Aparece `buscado` como palabra? En palabras largas se tolera una letra mal leída. */
 function contiene(texto: string, buscado: string): 'exacto' | 'parecido' | null {
   const limpio = buscado.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -84,15 +89,15 @@ function contiene(texto: string, buscado: string): 'exacto' | 'parecido' | null 
   // El lector a veces pega palabras: «COATEDVICRYL». Solo se acepta en palabras largas.
   if (buscado.length >= 6 && texto.includes(buscado)) return 'exacto'
   if (buscado.length < 6 || buscado.includes(' ')) return null
-  return texto.split(/[^A-Z0-9-]+/).some((p) => Math.abs(p.length - buscado.length) <= 1 && distancia(p, buscado) === 1) ? 'parecido' : null
+  return texto.split(/[^A-Z0-9-]+/).some((p) => !CONOCIDAS.has(p) && Math.abs(p.length - buscado.length) <= 1 && distancia(p, buscado) === 1) ? 'parecido' : null
 }
 
 /** Busca en todas las líneas la primera entrada de la lista; las lecturas exactas van antes que las parecidas. */
-function buscarLexico<T extends { textos: string[] }>(lineas: string[], lista: T[]): { entrada: T; lineas: number[] } | null {
+function buscarLexico<T extends { textos: string[] }>(lineas: string[], lista: T[]): { entrada: T; lineas: number[]; exacto: boolean } | null {
   for (const tipo of ['exacto', 'parecido'] as const) {
     for (const entrada of lista) {
       const halladas = lineas.flatMap((l, i) => (entrada.textos.some((t) => contiene(l, t) === tipo) ? [i] : []))
-      if (halladas.length > 0) return { entrada, lineas: halladas }
+      if (halladas.length > 0) return { entrada, lineas: halladas, exacto: tipo === 'exacto' }
     }
   }
   return null
@@ -184,17 +189,24 @@ const PUNTAS_TEXTO: [Punta, RegExp][] = [
 ]
 
 /** Códigos de aguja frecuentes: letras, a veces guion, y un número. */
-const CODIGO_AGUJA = /^(?:CTX?B?|SH|MH|RB|UR|PS|PC|FSL?X?|FS|CP|KS|SC|ST|BV|BB|TF|KN|[CJMPVX]|HRT?|HS|DS|DSM[PS]|DR|DRT|GS|GR|CV|HRN|HRC|FR|SKS|TG|TE)(?:-?\d{1,3}[A-Z]?)?$/
+const CODIGO_AGUJA = /^(?:CTX?B?|SH|MH|RB|UR|PS|PC|FSL?X?|FS|CP|KS|SC|ST|BV|BB|TF|KN|[CJMPVX]|HRT?|HS|DS|DSM[PS]|DR|DRT|GS|GR|CV|HRN|HRC|FR|SKS|TG|TE)(?:-?\d{1,2}[A-Z]?)?$|^[A-Z]{1,4}-\d{1,2}[A-Z]?$/
 
 export function interpretar(lineas: Linea[]): Lectura {
-  const t = lineas.map((l) => normalizar(l.texto))
+  // «1/2 ⊙ 26 mm»: el símbolo de la punta queda como un 0 o una V, a veces pegado a los números.
+  const t = lineas.map((l) => normalizar(l.texto).replace(/(1\/4|3\/8|1\/2|5\/8)\s?[0OQV]?\s?(\d{2}(?:\.\d)?)\s?MM(?![A-Z])/, '$1 $2 MM'))
+  /** Alto de las letras: en un renglón atravesado, el lado corto. */
+  const letra = (i: number) => Math.min(lineas[i].caja.alto, lineas[i].caja.ancho)
+  const centro = (i: number) => ({ x: lineas[i].caja.x + lineas[i].caja.ancho / 2, y: lineas[i].caja.y + lineas[i].caja.alto / 2 })
+  const separacion = (i: number, j: number) => Math.hypot(centro(i).x - centro(j).x, centro(i).y - centro(j).y)
   const datos: Lectura['datos'] = {}
   const avisos: string[] = []
   const leido = (valor: string, ls: number[], nota?: string): Dato => ({ valor, origen: 'leido', lineas: ls, nota })
 
   // Hilo: el material escrito manda; la marca lo confirma o lo deduce.
-  const marca = buscarLexico(t, lexicoEnvases.marcas)
   const material = buscarLexico(t, lexicoEnvases.materiales)
+  let marca = buscarLexico(t, lexicoEnvases.marcas)
+  // Una marca leída a medias no pesa más que un material bien escrito que la contradice.
+  if (marca && !marca.exacto && material?.exacto && marca.entrada.hilo !== material.entrada.hilo) marca = null
   if (marca) {
     datos.marca = leido(marca.entrada.nombre, marca.lineas)
     const conf = material !== null && (material.entrada.hilo === marca.entrada.hilo || `${material.entrada.hilo}-rapida` === marca.entrada.hilo)
@@ -221,7 +233,7 @@ export function interpretar(lineas: Linea[]): Lectura {
     // El punto decimal es pequeño y se pierde: «15» es 1.5 y «07» es 0.7.
     return /^\d\d$/.test(s) && VALORES_METRICOS.includes(n / 10) ? n / 10 : null
   }
-  const UNIDAD_METRICA = /P[HN]?\.?\s?EUR|\bE\.?P\.?(?![A-Z])|\bMETRIC\b|METRICO|DEC\s?\/?\s?MET/
+  const UNIDAD_METRICA = /P[HN]?\.?\s?EUR|\bE\.?P\.?(?![A-Z])|(?<![A-Z])METRI[CEO]|DEC\s?\/?\s?MET/
   for (let i = 0; i < t.length && !datos.metrico; i++) {
     const u = UNIDAD_METRICA.exec(t[i])
     if (!u) continue
@@ -237,15 +249,17 @@ export function interpretar(lineas: Linea[]): Lectura {
   }
 
   // Calibre USP. Entre varios candidatos gana el que concuerda con el métrico y, después, el más grande en la foto.
+  const metrico = datos.metrico ? Number(datos.metrico.valor) : null
   const candidatos: { valor: string; linea: number; peso: number }[] = []
   t.forEach((x, i) => {
     const s = x.replace(/(\d)\s?([-/])\s?[OQD](?![A-Z])/g, '$1$20')
     for (const m of s.matchAll(/(?<![\d.\-/])(1[01]|[1-9])\s?[-/]\s?0(?![\d.\-/])/g)) candidatos.push({ valor: m[1] === '1' ? '0' : `${m[1]}-0`, linea: i, peso: 0 })
     const entero = /\bUSP\s*:?\s*([0-5])(?![\d.\-/])/.exec(s) ?? /(?<![\d.\-/])([0-5])\s*\(?USP\b/.exec(s)
     if (entero) candidatos.push({ valor: entero[1], linea: i, peso: 0 })
+    // Un 0 o un 1 solo puede ser cualquier cosa: vale si el métrico lo confirma.
+    else if (metrico !== null && /^[0-5O]$/.test(s) && metricoDe(s.replace('O', '0'), hilo) === metrico) candidatos.push({ valor: s.replace('O', '0'), linea: i, peso: 0 })
   })
-  const metrico = datos.metrico ? Number(datos.metrico.valor) : null
-  for (const c of candidatos) c.peso = lineas[c.linea].caja.alto + (metrico !== null && metricoDe(c.valor, hilo) === metrico ? 100 : 0)
+  for (const c of candidatos) c.peso = letra(c.linea) + (metrico !== null && metricoDe(c.valor, hilo) === metrico ? 100 : 0)
   candidatos.sort((a, b) => b.peso - a.peso)
   if (candidatos.length > 0) {
     const { valor } = candidatos[0]
@@ -266,7 +280,10 @@ export function interpretar(lineas: Linea[]): Lectura {
   // Largo del hilo, en cm.
   for (let i = 0; i < t.length && !datos.largoHilo; i++) {
     const m = /(?<![\d.])(\d{2,3})\s?C[MN]\b/.exec(t[i])
-    if (m && Number(m[1]) >= 10 && Number(m[1]) <= 500) datos.largoHilo = leido(m[1], [i])
+    if (m && Number(m[1]) >= 10 && Number(m[1]) <= 500) {
+      const hebras = /(\d{1,2})\s?X\s?$/.exec(t[i].slice(0, m.index))
+      datos.largoHilo = leido(m[1], [i], hebras ? `Trae ${hebras[1]} hebras de este largo.` : undefined)
+    }
   }
 
   // Aguja: largo en mm, curvatura y punta.
@@ -300,18 +317,15 @@ export function interpretar(lineas: Linea[]): Lectura {
     const i = t.findIndex((x) => /\bCUTTING\b|\bCORTANTE\b/.test(x))
     if (i >= 0) avisos.push('El envase dice que la punta es cortante, pero no leí si es convencional o reversa. Mira el triángulo y elígela en la lista.')
   }
-  if (aguja) {
-    const a = lineas[aguja.i].caja
-    const cerca = t
-      .flatMap((x, i) => {
-        const palabra = x.split(' ').find((p) => CODIGO_AGUJA.test(p))
-        const c = lineas[i].caja
-        const d = Math.hypot(c.x + c.ancho / 2 - a.x - a.ancho / 2, c.y + c.alto / 2 - a.y - a.alto / 2)
-        return palabra && x.length <= 14 && d < 15 ? [{ palabra, i, d }] : []
-      })
-      .sort((p, q) => p.d - q.d)[0]
-    if (cerca) datos.codigoAguja = leido(cerca.palabra, [cerca.i])
-  }
+  // El código está cerca del largo de la aguja. Sin ese largo, solo se acepta uno con guion («X-20»), que no se confunde.
+  const codigoAguja = t
+    .flatMap((x, i) => {
+      const palabra = x.split(' ').find((p) => CODIGO_AGUJA.test(p))
+      const d = aguja ? separacion(i, aguja.i) : 0
+      return palabra && x.length <= 14 && d < 15 && (aguja || /^[A-Z]{1,4}-\d{1,2}$/.test(x)) ? [{ palabra, i, d }] : []
+    })
+    .sort((p, q) => p.d - q.d)[0]
+  if (codigoAguja) datos.codigoAguja = leido(codigoAguja.palabra, [codigoAguja.i])
 
   // Producto.
   // El lector suele pegar la etiqueta al valor («LOTAG8H») o perder su primera letra («[OT»).
@@ -322,20 +336,9 @@ export function interpretar(lineas: Linea[]): Lectura {
   // Sin las fechas, que a veces quedan pegadas al lote.
   const sinFechas = t.map((x) => x.replace(/20\d\d[-/.]\d\d([-/.]\d\d)?/g, ' '))
   const lote =
-    trasEtiqueta(lineas, sinFechas, /\bLOT(?:E\b)?|\bBATCH\b/, /^(?!REF|EXP|STERILE)[A-Z0-9-]{4,14}(?![A-Z0-9])/) ??
+    trasEtiqueta(lineas, sinFechas, /\bL?LOT(?:E\b)?|\bBATCH\b/, /^(?!REF|EXP|STERILE)[A-Z0-9-]{4,14}(?![A-Z0-9])/) ??
     trasEtiqueta(lineas, sinFechas, /^\W?[LC1I]?OT(?=[A-Z]{0,3}\d)/, /^[A-Z0-9-]{4,14}(?![A-Z0-9])/)
   if (lote) datos.lote = leido(lote.valor, lote.lineas, /[O0]/.test(lote.valor) ? 'La letra O y el número 0 se confunden: compruébalo.' : undefined)
-  if (!datos.referencia) {
-    // Algunos envases traen la referencia sola, sin la palabra REF. Se propone el código suelto más grande.
-    const codigo = t
-      .flatMap((x, i) => {
-        const m = /(?:^|[\s.])([A-Z]{2,4}\d{3,5}[A-Z]{0,2}|[A-DF-Z]?[1-9]\d{3,4}[A-Z]{0,2})$/.exec(x)
-        return m && !/^(20\d\d|CE)/.test(m[1]) && !/\bCE\b|GTIN|LOT/.test(x) && !datos.lote?.lineas.includes(i) ? [{ valor: m[1], i, alto: lineas[i].caja.alto }] : []
-      })
-      .sort((p, q) => q.alto - p.alto)[0]
-    if (codigo) datos.referencia = { valor: codigo.valor, origen: 'deducido', lineas: [codigo.i], nota: 'Está sin la palabra REF: por su forma parece la referencia.' }
-  }
-
   const fechas = buscarFechas(lineas, t)
   const poner = (campo: 'fabricacion' | 'caducidad', f: Fecha, nota?: string) => {
     datos[campo] = { valor: f.valor, origen: nota ? 'deducido' : 'leido', lineas: [f.linea], nota }
@@ -354,6 +357,29 @@ export function interpretar(lineas: Linea[]): Lectura {
   }
   if (datos.fabricacion && datos.caducidad && datos.fabricacion.valor >= datos.caducidad.valor) {
     avisos.push('La fecha de fabricación que leí no es anterior a la de caducidad. Comprueba las dos.')
+  }
+
+  if (!datos.lote) {
+    // El recuadro LOT es pequeño y a veces no se lee: el lote suele estar pegado a la fecha.
+    const cerca = t
+      .flatMap((x, i) => {
+        const d = Math.min(...fechas.map((f) => (f.linea === i ? Infinity : separacion(i, f.linea))))
+        return /^(?=[A-Z]*\d)(?=\d*[A-Z])[A-Z0-9]{6,10}$/.test(x) && d < 8 && !datos.referencia?.lineas.includes(i) ? [{ x, i, d }] : []
+      })
+      .sort((p, q) => p.d - q.d)[0]
+    if (cerca) datos.lote = { valor: cerca.x, origen: 'deducido', lineas: [cerca.i], nota: 'No leí la palabra LOT: lo supongo porque está junto a la fecha.' }
+  }
+  if (!datos.referencia) {
+    // Algunos envases traen la referencia sola, sin la palabra REF. Se propone el código suelto de letra más grande.
+    const codigo = t
+      .flatMap((x, i) => {
+        const m = /(?:^|[\s.])([A-Z]{2,4}\d{3,5}[A-Z]{0,2}|[A-Z]{1,3}\s?\d{2,4}\s?[A-Z]?|[A-Z]{2}-[A-Z]?\d{3,4}|[1-9]\d{3,4}[A-Z]{0,2})$/.exec(x)
+        if (!m || x.length - m[1].length > 10 || /^(20\d\d|C?E\s?\d)/.test(m[1]) || /\bCE\b|GTIN|LOT|PDS/.test(x)) return []
+        if (datos.lote?.lineas.includes(i) || datos.codigoAguja?.lineas.includes(i)) return []
+        return [{ valor: m[1], i, alto: letra(i) }]
+      })
+      .sort((p, q) => q.alto - p.alto)[0]
+    if (codigo) datos.referencia = { valor: codigo.valor, origen: 'deducido', lineas: [codigo.i], nota: 'Está sin la palabra REF: por su forma parece la referencia.' }
   }
 
   for (let i = 0; i < t.length && !datos.esterilizacion; i++) {
