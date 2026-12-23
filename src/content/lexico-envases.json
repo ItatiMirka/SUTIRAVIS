@@ -1,0 +1,449 @@
+{
+ "revision": {
+  "estado": "borrador",
+  "revisadoPor": null,
+  "fecha": null
+ },
+ "marcas": [
+  {
+   "nombre": "Vicryl Rapide",
+   "textos": [
+    "VICRYL RAPIDE",
+    "VICRYLRAPIDE"
+   ],
+   "hilo": "poliglactina-910-rapida"
+  },
+  {
+   "nombre": "Vicryl Plus",
+   "textos": [
+    "VICRYL PLUS",
+    "VICRYLPLUS"
+   ],
+   "hilo": "poliglactina-910"
+  },
+  {
+   "nombre": "Vicryl",
+   "textos": [
+    "VICRYL"
+   ],
+   "hilo": "poliglactina-910"
+  },
+  {
+   "nombre": "Novosyn",
+   "textos": [
+    "NOVOSYN"
+   ],
+   "hilo": "poliglactina-910"
+  },
+  {
+   "nombre": "Safil Quick",
+   "textos": [
+    "SAFIL QUICK"
+   ],
+   "hilo": "poliglactina-910-rapida"
+  },
+  {
+   "nombre": "Safil",
+   "textos": [
+    "SAFIL"
+   ],
+   "hilo": "acido-poliglicolico"
+  },
+  {
+   "nombre": "Dexon",
+   "textos": [
+    "DEXON"
+   ],
+   "hilo": "acido-poliglicolico"
+  },
+  {
+   "nombre": "Monocryl Plus",
+   "textos": [
+    "MONOCRYL PLUS",
+    "MONOCRYLPLUS"
+   ],
+   "hilo": "poliglecaprona-25"
+  },
+  {
+   "nombre": "Monocryl",
+   "textos": [
+    "MONOCRYL"
+   ],
+   "hilo": "poliglecaprona-25"
+  },
+  {
+   "nombre": "Monosyn",
+   "textos": [
+    "MONOSYN"
+   ],
+   "hilo": "poliglecaprona-25"
+  },
+  {
+   "nombre": "PDS Plus",
+   "textos": [
+    "PDS PLUS",
+    "PDSPLUS"
+   ],
+   "hilo": "polidioxanona"
+  },
+  {
+   "nombre": "PDS II",
+   "textos": [
+    "PDS II",
+    "PDS 2",
+    "PDSII",
+    "PDS"
+   ],
+   "hilo": "polidioxanona"
+  },
+  {
+   "nombre": "MonoPlus",
+   "textos": [
+    "MONOPLUS"
+   ],
+   "hilo": "polidioxanona"
+  },
+  {
+   "nombre": "Maxon",
+   "textos": [
+    "MAXON"
+   ],
+   "hilo": "poligliconato"
+  },
+  {
+   "nombre": "Perma-Hand",
+   "textos": [
+    "PERMA-HAND",
+    "PERMA HAND",
+    "PERMAHAND"
+   ],
+   "hilo": "seda"
+  },
+  {
+   "nombre": "Mersilk",
+   "textos": [
+    "MERSILK"
+   ],
+   "hilo": "seda"
+  },
+  {
+   "nombre": "Silkam",
+   "textos": [
+    "SILKAM"
+   ],
+   "hilo": "seda"
+  },
+  {
+   "nombre": "Sofsilk",
+   "textos": [
+    "SOFSILK"
+   ],
+   "hilo": "seda"
+  },
+  {
+   "nombre": "Ethilon",
+   "textos": [
+    "ETHILON"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "nombre": "Dermalon",
+   "textos": [
+    "DERMALON"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "nombre": "Dafilon",
+   "textos": [
+    "DAFILON"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "nombre": "Monosof",
+   "textos": [
+    "MONOSOF"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "nombre": "Filapeau",
+   "textos": [
+    "FILAPEAU"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "nombre": "Prolene",
+   "textos": [
+    "PROLENE"
+   ],
+   "hilo": "polipropileno"
+  },
+  {
+   "nombre": "Surgipro",
+   "textos": [
+    "SURGIPRO"
+   ],
+   "hilo": "polipropileno"
+  },
+  {
+   "nombre": "Premilene",
+   "textos": [
+    "PREMILENE"
+   ],
+   "hilo": "polipropileno"
+  },
+  {
+   "nombre": "Optilene",
+   "textos": [
+    "OPTILENE"
+   ],
+   "hilo": "polipropileno"
+  },
+  {
+   "nombre": "Ethibond Excel",
+   "textos": [
+    "ETHIBOND"
+   ],
+   "hilo": "poliester-trenzado"
+  },
+  {
+   "nombre": "Mersilene",
+   "textos": [
+    "MERSILENE"
+   ],
+   "hilo": "poliester-trenzado"
+  },
+  {
+   "nombre": "Ti-Cron",
+   "textos": [
+    "TI-CRON",
+    "TICRON"
+   ],
+   "hilo": "poliester-trenzado"
+  },
+  {
+   "nombre": "Premicron",
+   "textos": [
+    "PREMICRON"
+   ],
+   "hilo": "poliester-trenzado"
+  },
+  {
+   "nombre": "Polysorb",
+   "textos": [
+    "POLYSORB"
+   ],
+   "hilo": null,
+   "material": "Copolímero de glicólido y láctido (Lactomer), trenzado absorbible"
+  },
+  {
+   "nombre": "Biosyn",
+   "textos": [
+    "BIOSYN"
+   ],
+   "hilo": null,
+   "material": "Glicómero 631, monofilamento absorbible"
+  }
+ ],
+ "materiales": [
+  {
+   "textos": [
+    "POLYGLACTIN",
+    "POLIGLACTINA",
+    "POLYGLACTINE",
+    "POLIGLACTIN",
+    "PGLA"
+   ],
+   "hilo": "poliglactina-910"
+  },
+  {
+   "textos": [
+    "POLYGLYCOLIC ACID",
+    "POLYGLYCOLIC",
+    "ACIDO POLIGLICOLICO",
+    "POLIGLICOLICO",
+    "POLYGLYCOLIDE",
+    "PGA"
+   ],
+   "hilo": "acido-poliglicolico"
+  },
+  {
+   "textos": [
+    "POLIGLECAPRONE",
+    "POLIGLECAPRONA",
+    "PGCL"
+   ],
+   "hilo": "poliglecaprona-25"
+  },
+  {
+   "textos": [
+    "POLYDIOXANONE",
+    "POLIDIOXANONA",
+    "POLYDIOXANON",
+    "PDO",
+    "PDX"
+   ],
+   "hilo": "polidioxanona"
+  },
+  {
+   "textos": [
+    "POLYGLYCONATE",
+    "POLIGLICONATO"
+   ],
+   "hilo": "poligliconato"
+  },
+  {
+   "textos": [
+    "CHROMIC CATGUT",
+    "CATGUT CHROMIC",
+    "CATGUT CROMICO",
+    "CATGUT CROMADO",
+    "CATGUT CROMADA",
+    "CHROMIC GUT",
+    "CHROMIC"
+   ],
+   "hilo": "catgut-cromico"
+  },
+  {
+   "textos": [
+    "PLAIN CATGUT",
+    "CATGUT PLAIN",
+    "CATGUT SIMPLE",
+    "PLAIN GUT",
+    "CATGUT",
+    "SURGICAL GUT"
+   ],
+   "hilo": "catgut-simple"
+  },
+  {
+   "textos": [
+    "SILK",
+    "SEDA",
+    "SEIDE",
+    "SOIE",
+    "SETA",
+    "ZIJDE"
+   ],
+   "hilo": "seda"
+  },
+  {
+   "textos": [
+    "NYLON",
+    "NAILON",
+    "POLYAMIDE",
+    "POLIAMIDA",
+    "POLYAMID",
+    "POLIAMMIDE"
+   ],
+   "hilo": "nylon"
+  },
+  {
+   "textos": [
+    "POLYPROPYLENE",
+    "POLIPROPILENO",
+    "POLYPROPYLEN",
+    "POLIPROPILENE"
+   ],
+   "hilo": "polipropileno"
+  },
+  {
+   "textos": [
+    "POLYESTER",
+    "POLIESTER",
+    "POLIESTERE"
+   ],
+   "hilo": "poliester-trenzado"
+  }
+ ],
+ "fabricantes": [
+  {
+   "nombre": "Ethicon (Johnson & Johnson)",
+   "textos": [
+    "ETHICON",
+    "JOHNSON & JOHNSON"
+   ]
+  },
+  {
+   "nombre": "B. Braun",
+   "textos": [
+    "B. BRAUN",
+    "B.BRAUN",
+    "B BRAUN",
+    "AESCULAP"
+   ]
+  },
+  {
+   "nombre": "Covidien / Medtronic",
+   "textos": [
+    "COVIDIEN",
+    "MEDTRONIC",
+    "SYNETURE"
+   ]
+  },
+  {
+   "nombre": "Peters Surgical",
+   "textos": [
+    "PETERS SURGICAL",
+    "PETERS"
+   ]
+  },
+  {
+   "nombre": "Atramat",
+   "textos": [
+    "ATRAMAT"
+   ]
+  },
+  {
+   "nombre": "Unilene",
+   "textos": [
+    "UNILENE"
+   ]
+  },
+  {
+   "nombre": "Tagum",
+   "textos": [
+    "TAGUM"
+   ]
+  },
+  {
+   "nombre": "Techsuture",
+   "textos": [
+    "TECHSUTURE"
+   ]
+  },
+  {
+   "nombre": "Shalon",
+   "textos": [
+    "SHALON"
+   ]
+  },
+  {
+   "nombre": "Resorba",
+   "textos": [
+    "RESORBA"
+   ]
+  },
+  {
+   "nombre": "Serag-Wiessner",
+   "textos": [
+    "SERAG"
+   ]
+  },
+  {
+   "nombre": "Assut",
+   "textos": [
+    "ASSUT"
+   ]
+  },
+  {
+   "nombre": "DemeTECH",
+   "textos": [
+    "DEMETECH"
+   ]
+  }
+ ]
+}

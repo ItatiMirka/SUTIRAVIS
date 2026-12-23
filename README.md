@@ -61,6 +61,15 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   (meta: 20). Mientras no esté validada, la web muestra medidas y ningún puntaje.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
 
+### Leer un envase con foto
+
+- Página: `/agujas/envases/foto`. La foto se lee en el navegador, sin servidor ni claves, y no sale del dispositivo.
+- `src/envase/ocr.ts` encuentra y endereza los renglones; `lector.worker.ts` corre los modelos (en
+  `public/modelos/lectura/`, unos 15 MB, se descargan al leer la primera foto); `interpretar.ts` convierte el texto en datos.
+- Las marcas y materiales que reconoce están en `src/content/lexico-envases.json`. Para sumar una marca, agrega su
+  nombre en mayúsculas y sin tildes y el id de su ficha de `hilos.json`.
+- No lee dibujos ni símbolos: la punta se elige a mano cuando el envase no la dice con palabras.
+
 ### Fotos de envases
 
 Las fotos vienen de Wikimedia Commons, con licencias libres (CC0, dominio público, CC BY 4.0 y

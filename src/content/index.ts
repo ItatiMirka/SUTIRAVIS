@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, FichaTecnica, Fuente, Rubrica } from './schema'
+import { CasoPrueba, Envase, Evaluador, FichaAguja, FichaHilo, FichaInstrumento, FichaTecnica, Fuente, LexicoEnvases, Rubrica } from './schema'
 import agujasJson from './agujas.json'
 import envasesJson from './envases.json'
 import fuentesJson from './fuentes.json'
@@ -9,6 +9,7 @@ import casosJson from './evaluador-casos.json'
 import instrumentosJson from './instrumentos.json'
 import tecnicasJson from './tecnicas.json'
 import rubricaJson from './rubrica.json'
+import lexicoJson from './lexico-envases.json'
 
 // El contenido se valida al cargar: un dato mal escrito rompe la
 // compilación y las pruebas, en vez de llegar a los estudiantes.
@@ -27,6 +28,8 @@ export const practicables = tecnicas.filter((t) => !t.esError)
 export const porTipo = (lista: FichaTecnica[]) => FichaTecnica.shape.tipo.options.map((tipo) => ({ tipo, items: lista.filter((t) => t.tipo === tipo) }))
 /** Criterios de autoevaluación de la práctica con cámara. */
 export const rubrica = Rubrica.parse(rubricaJson)
+/** Marcas y materiales que la web sabe reconocer en la foto de un envase. */
+export const lexicoEnvases = LexicoEnvases.parse(lexicoJson)
 
 const porId = new Map(fuentes.map((f) => [f.id, f]))
 

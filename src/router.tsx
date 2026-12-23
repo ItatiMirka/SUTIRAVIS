@@ -24,6 +24,8 @@ const PracticarPage = lazy(() => import('./pages/PracticarPage'))
 const MedirPage = lazy(() => import('./pages/MedirPage'))
 const ValidacionPage = lazy(() => import('./pages/ValidacionPage'))
 const MarcadorPage = lazy(() => import('./pages/MarcadorPage'))
+// El lector de fotos de envases también se descarga aparte.
+const LeerFotoPage = lazy(() => import('./pages/LeerFotoPage'))
 const cargando = <p className="p-6 text-sm text-acero">Cargando…</p>
 
 const rutas = [
@@ -34,6 +36,7 @@ const rutas = [
         { index: true, element: <Home /> },
         { path: 'agujas', element: <NeedlesPage /> },
         { path: 'agujas/envases', element: <EnvasesPage /> },
+        { path: 'agujas/envases/foto', element: <Suspense fallback={cargando}><LeerFotoPage /></Suspense> },
         { path: 'hilos', element: <HilosPage /> },
         { path: 'hilos/comparar', element: <ComparadorHilosPage /> },
         { path: 'evaluador', element: <EvaluadorPage /> },

@@ -10,12 +10,20 @@ export default function Home() {
           Agujas, hilos, instrumental, nudos y suturas que puedes girar y recorrer paso a paso,
           para estudiantes de toda el área de salud.
         </p>
-        <Link
-          to="/agujas"
-          className="mt-6 inline-block rounded-full bg-white px-5 py-2.5 text-sm font-medium text-quirofano-900 hover:bg-quirofano-100"
-        >
-          Ver los tipos de agujas en 3D
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/agujas"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-quirofano-900 hover:bg-quirofano-100"
+          >
+            Ver los tipos de agujas en 3D
+          </Link>
+          <Link
+            to="/agujas/envases/foto"
+            className="rounded-full px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/60 hover:bg-white/10"
+          >
+            Subir la foto de un envase
+          </Link>
+        </div>
       </section>
 
       <section aria-labelledby="titulo-modulos">
