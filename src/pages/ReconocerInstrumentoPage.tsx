@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { instrumentos } from '../content'
 import { ESPECIALIDADES, NOMBRE_ESPECIALIDAD, type Especialidad } from '../content/schema'
-import { APERTURA_INICIAL } from '../data/instrumental'
+import { aperturaInicialDe } from '../data/instrumental'
 import { guardarRegistro, nuevoId } from '../progreso/almacen'
 import { contarAciertos, type RegistroQuiz } from '../progreso/registros'
 import type { ControlApertura } from '../three/InstrumentoMesh'
@@ -50,7 +50,7 @@ export default function ReconocerInstrumentoPage() {
   const [elegida, setElegida] = useState<string | null>(null)
   const [ronda, setRonda] = useState(nuevaRonda)
   const { ficha, opciones } = pregunta
-  const control = useRef<ControlApertura>({ valor: APERTURA_INICIAL[ficha.modelo.tipo], animar: true })
+  const control = useRef<ControlApertura>({ valor: aperturaInicialDe(ficha.modelo), animar: true })
   const acierto = elegida === ficha.id
   const terminada = ronda.respuestas.length >= ronda.total
   // Mientras se lee la respuesta, la pregunta actual ya está contada.
@@ -65,7 +65,7 @@ export default function ReconocerInstrumentoPage() {
     guardarRegistro(r)
   }
   const mostrar = (p: ReturnType<typeof nuevaPregunta>) => {
-    control.current = { valor: APERTURA_INICIAL[p.ficha.modelo.tipo], animar: true }
+    control.current = { valor: aperturaInicialDe(p.ficha.modelo), animar: true }
     setPregunta(p)
     setElegida(null)
   }

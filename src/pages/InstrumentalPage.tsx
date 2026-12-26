@@ -15,7 +15,7 @@ import {
   type HojaBisturi,
 } from '../content/schema'
 import { COLOR_DEDO, LETRA_DEDO } from '../data/dedos'
-import { anclaDeCerca, APERTURA_INICIAL, MOVIMIENTO } from '../data/instrumental'
+import { anclaDeCerca, aperturaInicialDe, movimientoDe } from '../data/instrumental'
 import { PESTANAS_INSTRUMENTAL } from '../data/secciones'
 import type { ControlApertura } from '../three/InstrumentoMesh'
 
@@ -41,6 +41,11 @@ const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number
   muelle: [80, 300, 260],
   martillo: [100, 240, 300],
   sierra: [0, 400, 220],
+  laparoscopico: [60, 120, 360],
+  endoscopia: [60, 180, 320],
+  sonda: [0, 380, 220],
+  'via-aerea': [120, 200, 320],
+  aparato: [40, 260, 280],
 }
 
 // El motor 3D se descarga solo al abrir un visor.
@@ -73,17 +78,46 @@ interface VisorProps {
 
 /** El espéculo nasal se abre hacia los lados: se mira desde arriba. */
 function camaraDe({ modelo }: FichaInstrumento): [number, number, number] {
+  if (modelo.tipo === 'aparato' && modelo.forma === 'grapadora') return [60, 90, 340]
+  if (modelo.tipo === 'via-aerea' && modelo.forma === 'traqueostomia') return [150, 110, 320]
   return modelo.tipo === 'especulo' && modelo.forma === 'nasal' ? [90, 300, 180] : CAMARA[modelo.tipo]
+}
+
+/** Los instrumentos largos y finos se acercan más; los altos necesitan aire arriba y abajo. */
+function margenDe({ modelo }: FichaInstrumento): number {
+  switch (modelo.tipo) {
+    case 'bloque':
+      return 1.35
+    case 'especulo':
+    case 'via-aerea':
+      return 1.1
+    case 'aparato':
+      return modelo.forma === 'anoscopio' ? 1.15 : 0.7
+    case 'laparoscopico':
+    case 'endoscopia':
+    case 'sonda':
+    case 'mango':
+    case 'canula':
+    case 'pinza':
+    case 'bisturi':
+    case 'resorte':
+      return 0.62
+    case 'anillas':
+    case 'forceps':
+      return modelo.largoMm < 100 ? 0.82 : 0.72
+    default:
+      return 0.85
+  }
 }
 
 /** Visor 3D de un instrumento. Se reutiliza en «Reconócelo». */
 export function VisorInstrumento({ ficha, partes = false, parteActiva = null, onParte, toma = null, hoja, cerca = null, control, alto = 'h-[42vh] min-h-[280px]', etiqueta }: VisorProps) {
   // En una pantalla angosta los instrumentos largos necesitan más margen para no cortarse.
-  const margen = window.matchMedia('(max-width: 640px)').matches ? 1.15 : ficha.modelo.tipo === 'especulo' ? 1.1 : 0.85
+  const margen = window.matchMedia('(max-width: 640px)').matches ? 1.15 : margenDe(ficha)
   return (
-    <div className={`${alto} overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1]`}>
+    <div className={`${alto} overflow-hidden rounded-2xl border border-quirofano-100 bg-[radial-gradient(ellipse_at_50%_35%,#f7faf9_0%,#e2eae7_65%,#ccd9d4_100%)]`}>
       <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-acero">Cargando 3D…</div>}>
-        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={margen} distanciaMax={600} camara={camaraDe(ficha)}>
+        <Viewer3D etiqueta={etiqueta ?? `${ficha.nombre} en 3D`} margen={margen} distanciaMax={600} estudio={ficha.modelo.largoMm} camara={camaraDe(ficha)}>
           <InstrumentoMesh ficha={ficha} control={control} partes={partes} parteActiva={parteActiva} onParte={onParte} toma={toma} hoja={hoja} cerca={cerca} />
         </Viewer3D>
       </Suspense>
@@ -231,10 +265,9 @@ function NavInstrumentos({ actual, vista, elegir, cambiarVista }: { actual: stri
 }
 
 function Detalle({ ficha }: { ficha: FichaInstrumento }) {
-  const tipo = ficha.modelo.tipo
-  const movimiento = MOVIMIENTO[tipo]
-  const control = useRef<ControlApertura>({ valor: APERTURA_INICIAL[tipo], animar: false })
-  const [apertura, setApertura] = useState(APERTURA_INICIAL[tipo])
+  const movimiento = movimientoDe(ficha.modelo)
+  const control = useRef<ControlApertura>({ valor: aperturaInicialDe(ficha.modelo), animar: false })
+  const [apertura, setApertura] = useState(aperturaInicialDe(ficha.modelo))
   const [animar, setAnimar] = useState(false)
   const [partes, setPartes] = useState(true)
   const [parteActiva, setParteActiva] = useState<number | null>(null)
@@ -274,7 +307,7 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-quirofano-100 bg-white px-4 py-3 text-sm">
             {movimiento && (
-              <div className="flex min-w-[220px] flex-1 items-center gap-3">
+              <div className="flex min-w-[220px] flex-1 flex-wrap items-center gap-3">
                 <label htmlFor="apertura" className="shrink-0 text-acero">{movimiento}</label>
                 <input
                   id="apertura"
@@ -285,7 +318,7 @@ function Detalle({ ficha }: { ficha: FichaInstrumento }) {
                   value={apertura}
                   disabled={animar}
                   onChange={(e) => mover(Number(e.target.value))}
-                  className="w-full accent-quirofano-600"
+                  className="min-w-24 flex-1 accent-quirofano-600"
                 />
                 <button
                   type="button"

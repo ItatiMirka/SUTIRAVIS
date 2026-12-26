@@ -1,7 +1,8 @@
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { Bounds, Environment, Grid, Lightformer, OrbitControls } from '@react-three/drei'
 import type { ReactNode } from 'react'
 import { useMemo } from 'react'
+import Estudio from './Estudio'
 
 /** ¿El navegador puede dibujar 3D? Si no, se muestra un aviso en lugar del visor. */
 function soportaWebGL(): boolean {
@@ -25,6 +26,38 @@ interface Props {
   distanciaMax?: number
   /** Desde dónde mira la cámara al empezar (la distancia la ajusta el encuadre). */
   camara?: [number, number, number]
+  /** Luz de estudio con sombras, para metal. Es el tamaño de la pieza en mm. */
+  estudio?: number
+}
+
+/** Luz pareja para agujas, hilos y tejidos. */
+function LuzGeneral() {
+  return (
+    <>
+      <color attach="background" args={['#eef3f1']} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[10, 20, 10]} intensity={1.6} />
+
+      {/* Reflejos de estudio generados en el navegador (sin descargar imágenes). */}
+      <Environment resolution={256}>
+        <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
+        <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[-8, 2, -4]} scale={[6, 6, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[8, 2, -4]} scale={[6, 6, 1]} />
+        <Lightformer form="ring" intensity={0.8} position={[0, -6, 0]} scale={8} />
+      </Environment>
+    </>
+  )
+}
+
+/**
+ * Encuadra el objeto. Con `ajustarAncho`, un visor poco apaisado deja más
+ * espacio, para que un instrumento largo no se corte a los costados.
+ */
+function Encuadre({ children, margen, ajustarAncho }: { children: ReactNode; margen: number; ajustarAncho: boolean }) {
+  const proporcion = useThree((s) => s.size.width / s.size.height)
+  const minimo = ajustarAncho ? 1.18 / Math.max(1, proporcion) : 0
+  return <Bounds fit clip observe margin={Math.max(margen, minimo)}>{children}</Bounds>
 }
 
 /**
@@ -32,7 +65,7 @@ interface Props {
  * acercar con dos) y encuadre automático del objeto. Las unidades son mm.
  * Lo reutilizan las agujas, el instrumental y las animaciones de nudos.
  */
-export default function Viewer3D({ children, etiqueta, cuadricula = true, margen = 1.25, distanciaMax = 150, camara = [0, 18, 30] }: Props) {
+export default function Viewer3D({ children, etiqueta, cuadricula = true, margen = 1.25, distanciaMax = 150, camara = [0, 18, 30], estudio }: Props) {
   const webgl = useMemo(() => soportaWebGL(), [])
 
   if (!webgl) {
@@ -50,23 +83,11 @@ export default function Viewer3D({ children, etiqueta, cuadricula = true, margen
       dpr={[1, 2]}
       camera={{ position: camara, fov: 35, near: 0.1, far: Math.max(1000, distanciaMax * 4) }}
       gl={{ antialias: true }}
+      shadows={estudio ? 'soft' : false}
     >
-      <color attach="background" args={['#eef3f1']} />
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[10, 20, 10]} intensity={1.6} />
+      {estudio ? <Estudio radio={estudio} /> : <LuzGeneral />}
 
-      {/* Reflejos de estudio generados en el navegador (sin descargar imágenes). */}
-      <Environment resolution={256}>
-        <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
-        <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
-        <Lightformer form="rect" intensity={1.5} position={[-8, 2, -4]} scale={[6, 6, 1]} />
-        <Lightformer form="rect" intensity={1.5} position={[8, 2, -4]} scale={[6, 6, 1]} />
-        <Lightformer form="ring" intensity={0.8} position={[0, -6, 0]} scale={8} />
-      </Environment>
-
-      <Bounds fit clip observe margin={margen}>
-        {children}
-      </Bounds>
+      <Encuadre margen={margen} ajustarAncho={!!estudio}>{children}</Encuadre>
 
       {cuadricula && (
         <Grid

@@ -491,6 +491,26 @@ function extremo(id: ExtremoMango, r: number, largoTallo: number): Extremo {
         alcance: 52.8,
       }
     }
+    case 'gancho-doble': {
+      // Dos ganchos paralelos, separados 7 mm, que nacen de un mismo tallo.
+      const grosor = tramos([[0, 0.95], [0.86, 0.6], [1, 0.05]])
+      const brazo = (z: number): V3[] => {
+        const pts: V3[] = [[34, 0, 0], [38, 0, z * 0.7], [42, 0, z], [50, 0, z]]
+        for (let i = 1; i <= 8; i++) {
+          const t = -Math.PI / 2 + (i / 8) * Math.PI * 0.9
+          pts.push([50 + 2.6 * Math.cos(t), 2.6 + 2.6 * Math.sin(t), z])
+        }
+        return camino(pts, 70)
+      }
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [12, 0, 0], [24, 0, 0], [35, 0, 0]], r * 0.55, 1.15)],
+          ...[-3.5, 3.5].map((z): [Material, BufferGeometry] => ['acero', barra(brazo(z), (s) => [grosor(s), grosor(s)])]),
+        ],
+        anclas: { tallo: [20, 2, 0], gancho: [53.4, 2.6, 3.5], 'punta-trabajo': [50.4, 6, -3.5] },
+        alcance: 52.8,
+      }
+    }
     case 'desmarres': {
       // Paleta en silla de montar que se dobla sobre el párpado.
       const giro = (u: number) => u * 2.5

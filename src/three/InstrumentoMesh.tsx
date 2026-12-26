@@ -2,20 +2,55 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import { Matrix4, Vector3, type Group, type MeshStandardMaterialParameters } from 'three'
+import type { WebGLProgramParametersWithUniforms } from 'three'
 import type { FichaInstrumento, HojaBisturi } from '../content/schema'
 import { COLOR_DEDO, LETRA_DEDO } from '../data/dedos'
 import { construirInstrumento, matrizPose, type Material } from './instrumentoGeometry'
 
 const MATERIALES: Record<Material, MeshStandardMaterialParameters> = {
-  acero: { color: '#c3cad0', metalness: 0.7, roughness: 0.3, envMapIntensity: 1.3 },
-  hoja: { color: '#9aa5ae', metalness: 0.9, roughness: 0.18, envMapIntensity: 1.4 },
-  filo: { color: '#aab6be', metalness: 0.6, roughness: 0.32, envMapIntensity: 1.5 },
-  oscuro: { color: '#737d86', metalness: 0.55, roughness: 0.5, envMapIntensity: 0.9 },
-  espejo: { color: '#eef6fb', metalness: 0.75, roughness: 0.08, envMapIntensity: 1.8 },
+  acero: { color: '#ccd2d6', metalness: 1, roughness: 0.3, envMapIntensity: 1.05 },
+  hoja: { color: '#c2cad0', metalness: 1, roughness: 0.16, envMapIntensity: 1.15 },
+  filo: { color: '#dde2e5', metalness: 1, roughness: 0.2, envMapIntensity: 1.2 },
+  oscuro: { color: '#6f7a82', metalness: 0.9, roughness: 0.5, envMapIntensity: 0.8 },
+  espejo: { color: '#f4f9fc', metalness: 1, roughness: 0.02, envMapIntensity: 1.5 },
   goma: { color: '#3d6f8e', metalness: 0, roughness: 0.75, envMapIntensity: 0.6 },
   plastico: { color: '#2f9e44', metalness: 0, roughness: 0.4, envMapIntensity: 0.8 },
   vidrio: { color: '#d8ecf5', metalness: 0, roughness: 0.08, envMapIntensity: 1.2, transparent: true, opacity: 0.4, depthWrite: false },
+  negro: { color: '#23282d', metalness: 0, roughness: 0.42, envMapIntensity: 0.7 },
+  silicona: { color: '#eef1ee', metalness: 0, roughness: 0.38, envMapIntensity: 0.6 },
+  latex: { color: '#d9a05b', metalness: 0, roughness: 0.36, envMapIntensity: 0.6 },
+  dorado: { color: '#d8b25a', metalness: 1, roughness: 0.28, envMapIntensity: 1.1 },
+  azul: { color: '#2f6fc4', metalness: 0, roughness: 0.4, envMapIntensity: 0.7 },
+  amarillo: { color: '#f2c230', metalness: 0, roughness: 0.4, envMapIntensity: 0.7 },
+  luz: { color: '#fffbe8', emissive: '#fff2bd', emissiveIntensity: 1.2, metalness: 0, roughness: 0.3 },
 }
+
+/**
+ * Acabado satinado: rayas finísimas a lo largo de la pieza que varían un poco
+ * el brillo, como el cepillado del acero quirúrgico. Se calculan en el
+ * dibujo, sin imágenes.
+ */
+function satinar(shader: WebGLProgramParametersWithUniforms) {
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vPieza;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPieza = position;')
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', `#include <common>
+varying vec3 vPieza;
+float azar(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float ruido(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(azar(i), azar(i + vec2(1, 0)), f.x), mix(azar(i + vec2(0, 1)), azar(i + 1.0), f.x), f.y);
+}`)
+    .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+float cepillado = ruido(vec2(vPieza.x * 0.9, (vPieza.y + vPieza.z * 1.7) * 16.0)) - 0.5;
+// De lejos las rayas son más finas que un píxel: se apagan para que no titilen.
+cepillado *= 1.0 - smoothstep(0.02, 0.09, length(fwidth(vPieza)));
+roughnessFactor = clamp(roughnessFactor + cepillado * 0.16, 0.04, 1.0);
+diffuseColor.rgb *= 1.0 + cepillado * 0.08;`)
+}
+const SATINADOS: Partial<Record<Material, true>> = { acero: true, hoja: true, filo: true }
 
 /** Control compartido con la página: apertura (0 a 1) y si se anima sola. */
 export interface ControlApertura {
@@ -115,8 +150,8 @@ export default function InstrumentoMesh({ ficha, control, partes, parteActiva, o
           {modelo.piezas
             .filter((p) => p.grupo === g)
             .map((p) => (
-              <mesh key={p.material} geometry={p.geometria}>
-                <meshStandardMaterial {...MATERIALES[p.material]} />
+              <mesh key={p.material} geometry={p.geometria} castShadow={p.material !== 'vidrio'} receiveShadow>
+                <meshStandardMaterial {...MATERIALES[p.material]} {...(SATINADOS[p.material] && { onBeforeCompile: satinar })} />
               </mesh>
             ))}
 

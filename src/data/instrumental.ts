@@ -20,6 +20,11 @@ export const MOVIMIENTO: Record<ModeloInstrumento['tipo'], string | null> = {
   muelle: 'Abrir y cerrar',
   martillo: null,
   sierra: null,
+  laparoscopico: 'Abrir y cerrar',
+  endoscopia: null,
+  sonda: null,
+  'via-aerea': null,
+  aparato: null,
 }
 
 /** Apertura con la que se muestra cada familia al abrir la ficha (0 cerrado, 1 abierto). */
@@ -42,6 +47,38 @@ export const APERTURA_INICIAL: Record<ModeloInstrumento['tipo'], number> = {
   muelle: 0.6,
   martillo: 0,
   sierra: 0,
+  laparoscopico: 0.5,
+  endoscopia: 0,
+  sonda: 0,
+  'via-aerea': 0,
+  aparato: 0,
+}
+
+/** Formas que se mueven de otra manera que el resto de su familia: qué hace el control y dónde arranca. */
+const POR_FORMA: Record<string, [string | null, number]> = {
+  'laparoscopico:gancho': [null, 0],
+  'endoscopia:veress': ['Retraer el estilete', 0],
+  'endoscopia:trocar': ['Retirar el obturador', 0],
+  'endoscopia:cistoscopio': ['Retirar la óptica', 0],
+  'sonda:foley': ['Inflar el globo', 1],
+  'via-aerea:macintosh': ['Desplegar la hoja', 1],
+  'via-aerea:traqueostomia': ['Retirar el obturador', 0.35],
+  'aparato:grapadora': ['Apretar y soltar', 1],
+  'aparato:anoscopio': ['Retirar el obturador', 0],
+  'aparato:humby': ['Separar el rodillo de la hoja', 0.3],
+  'aparato:calibre': ['Abrir y cerrar', 0.5],
+}
+const claveDe = (m: ModeloInstrumento) => `${m.tipo}:${'forma' in m ? m.forma : 'punta' in m ? m.punta : ''}`
+
+/** Qué hace el control de apertura en un instrumento; null si no se mueve. */
+export function movimientoDe(m: ModeloInstrumento): string | null {
+  const propio = POR_FORMA[claveDe(m)]
+  return propio ? propio[0] : MOVIMIENTO[m.tipo]
+}
+
+/** Apertura con la que se muestra un instrumento al abrir la ficha. */
+export function aperturaInicialDe(m: ModeloInstrumento): number {
+  return (POR_FORMA[claveDe(m)] ?? [null, APERTURA_INICIAL[m.tipo]])[1]
 }
 
 /** Partes que conviene ver de cerca, de la más a la menos característica. */
