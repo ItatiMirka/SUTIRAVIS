@@ -10,6 +10,7 @@ import {
   camino,
   circulo,
   CUADRADA,
+  lamina,
   lerp,
   mediaCana,
   redondeo,
@@ -30,7 +31,7 @@ import {
 const QUIETO: Pose = { pivote: [0, 0], angulo: 0 }
 
 /** Cierra el armado de un instrumento y lo apoya sobre la mesa. */
-function terminar(
+export function terminar(
   a: Armado,
   tipo: ModeloInstrumento['tipo'],
   op: { acostado?: boolean; pose?: InstrumentoConstruido['pose']; grupos?: string[] } = {},
@@ -55,7 +56,7 @@ function terminar(
 }
 
 /** Cilindro (o cono) acostado sobre X, de x0 a x1. */
-function cilindroX(r0: number, r1: number, x0: number, x1: number, lados = 24): BufferGeometry {
+export function cilindroX(r0: number, r1: number, x0: number, x1: number, lados = 24): BufferGeometry {
   const g = new CylinderGeometry(r1, r0, x1 - x0, lados)
   g.rotateZ(-Math.PI / 2)
   g.translate((x0 + x1) / 2, 0, 0)
@@ -72,7 +73,7 @@ interface Extremo {
   alcance: number
 }
 
-const girar = ([x, y]: V2, t: number): V2 => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]
+export const girar = ([x, y]: V2, t: number): V2 => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]
 
 /** Pequeña cuchara cóncava, con el hueco hacia +Y y el eje largo en X. */
 function cuchara(largo: number, ancho: number, hondo: number): BufferGeometry {
@@ -91,14 +92,14 @@ function cuchara(largo: number, ancho: number, hondo: number): BufferGeometry {
 }
 
 /** Lleva una pieza dibujada en el origen a un punto del plano XY, girada. */
-function colocar(g: BufferGeometry, x: number, y: number, giro = 0): BufferGeometry {
+export function colocar(g: BufferGeometry, x: number, y: number, giro = 0): BufferGeometry {
   g.rotateZ(giro)
   g.translate(x, y, 0)
   return g
 }
 
 /** Tallo de sección redonda que pasa por los puntos dados. */
-function tallo(control: V3[], r0: number, r1: number, n = 30): BufferGeometry {
+export function tallo(control: V3[], r0: number, r1: number, n = 30): BufferGeometry {
   return barra(camino(control, n), (s) => [lerp(r0, r1, s), lerp(r0, r1, s)])
 }
 
@@ -354,22 +355,208 @@ function extremo(id: ExtremoMango, r: number, largoTallo: number): Extremo {
         alcance: total,
       }
     }
+    case 'histerometro': {
+      // Varilla larga, graduada en centímetros, con una punta en oliva.
+      const largo = 215
+      const eje = camino([[0, 0, 0], [30, 0, 0], [110, 0, 0], [165, 4, 0], [largo - 2, 20, 0]], 120)
+      const piezas: Extremo['piezas'] = [
+        ['acero', barra(eje, (s) => [lerp(1.9, 1.5, s), lerp(1.9, 1.5, s)])],
+        ['acero', colocar(new SphereGeometry(2.6, 24, 16), eje[120][0], eje[120][1])],
+      ]
+      // Una marca por centímetro, contada desde la punta.
+      const paso = Math.hypot(eje[61][0] - eje[60][0], eje[61][1] - eje[60][1])
+      for (let cm = 1; cm <= 15; cm++) {
+        const i = Math.round(120 - (cm * 10) / paso)
+        const k = cm % 5 === 0 ? 2.25 : 2
+        piezas.push(['oscuro', barra([eje[i], eje[i + 1]].map((p, j): V3 => (j ? [lerp(eje[i][0], p[0], 0.7), lerp(eje[i][1], p[1], 0.7), 0] : p)), () => [k, k])])
+      }
+      const marca = eje[Math.round(120 - 70 / paso)]
+      return { piezas, anclas: { tallo: [60, 2.6, 0], marcas: [marca[0], marca[1] + 2.8, 0], 'punta-trabajo': [largo, 21, 0] }, alcance: largo + 0.6 }
+    }
+    case 'cureta-asa': {
+      // Asa ovalada y abierta: se ve a través de ella.
+      const x = 170
+      const asa: V3[] = Array.from({ length: 49 }, (_, i) => {
+        const t = -Math.PI + (i / 48) * Math.PI * 2
+        return [x + 11 + 12 * Math.cos(t), 6 + 3.5 * Math.cos(t), 6 * Math.sin(t)]
+      })
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [40, 0, 0], [120, 0, 0], [x - 1, 2.6, 0]], 2.6, 1.6, 60)],
+          ['filo', barra(asa, () => [1.3, 0.7], { perfil: circulo(10) })],
+        ],
+        anclas: { tallo: [80, 3, 0], asa: [x + 12, 8, 5.6], 'punta-trabajo': [x + 23.4, 10, 0] },
+        alcance: x + 23.6,
+      }
+    }
+    case 'dilatador': {
+      // Extremo apenas curvo y redondeado, del grosor del mango.
+      const largo = 72
+      const eje = camino([[0, 0, 0], [25, 0.4, 0], [50, 4, 0], [largo, 11, 0]], 50)
+      return {
+        piezas: [['acero', barra(eje, (s) => [r * redondeo(s, 0.86), r * redondeo(s, 0.86)], { perfil: circulo(28) })]],
+        anclas: { curva: [46, 3 + r + 0.6, 0], 'punta-trabajo': [largo, 13, 0] },
+        alcance: largo,
+      }
+    }
+    case 'osteotomo': {
+      // Hoja plana que se afina por las dos caras hasta el filo.
+      const x = 78
+      const ancho = tramos([[0, 5], [0.45, 10], [1, 10]])
+      const eje = (n: number, a: number, b: number): V3[] => Array.from({ length: n + 1 }, (_, i) => [lerp(a, b, i / n), 0, 0])
+      return {
+        piezas: [
+          ['acero', barra(eje(30, -1, x - 9), (s) => [ancho(s), lerp(4, 1.7, suave(Math.min(1, s * 1.6)))], { perfil: CUADRADA, aristas: true })],
+          ['filo', barra(eje(6, x - 9, x), (s) => [10, lerp(1.7, 0.08, s)], { perfil: CUADRADA, aristas: true })],
+        ],
+        anclas: { hoja: [45, 2.4, 0], bisel: [x - 4, 1.6, 0], 'punta-trabajo': [x + 0.4, 0, 5] },
+        alcance: x,
+      }
+    }
+    case 'cobb': {
+      // Paleta ancha y apenas cóncava, de borde curvo.
+      const x = largoTallo
+      const h = 26
+      const mitad = (u: number) => tramos([[0, 3], [0.35, 5], [0.75, 6.5], [1, 6.5]])(u)
+      const paleta = lamina((u, v) => {
+        const w = v * 2 - 1
+        return [x - 2 + u * (h + 2 - 3.4 * w * w), 2 + 5 * u * u - 1.3 * (1 - w * w) * Math.sin(Math.PI * Math.min(1, u * 1.1) * 0.8), w * mitad(u)]
+      }, 24, 16, 1.4)
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [x * 0.5, 0, 0], [x * 0.9, 0.4, 0], [x + 1, 1.6, 0]], 4.6, 2.8)],
+          ['filo', paleta],
+        ],
+        anclas: { tallo: [x * 0.5, 4.8, 0], hoja: [x + h * 0.55, 4.2, 0], 'punta-trabajo': [x + h + 0.4, 7.4, 0] },
+        alcance: x + h,
+      }
+    }
+    case 'penfield': {
+      // Punta plana, delgada y roma, con una curva suave.
+      const ancho = tramos([[0, 1.2], [0.3, 1.9], [1, 2]])
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [16, 0, 0], [34, 0, 0], [46, 0.6, 0]], r * 0.62, 1.2)],
+          ['acero', barra(camino([[45, 0.5, 0], [54, 2, 0], [64, 6, 0]], 28), (s) => [ancho(s) * redondeo(s, 0.86), lerp(1, 0.45, s)], { perfil: circulo(16) })],
+        ],
+        anclas: { tallo: [26, 2, 0], hoja: [55, 3.4, 0], 'punta-trabajo': [64.6, 7, 0] },
+        alcance: 64,
+      }
+    }
+    case 'gancho-nervio': {
+      // Gancho en ángulo recto que termina en un botón romo.
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [14, 0, 0], [30, 0, 0], [43, 0, 0], [44.6, 0.7, 0], [45, 2.6, 0]], r * 0.5, 0.65, 60)],
+          ['acero', colocar(new SphereGeometry(1, 20, 14), 45, 3)],
+        ],
+        anclas: { tallo: [20, 1.9, 0], gancho: [43.6, 1.6, 0], 'punta-trabajo': [45, 4.6, 0] },
+        alcance: 46,
+      }
+    }
+    case 'gancho-muscular': {
+      // Varilla doblada en ángulo recto, larga y aplanada, con un tope en la punta.
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [10, 0, 0], [24, 0, 0], [30, 0.2, 0], [32.4, 2, 0], [33, 6, 0], [33, 13, 0]], r * 0.55, 0.85, 60)],
+          ['acero', colocar(new SphereGeometry(1.35, 20, 14), 33, 13)],
+        ],
+        anclas: { tallo: [15, 2, 0], gancho: [34.4, 7, 0], 'punta-trabajo': [33, 15, 0] },
+        alcance: 34.4,
+      }
+    }
+    case 'gancho-traqueal': {
+      const pts: V3[] = [[0, 0, 0], [15, 0, 0], [40, 0, 0], [58, 0, 0]]
+      for (let i = 1; i <= 8; i++) {
+        const t = -Math.PI / 2 + (i / 8) * Math.PI * 0.95
+        pts.push([58 + 5 * Math.cos(t), 5 + 5 * Math.sin(t), 0])
+      }
+      const grosor = tramos([[0, r * 0.55], [0.4, 1.3], [0.85, 1], [1, 0.08]])
+      return {
+        piezas: [['acero', barra(camino(pts, 70), (s) => [grosor(s), grosor(s)])]],
+        anclas: { tallo: [30, 2, 0], gancho: [63.8, 5, 0], 'punta-trabajo': [57, 11, 0] },
+        alcance: 63.5,
+      }
+    }
+    case 'gancho-piel': {
+      const pts: V3[] = [[0, 0, 0], [15, 0, 0], [35, 0, 0], [50, 0, 0]]
+      for (let i = 1; i <= 8; i++) {
+        const t = -Math.PI / 2 + (i / 8) * Math.PI * 0.9
+        pts.push([50 + 2.6 * Math.cos(t), 2.6 + 2.6 * Math.sin(t), 0])
+      }
+      const grosor = tramos([[0, r * 0.5], [0.4, 0.95], [0.86, 0.6], [1, 0.05]])
+      return {
+        piezas: [['acero', barra(camino(pts, 70), (s) => [grosor(s), grosor(s)])]],
+        anclas: { tallo: [28, 1.8, 0], gancho: [53.4, 2.6, 0], 'punta-trabajo': [50.4, 6, 0] },
+        alcance: 52.8,
+      }
+    }
+    case 'desmarres': {
+      // Paleta en silla de montar que se dobla sobre el párpado.
+      const giro = (u: number) => u * 2.5
+      const paleta = lamina((u, v) => {
+        const w = v * 2 - 1
+        const t = giro(u)
+        const rr = 5.5
+        return [32 + rr * Math.sin(t), rr * (1 - Math.cos(t)) + 1.4 * w * w * u, w * lerp(3, 7, Math.min(1, u * 2)) * redondeo(u, 0.8)]
+      }, 28, 18, 0.7)
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [10, 0, 0], [22, 0, 0], [33, 0, 0]], r * 0.6, 1.1)],
+          ['acero', paleta],
+        ],
+        anclas: { tallo: [16, 2, 0], hoja: [38, 6, 0], 'punta-trabajo': [35, 12, 0] },
+        alcance: 37.8,
+      }
+    }
+    case 'freer-romo':
+    case 'freer-filo': {
+      // Hoja en forma de lágrima, apenas curva.
+      const filosa = id === 'freer-filo'
+      const ancho = tramos([[0, 1.2], [0.55, 2.5], [1, 2.2]])
+      const hoja = camino([[24, 0, 0], [32, 0.8, 0], [41, 3.4, 0]], 28)
+      const eje = tallo([[0, 0, 0], [10, 0, 0], [25, 0, 0]], r * 0.66, 1.2)
+      const geo = barra(hoja, (s) => [ancho(s) * redondeo(s, 0.7), lerp(1.1, filosa ? 0.12 : 0.5, s)], { perfil: circulo(16) })
+      return {
+        piezas: [['acero', eje], [filosa ? 'filo' : 'acero', geo]],
+        anclas: { [filosa ? 'extremo-filo' : 'extremo-romo']: [35, 3.2, 0], ...(filosa ? {} : { 'punta-trabajo': [41.4, 4, 0] }) },
+        alcance: 41,
+      }
+    }
+    case 'espejo-laringeo': {
+      const radio = 11
+      const giro = 0.85
+      const x = 96
+      const c: V2 = [x + (radio + 0.6) * Math.cos(giro), 2 + (radio + 0.6) * Math.sin(giro)]
+      const marco = new CylinderGeometry(radio, radio, 1.4, 48)
+      const luna = new CylinderGeometry(radio - 0.7, radio - 0.7, 0.2, 48)
+      luna.translate(0, 0.75, 0)
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [30, 0, 0], [70, 0, 0], [x - 6, 0, 0], [x, 2, 0], [x + 1.4, 3.4, 0]], r * 0.6, 0.95, 60)],
+          ['acero', colocar(marco, c[0], c[1], giro)],
+          ['espejo', colocar(luna, c[0], c[1], giro)],
+        ],
+        anclas: { tallo: [48, 1.8, 0], espejo: [c[0] - 0.8, c[1] + 1.4, 0] },
+        alcance: c[0] + radio * Math.cos(giro),
+      }
+    }
   }
 }
 
 /** Radio del mango de cada tipo, donde es más ancho. */
-const RADIO_MANGO = { fino: 2.7, grueso: 4.4, plano: 3.4, pera: 7, t: 5.5, lima: 1.9 } as const
+const RADIO_MANGO = { fino: 2.7, grueso: 4.4, plano: 3.4, pera: 7, t: 5.5, lima: 1.9, varilla: 4.75, cincel: 6, largo: 8 } as const
 
 /** Largo de la hoja de cada elevador, más allá del tallo. */
-const HOJA_ELEVADOR: Partial<Record<ExtremoMango, number>> = { 'elevador-recto': 14, 'elevador-bandera': 4.6, 'elevador-apical': 12 }
+const HOJA_ELEVADOR: Partial<Record<ExtremoMango, number>> = { 'elevador-recto': 14, 'elevador-bandera': 4.6, 'elevador-apical': 12, cobb: 26 }
 
 export function conMango(m: Extract<ModeloInstrumento, { tipo: 'mango' }>): InstrumentoConstruido {
   const a = new Armado()
   const r = RADIO_MANGO[m.mango]
   const L = m.largoMm
   // En los elevadores el cabo tiene un largo fijo y el tallo ocupa el resto.
-  const pesado = m.mango === 'pera' || m.mango === 't'
-  const largoCabo = m.mango === 'pera' ? 52 : 11
+  const pesado = m.mango === 'pera' || m.mango === 't' || m.mango === 'largo'
+  const largoCabo = m.mango === 'pera' ? 52 : m.mango === 'largo' ? 115 : 11
   const tallos = m.extremos.map((e) => (pesado ? L - largoCabo - (HOJA_ELEVADOR[e] ?? 0) : 0))
   const extremos = m.extremos.map((e, i) => extremo(e, r, tallos[i]))
   const cabo = pesado ? largoCabo : L - extremos.reduce((s, e) => s + e.alcance, 0)
@@ -435,6 +622,25 @@ export function conMango(m: Extract<ModeloInstrumento, { tipo: 'mango' }>): Inst
       a.agregar('fijo', 'acero', barra(travesano, (s) => [radio(s), radio(s)], { ref: [1, 0, 0], perfil: circulo(24) }), cilindroX(4, 2.6, 2, x1 + 0.5))
       break
     }
+    case 'varilla':
+      a.agregar('fijo', 'acero', barra(recto(20), () => [r, r], { perfil: circulo(28) }))
+      a.agregar('fijo', 'oscuro', cilindroX(r * 1.012, r * 1.012, -0.5, 0.5, 28))
+      break
+    case 'cincel': {
+      // Cuerpo hexagonal con una cabeza plana, donde pega el martillo.
+      const cuerpo = tramos([[0, 0.92], [0.06, 1], [0.8, 0.95], [1, 0.75]])
+      a.agregar('fijo', 'acero', barra(recto(30), (s) => [r * cuerpo(s), r * cuerpo(s)], { perfil: circulo(6), aristas: true }))
+      a.agregar('fijo', 'acero', cilindroX(7.5, 7.5, x0, x0 + 5, 36))
+      a.ancla('cabeza', 'fijo', x0 - 1, 0, 0)
+      break
+    }
+    case 'largo': {
+      const forma = tramos([[0, 0.85], [0.1, 1], [0.8, 1], [1, 0.6]])
+      const radio = (s: number) => r * forma(s) * Math.sqrt(1 - (1 - Math.min(1, s / 0.04)) ** 2)
+      a.agregar('fijo', 'acero', barra(recto(60), (s) => [radio(s), radio(s)], { perfil: circulo(28) }))
+      for (let x = x0 + 14; x < x1 - 22; x += 2.4) a.agregar('fijo', 'oscuro', cilindroX(r * 1.012, r * 1.012, x, x + 0.9, 28))
+      break
+    }
     case 'lima': {
       const forma = tramos([[0, 0.8], [0.12, 1], [0.4, 0.85], [0.7, 1], [1, 0.7]])
       a.agregar('fijo', 'plastico', barra(recto(40), (s) => [r * forma(s), r * forma(s)], { perfil: circulo(20) }))
@@ -451,7 +657,7 @@ export function conMango(m: Extract<ModeloInstrumento, { tipo: 'mango' }>): Inst
     a.ancla('apoyo-indice', 'fijo', x1 + tallos[0] * 0.6, 4.6, 0)
     a.ancla('apoyo-pulgar', 'fijo', 6, 1, 18)
     a.ancla('apoyo-medio', 'fijo', 6, 0, -14)
-  } else if (m.mango === 'pera') {
+  } else if (m.mango === 'pera' || m.mango === 'largo') {
     // Toma palmar: el cabo en la palma y el índice extendido sobre el tallo.
     a.ancla('mango', 'fijo', 0, r * 1.2, 0)
     a.ancla('apoyo-palma', 'fijo', x0 + 2, r * 0.7, 0)
@@ -491,7 +697,7 @@ interface FormaPico {
 
 // Los picos se doblan fuera del plano en que se abren: hacia arriba los del
 // maxilar y hacia abajo los de la mandíbula.
-const PICOS: Record<Pico, FormaPico> = {
+const PICOS: Record<Exclude<Pico, 'gubia-doble' | 'cizalla-doble'>, FormaPico> = {
   superior: { pts: [[4, 2.5, 0], [12, 5.6, 1.5], [23, 5.4, 6.5], [33, 1.5, 13]], ancho: [4, 2.9], grosor: [3.2, 1.3], curvaMango: 10, gradosAbierto: 11 },
   inferior: { pts: [[4, 2.5, 0], [12, 5.8, -2], [18.5, 5.8, -9], [22, 1.5, -21]], ancho: [4, 2.6], grosor: [3.2, 1.3], curvaMango: 7, gradosAbierto: 11 },
   'molar-superior': { pts: [[4, 2.5, 0], [11, 6, 6], [19, 7.6, 12], [28, 7, 14.5], [36, 3, 17]], ancho: [4.2, 4], grosor: [3.4, 1.5], curvaMango: 6, gradosAbierto: 11 },
@@ -501,6 +707,7 @@ const PICOS: Record<Pico, FormaPico> = {
 }
 
 export function forcepsDental(m: Extract<ModeloInstrumento, { tipo: 'forceps' }>): InstrumentoConstruido {
+  if (m.pico === 'gubia-doble' || m.pico === 'cizalla-doble') return dobleAccion(m.largoMm, m.pico === 'cizalla-doble')
   const p = PICOS[m.pico]
   const gubia = m.pico === 'gubia'
   const a = new Armado()
@@ -592,6 +799,162 @@ export function forcepsDental(m: Extract<ModeloInstrumento, { tipo: 'forceps' }>
       b: { pivote: [0, 0], angulo: maximo * ap },
     }),
   })
+}
+
+/**
+ * Gubia (Stille-Luer) y cizalla (Liston) de doble acción: los mangos giran en
+ * una articulación trasera y empujan las colas de las mandíbulas, que giran
+ * en otra. Así se multiplica la fuerza de la mano.
+ */
+function dobleAccion(L: number, cizalla: boolean): InstrumentoConstruido {
+  const a = new Armado()
+  const punta = cizalla ? 46 : 42
+  const xP = -34 // articulación de los mangos
+  const xPerno = -12 // donde el mango mueve la cola de la mandíbula
+  const H = L - punta
+  const mangoY = tramos([[0, 15], [0.35, 19], [0.75, 12], [1, 3]])
+  const mx = (s: number) => lerp(-H, xP, s)
+
+  for (const lado of ['a', 'b'] as const) {
+    const sg = lado === 'a' ? 1 : -1
+    const mango: V3[] = Array.from({ length: 41 }, (_, i) => [mx(i / 40), sg * mangoY(i / 40), 0])
+    // El mango cruza al otro lado y termina en el perno.
+    const brazo = camino([[xP, 0, 0], [lerp(xP, xPerno, 0.5), -sg * 7, 0], [xPerno, -sg * 8, 0]], 14)
+    a.agregar(lado, 'acero', barra(mango, (s) => [lerp(5.2, 4.4, s) * Math.max(0.5, redondeo(1 - s, 0.96)), lerp(2.6, 3.8, s) * Math.max(0.6, redondeo(1 - s, 0.96))], { perfil: circulo(18) }))
+    a.agregar(lado, 'acero', barra(brazo, () => [2.3, 3.6], { perfil: circulo(14) }))
+    for (let s = 0.08; s < 0.62; s += 0.02) a.agregar(lado, 'oscuro', caja(0.5, 0.5, 6, mx(s), sg * (mangoY(s) + lerp(2.6, 3.8, s) - 0.15), 0))
+    const resorte = camino([[-H * 0.88, sg * 13, 0], [-H * 0.68, sg * 7, 0], [-H * 0.5, sg * 0.6, 0]], 20)
+    a.agregar(lado, 'filo', barra(resorte, () => [2.6, 0.4], { perfil: CUADRADA, aristas: true }))
+
+    // Mandíbula: la cola va de un lado y el bocado, del otro.
+    const g = `m${lado}`
+    const cola = camino([[xPerno, -sg * 8, 0], [-6, -sg * 6, 0], [0, 0, 0]], 12)
+    a.agregar(g, 'acero', barra(cola, () => [5, 3.2], { perfil: CUADRADA, aristas: true }))
+    const perno = new CylinderGeometry(2.6, 2.6, 11.5, 24)
+    perno.rotateX(Math.PI / 2)
+    perno.translate(xPerno, -sg * 8, 0)
+    a.agregar(g, 'oscuro', perno)
+    if (cizalla) {
+      // Hoja recta, con el lomo redondo por fuera y el filo por dentro.
+      const hoja: V3[] = Array.from({ length: 25 }, (_, i) => [lerp(0, punta, i / 24), sg * lerp(4.6, 1.5, i / 24), 0])
+      a.agregar(g, 'filo', barra(hoja, (s) => [lerp(5.2, 3.2, s) * redondeo(s, 0.9), lerp(4.6, 1.5, s)], { perfil: sg > 0 ? [[1, 0.6], [0.5, 1], [-0.5, 1], [-1, 0.6], [0, -1]] : [[0, 1], [-1, -0.6], [-0.5, -1], [0.5, -1], [1, -0.6]], aristas: true }))
+    } else {
+      // Bocado en cuchara: hueco por dentro y de borde filoso.
+      const brazoM = camino([[0, 0, 0], [8, sg * 5, 0], [20, sg * 6.6, 0], [28, sg * 5.4, 0]], 20)
+      a.agregar(g, 'acero', barra(brazoM, (s) => [lerp(5, 4.4, s), lerp(3.4, 2.2, s)], { perfil: circulo(16) }))
+      const taza = new SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2)
+      const interior = new SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2)
+      taza.scale(10.5, 6.4, 5)
+      interior.scale(9.6, 5.4, 4.2)
+      // La cara de adentro mira al revés: se invierte el orden de los vértices.
+      const ix = interior.getIndex()!
+      for (let i = 0; i < ix.count; i += 3) {
+        const t = ix.getX(i)
+        ix.setX(i, ix.getX(i + 1))
+        ix.setX(i + 1, t)
+      }
+      interior.computeVertexNormals()
+      const aro = new TorusGeometry(1, 0.055, 8, 40)
+      aro.rotateX(Math.PI / 2)
+      aro.scale(10, 6, 4.6)
+      for (const [mat, pieza] of [['acero', taza], ['oscuro', interior], ['filo', aro]] as [Material, BufferGeometry][]) {
+        if (sg < 0) pieza.rotateX(Math.PI)
+        pieza.translate(punta - 10.5, sg * 0.4, 0)
+        a.agregar(g, mat, pieza)
+      }
+    }
+  }
+  for (const [x, radio] of [[xP, 6.2], [0, 6.6]]) {
+    const disco = new CylinderGeometry(radio, radio, 8.6, 36)
+    disco.rotateX(Math.PI / 2)
+    disco.translate(x, 0, 0)
+    const tornillo = new CylinderGeometry(2.6, 2.6, 9.6, 24)
+    tornillo.rotateX(Math.PI / 2)
+    tornillo.translate(x, 0, 0)
+    a.agregar('fijo', 'acero', disco)
+    a.agregar('fijo', 'oscuro', tornillo)
+  }
+
+  a.ancla('mangos', 'a', mx(0.5), mangoY(0.5), 5.6)
+  a.ancla('resorte', 'a', -H * 0.68, 7, 3.4)
+  a.ancla('articulacion', 'fijo', xP, 0, 6)
+  a.ancla('articulacion-2', 'fijo', 0, 0, 6)
+  a.ancla('picos', 'mb', punta * 0.55, -7, 2)
+  a.ancla('punta', 'mb', punta - 1, -1, 2)
+  a.ancla('apoyo-palma', 'a', mx(0.3), mangoY(0.3) + 6, 0)
+  a.ancla('apoyo-pulgar', 'a', mx(0.72), mangoY(0.72) + 3, 6)
+  a.ancla('apoyo-indice', 'b', mx(0.62), -mangoY(0.62) - 5.4, 0)
+  a.ancla('apoyo-medio', 'b', mx(0.45), -mangoY(0.45) - 5.4, 0)
+  a.ancla('apoyo-anular', 'b', mx(0.28), -mangoY(0.28) - 5.4, 0)
+  a.ancla('apoyo-menique', 'b', mx(0.12), -mangoY(0.12) - 5.4, 0)
+
+  const giro = 7 * (Math.PI / 180)
+  // Al separar los mangos, el perno se corre lo mismo en las dos piezas.
+  const razon = (xPerno - xP) / -xPerno
+  return terminar(a, 'forceps', {
+    acostado: true,
+    grupos: ['fijo', 'a', 'b', 'ma', 'mb'],
+    pose: (ap) => ({
+      fijo: QUIETO,
+      a: { pivote: [xP, 0], angulo: -giro * ap },
+      b: { pivote: [xP, 0], angulo: giro * ap },
+      ma: { pivote: [0, 0], angulo: giro * razon * ap },
+      mb: { pivote: [0, 0], angulo: -giro * razon * ap },
+    }),
+  })
+}
+
+// ─── Pinzas con las ramas fuera del plano ───────────────────────────────────
+
+/** Pinza en bayoneta: las puntas corren paralelas al mango, en otro nivel. Colibrí: puntas curvas y cortas, como un pico. */
+export function pinzaEspecial(estilo: 'bayoneta' | 'colibri', L: number, dientes: boolean): InstrumentoConstruido {
+  const a = new Armado()
+  const x0 = -L / 2
+  const x1 = L / 2
+  const en = (s: number, z: number): V3 => [lerp(x0, x1, s), 0, z]
+  const bayoneta = estilo === 'bayoneta'
+  const n = 80
+  const eje = bayoneta
+    ? camino([en(0, 0), en(0.25, 0), en(0.5, 0), en(0.555, 3), en(0.6, 11), en(0.65, 14), en(0.8, 14), en(1, 14)], n)
+    : camino([en(0, 0), en(0.4, 0), en(0.78, 0), en(0.88, 1.2), en(0.95, 4.6), en(1, 9.5)], n)
+  const sep = (s: number) => 0.7 + (bayoneta ? 1.1 : 1.5) * (1 - s) ** 1.6
+  const ancho = bayoneta
+    ? tramos([[0, 3], [0.15, 3.8], [0.42, 4.4], [0.56, 2.6], [0.75, 1.6], [1, 0.9]])
+    : tramos([[0, 2.4], [0.2, 4.2], [0.55, 4.6], [0.78, 1.5], [0.9, 0.7], [1, 0.3]])
+  for (const lado of ['a', 'b'] as const) {
+    const sg = lado === 'a' ? 1 : -1
+    const pts = eje.map(([x, , z], i): V3 => [x, sg * sep(i / n), z])
+    a.agregar(lado, 'acero', barra(pts, (s) => [ancho(s), lerp(0.7, bayoneta ? 0.55 : 0.32, s)], { perfil: CUADRADA, aristas: true }))
+    for (let i = Math.round(n * 0.22); i < n * (bayoneta ? 0.44 : 0.58); i += 1.5) {
+      const k = Math.round(i)
+      a.agregar(lado, 'oscuro', caja(0.5, 0.2, ancho(k / n) * 1.6, pts[k][0], pts[k][1] + sg * 0.66, pts[k][2]))
+    }
+    if (dientes) {
+      const [x, , z] = pts[n]
+      for (const dz of lado === 'a' ? [0] : [-0.18, 0.18]) a.agregar(lado, 'filo', caja(0.16, 0.7, 0.12, x - 0.1 + dz * 0.8, sg * 0.45, z - 0.1 - dz * 0.5))
+    }
+  }
+  a.agregar('fijo', 'acero', caja(4, 5.4, 5.4, x0 + 2, 0, 0))
+  const p = (s: number) => eje[Math.round(s * n)]
+  const agarre = bayoneta ? 0.34 : 0.45
+  const codo = bayoneta ? 0.6 : 0.92
+  a.ancla('union', 'fijo', x0 + 2, 3.4, 0)
+  a.ancla('agarre', 'a', p(agarre)[0], 3, 0)
+  a.ancla('codo', 'a', p(codo)[0], 2, p(codo)[2] + 1.4)
+  a.ancla('puntas', 'a', x1 + 0.3, 1, p(1)[2])
+  a.ancla('apoyo-a', 'a', p(agarre)[0], 4.8, 0)
+  a.ancla('apoyo-b', 'b', p(agarre)[0], -4.8, 0)
+  a.ancla('apoyo-b-atras', 'b', p(agarre - 0.1)[0], -5.2, 5)
+  const maximo = Math.atan2(bayoneta ? 6 : 4, L)
+  const r = terminar(a, 'pinza', {
+    grupos: ['fijo', 'a', 'b'],
+    pose: (ap) => ({
+      fijo: { pivote: [x0, 0], angulo: 0 },
+      a: { pivote: [x0, 0], angulo: maximo * ap },
+      b: { pivote: [x0, 0], angulo: -maximo * ap },
+    }),
+  })
+  return { ...r, elevacion: r.elevacion + 7 }
 }
 
 // ─── Pinza algodonera ───────────────────────────────────────────────────────

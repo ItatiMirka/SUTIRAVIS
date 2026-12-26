@@ -190,6 +190,63 @@ export class Armado {
   }
 }
 
+/**
+ * Lámina curva de grosor parejo. `f` da el punto de la superficie media para
+ * u y v entre 0 y 1; el grosor se reparte a los dos lados.
+ */
+export function lamina(f: (u: number, v: number) => V3, nu: number, nv: number, grosor: number): BufferGeometry {
+  const en = (u: number, v: number) => new Vector3(...f(Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))))
+  const d = 1e-3
+  const caras: Vector3[][][] = [[], []]
+  for (let i = 0; i <= nu; i++) {
+    const filas: Vector3[][] = [[], []]
+    for (let j = 0; j <= nv; j++) {
+      const u = i / nu
+      const v = j / nv
+      const du = en(u + d, v).sub(en(u - d, v))
+      const dv = en(u, v + d).sub(en(u, v - d))
+      const n = du.cross(dv)
+      if (n.lengthSq() > 0) n.normalize()
+      filas[0].push(en(u, v).addScaledVector(n, grosor / 2))
+      filas[1].push(en(u, v).addScaledVector(n, -grosor / 2))
+    }
+    caras[0].push(filas[0])
+    caras[1].push(filas[1])
+  }
+  const pos: number[] = []
+  const idx: number[] = []
+  caras.forEach((cara, k) => {
+    const base = pos.length / 3
+    for (const fila of cara) for (const p of fila) pos.push(p.x, p.y, p.z)
+    for (let i = 0; i < nu; i++) {
+      for (let j = 0; j < nv; j++) {
+        const a = base + i * (nv + 1) + j
+        const b = a + nv + 1
+        if (k === 0) idx.push(a, b, a + 1, a + 1, b, b + 1)
+        else idx.push(a, a + 1, b, a + 1, b + 1, b)
+      }
+    }
+  })
+  // Canto: une las dos caras por todo el borde.
+  const borde: [number, number][] = []
+  for (let j = 0; j < nv; j++) borde.push([0, j])
+  for (let i = 0; i < nu; i++) borde.push([i, nv])
+  for (let j = nv; j > 0; j--) borde.push([nu, j])
+  for (let i = nu; i > 0; i--) borde.push([i, 0])
+  const base = pos.length / 3
+  for (const [i, j] of borde) for (const k of [0, 1]) { const p = caras[k][i][j]; pos.push(p.x, p.y, p.z) }
+  for (let m = 0; m < borde.length; m++) {
+    const a = base + m * 2
+    const b = base + ((m + 1) % borde.length) * 2
+    idx.push(a, b, a + 1, b, b + 1, a + 1)
+  }
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}
+
 // ─── Barras en el espacio ───────────────────────────────────────────────────
 
 /** Sección circular (o elíptica, según el tamaño) de radio 1. */

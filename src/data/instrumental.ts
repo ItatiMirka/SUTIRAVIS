@@ -12,6 +12,14 @@ export const MOVIMIENTO: Record<ModeloInstrumento['tipo'], string | null> = {
   jeringa: 'Empujar el émbolo',
   canula: null,
   bloque: null,
+  especulo: 'Abrir y cerrar',
+  cono: null,
+  pistola: 'Abrir y cerrar',
+  obstetrico: 'Abrir y cerrar',
+  marco: 'Abrir y cerrar',
+  muelle: 'Abrir y cerrar',
+  martillo: null,
+  sierra: null,
 }
 
 /** Apertura con la que se muestra cada familia al abrir la ficha (0 cerrado, 1 abierto). */
@@ -26,10 +34,18 @@ export const APERTURA_INICIAL: Record<ModeloInstrumento['tipo'], number> = {
   jeringa: 0,
   canula: 0,
   bloque: 0,
+  especulo: 0.6,
+  cono: 0,
+  pistola: 1,
+  obstetrico: 0.2,
+  marco: 0.6,
+  muelle: 0.6,
+  martillo: 0,
+  sierra: 0,
 }
 
 /** Partes que conviene ver de cerca, de la más a la menos característica. */
-const PARTES_DE_CERCA = ['punta-trabajo', 'espejo', 'cuchara', 'cabeza', 'bola', 'filos', 'extremo-punta', 'oliva', 'hoja', 'puntas', 'punta']
+const PARTES_DE_CERCA = ['punta-trabajo', 'espejo', 'cuchara', 'cabeza', 'bola', 'filos', 'extremo-punta', 'oliva', 'hoja', 'puntas', 'punta', 'diente', 'extremo-romo', 'mandibulas']
 
 /** Ancla de la punta de trabajo de un instrumento, para acercar la cámara; null si no tiene. */
 export function anclaDeCerca(ficha: FichaInstrumento): string | null {

@@ -710,5 +710,405 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-23",
     "url": "https://sites.uw.edu/uwgensurgtechskills/knot-tying-one-handed-tie/"
+  },
+  {
+    "id": "msf-pozzi",
+    "titulo": "FORCEPS, POZZI tenaculum, 25 cm, straight",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14102"
+  },
+  {
+    "id": "msf-legrado",
+    "titulo": "CURETTAGE SET, 11 instruments + 8 double dilators",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/15595"
+  },
+  {
+    "id": "msf-hegar",
+    "titulo": "DILATOR, UTERINE, HEGAR, double ended",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14023"
+  },
+  {
+    "id": "msf-guia-legrado",
+    "titulo": "Essential obstetric and newborn care: 9.6 Instrumental curettage",
+    "autoria": "Médecins Sans Frontières",
+    "tipo": "guia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://medicalguidelines.msf.org/en/viewport/ONC/english/9-6-instrumental-curettage-51417964.html"
+  },
+  {
+    "id": "msf-guia-episiotomia",
+    "titulo": "Essential obstetric and newborn care: 5.8 Episiotomy",
+    "autoria": "Médecins Sans Frontières",
+    "tipo": "guia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://medicalguidelines.msf.org/en/viewport/ONC/english/5-8-episiotomy-51417050.html"
+  },
+  {
+    "id": "unfpa-graves",
+    "titulo": "Speculum, vaginal, Graves, 115 x 35 mm",
+    "autoria": "United Nations Population Fund (UNFPA)",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://globalsupply.unfpa.org/products/speculum-vaginal-graves-115-x-35mm-1000679.html"
+  },
+  {
+    "id": "unfpa-tijera-episiotomia",
+    "titulo": "Scissors, Episiotomy, Braun, 14.5, angular",
+    "autoria": "United Nations Population Fund (UNFPA)",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://globalsupply.unfpa.org/products/scissors-episiotomy-braun-14-5-angular-1000606.html"
+  },
+  {
+    "id": "unfpa-balfour",
+    "titulo": "Retractor, abdominal, Balfour, 3 blades",
+    "autoria": "United Nations Population Fund (UNFPA)",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://globalsupply.unfpa.org/products/retractor-abdominal-balfour-3-blades-1000594.html"
+  },
+  {
+    "id": "unicef-cureta-sims",
+    "titulo": "Curette, uterine, Sims, 12 mm, sharp",
+    "autoria": "UNICEF Supply Division",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://supply.unicef.org/s0715200.html"
+  },
+  {
+    "id": "metodos-clinicos-pelvis",
+    "titulo": "Clinical Methods, 3.ª ed., cap. 177: The Pelvic Examination",
+    "autoria": "Walker HK, Hall WD, Hurst JW (eds.). Butterworths",
+    "tipo": "libro",
+    "fecha": "1990",
+    "url": "https://ncbi.nlm.nih.gov/books/NBK286"
+  },
+  {
+    "id": "schulich-pelvis",
+    "titulo": "Pelvic Models Simulation",
+    "autoria": "Khosla S. Schulich School of Medicine & Dentistry, Western University",
+    "tipo": "docencia",
+    "fecha": "2016-02-11",
+    "url": "https://www.schulich.uwo.ca/obsgyn/education/undergraduate/docs/pelvic_model_demo.pdf"
+  },
+  {
+    "id": "glowm-histerectomia",
+    "titulo": "Total Abdominal Hysterectomy and Bilateral Salpingo-Oophorectomy",
+    "autoria": "Wells EC. The Global Library of Women’s Medicine",
+    "tipo": "libro",
+    "fecha": "2008-01",
+    "url": "https://www.glowm.com/section-view/heading/Total%20Abdominal%20Hysterectomy%20and%20Bilateral%20Salpingo-Oophorectomy/item/39"
+  },
+  {
+    "id": "statpearls-forceps-obstetrico",
+    "titulo": "Forceps Delivery (actividad de educación continua)",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://statpearls.com/sp/al/65/20327/"
+  },
+  {
+    "id": "msf-valva-doyen",
+    "titulo": "RETRACTOR, VAGINAL, DOYEN, 45 x 85 mm, 24 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.unicat.msf.org/cat/product/14240"
+  },
+  {
+    "id": "crumplin-autoestaticos",
+    "titulo": "Self-retaining surgical retractors. Br J Surg. 2023;110(9):1122-1124",
+    "autoria": "Crumplin MKH. Royal College of Surgeons of England",
+    "tipo": "revision",
+    "fecha": "2022-12-23",
+    "url": "https://academic.oup.com/bjs/article/110/9/1122/6958497"
+  },
+  {
+    "id": "msf-set-hueso",
+    "titulo": "BONE SET, inferior limbs, 40 instruments",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/15585"
+  },
+  {
+    "id": "msf-liston",
+    "titulo": "FORCEPS, BONE CUTTING, LISTON-STILLE, double action, 27 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14080"
+  },
+  {
+    "id": "msf-escoplo",
+    "titulo": "CHISEL, STILLE, 20 cm, straight, 20 mm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/13972"
+  },
+  {
+    "id": "msf-martillo",
+    "titulo": "MALLET, BONE, BERGMANN, 510 g, 40 mm, 22 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.unicat.msf.org/cat/product/14123"
+  },
+  {
+    "id": "msf-hohmann",
+    "titulo": "RETRACTOR, BONE, HOHMANN, 18 mm, 24 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14214"
+  },
+  {
+    "id": "msf-gigli",
+    "titulo": "(saw, Gigli) WIRE, GIGLI, 50 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14251"
+  },
+  {
+    "id": "ao-reduccion",
+    "titulo": "Reduction techniques (guía de estudio para personal de quirófano)",
+    "autoria": "Pesantez R, Sanchez M. AO Trauma",
+    "tipo": "asociacion",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://int.aofoundation.org/trauma/-/media/project/aocd/aotrauma/documents/competency-based-education/8orphandoutenglishreduction-techniques.pdf"
+  },
+  {
+    "id": "ao-abordaje-posterior",
+    "titulo": "Posterior open approach (midline approach) T1-S1. AO Surgery Reference",
+    "autoria": "Vaccaro A, Kandziora F, Fehlings M, Shanmughanathan R. AO Foundation",
+    "tipo": "asociacion",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://surgeryreference.aofoundation.org/spine/trauma/thoracolumbar/approach/posterior-open-approach---midline-approach-t1-s1"
+  },
+  {
+    "id": "ao-laminotomia",
+    "titulo": "Microscopic tubular unilateral laminotomy for bilateral decompression. AO Surgery Reference",
+    "autoria": "Balsano M, Härtl R, Hussain I. AO Foundation",
+    "tipo": "asociacion",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://surgeryreference.aofoundation.org/spine/degenerative/lumbar/spinal-stenosis/microscopic-tubular-unilateral-laminotomy-for-bilateral-decompression"
+  },
+  {
+    "id": "mitha-kerrison-2010",
+    "titulo": "A Modified Footplate for the Kerrison Rongeur. J Med Devices. 2010;4(1)",
+    "autoria": "Mitha AP, Ahmad MS, Cohen SJ, et al.",
+    "tipo": "revision",
+    "fecha": "2010-03",
+    "url": "https://dspace.mit.edu/entities/publication/4bf97944-f2e3-45bd-9acf-7abb52f97ef5"
+  },
+  {
+    "id": "sh-neuro",
+    "titulo": "Catálogo: Neuro & Spinal",
+    "autoria": "Surgical Holdings",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.surgicalholdings.co.uk/media/files/new%20catalogue/SH%20Catalogue%20-%20Neuro%20%26%20Spinal.pdf"
+  },
+  {
+    "id": "sh-torax",
+    "titulo": "Catálogo: Thoracic",
+    "autoria": "Surgical Holdings",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.surgicalholdings.co.uk/media/files/new%20catalogue/SH%20Catalogue%20-%20Thoracic.pdf"
+  },
+  {
+    "id": "sh-gillies",
+    "titulo": "Gillies Skin Hook",
+    "autoria": "Surgical Holdings",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.surgicalholdings.co.uk/general/skin-hook/gillies-skin-hook.html"
+  },
+  {
+    "id": "fisher-volkmann",
+    "titulo": "Volkmann Retractor",
+    "autoria": "Surgical Design, en Fisher Scientific",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.fishersci.com/shop/products/volkmann-retractor-2/21124593"
+  },
+  {
+    "id": "msf-gancho-nervio",
+    "titulo": "HOOK, NERVE, 14 cm x 3 mm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.unicat.msf.org/cat/product/14122"
+  },
+  {
+    "id": "eyerounds-bandeja-catarata",
+    "titulo": "Cataract Instrument Tray",
+    "autoria": "Gauger E, Verdick R. EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2013-04",
+    "url": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/instruments/phaco/index.htm"
+  },
+  {
+    "id": "eyerounds-bandeja-cornea",
+    "titulo": "Cornea Basic Tray",
+    "autoria": "Dinn R. EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2019",
+    "url": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/instruments/CorneaBasicTray/index.htm"
+  },
+  {
+    "id": "eyerounds-bandeja-general",
+    "titulo": "Surgical Tray, General Ophthalmology",
+    "autoria": "Dinn R. EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2019",
+    "url": "https://eyerounds.org/tutorials/instruments/General/index.htm"
+  },
+  {
+    "id": "eyerounds-trauma",
+    "titulo": "Ophthalmology trauma tutorial",
+    "autoria": "Pramanik S, Doan A, Oetting TA. EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2019",
+    "url": "https://eyerounds.org/tutorials/trauma.htm"
+  },
+  {
+    "id": "eyerounds-gancho-piel",
+    "titulo": "2 Prong Skin Hook",
+    "autoria": "EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2017-03-14",
+    "url": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/instruments/Oculoplastics/OculoplasticTray/2-prong-skin-hook.htm"
+  },
+  {
+    "id": "eyerounds-freer",
+    "titulo": "Freer Periosteal Elevator",
+    "autoria": "EyeRounds, The University of Iowa",
+    "tipo": "docencia",
+    "fecha": "2017-03-14",
+    "url": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/instruments/Oculoplastics/OculoplasticTray/freer-periosteal-elevator.htm"
+  },
+  {
+    "id": "eyewiki-estrabismo",
+    "titulo": "Strabismus Surgery, Horizontal",
+    "autoria": "EyeWiki, American Academy of Ophthalmology",
+    "tipo": "asociacion",
+    "fecha": "2026-10-07",
+    "url": "https://eyewiki.org/Strabismus_Surgery,_Horizontal"
+  },
+  {
+    "id": "msd-epistaxis",
+    "titulo": "Cómo tratar la epistaxis anterior con cauterización (How To Treat Anterior Epistaxis With Cautery)",
+    "autoria": "Abuzeid WM. Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2025-06",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-nose-procedures/how-to-treat-anterior-epistaxis-with-cautery"
+  },
+  {
+    "id": "msd-laringoscopia",
+    "titulo": "Cómo realizar una laringoscopia con espejo (How To Do Mirror Laryngoscopy)",
+    "autoria": "Mehta V. Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2025-05",
+    "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/how-to-do-throat-procedures/how-to-do-mirror-laryngoscopy"
+  },
+  {
+    "id": "wisconsin-otoscopia",
+    "titulo": "Proper Otoscopy Technique",
+    "autoria": "University of Wisconsin, Department of Pediatrics",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.pediatrics.wisc.edu/education/acute-otitis-media/patient-evaluation/proper-otoscopy-technique/"
+  },
+  {
+    "id": "statpearls-septoplastia",
+    "titulo": "Septoplasty",
+    "autoria": "Watters C, Brar S, Yapa S. StatPearls",
+    "tipo": "revision",
+    "fecha": "2022-11-08",
+    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK567718/"
+  },
+  {
+    "id": "entokey-instrumental",
+    "titulo": "Instrumentarium (cirugía endoscópica de los senos paranasales)",
+    "autoria": "Ento Key",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://entokey.com/instrumentarium/"
+  },
+  {
+    "id": "fagan-traqueostomia",
+    "titulo": "Tracheostomy. Open Access Atlas of Otolaryngology, Head & Neck Operative Surgery",
+    "autoria": "Fagan J. University of Cape Town",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://vula.uct.ac.za/access/content/group/ba5fb1bd-be95-48e5-81be-586fbaeba29d/TRACHEOSTOMY.pdf"
+  },
+  {
+    "id": "gilbert-clamps-2025",
+    "titulo": "Vena cava and hepatic vein clamping during orthotopic liver transplantation. Br J Surg. 2025;112(3)",
+    "autoria": "Gilbert RW, Chapman W, Chung S, et al.",
+    "tipo": "revision",
+    "fecha": "2025-03-10",
+    "url": "https://academic.oup.com/bjs/article/112/3/znaf014/8066337"
+  },
+  {
+    "id": "operative-review-prension",
+    "titulo": "Surgical Technology: Grasping Instruments",
+    "autoria": "The Operative Review of Surgery",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://bensonhsu2013.github.io/RevisionSite/operativereview.com/grasping-instruments/index.html"
+  },
+  {
+    "id": "aorn-cardiotoracico",
+    "titulo": "Cardiothoracic Surgery Instruments Guide",
+    "autoria": "Joyce L. Association of periOperative Registered Nurses (AORN)",
+    "tipo": "asociacion",
+    "fecha": "2023-09-26",
+    "url": "https://aorn.org/article/cardiothoracic-instrumentation"
+  },
+  {
+    "id": "msf-mixter",
+    "titulo": "FORCEPS, HAEMOSTATIC, MIXTER, 23 cm, delicate",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14073"
+  },
+  {
+    "id": "msf-finochietto",
+    "titulo": "RETRACTOR, RIB and STERNAL, FINOCHIETTO, adult, medium",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://unicat.msf.org/cat/product/14223"
+  },
+  {
+    "id": "chanoit-finochietto-2019",
+    "titulo": "Retraction mechanics of Finochietto-style self-retaining thoracic retractors. Biomed Eng Online. 2019;18:45",
+    "autoria": "Chanoit G, Pell CA, Bolotin G, et al.",
+    "tipo": "revision",
+    "fecha": "2019-04-16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6469031"
+  },
+  {
+    "id": "rch-toracotomia",
+    "titulo": "Resuscitative Thoracotomy (guía del servicio de trauma)",
+    "autoria": "The Royal Children’s Hospital Melbourne",
+    "tipo": "guia",
+    "fecha": "2025-04",
+    "url": "https://www.rch.org.au/uploadedFiles/Main/Content/trauma-service/Resuscitative%20Thoracotomy%20-April%202025.pdf"
   }
 ]
