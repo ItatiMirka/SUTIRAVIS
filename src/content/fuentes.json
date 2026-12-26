@@ -1382,5 +1382,93 @@
     "tipo": "fabricante",
     "fecha": "consultado 2026-12-26",
     "url": "https://www.fishersci.com/shop/products/spencer-stitch-scissors-1/501109759"
+  },
+  {
+    "id": "sagi-perfusion-2008",
+    "titulo": "The effect of suture pattern and tension on cutaneous blood flow as assessed by laser Doppler flowmetry in a pig model. J Orthop Trauma. 2008;22(3):171-175",
+    "autoria": "Sagi HC, Papp S, Dipasquale T.",
+    "tipo": "revision",
+    "fecha": "2008-03",
+    "url": "https://pesquisa.bvsalud.org/sms/resource/pt/mdl-18317050"
+  },
+  {
+    "id": "thamyongkit-allgower-2021",
+    "titulo": "Peri-incisional perfusion does not differ between running versus interrupted Allgöwer-Donati suture technique (ensayo piloto en fracturas de tobillo). OTA Int. 2021",
+    "autoria": "Thamyongkit S, Luksameearunothai K, Shafiq B, Hasenboehler EA.",
+    "tipo": "revision",
+    "fecha": "2021-02-18",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8016606/"
+  },
+  {
+    "id": "usask-patrones-continuos",
+    "titulo": "VSAC 205, laboratorio 3, parte 3: Continuous Patterns (Lembert, Connell, Cushing)",
+    "autoria": "University of Saskatchewan, Western College of Veterinary Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://wcvm.usask.ca/vsac205/Lab3/continuous-patterns.php"
+  },
+  {
+    "id": "velez-tecnicas-2023",
+    "titulo": "Suture Technique. The Operative Review of Surgery. 2023;1:93-102",
+    "autoria": "Velez DR.",
+    "tipo": "docencia",
+    "fecha": "2023",
+    "url": "https://operativereview.com/suture-technique/"
+  },
+  {
+    "id": "sebastin-kessler-2013",
+    "titulo": "History and Evolution of the Kessler Repair. J Hand Surg Am. 2013;38(3):552-561",
+    "autoria": "Sebastin SJ, Ho A, Karjalainen T, Chung KC.",
+    "tipo": "revision",
+    "fecha": "2013",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4815901"
+  },
+  {
+    "id": "calfee-tendon-2015",
+    "titulo": "Looped Versus Single-Stranded Flexor Tendon Repairs: A Cadaveric Mechanical Study. J Hand Surg Am. 2015;40(5):958-962",
+    "autoria": "Calfee RP, Boone S, Stepan JG, Osei DA, Thomopoulos S, Boyer MI.",
+    "tipo": "revision",
+    "fecha": "2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4428313"
+  },
+  {
+    "id": "ethicon-nudos",
+    "titulo": "Knot Tying Manual (nudo en profundidad y ligadura alrededor de una pinza)",
+    "autoria": "Ethicon (copia alojada por Brookside Press)",
+    "tipo": "fabricante",
+    "fecha": "2020-08",
+    "url": "https://brooksidepress.org/basic_obgyn/wp-content/uploads/2020/08/Ethicon-Knot-Tying-Manual.pdf"
+  },
+  {
+    "id": "teachmesurgery-profundidad",
+    "titulo": "Surgical Skills: Knot Tying at Depth (video)",
+    "autoria": "TeachMeSurgery",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.youtube.com/watch?v=GJOhcAybtSo"
+  },
+  {
+    "id": "chop-esquina",
+    "titulo": "Suture Basics: Deep Dermal Sutures & Corner Stitch (video)",
+    "autoria": "The Children's Hospital of Philadelphia",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.youtube.com/watch?v=Apv-tD8wgEU"
+  },
+  {
+    "id": "uacj-connell-cushing",
+    "titulo": "Patrones de sutura en veterinaria. Connell y Cushing (video)",
+    "autoria": "Didáctico General UACJ",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.youtube.com/watch?v=Anp6-wwEBcc"
+  },
+  {
+    "id": "hsi-kessler",
+    "titulo": "Modified Kessler 2 core (video)",
+    "autoria": "Hand Surgery International",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.youtube.com/watch?v=ExO6uM6p34s"
   }
 ]

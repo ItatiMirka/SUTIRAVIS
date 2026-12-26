@@ -1,21 +1,25 @@
 import { useFrame } from '@react-three/fiber'
 import { use, useEffect, useMemo, useRef, useState } from 'react'
-import { Color, Matrix4, MeshStandardMaterial, type Bone, type Mesh, type Object3D, type SkinnedMesh } from 'three'
+import { Color, DoubleSide, Matrix4, Mesh, MeshPhongMaterial, MeshPhysicalMaterial, Vector2, type Bone, type Object3D, type SkinnedMesh } from 'three'
 import { GLTFLoader, SkeletonUtils } from 'three-stdlib'
 import urlMano from '../assets/mano.glb?url'
 import { articular, matrizMano, type Lado, type Mano } from '../nudos/mano'
 import { REPOSO } from '../nudos/manoReposo'
 import { remuestrear } from '../nudos/geometria'
-import { RADIO_CORDON, TUBO } from '../nudos/manual'
-import { evaluar, type Animacion, type Marca } from '../nudos/motor'
+import { RADIO_CORDON } from '../nudos/manual'
+import { CajaProfunda, TuboPractica, VasoCortado } from './SoporteNudo'
+import { evaluar, type Animacion, type Escena, type Marca } from '../nudos/motor'
 import DibujoMarca from './DibujoMarca'
 import type { OpcionesVista, Reloj } from './SuturaEscena'
-import { texturaCampo } from './tejidoGeometry'
-import { escribirTubo, geometriaTubo, N_HILO } from './tuboHilo'
+import { construirManga, construirPuno } from './manga'
+import { construirMesa } from './tejidoGeometry'
+import { relieveGuante, texturaTela } from './texturas'
+import { escribirTubo, geometriaTubo, materialHilo, N_HILO, soltarHilo } from './tuboHilo'
 
 /** El cabo corto y el largo van de distinto color para seguirlos; en la realidad son el mismo hilo. */
 const COLORES = [new Color('#1f4fd1'), new Color('#ea7a17')]
-const GUANTE = '#efe3cf'
+const GUANTE = '#e3cfa9'
+const BATA = '#5e93b4'
 
 /** Al publicar, el modelo de la mano (95 kB) viaja dentro del código; en desarrollo es un archivo aparte. */
 async function cargarMano() {
@@ -30,14 +34,14 @@ interface ManoLista {
   objeto: Object3D
   huesos: Record<string, Bone>
   reposo: Record<string, Matrix4>
-  material: MeshStandardMaterial
+  material: MeshPhysicalMaterial
 }
 
 function prepararMano(escena: Object3D): ManoLista {
   const objeto = SkeletonUtils.clone(escena)
   const huesos: Record<string, Bone> = {}
   const reposo: Record<string, Matrix4> = {}
-  const material = new MeshStandardMaterial({ color: GUANTE, roughness: 0.5, metalness: 0, envMapIntensity: 0.55 })
+  const material = new MeshPhysicalMaterial({ color: GUANTE, normalMap: relieveGuante(), normalScale: new Vector2(0.55, 0.55), roughness: 0.46, envMapIntensity: 0.5, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new Color('#fff3dc') })
   objeto.traverse((o) => {
     if (o.name in REPOSO) {
       o.updateMatrix()
@@ -54,6 +58,18 @@ function prepararMano(escena: Object3D): ManoLista {
     }
   })
   objeto.matrixAutoUpdate = false
+  const tela = texturaTela().relieve
+  tela.repeat.set(3, 3)
+  const partes = [
+    new Mesh(construirPuno(), material),
+    new Mesh(construirManga(), new MeshPhongMaterial({ color: BATA, normalMap: tela, normalScale: new Vector2(0.6, 0.6), shininess: 6, specular: '#223', side: DoubleSide })),
+  ]
+  for (const m of partes) {
+    m.castShadow = true
+    m.receiveShadow = true
+    m.frustumCulled = false
+    objeto.add(m)
+  }
   return { objeto, huesos, reposo, material }
 }
 
@@ -93,12 +109,13 @@ export default function ManosEscena({ animacion, reloj, vista, onTiempo }: Props
   const tubos = useMemo(() => COLORES.map(() => geometriaTubo()), [])
   useEffect(() => () => tubos.forEach((t) => t.dispose()), [tubos])
   const campo = useMemo(() => {
-    const c = texturaCampo()
-    c.repeat.set(20, 20)
-    return c
+    return { geometria: construirMesa(300), ...texturaTela() }
   }, [])
-  useEffect(() => () => campo.dispose(), [campo])
+  useEffect(() => () => [campo.geometria, campo.color, campo.relieve].forEach((x) => x.dispose()), [campo])
+  const cordon = useMemo(materialHilo, [])
+  useEffect(() => () => soltarHilo(cordon), [cordon])
   const buffers = useMemo(() => ({ pts: new Float32Array(N_HILO * 3), marcas: new Uint8Array(N_HILO) }), [])
+  const moverVaso = useRef<((e: Escena) => void) | null>(null)
   const ultimoAviso = useRef(0)
   const firma = useRef('')
   const [marcas, setMarcas] = useState<Marca[]>([])
@@ -117,6 +134,7 @@ export default function ManosEscena({ animacion, reloj, vista, onTiempo }: Props
       moverMano(manos.izq, e.manos.izq, 'izq')
       moverMano(manos.der, e.manos.der, 'der')
     }
+    moverVaso.current?.(e)
     e.hilo.slice(0, 2).forEach((h, k) => {
       remuestrear(h.p, h.r, N_HILO, buffers.pts, buffers.marcas)
       escribirTubo(tubos[k], buffers.pts, buffers.marcas, RADIO_CORDON, COLORES[k])
@@ -135,30 +153,15 @@ export default function ManosEscena({ animacion, reloj, vista, onTiempo }: Props
 
   return (
     <>
-      <mesh rotation-x={-Math.PI / 2} position={[0, -1.2, 0]} receiveShadow>
-        <planeGeometry args={[400, 400]} />
-        <meshLambertMaterial map={campo} />
+      <mesh geometry={campo.geometria} position={[0, -1.2, 0]} receiveShadow>
+        <meshPhongMaterial map={campo.color} normalMap={campo.relieve} shininess={8} specular="#1c2b2b" />
       </mesh>
-      {/* Base de práctica con el tubo que hace de vaso. */}
-      <mesh position={[0, -0.6, 0]} receiveShadow castShadow>
-        <boxGeometry args={[34, 1.2, 24]} />
-        <meshPhongMaterial color="#d9dee3" shininess={20} />
-      </mesh>
-      <mesh rotation-z={Math.PI / 2} position={[0, TUBO.y, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[TUBO.radio, TUBO.radio, 30, 40, 1]} />
-        <meshPhongMaterial color="#d9837c" shininess={50} specular="#7a5555" />
-      </mesh>
-      {[-15.4, 15.4].map((x) => (
-        <mesh key={x} position={[x, TUBO.y / 2, 0]} castShadow receiveShadow>
-          <boxGeometry args={[1.2, TUBO.y + 1, 6]} />
-          <meshPhongMaterial color="#b9c2ca" />
-        </mesh>
-      ))}
+      {animacion.escenario === 'vaso' ? <VasoCortado mover={moverVaso} /> : animacion.escenario === 'profundo' ? <CajaProfunda /> : <TuboPractica />}
       <primitive object={manos.izq.objeto} />
       <primitive object={manos.der.objeto} />
       {tubos.map((g, k) => (
         <mesh key={k} geometry={g} frustumCulled={false} castShadow>
-          <meshPhongMaterial vertexColors shininess={40} specular="#8899aa" />
+          <primitive object={cordon} attach="material" />
         </mesh>
       ))}
       {vista.marcas && marcas.map((m, i) => <DibujoMarca key={`${m.tipo}-${m.texto}-${i}`} m={m} />)}

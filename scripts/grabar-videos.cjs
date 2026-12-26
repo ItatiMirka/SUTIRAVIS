@@ -45,6 +45,20 @@ const TODAS = [
   'mano-dos-manos',
   'mano-una-mano',
   'mano-cirujano',
+  'nudo-monofilamento',
+  'nudo-final-asa',
+  'allgower-donati',
+  'punto-esquina',
+  'colchonero-interno',
+  'interdental',
+  'cushing',
+  'connell',
+  'halsted',
+  'continua-aponeurosis',
+  'kessler-modificado',
+  'mano-una-izquierda',
+  'mano-ligadura-pinza',
+  'mano-profundidad',
 ]
 const ids = args.filter((a) => !a.startsWith('--'))
 const DESTINO = path.join(__dirname, '..', 'public', 'videos')

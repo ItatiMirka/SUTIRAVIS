@@ -112,7 +112,7 @@ export function barridoPuntos(pts: V2[], anchos: number[], altos: number[], zCen
     for (let j = 0; j < k; j++) {
       const p = i * k + j
       const q = i * k + ((j + 1) % k)
-      idx.push(p, p + k, q, q, p + k, q + k)
+      idx.push(p, q, p + k, q, q + k, p + k)
     }
   }
   // Tapas en los extremos.

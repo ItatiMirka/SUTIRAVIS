@@ -142,12 +142,14 @@ describe('nudos a mano', () => {
       const [corto, largo] = evaluar(a, p.fin - 0.01).hilo
       return vueltasEntre(corto.p, largo.p)
     }
+    // Con la mano izquierda todo se ve en un espejo, y el sentido de giro también.
+    const s = id === 'mano-una-izquierda' ? -1 : 1
     const antes = vueltas('posicion')
-    expect(vueltas('lazada-1-pasar') - antes).toBeLessThan(-0.6)
-    expect(vueltas('lazada-1-ajustar') - antes).toBeLessThan(-0.6)
+    expect(s * (vueltas('lazada-1-pasar') - antes)).toBeLessThan(-0.6)
+    expect(s * (vueltas('lazada-1-ajustar') - antes)).toBeLessThan(-0.6)
     const primera = vueltas('lazada-2-asa')
-    expect(vueltas('lazada-2-pasar') - primera).toBeGreaterThan(0.6)
-    expect(vueltas('lazada-2-ajustar') - primera).toBeGreaterThan(0.6)
+    expect(s * (vueltas('lazada-2-pasar') - primera)).toBeGreaterThan(0.6)
+    expect(s * (vueltas('lazada-2-ajustar') - primera)).toBeGreaterThan(0.6)
   })
 
   // Itati (2026-12-23): «debes mejorar el movimiento de los dedos que no atraviesen el hilo».

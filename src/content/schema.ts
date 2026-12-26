@@ -783,6 +783,7 @@ export const VideoYouTube = z.object({
 
 /** Video real de la técnica, para verlo al lado de la animación. */
 export const VideoReal = VideoYouTube.extend({
+  idioma: z.enum(['en', 'es']).default('en'),
   /** Id de fuentes.json: quién publica el video. */
   fuente: z.string(),
   /** Diferencias entre el video y la animación que conviene advertir. */
@@ -796,7 +797,7 @@ export const FichaTecnica = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   nombre: z.string().min(1),
   otrosNombres: z.array(z.string()).default([]),
-  tipo: z.enum(['nudo', 'mano', 'sutura', 'boca', 'intestino']),
+  tipo: z.enum(['nudo', 'mano', 'sutura', 'boca', 'intestino', 'pared']),
   nivel: z.enum(['basico', 'avanzado']),
   /** Es un error que se muestra para reconocerlo: no se practica. */
   esError: z.boolean().default(false),
@@ -822,6 +823,7 @@ export const NOMBRE_TIPO_TECNICA: Record<FichaTecnica['tipo'], string> = {
   sutura: 'Suturas de piel',
   boca: 'Boca y encía',
   intestino: 'Intestino',
+  pared: 'Aponeurosis y tendón',
 }
 
 // ─── Módulo 5: práctica con cámara ─────────────────────────────────────────

@@ -1,10 +1,11 @@
-import { BufferAttribute, BufferGeometry, Color, Vector3 } from 'three'
+import { BufferAttribute, BufferGeometry, Color, MeshPhongMaterial, Vector2, Vector3 } from 'three'
+import { texturaTrenza } from './texturas'
 
 export const N_HILO = 900
-const LADOS = 8
+const LADOS = 10
 /** El hilo se dibuja más grueso que uno 4-0 real para que se vea. */
 const RADIO_HILO = 0.16
-const COLOR_HILO = new Color('#2450c4')
+const COLOR_HILO = new Color('#3563de')
 const COLOR_RESALTE = new Color('#f59e0b')
 
 /** Tubo vacío: después se escribe con escribirTubo. */
@@ -14,6 +15,7 @@ export function geometriaTubo(): BufferGeometry {
   g.setAttribute('position', new BufferAttribute(new Float32Array(nv * 3), 3))
   g.setAttribute('normal', new BufferAttribute(new Float32Array(nv * 3), 3))
   g.setAttribute('color', new BufferAttribute(new Float32Array(nv * 3), 3))
+  g.setAttribute('uv', new BufferAttribute(new Float32Array(nv * 2), 2))
   const idx: number[] = []
   for (let i = 0; i < N_HILO - 1; i++) {
     for (let j = 0; j < LADOS; j++) {
@@ -36,6 +38,9 @@ export function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8
   const P = pos.array as Float32Array
   const Nn = nor.array as Float32Array
   const C = col.array as Float32Array
+  const uv = g.getAttribute('uv') as BufferAttribute
+  const U = uv.array as Float32Array
+  let largo = 0
   const { t, n, b, q } = tmp
   t.set(pts[3] - pts[0], pts[4] - pts[1], pts[5] - pts[2]).normalize()
   n.set(0, 1, 0)
@@ -49,6 +54,9 @@ export function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8
     if (n.lengthSq() < 1e-10) n.set(t.y, -t.x, 0.3)
     n.normalize()
     b.crossVectors(t, n)
+    if (i > 0) largo += Math.hypot(pts[i * 3] - pts[i * 3 - 3], pts[i * 3 + 1] - pts[i * 3 - 2], pts[i * 3 + 2] - pts[i * 3 - 1])
+    // Las puntas van cerradas.
+    const grosor = i === 0 || i === N_HILO - 1 ? 0 : radio
     const c = marcas[i] ? COLOR_RESALTE : color
     for (let j = 0; j <= LADOS; j++) {
       const a = (j / LADOS) * Math.PI * 2
@@ -58,9 +66,11 @@ export function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8
       const nx = n.x * cx + b.x * sx
       const ny = n.y * cx + b.y * sx
       const nz = n.z * cx + b.z * sx
-      P[k] = pts[i * 3] + nx * radio
-      P[k + 1] = pts[i * 3 + 1] + ny * radio
-      P[k + 2] = pts[i * 3 + 2] + nz * radio
+      P[k] = pts[i * 3] + nx * grosor
+      P[k + 1] = pts[i * 3 + 1] + ny * grosor
+      P[k + 2] = pts[i * 3 + 2] + nz * grosor
+      U[(k / 3) * 2] = j / LADOS
+      U[(k / 3) * 2 + 1] = largo / (radio * 5)
       Nn[k] = nx
       Nn[k + 1] = ny
       Nn[k + 2] = nz
@@ -72,5 +82,18 @@ export function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8
   pos.needsUpdate = true
   nor.needsUpdate = true
   col.needsUpdate = true
+  uv.needsUpdate = true
   g.computeBoundingSphere()
+}
+
+/** El hilo trenzado, con las hebras a la vista. */
+export function materialHilo(): MeshPhongMaterial {
+  const t = texturaTrenza()
+  return new MeshPhongMaterial({ vertexColors: true, map: t.color, normalMap: t.relieve, normalScale: new Vector2(0.8, 0.8), shininess: 45, specular: '#556' })
+}
+
+export function soltarHilo(m: MeshPhongMaterial) {
+  m.map?.dispose()
+  m.normalMap?.dispose()
+  m.dispose()
 }

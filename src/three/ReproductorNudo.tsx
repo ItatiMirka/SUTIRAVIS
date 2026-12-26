@@ -105,10 +105,10 @@ export const Luces = memo(function Luces() {
   return (
     <>
       <color attach="background" args={['#eef3f1']} />
-      <hemisphereLight args={['#ffffff', '#a58f86', 0.62]} />
+      <hemisphereLight args={['#ffffff', '#8d7a72', 0.42]} />
       <directionalLight
         position={[-14, 46, 26]}
-        intensity={1.75}
+        intensity={1.55}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-36}
@@ -120,7 +120,7 @@ export const Luces = memo(function Luces() {
         shadow-normalBias={0.12}
         shadow-radius={3}
       />
-      <directionalLight position={[40, 22, -18]} intensity={0.45} />
+      <directionalLight position={[40, 22, -18]} intensity={0.35} />
       <Environment resolution={256}>
         <Lightformer form="rect" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
         <Lightformer form="rect" intensity={3} position={[0, 6, 4]} scale={[12, 4, 1]} />
@@ -323,12 +323,12 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
           {!a.aMano && (
             <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-700">
               <input type="checkbox" checked={vista.corte} onChange={(e) => setVista((v) => ({ ...v, corte: e.target.checked }))} />
-              Corte de la piel
+              Corte del tejido
             </label>
           )}
           <label className="flex items-center gap-1.5 text-xs text-slate-700">
             <input type="checkbox" checked={vista.transparente} onChange={(e) => setVista((v) => ({ ...v, transparente: e.target.checked }))} />
-            {a.aMano ? 'Guantes transparentes' : 'Piel transparente'}
+            {a.aMano ? 'Guantes transparentes' : 'Tejido transparente'}
           </label>
           <label className="flex items-center gap-1.5 text-xs text-slate-700">
             <input type="checkbox" checked={vista.marcas} onChange={(e) => setVista((v) => ({ ...v, marcas: e.target.checked }))} />

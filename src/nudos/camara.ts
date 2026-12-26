@@ -14,9 +14,12 @@ const VENTANA = 1.6
 const A_MANO = new Vector3(0, 0.78, 0.62).normalize()
 
 function objetivoManos(a: Animacion, t: number): { mira: Vector3; dist: number; dir: Vector3 } {
-  const paso = a.pasos[pasoEn(a, t)].id
+  const { id: paso, inicio } = a.pasos[pasoEn(a, t)]
+  // En profundidad las manos salen por arriba, justo por donde iría la cámara: se espera a que se retiren.
+  const espera = a.escenario === 'profundo' ? 3.2 : 0
+  if (paso === 'resultado' && t < inicio + espera) return { mira: new Vector3(0, 16, 0), dist: 60, dir: A_MANO }
   if (paso === 'resultado') return { mira: new Vector3(0, 11, 0), dist: 30, dir: new Vector3(0.75, 0.75, 0.62).normalize() }
-  return paso.endsWith('ajustar') ? { mira: new Vector3(0, 14.5, 0.5), dist: 60, dir: A_MANO } : { mira: new Vector3(0, 17, 0), dist: 56, dir: A_MANO }
+  return paso.endsWith('ajustar') ? { mira: new Vector3(0, 14.5, 0.5), dist: 60, dir: a.herida.vistas?.[paso] ?? A_MANO } : { mira: new Vector3(0, 17, 0), dist: 56, dir: A_MANO }
 }
 
 function objetivo(a: Animacion, t: number): { mira: Vector3; dist: number; dir: Vector3 } {
