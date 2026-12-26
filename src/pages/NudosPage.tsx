@@ -82,7 +82,7 @@ function PanelVideoReal({ v }: { v: VideoReal }) {
       )}
       {v.errores.length > 0 && (
         <details className="text-sm">
-          <summary className="cursor-pointer font-medium text-quirofano-800">Errores frecuentes en video</summary>
+          <summary className="cursor-pointer font-medium text-quirofano-800">Más videos: errores frecuentes y variantes</summary>
           <div className="mt-2 space-y-3">
             {v.errores.map((e) => (
               <div key={e.youtube} className="space-y-1">
@@ -156,9 +156,10 @@ function FichaTexto({ ficha }: { ficha: FichaTecnica }) {
       </section>
 
       <p className="rounded-xl bg-papel px-4 py-3 text-xs text-slate-600">
-        La animación es un esquema: las medidas (distancia al borde, profundidad, separación) siguen las fuentes, pero el
-        tejido se deforma de forma simplificada y no se ven las manos. Sirve para entender la secuencia, no reemplaza la
-        práctica supervisada.
+        {ficha.tipo === 'mano'
+          ? 'La animación es un esquema: el hilo sigue el recorrido real de cada lazada, pero las manos se simplifican y el cordón se dibuja grueso para que se vea. '
+          : 'La animación es un esquema: las medidas (distancia al borde, profundidad, separación) siguen las fuentes, pero el tejido se deforma de forma simplificada y no se ven las manos. '}
+        Sirve para entender la secuencia, no reemplaza la práctica supervisada.
       </p>
     </div>
   )

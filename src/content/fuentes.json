@@ -656,6 +656,62 @@
     "url": "https://ales.amegroups.org/article/view/3907/html"
   },
   {
+    "id": "bu-dos-manos",
+    "titulo": "Two-Hand Tie (entrenamiento técnico del Departamento de Cirugía)",
+    "autoria": "LaMorte WW. Boston University Chobanian & Avedisian School of Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bumc.bu.edu/surgery/training/technical-training/two-hand-tie/"
+  },
+  {
+    "id": "bu-una-mano",
+    "titulo": "One-Hand Tie (entrenamiento técnico del Departamento de Cirugía)",
+    "autoria": "LaMorte WW. Boston University Chobanian & Avedisian School of Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bumc.bu.edu/surgery/training/technical-training/one-hand-tie"
+  },
+  {
+    "id": "bu-nudo-cirujano",
+    "titulo": "Surgeon's Knot (entrenamiento técnico del Departamento de Cirugía)",
+    "autoria": "LaMorte WW. Boston University Chobanian & Avedisian School of Medicine",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bumc.bu.edu/surgery/training/technical-training/surgeons-knot"
+  },
+  {
+    "id": "acs-ase-nudos-2019",
+    "titulo": "ACS/ASE Medical Student Simulation-Based Surgical Skills Curriculum: Basic Knot Tying",
+    "autoria": "Hollands C, Sullivan M. American College of Surgeons / Association for Surgical Education",
+    "tipo": "asociacion",
+    "fecha": "2019-04",
+    "url": "https://facs.org/media/firnwxfp/basic-knot-tying-module.pdf"
+  },
+  {
+    "id": "bristol-una-mano",
+    "titulo": "One Handed Tie (guía del laboratorio de habilidades clínicas, CSL-S08)",
+    "autoria": "Bristol Veterinary School, University of Bristol",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bristol.ac.uk/media-library/sites/vetscience/documents/clinical-skills/One%20Handed%20Tie.pdf"
+  },
+  {
+    "id": "bristol-dos-manos",
+    "titulo": "Two Handed Tie (guía del laboratorio de habilidades clínicas, CSL-S09)",
+    "autoria": "Bristol Veterinary School, University of Bristol",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://www.bristol.ac.uk/media-library/sites/vetscience/documents/clinical-skills/Two%20Handed%20Tie.pdf"
+  },
+  {
+    "id": "uw-nudo-una-mano",
+    "titulo": "Knot Tying: One-handed Tie (videos y errores frecuentes)",
+    "autoria": "UW General Surgery Technical and Professional Skills, University of Washington",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-23",
+    "url": "https://sites.uw.edu/uwgensurgtechskills/knot-tying-one-handed-tie/"
+  },
+  {
     "id": "msf-pozzi",
     "titulo": "FORCEPS, POZZI tenaculum, 25 cm, straight",
     "autoria": "Médecins Sans Frontières (UniCat)",

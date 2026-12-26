@@ -10,7 +10,17 @@ const LEJOS = 58
 const MUESTRAS = 9
 const VENTANA = 1.6
 
+/** En los nudos a mano se mira desde los ojos de quien opera; al final, el nudo de cerca. */
+const A_MANO = new Vector3(0, 0.78, 0.62).normalize()
+
+function objetivoManos(a: Animacion, t: number): { mira: Vector3; dist: number; dir: Vector3 } {
+  const paso = a.pasos[pasoEn(a, t)].id
+  if (paso === 'resultado') return { mira: new Vector3(0, 11, 0), dist: 30, dir: new Vector3(0.75, 0.75, 0.62).normalize() }
+  return paso.endsWith('ajustar') ? { mira: new Vector3(0, 14.5, 0.5), dist: 60, dir: A_MANO } : { mira: new Vector3(0, 17, 0), dist: 56, dir: A_MANO }
+}
+
 function objetivo(a: Animacion, t: number): { mira: Vector3; dist: number; dir: Vector3 } {
+  if (a.aMano) return objetivoManos(a, t)
   const h = a.herida
   const centro = new Vector3((h.desde + h.hasta) / 2, 0, 0)
   const paso = a.pasos[pasoEn(a, t)]

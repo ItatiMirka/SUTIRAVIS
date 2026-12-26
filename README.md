@@ -44,10 +44,12 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   prácticas. No hay cuentas: todo queda en el navegador del estudiante (`localStorage`, clave `suturavis:progreso`) y
   se puede borrar desde la misma página. Los datos se validan con Zod (`src/progreso/registros.ts`); la práctica con
   cámara guarda su resumen con `registrarPractica()` (`src/progreso/almacen.ts`), sin video ni fotos.
-- **Nudos y suturas** (`/nudos-y-suturas`): 18 técnicas animadas (4 nudos, contando el de abuela como error para
-  reconocer; 10 suturas de piel; 2 de boca y encía; 2 de intestino), paso a paso, con velocidad, cuadro a cuadro y cámara
+- **Nudos y suturas** (`/nudos-y-suturas`): 21 técnicas animadas (4 nudos con portaagujas, contando el de abuela como error
+  para reconocer; 3 nudos a mano; 10 suturas de piel; 2 de boca y encía; 2 de intestino), paso a paso, con velocidad, cuadro a cuadro y cámara
   libre. Se generan por código en `src/nudos/`: `motor.ts` (la aguja sigue su curva), `anudar.ts` (cada lazada con su
-  sentido real), `tejido.ts` (capas, eversión, inversión y fruncido) y `guiones.ts` (una función por técnica). Las fichas
+  sentido real), `tejido.ts` (capas, eversión, inversión y fruncido) y `guiones.ts` (una función por técnica). Los nudos a mano están en
+  `manual.ts` (coreografía de las dos manos y del cordón) y `mano.ts` (mano articulada: gestos y puntos de contacto); el
+  modelo de la mano, `src/assets/mano.glb`, es de `@webxr-input-profiles/assets` (MIT, © 2019 Amazon). Las fichas
   están en `src/content/tecnicas.json`. Las pruebas miden ángulos, distancias y alternancia de lazadas. Los videos MP4
   no se ofrecen en la web: se grabarán con `scripts/grabar-videos.cjs` cuando el catálogo esté completo y revisado.
 - **Practicar con cámara** (`/nudos-y-suturas/practicar`): la animación 3D, repitiendo un paso en bucle, al lado de la
@@ -61,6 +63,15 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
 - **Foto contra regla** (`/nudos-y-suturas/validacion`): registro de suturas de prueba para comparar la medición con la regla
   (meta: 20). Mientras no esté validada, la web muestra medidas y ningún puntaje.
 - Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
+
+### Leer un envase con foto
+
+- Página: `/agujas/envases/foto`. La foto se lee en el navegador, sin servidor ni claves, y no sale del dispositivo.
+- `src/envase/ocr.ts` encuentra y endereza los renglones; `lector.worker.ts` corre los modelos (en
+  `public/modelos/lectura/`, unos 15 MB, se descargan al leer la primera foto); `interpretar.ts` convierte el texto en datos.
+- Las marcas y materiales que reconoce están en `src/content/lexico-envases.json`. Para sumar una marca, agrega su
+  nombre en mayúsculas y sin tildes y el id de su ficha de `hilos.json`.
+- No lee dibujos ni símbolos: la punta se elige a mano cuando el envase no la dice con palabras.
 
 ### Fotos de envases
 

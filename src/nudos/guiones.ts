@@ -1,3 +1,4 @@
+import { dosManos, unaMano } from './manual'
 import type { Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
 import { largo, modeloAguja, pasada, recortar, V } from './geometria'
@@ -896,6 +897,9 @@ export const GUIONES: Record<string, () => Animacion> = {
   suspensorio,
   lembert,
   'bolsa-tabaco': bolsaTabaco,
+  'mano-dos-manos': () => dosManos('mano-dos-manos', false, AGUJA_PIEL),
+  'mano-una-mano': () => unaMano('mano-una-mano', AGUJA_PIEL),
+  'mano-cirujano': () => dosManos('mano-cirujano', true, AGUJA_PIEL),
 }
 
 const cache = new Map<string, Animacion>()

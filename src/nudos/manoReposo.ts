@@ -1,0 +1,30 @@
+// Esqueleto en reposo de la mano izquierda de src/assets/mano.glb (@webxr-input-profiles/assets, MIT):
+// por articulación, posición en milímetros y giro (cuaternión x, y, z, w). Está copiado aquí para que
+// las animaciones se puedan calcular y probar sin cargar el modelo.
+export const REPOSO: Record<string, [number, number, number, number, number, number, number]> = {
+  'wrist': [-37.32, 55.99, 8.11, -0.5, 0.5, 0.5, 0.5],
+  'thumb-metacarpal': [-18.17, 20.03, -19.91, -0.4703, -0.1282, 0.2413, 0.8391],
+  'thumb-phalanx-proximal': [-3.02, -3.23, -36.84, -0.4189, -0.0302, 0.2551, 0.8709],
+  'thumb-phalanx-distal': [6.39, -27.14, -58.8, -0.3419, -0.1082, 0.2115, 0.9092],
+  'thumb-tip': [11.59, -35.69, -69.78, -0.345, -0.1129, 0.2081, 0.9083],
+  'index-finger-metacarpal': [-31.84, 19.58, -1.38, -0.4533, 0.4436, 0.567, 0.5256],
+  'index-finger-phalanx-proximal': [-30.01, -36.01, -15.44, -0.5444, 0.4723, 0.4955, 0.4848],
+  'index-finger-phalanx-intermediate': [-26.77, -77.77, -13.91, -0.5382, 0.4892, 0.5052, 0.4645],
+  'index-finger-phalanx-distal': [-24.56, -101.93, -12.58, -0.5138, 0.5401, 0.4611, 0.4815],
+  'index-finger-tip': [-25.17, -113.43, -11.31, -0.5076, 0.5417, 0.4625, 0.4847],
+  'middle-finger-metacarpal': [-31.62, 26.88, 4.85, -0.4758, 0.5179, 0.5363, 0.4667],
+  'middle-finger-phalanx-proximal': [-34.78, -35.66, 6.39, -0.5422, 0.5001, 0.5059, 0.4472],
+  'middle-finger-phalanx-intermediate': [-30.3, -82.13, 10.75, -0.5394, 0.5103, 0.5058, 0.439],
+  'middle-finger-phalanx-distal': [-27.53, -109.37, 13.8, -0.4928, 0.5861, 0.455, 0.4546],
+  'middle-finger-tip': [-28.56, -121.42, 15.42, -0.4838, 0.5799, 0.466, 0.461],
+  'ring-finger-metacarpal': [-31.62, 29.0, 16.38, -0.4903, 0.5994, 0.5189, 0.3621],
+  'ring-finger-phalanx-proximal': [-30.79, -28.71, 25.58, -0.5534, 0.5579, 0.4862, 0.3822],
+  'ring-finger-phalanx-intermediate': [-26.44, -70.33, 34.88, -0.5413, 0.5765, 0.4968, 0.3576],
+  'ring-finger-phalanx-distal': [-23.16, -95.9, 41.31, -0.5157, 0.5802, 0.5023, 0.3809],
+  'ring-finger-tip': [-22.38, -107.59, 43.64, -0.5115, 0.5738, 0.5038, 0.3942],
+  'pinky-finger-metacarpal': [-27.9, 21.91, 31.11, -0.4728, 0.6387, 0.5337, 0.2895],
+  'pinky-finger-phalanx-proximal': [-23.63, -17.91, 43.17, -0.524, 0.5876, 0.5163, 0.337],
+  'pinky-finger-phalanx-intermediate': [-19.21, -51.42, 50.48, -0.5181, 0.6274, 0.4979, 0.3],
+  'pinky-finger-phalanx-distal': [-16.35, -70.42, 57.07, -0.482, 0.6216, 0.5105, 0.3474],
+  'pinky-finger-tip': [-15.56, -81.92, 60.04, -0.4784, 0.6194, 0.5151, 0.3495],
+}

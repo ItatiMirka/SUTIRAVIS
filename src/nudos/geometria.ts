@@ -345,3 +345,22 @@ export function remuestrear(l: Vector3[], marca: Uint8Array | number[], n: numbe
     marcas[i] = marca[t < 0.5 ? j : k] ?? 0
   }
 }
+
+/**
+ * Cuántas vueltas da un hilo alrededor de otro, con signo (integral de Gauss).
+ * El signo dice hacia qué lado se enrollan: en un nudo cuadrado, cada lazada lo
+ * tiene contrario a la anterior; en uno de abuela, igual.
+ */
+export function vueltasEntre(a: Vector3[], b: Vector3[]): number {
+  let s = 0
+  for (let i = 1; i < a.length; i++) {
+    const da = a[i].clone().sub(a[i - 1])
+    const ma = lerpV(a[i], a[i - 1], 0.5)
+    for (let j = 1; j < b.length; j++) {
+      const r = ma.clone().sub(lerpV(b[j], b[j - 1], 0.5))
+      const d = r.length()
+      if (d > 1e-6) s += da.clone().cross(b[j].clone().sub(b[j - 1])).dot(r) / d ** 3
+    }
+  }
+  return s / (4 * Math.PI)
+}

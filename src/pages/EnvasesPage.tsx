@@ -33,6 +33,16 @@ export default function EnvasesPage() {
         <PestanasAgujas />
       </header>
 
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-quirofano-900 p-5 text-white">
+        <div className="max-w-xl">
+          <h2 className="font-semibold">¿Tienes un envase a mano?</h2>
+          <p className="mt-1 text-sm text-quirofano-100">Sube una foto: la web reconoce el hilo y te ayuda a leer cada dato.</p>
+        </div>
+        <Link to="/agujas/envases/foto" className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-quirofano-900 hover:bg-quirofano-100">
+          Subir la foto de un envase
+        </Link>
+      </section>
+
       <section aria-labelledby="que-buscar" className="rounded-2xl border border-quirofano-100 bg-white p-5">
         <h2 id="que-buscar" className="font-semibold text-quirofano-900">Qué buscar en cualquier envase</h2>
         <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">

@@ -56,7 +56,7 @@ export default function ReproductorPaso({ tecnica, nombre, iPaso, velocidad, rep
     [paso],
   )
 
-  const c0 = camara('cirujano', a.herida)
+  const c0 = camara('cirujano', a)
   return (
     <div className="h-full w-full" style={invertida ? { transform: 'scaleX(-1)' } : undefined}>
       <Canvas aria-label={`Animación 3D: ${nombre}`} role="img" dpr={[1, 1.5]} shadows camera={{ position: c0.pos.toArray(), fov: 35, near: 0.5, far: 2000 }} gl={{ antialias: true }}>
