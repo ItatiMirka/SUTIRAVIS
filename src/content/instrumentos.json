@@ -10368,5 +10368,3136 @@
       "msf-mixter",
       "operative-review-prension"
     ]
+  },
+  {
+    "id": "aguja-veress",
+    "grupo": "acceso",
+    "funcion": "acceso",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Aguja de Veress",
+    "otrosNombres": [
+      "Veress needle"
+    ],
+    "resumen": "Aguja con un estilete romo a resorte, para llenar de gas el abdomen antes de poner los trocares.",
+    "medidas": "12 a 15 cm de largo y 2 mm de grosor.",
+    "partes": [
+      {
+        "ancla": "canula",
+        "nombre": "Cánula",
+        "descripcion": "Termina en bisel cortante: atraviesa la pared."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Bisel",
+        "descripcion": "Queda expuesto solo mientras hay resistencia."
+      },
+      {
+        "ancla": "estilete",
+        "nombre": "Estilete romo",
+        "descripcion": "Salta hacia adelante al perder resistencia y cubre el bisel."
+      },
+      {
+        "ancla": "resorte",
+        "nombre": "Resorte",
+        "descripcion": "Empuja el estilete hacia adelante."
+      },
+      {
+        "ancla": "llave",
+        "nombre": "Llave de paso",
+        "descripcion": "Se abre para dejar entrar el gas."
+      }
+    ],
+    "usos": [
+      "Crear el neumoperitoneo con la técnica cerrada."
+    ],
+    "tomas": [
+      {
+        "id": "dardo",
+        "nombre": "Toma como un dardo",
+        "cuando": "Para atravesar la pared del abdomen con control.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Levanta y estabiliza la pared del abdomen con la otra mano.",
+          "En el ombligo, inclínala unos 45° si el peso es normal y hasta 90° si hay obesidad.",
+          "Confirma la posición con varias pruebas: aspirar, gota de suero y presión inicial de menos de 8 a 10 mmHg con flujo libre."
+        ]
+      }
+    ],
+    "errores": [
+      "Mover la aguja de lado a lado una vez dentro: agranda cualquier lesión.",
+      "Confiar en una sola prueba de posición: ninguna es infalible.",
+      "Insistir: cada intento de más suma complicaciones."
+    ],
+    "notas": [
+      "Si se sospechan adherencias cerca del ombligo, se usa otro punto (el de Palmer, 2 cm por debajo del reborde costal izquierdo) o la técnica abierta."
+    ],
+    "modelo": {
+      "tipo": "endoscopia",
+      "forma": "veress",
+      "largoMm": 150
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "tvasurg-entrada",
+      "krishnakumar-entrada-2009",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "trocar",
+    "grupo": "acceso",
+    "funcion": "acceso",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Trocar con cánula",
+    "otrosNombres": [
+      "Puerto laparoscópico",
+      "Trocar and cannula"
+    ],
+    "resumen": "Tubo con válvula que queda en la pared del abdomen y deja pasar la óptica y las pinzas sin perder gas.",
+    "medidas": "De 5, 10 o 12 mm de grosor. El 3D muestra uno de 12 mm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "obturador",
+        "nombre": "Obturador",
+        "descripcion": "Ocupa el tubo durante la entrada y después se retira."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "La cortante corta la pared; la roma separa las fibras."
+      },
+      {
+        "ancla": "valvula",
+        "nombre": "Válvula",
+        "descripcion": "Impide que se escape el gas."
+      },
+      {
+        "ancla": "llave",
+        "nombre": "Entrada de gas",
+        "descripcion": "Aquí se conecta el insuflador."
+      },
+      {
+        "ancla": "canula",
+        "nombre": "Cánula",
+        "descripcion": "El tubo que queda en la pared."
+      }
+    ],
+    "usos": [
+      "Dar paso a la óptica, las pinzas y los clips.",
+      "Mantener el gas dentro del abdomen.",
+      "Sacar piezas pequeñas."
+    ],
+    "tomas": [
+      {
+        "id": "palma-indice",
+        "nombre": "Toma palmar con el índice de tope",
+        "cuando": "Para entrar sin pasarse de profundidad.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "La cabeza del obturador se apoya en la palma.",
+          "El índice se extiende sobre la cánula y hace de tope.",
+          "Entra con el abdomen ya lleno de gas y la pared estabilizada."
+        ]
+      }
+    ],
+    "errores": [
+      "Empujar sin tope: puede lesionar intestino o vasos.",
+      "Poner los demás trocares sin mirar con la óptica por dónde salen."
+    ],
+    "notas": [
+      "También se puede entrar con técnica abierta (Hasson), viendo cada capa."
+    ],
+    "modelo": {
+      "tipo": "endoscopia",
+      "forma": "trocar",
+      "largoMm": 165
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ogmag-laparoscopia",
+      "krishnakumar-entrada-2009",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "laparoscopio",
+    "grupo": "optica",
+    "funcion": "exploracion",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Laparoscopio de 30°",
+    "otrosNombres": [
+      "Óptica laparoscópica",
+      "Laparoscope"
+    ],
+    "resumen": "Tubo rígido con lentes y luz que lleva la imagen del abdomen a la pantalla.",
+    "medidas": "De 2 a 12 mm de grosor; el de 10 mm es el más usado.",
+    "partes": [
+      {
+        "ancla": "ocular",
+        "nombre": "Ocular",
+        "descripcion": "Aquí se acopla la cámara. El ángulo de visión suele venir grabado cerca."
+      },
+      {
+        "ancla": "luz",
+        "nombre": "Entrada de luz",
+        "descripcion": "Se conecta el cable de fibra óptica."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Se gira para mirar hacia otro lado."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Lleva las lentes y las fibras de luz."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Lente inclinada",
+        "descripcion": "A 30° mira hacia un costado; a 0° mira de frente."
+      }
+    ],
+    "usos": [
+      "Ver el campo en toda cirugía laparoscópica.",
+      "Al girar la óptica de 30°, rodear un órgano con la vista."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para sostener la óptica acoplada a la cámara.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Una mano sostiene la cámara y mantiene derecho el horizonte.",
+          "La otra gira la entrada de luz para cambiar hacia dónde mira la lente."
+        ]
+      }
+    ],
+    "errores": [
+      "Girar la cámara en vez de la óptica: se tuerce la imagen.",
+      "Apoyar la punta encendida sobre el campo o la piel: calienta y puede quemar."
+    ],
+    "notas": [
+      "Hay ópticas de 0°, 30° y 45°."
+    ],
+    "modelo": {
+      "tipo": "endoscopia",
+      "forma": "laparoscopio",
+      "largoMm": 380
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ogmag-laparoscopia"
+    ]
+  },
+  {
+    "id": "disector-maryland",
+    "grupo": "laparoscopica",
+    "funcion": "dieresis",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Disector de Maryland",
+    "otrosNombres": [
+      "Maryland dissector"
+    ],
+    "resumen": "Pinza laparoscópica de puntas finas y curvas, para separar tejidos y rodear vasos.",
+    "medidas": "Vástago de 34 a 37 cm, casi siempre de 5 mm de grosor; hay de 45 cm para personas con obesidad.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Fina y curva."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Las dos se abren a la vez: sirven para separar."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Largo y fino. El aislante negro evita que la corriente pase a los tejidos vecinos: revísalo antes de usarlo."
+      },
+      {
+        "ancla": "rueda",
+        "nombre": "Rueda de giro",
+        "descripcion": "Con el índice se gira la punta sin girar la mano."
+      },
+      {
+        "ancla": "anilla-pulgar",
+        "nombre": "Anilla del pulgar",
+        "descripcion": "Al separarla, se abre la punta."
+      },
+      {
+        "ancla": "anilla-dedos",
+        "nombre": "Anilla de los dedos",
+        "descripcion": "Entran el medio y el anular."
+      },
+      {
+        "ancla": "conector",
+        "nombre": "Conector",
+        "descripcion": "Aquí se enchufa el cable de corriente monopolar."
+      }
+    ],
+    "usos": [
+      "Separar tejidos abriendo la punta.",
+      "Rodear un vaso o un conducto.",
+      "Coagular un punto pequeño con corriente."
+    ],
+    "tomas": [
+      {
+        "id": "pistola",
+        "nombre": "Toma con el índice en la rueda",
+        "cuando": "Para disecar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar entra en una anilla, y el medio y el anular en la otra.",
+          "El índice queda libre para girar la rueda.",
+          "Entra con la punta cerrada, ábrela y retírala: el mango no se traba."
+        ]
+      }
+    ],
+    "errores": [
+      "Dar corriente sin ver toda la punta.",
+      "Usarla para jalar tejido delicado: la punta fina lo perfora."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "maryland",
+      "largoMm": 400
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "jomi-laparoscopia",
+      "ogmag-laparoscopia"
+    ]
+  },
+  {
+    "id": "pinza-agarre-laparoscopica",
+    "grupo": "laparoscopica",
+    "funcion": "prension",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Pinza de agarre atraumática",
+    "otrosNombres": [
+      "Grasper laparoscópico",
+      "Atraumatic grasper"
+    ],
+    "resumen": "Pinza laparoscópica de bocado ancho y estrías finas, que sostiene sin lastimar.",
+    "medidas": "Vástago de 34 a 37 cm, casi siempre de 5 mm de grosor; hay de 45 cm para personas con obesidad.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Roma."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Con ventana y estrías finas: reparten la presión."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Largo y fino. El aislante negro evita que la corriente pase a los tejidos vecinos: revísalo antes de usarlo."
+      },
+      {
+        "ancla": "rueda",
+        "nombre": "Rueda de giro",
+        "descripcion": "Con el índice se gira la punta sin girar la mano."
+      },
+      {
+        "ancla": "anilla-pulgar",
+        "nombre": "Anilla del pulgar",
+        "descripcion": "Al separarla, se abre la punta."
+      },
+      {
+        "ancla": "anilla-dedos",
+        "nombre": "Anilla de los dedos",
+        "descripcion": "Entran el medio y el anular."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Deja la pinza cerrada sin apretar."
+      },
+      {
+        "ancla": "conector",
+        "nombre": "Conector",
+        "descripcion": "Aquí se enchufa el cable de corriente monopolar."
+      }
+    ],
+    "usos": [
+      "Sostener y mover el intestino o la vesícula.",
+      "Mantener la tracción mientras la otra mano diseca."
+    ],
+    "tomas": [
+      {
+        "id": "pistola",
+        "nombre": "Toma con el índice en la rueda",
+        "cuando": "Para sostener tejido.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar entra en una anilla, y el medio y el anular en la otra.",
+          "El índice queda libre para girar la rueda.",
+          "Cierra solo lo necesario y deja que la cremallera sostenga."
+        ]
+      }
+    ],
+    "errores": [
+      "Usar una pinza de dientes gruesos en el intestino: lo desgarra.",
+      "Dejarla trabada fuera de la vista."
+    ],
+    "notas": [
+      "Las de dientes gruesos se reservan para el tejido que se va a sacar."
+    ],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "agarre",
+      "largoMm": 400
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "jomi-laparoscopia",
+      "ogmag-laparoscopia",
+      "majumder-colecistectomia-2020"
+    ]
+  },
+  {
+    "id": "tijera-laparoscopica",
+    "grupo": "laparoscopica",
+    "funcion": "dieresis",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Tijera laparoscópica curva",
+    "otrosNombres": [
+      "Laparoscopic scissors"
+    ],
+    "resumen": "Tijera de hojas curvas, como una Metzenbaum, en la punta de un vástago largo.",
+    "medidas": "Vástago de 34 a 37 cm, casi siempre de 5 mm de grosor; hay de 45 cm para personas con obesidad.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Curva y roma."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Se deslizan una sobre la otra."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Largo y fino. El aislante negro evita que la corriente pase a los tejidos vecinos: revísalo antes de usarlo."
+      },
+      {
+        "ancla": "rueda",
+        "nombre": "Rueda de giro",
+        "descripcion": "Con el índice se gira la punta sin girar la mano."
+      },
+      {
+        "ancla": "anilla-pulgar",
+        "nombre": "Anilla del pulgar",
+        "descripcion": "Al separarla, se abre la punta."
+      },
+      {
+        "ancla": "anilla-dedos",
+        "nombre": "Anilla de los dedos",
+        "descripcion": "Entran el medio y el anular."
+      },
+      {
+        "ancla": "conector",
+        "nombre": "Conector",
+        "descripcion": "Aquí se enchufa el cable de corriente monopolar."
+      }
+    ],
+    "usos": [
+      "Cortar tejido fino y adherencias.",
+      "Cortar entre clips.",
+      "Cortar hilo, con una tijera destinada a eso."
+    ],
+    "tomas": [
+      {
+        "id": "pistola",
+        "nombre": "Toma con el índice en la rueda",
+        "cuando": "Para cortar.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar entra en una anilla, y el medio y el anular en la otra.",
+          "El índice queda libre para girar la rueda.",
+          "Corta con la punta y siempre a la vista: el mango no se traba."
+        ]
+      }
+    ],
+    "errores": [
+      "Dar corriente a la tijera cerca del intestino.",
+      "Cortar pegado al clip: puede soltarse."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "tijera",
+      "largoMm": 395
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ogmag-laparoscopia",
+      "jomi-laparoscopia",
+      "majumder-colecistectomia-2020"
+    ]
+  },
+  {
+    "id": "gancho-monopolar",
+    "grupo": "electrocirugia",
+    "funcion": "dieresis",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Gancho monopolar en L",
+    "otrosNombres": [
+      "L-hook",
+      "Electrodo de gancho"
+    ],
+    "resumen": "Alambre en L que levanta una hebra de tejido y la corta con corriente.",
+    "medidas": "Vástago de unos 5 mm. El 3D muestra uno de 42 cm en total, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Concentra la corriente: corta aun en modo de coagulación."
+      },
+      {
+        "ancla": "talon",
+        "nombre": "Talón",
+        "descripcion": "Por el lado de afuera hay más superficie: coagula con más suavidad."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Largo y fino. El aislante negro evita que la corriente pase a los tejidos vecinos: revísalo antes de usarlo."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Se sostiene como un lápiz grueso."
+      },
+      {
+        "ancla": "conector",
+        "nombre": "Conector",
+        "descripcion": "Aquí se enchufa el cable de corriente monopolar."
+      }
+    ],
+    "usos": [
+      "Separar la vesícula del hígado.",
+      "Abrir el peritoneo capa por capa."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Toma de lápiz",
+        "cuando": "Para disecar capa por capa.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice sostienen el mango, uno frente al otro.",
+          "El dedo medio da apoyo por debajo.",
+          "Engancha poco tejido, sepáralo de lo que hay detrás y recién entonces da corriente.",
+          "La corriente se activa con el pedal."
+        ]
+      }
+    ],
+    "errores": [
+      "Dar corriente sin ver la punta y el talón.",
+      "Usarlo con el aislante dañado: quema fuera de la vista.",
+      "Usarlo cerca del duodeno."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "gancho",
+      "largoMm": 420
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sages-hemostasia",
+      "ogmag-laparoscopia",
+      "majumder-colecistectomia-2020"
+    ]
+  },
+  {
+    "id": "aplicador-clips",
+    "grupo": "grapado",
+    "funcion": "hemostasia",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general"
+    ],
+    "nombre": "Aplicador de clips laparoscópico",
+    "otrosNombres": [
+      "Clipadora",
+      "Clip applier"
+    ],
+    "resumen": "Pinza que sostiene un clip en U y lo cierra sobre un vaso o un conducto.",
+    "medidas": "Los hay de 5 y de 10 mm. El 3D muestra uno de 10 mm.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Debe verse por los dos lados antes de cerrar."
+      },
+      {
+        "ancla": "clip",
+        "nombre": "Clip",
+        "descripcion": "Casi siempre de titanio; también los hay absorbibles."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Aplastan el clip."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "De acero."
+      },
+      {
+        "ancla": "rueda",
+        "nombre": "Rueda de giro",
+        "descripcion": "Con el índice se gira la punta sin girar la mano."
+      },
+      {
+        "ancla": "anilla-pulgar",
+        "nombre": "Anilla del pulgar",
+        "descripcion": "Al separarla, se abre la punta."
+      },
+      {
+        "ancla": "anilla-dedos",
+        "nombre": "Anilla de los dedos",
+        "descripcion": "Entran el medio y el anular."
+      }
+    ],
+    "usos": [
+      "Cerrar la arteria y el conducto cístico antes de cortarlos.",
+      "Detener el sangrado de un vaso que se ve bien."
+    ],
+    "tomas": [
+      {
+        "id": "pistola",
+        "nombre": "Toma con el índice en la rueda",
+        "cuando": "Para colocar el clip.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El pulgar entra en una anilla, y el medio y el anular en la otra.",
+          "El índice queda libre para girar la rueda.",
+          "Rodea la estructura entera y comprueba que ves las dos puntas del clip.",
+          "Cierra a fondo, abre y retira sin jalar."
+        ]
+      }
+    ],
+    "errores": [
+      "Cerrar sin ver el otro lado: puede tomar otra estructura.",
+      "Manipular después cerca de los clips: se sueltan.",
+      "Poner clips en un conducto ancho: ahí se prefiere un lazo o una ligadura."
+    ],
+    "notas": [
+      "En la colecistectomía, primero se confirma la visión crítica de seguridad."
+    ],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "clips",
+      "largoMm": 390
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sages-hemostasia",
+      "majumder-colecistectomia-2020",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "portaagujas-laparoscopico",
+    "grupo": "portaagujas",
+    "funcion": "sintesis",
+    "especialidades": [
+      "laparoscopia",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Portaagujas laparoscópico",
+    "otrosNombres": [
+      "Laparoscopic needle holder"
+    ],
+    "resumen": "Portaagujas de vástago largo, con el mango en línea para girar la muñeca al suturar.",
+    "medidas": "Casi siempre de 5 mm de grosor. El 3D muestra uno de 47 cm en total, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Recta o curva."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Solo una se mueve: así cierra con más fuerza."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "De acero, sin corriente."
+      },
+      {
+        "ancla": "rueda",
+        "nombre": "Rueda de giro",
+        "descripcion": "Con el índice se gira la punta sin girar la mano."
+      },
+      {
+        "ancla": "palanca",
+        "nombre": "Palanca",
+        "descripcion": "Al apretarla, cierra la mandíbula."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Traba",
+        "descripcion": "Mantiene firme la aguja."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Descansa en la palma."
+      }
+    ],
+    "usos": [
+      "Suturar y anudar dentro del abdomen."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para suturar.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "El mango descansa en la palma y el pulgar aprieta la palanca.",
+          "Toma la aguja a la vista y gira la muñeca para seguir su curva."
+        ]
+      }
+    ],
+    "errores": [
+      "Perder de vista la aguja dentro del abdomen.",
+      "Tomar tejido con él: lo aplasta."
+    ],
+    "notas": [
+      "Algunos enderezan la aguja solos al cerrarse."
+    ],
+    "modelo": {
+      "tipo": "laparoscopico",
+      "punta": "portaagujas",
+      "largoMm": 475
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ogmag-laparoscopia"
+    ]
+  },
+  {
+    "id": "sonda-foley",
+    "grupo": "sonda",
+    "funcion": "drenaje",
+    "especialidades": [
+      "urologia",
+      "basico",
+      "ginecologia"
+    ],
+    "nombre": "Sonda de Foley de dos vías",
+    "otrosNombres": [
+      "Catéter vesical permanente",
+      "Foley catheter"
+    ],
+    "resumen": "Sonda blanda con un globo cerca de la punta, que la deja fija dentro de la vejiga.",
+    "medidas": "30 a 45 cm de largo. En adultos, de 12 a 24 Fr (1 Fr es un tercio de milímetro). El 3D muestra una de 14 Fr.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Recta y roma."
+      },
+      {
+        "ancla": "ojos",
+        "nombre": "Ojos",
+        "descripcion": "Por aquí entra la orina."
+      },
+      {
+        "ancla": "globo",
+        "nombre": "Globo",
+        "descripcion": "Lleno, impide que la sonda se salga."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Con dos canales: uno para la orina y otro para el globo."
+      },
+      {
+        "ancla": "embudo",
+        "nombre": "Embudo",
+        "descripcion": "Se conecta a la bolsa. El color del aro indica el calibre: verde, 14 Fr."
+      },
+      {
+        "ancla": "valvula",
+        "nombre": "Válvula del globo",
+        "descripcion": "Aquí se conecta la jeringa."
+      }
+    ],
+    "usos": [
+      "Vaciar la vejiga de forma continua.",
+      "Medir la orina durante una cirugía o en cuidados intensivos.",
+      "Con sondas gruesas, manejar un sangrado con coágulos."
+    ],
+    "tomas": [
+      {
+        "id": "guante-esteril",
+        "nombre": "Toma con guante estéril",
+        "cuando": "Para introducirla con técnica estéril.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Limpia el meato y lubrica la sonda.",
+          "Avanza con suavidad hasta que salga orina, y un poco más.",
+          "Recién entonces llena el globo con agua estéril."
+        ]
+      }
+    ],
+    "errores": [
+      "Llenar el globo sin haber visto salir orina: puede romper la uretra.",
+      "Forzar el paso: crea una falsa vía.",
+      "Llenarlo con aire o suero, o por encima del volumen impreso.",
+      "Dejarla más tiempo del necesario: la infección es frecuente."
+    ],
+    "notas": [
+      "En personas con alergia al látex se usa silicona.",
+      "En personas sin circuncisión hay que volver a bajar el prepucio: si no, puede haber parafimosis."
+    ],
+    "modelo": {
+      "tipo": "sonda",
+      "forma": "foley",
+      "largoMm": 380
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-cateterismo",
+      "aua-drenaje-vesical",
+      "msf-foley"
+    ]
+  },
+  {
+    "id": "sonda-nelaton",
+    "grupo": "sonda",
+    "funcion": "drenaje",
+    "especialidades": [
+      "urologia",
+      "basico"
+    ],
+    "nombre": "Sonda recta (Nélaton)",
+    "otrosNombres": [
+      "Sonda para cateterismo intermitente",
+      "Straight catheter"
+    ],
+    "resumen": "Tubo blando de una sola vía, sin globo: se vacía la vejiga y se retira.",
+    "medidas": "El 3D muestra uno de 38 cm y 14 Fr, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Recta y roma."
+      },
+      {
+        "ancla": "ojos",
+        "nombre": "Ojos",
+        "descripcion": "Por aquí entra la orina."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Un solo canal."
+      },
+      {
+        "ancla": "embudo",
+        "nombre": "Embudo",
+        "descripcion": "Su color indica el calibre."
+      }
+    ],
+    "usos": [
+      "Vaciar la vejiga una vez.",
+      "Tomar una muestra de orina limpia.",
+      "Cateterismo intermitente, muchas veces hecho por la misma persona."
+    ],
+    "tomas": [
+      {
+        "id": "guante-esteril",
+        "nombre": "Toma con guante estéril",
+        "cuando": "Para introducirla con técnica estéril.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Limpia el meato y lubrica la sonda.",
+          "Avanza con suavidad hasta que salga orina.",
+          "Al terminar, retírala despacio."
+        ]
+      }
+    ],
+    "errores": [
+      "Forzar el paso ante una resistencia.",
+      "Dejarla puesta: no tiene globo que la sostenga."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "sonda",
+      "forma": "recta",
+      "largoMm": 380
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-cateterismo",
+      "aua-drenaje-vesical"
+    ]
+  },
+  {
+    "id": "dilatador-van-buren",
+    "grupo": "sonda",
+    "funcion": "dilatacion",
+    "especialidades": [
+      "urologia"
+    ],
+    "nombre": "Dilatador uretral de Van Buren",
+    "otrosNombres": [
+      "Sonda metálica uretral",
+      "Van Buren sound"
+    ],
+    "resumen": "Varilla de acero con la punta curva, que ensancha una uretra estrecha.",
+    "medidas": "27,5 cm de largo. En juegos de 12, de 8 a 30 Fr.",
+    "partes": [
+      {
+        "ancla": "placa",
+        "nombre": "Placa",
+        "descripcion": "Plana: muestra hacia dónde mira la curva."
+      },
+      {
+        "ancla": "vastago",
+        "nombre": "Vástago",
+        "descripcion": "Liso y redondo."
+      },
+      {
+        "ancla": "curva",
+        "nombre": "Curva",
+        "descripcion": "Sigue la forma de la uretra masculina."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Roma."
+      },
+      {
+        "ancla": "orificio",
+        "nombre": "Orificio",
+        "descripcion": "Permite atar un hilo guía."
+      }
+    ],
+    "usos": [
+      "Dilatar una estrechez de la uretra, con calibres cada vez mayores.",
+      "Ayudar a pasar un catéter."
+    ],
+    "tomas": [
+      {
+        "id": "tres-dedos",
+        "nombre": "Toma con tres dedos",
+        "cuando": "Para avanzar sin fuerza.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Sostén la placa con las yemas, sin cerrar el puño.",
+          "Deja que avance con suavidad y detente si hay resistencia."
+        ]
+      }
+    ],
+    "errores": [
+      "Forzar el paso: la curva marcada facilita hacer una falsa vía.",
+      "Pasarlo a ciegas en una estrechez de la uretra bulbar."
+    ],
+    "notas": [
+      "Pide mucha experiencia. Hoy se prefiere dilatar sobre una guía o con visión directa."
+    ],
+    "modelo": {
+      "tipo": "sonda",
+      "forma": "van-buren",
+      "largoMm": 275
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msf-van-buren",
+      "furr-estenosis-2020"
+    ]
+  },
+  {
+    "id": "pinza-randall",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "urologia",
+      "cirugia_general"
+    ],
+    "nombre": "Pinza de Randall",
+    "otrosNombres": [
+      "Pinza para cálculos",
+      "Randall stone forceps"
+    ],
+    "resumen": "Pinza curva sin cremallera, con la punta en aro, para sacar cálculos.",
+    "medidas": "23,5 cm (9 ¼ pulgadas). Hay varias curvas.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Curvas, para llegar detrás de una esquina."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "En aro ovalado y liso: abraza el cálculo sin romperlo."
+      }
+    ],
+    "usos": [
+      "Sacar cálculos del riñón en cirugía abierta.",
+      "Sacar cálculos de la vía biliar."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para buscar y retirar un cálculo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Sin cremallera, la mano siente cuánto aprieta.",
+          "Cierra apenas, lo justo para que el cálculo no se escape."
+        ]
+      }
+    ],
+    "errores": [
+      "Apretar de más: el cálculo se parte.",
+      "Cerrarla sin saber qué hay entre las puntas."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 235,
+      "mandibula": "randall",
+      "largoMandibulaMm": 62,
+      "curva": false,
+      "cremallera": false
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sklar-randall"
+    ]
+  },
+  {
+    "id": "cistoscopio",
+    "grupo": "optica",
+    "funcion": "exploracion",
+    "especialidades": [
+      "urologia",
+      "ginecologia"
+    ],
+    "nombre": "Cistoscopio rígido",
+    "otrosNombres": [
+      "Uretrocistoscopio",
+      "Rigid cystoscope"
+    ],
+    "resumen": "Óptica dentro de una camisa metálica, para ver la uretra y la vejiga mientras entra líquido.",
+    "medidas": "Camisas de 15 a 25 Fr. El 3D muestra una de 21 Fr.",
+    "partes": [
+      {
+        "ancla": "ocular",
+        "nombre": "Ocular",
+        "descripcion": "Aquí se mira o se acopla la cámara."
+      },
+      {
+        "ancla": "luz",
+        "nombre": "Entrada de luz",
+        "descripcion": "Se conecta el cable."
+      },
+      {
+        "ancla": "puente",
+        "nombre": "Puente",
+        "descripcion": "Une la óptica con la camisa y deja pasar pinzas."
+      },
+      {
+        "ancla": "llaves",
+        "nombre": "Llaves",
+        "descripcion": "Entrada y salida del líquido."
+      },
+      {
+        "ancla": "camisa",
+        "nombre": "Camisa",
+        "descripcion": "Queda en su lugar aunque se cambie la óptica."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Con la lente inclinada."
+      }
+    ],
+    "usos": [
+      "Ver la uretra y la vejiga.",
+      "Tomar biopsias o retirar un catéter ureteral."
+    ],
+    "tomas": [
+      {
+        "id": "camisa",
+        "nombre": "Toma por la camisa",
+        "cuando": "Para avanzar mirando.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "Una mano sostiene la camisa cerca de las llaves y la otra, la óptica.",
+          "Avanza con el líquido corriendo y siempre con la luz de la uretra a la vista."
+        ]
+      }
+    ],
+    "errores": [
+      "Avanzar sin ver el camino.",
+      "Usar una camisa más gruesa de lo necesario.",
+      "Retirarlo sin vaciar antes la vejiga."
+    ],
+    "notas": [
+      "La uretra se ve mejor con ópticas de 0 a 12°; la cúpula y el cuello de la vejiga, con 70 o 120°."
+    ],
+    "modelo": {
+      "tipo": "endoscopia",
+      "forma": "cistoscopio",
+      "largoMm": 370
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "statpearls-cistoscopia",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "pinza-anillo-vasectomia",
+    "grupo": "pinza_prension",
+    "funcion": "prension",
+    "especialidades": [
+      "urologia"
+    ],
+    "nombre": "Pinza de anillo para vasectomía",
+    "otrosNombres": [
+      "Ringed clamp",
+      "Pinza de Li"
+    ],
+    "resumen": "Pinza cuya punta forma un anillo que rodea el conducto deferente sin lastimarlo.",
+    "medidas": "El 3D muestra uno de 14 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Anillo",
+        "descripcion": "Al cerrar, abraza el conducto."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Rectas."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Fijar el conducto deferente a la piel del escroto.",
+      "Sostenerlo una vez expuesto."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para fijar el conducto deferente.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Con la palma hacia arriba, aplícala a 90° respecto del conducto.",
+          "Al bajar el mango, el conducto se eleva bajo la piel."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomar mucha piel: el conducto se escapa."
+    ],
+    "notas": [
+      "Es parte de la técnica sin bisturí."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "anillo",
+      "largoMandibulaMm": 34,
+      "curva": false,
+      "cremallera": true
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "engenderhealth-vasectomia",
+      "aafp-vasectomia"
+    ]
+  },
+  {
+    "id": "pinza-diseccion-vasectomia",
+    "grupo": "hemostatica",
+    "funcion": "dieresis",
+    "especialidades": [
+      "urologia"
+    ],
+    "nombre": "Pinza disectora para vasectomía",
+    "otrosNombres": [
+      "Dissecting forceps",
+      "Hemostática curva de punta aguda"
+    ],
+    "resumen": "Pinza curva de puntas muy agudas, que atraviesa la piel sin bisturí.",
+    "medidas": "El 3D muestra uno de 13 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Curvas y lisas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas",
+        "descripcion": "Agudas: punzan y separan."
+      },
+      {
+        "ancla": "cremallera",
+        "nombre": "Cremallera",
+        "descripcion": "Dientes que traban las ramas al cerrar: el instrumento queda cerrado sin que la mano apriete."
+      }
+    ],
+    "usos": [
+      "Punzar la piel y separar los tejidos sobre el conducto deferente."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para punzar y abrir.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Punza con una sola de las puntas, a 45°.",
+          "Introduce las dos puntas y ábrelas hasta el doble del ancho del conducto.",
+          "Engancha el conducto y gira la pinza 180° para sacarlo."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla como una hemostática común: las puntas perforan.",
+      "Guardarla sin proteger las puntas."
+    ],
+    "notas": [
+      "Es parte de la técnica sin bisturí."
+    ],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 130,
+      "mandibula": "disectora",
+      "largoMandibulaMm": 34,
+      "curva": true,
+      "cremallera": true
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "engenderhealth-vasectomia",
+      "aafp-vasectomia"
+    ]
+  },
+  {
+    "id": "laringoscopio-macintosh",
+    "grupo": "via_aerea",
+    "funcion": "via_aerea",
+    "especialidades": [
+      "anestesiologia",
+      "basico",
+      "otorrinolaringologia"
+    ],
+    "nombre": "Laringoscopio de Macintosh",
+    "otrosNombres": [
+      "Laringoscopio de hoja curva",
+      "Macintosh laryngoscope"
+    ],
+    "resumen": "Mango con pilas y hoja curva con luz, para ver las cuerdas vocales y pasar un tubo a la tráquea.",
+    "medidas": "Las hojas vienen por números. El 3D muestra uno de 13 cm de hoja, cerca de una n.º 3, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Lleva las pilas. Va siempre en la mano izquierda."
+      },
+      {
+        "ancla": "encaje",
+        "nombre": "Encaje",
+        "descripcion": "Al desplegar la hoja, se enciende la luz."
+      },
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Curva: sigue la forma de la lengua."
+      },
+      {
+        "ancla": "ala",
+        "nombre": "Ala",
+        "descripcion": "Aparta la lengua hacia la izquierda."
+      },
+      {
+        "ancla": "foco",
+        "nombre": "Luz",
+        "descripcion": "Ilumina la laringe."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Se apoya en la vallécula, delante de la epiglotis."
+      }
+    ],
+    "usos": [
+      "Intubar la tráquea.",
+      "Ver la garganta para retirar un cuerpo extraño con la pinza de Magill."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para la laringoscopia directa.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          }
+        ],
+        "pasos": [
+          "Con la mano izquierda, toma el mango abajo, cerca de la hoja, y con el codo pegado al cuerpo.",
+          "Entra por el lado derecho de la boca y lleva la lengua a la izquierda.",
+          "Apoya la punta en la vallécula y levanta hacia adelante y arriba, a 45°."
+        ]
+      }
+    ],
+    "errores": [
+      "Hacer palanca sobre los dientes: se rompen.",
+      "Entrar de golpe hasta el fondo, sin buscar primero la epiglotis.",
+      "Insistir mucho tiempo sin volver a dar oxígeno."
+    ],
+    "notas": [
+      "Prueba la luz antes de empezar."
+    ],
+    "modelo": {
+      "tipo": "via-aerea",
+      "forma": "macintosh",
+      "largoMm": 145
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "litfl-laringoscopia",
+      "qas-laringoscopia"
+    ]
+  },
+  {
+    "id": "pinza-magill",
+    "grupo": "via_aerea",
+    "funcion": "via_aerea",
+    "especialidades": [
+      "anestesiologia",
+      "otorrinolaringologia"
+    ],
+    "nombre": "Pinza de Magill",
+    "otrosNombres": [
+      "Magill forceps"
+    ],
+    "resumen": "Pinza en ángulo que llega a la garganta sin que la mano tape la vista.",
+    "medidas": "24 cm en adultos; 15 a 16 cm en niños.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "codo",
+        "nombre": "Ángulo",
+        "descripcion": "Deja la mano fuera de la línea de visión."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Brazos",
+        "descripcion": "Largos y finos."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Puntas",
+        "descripcion": "En aro y con estrías: sostienen el tubo o el objeto."
+      }
+    ],
+    "usos": [
+      "Guiar un tubo nasotraqueal hacia la laringe.",
+      "Guiar una sonda gástrica.",
+      "Retirar un cuerpo extraño de la garganta.",
+      "Colocar y sacar gasas de la faringe."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Con el laringoscopio en la otra mano.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Tómala con la mano derecha y entra con las puntas cerradas.",
+          "Ábrela solo cuando veas el objeto."
+        ]
+      }
+    ],
+    "errores": [
+      "Tomar el balón del tubo: lo rompe.",
+      "Pinzar la epiglotis o la pared de la faringe.",
+      "Usarla en quien todavía tose con fuerza.",
+      "Empujar el objeto más adentro."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 240,
+      "mandibula": "magill",
+      "largoMandibulaMm": 125,
+      "curva": false,
+      "cremallera": false
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msf-magill",
+      "litfl-magill",
+      "qas-magill"
+    ]
+  },
+  {
+    "id": "canula-guedel",
+    "grupo": "via_aerea",
+    "funcion": "via_aerea",
+    "especialidades": [
+      "anestesiologia",
+      "basico"
+    ],
+    "nombre": "Cánula de Guedel",
+    "otrosNombres": [
+      "Cánula orofaríngea",
+      "Cánula de Mayo",
+      "Oropharyngeal airway"
+    ],
+    "resumen": "Tubo curvo y rígido que impide que la lengua tape la garganta.",
+    "medidas": "Varios tamaños: se mide de la comisura de la boca al ángulo de la mandíbula. El 3D muestra uno de 8 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "reborde",
+        "nombre": "Reborde",
+        "descripcion": "Queda por fuera, sobre los labios."
+      },
+      {
+        "ancla": "mordida",
+        "nombre": "Tramo para morder",
+        "descripcion": "Rígido: los dientes no cierran el paso."
+      },
+      {
+        "ancla": "curva",
+        "nombre": "Curva",
+        "descripcion": "Pasa por encima de la lengua."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Queda detrás de la lengua."
+      }
+    ],
+    "usos": [
+      "Mantener abierta la vía aérea en una persona inconsciente.",
+      "Ayudar a ventilar con bolsa y máscara."
+    ],
+    "tomas": [
+      {
+        "id": "reborde",
+        "nombre": "Toma por el reborde",
+        "cuando": "Para colocarla.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Mide el tamaño antes de abrir la boca.",
+          "Entra con la punta hacia el paladar y gírala 180° al llegar al fondo.",
+          "El reborde debe quedar sobre los labios."
+        ]
+      }
+    ],
+    "errores": [
+      "Ponerla a quien tiene reflejo de náusea: vomita.",
+      "Elegir una muy corta: empuja la lengua hacia atrás.",
+      "Pellizcar los labios contra los dientes."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "via-aerea",
+      "forma": "guedel",
+      "largoMm": 80
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-orofaringea"
+    ]
+  },
+  {
+    "id": "canula-traqueostomia",
+    "grupo": "via_aerea",
+    "funcion": "via_aerea",
+    "especialidades": [
+      "anestesiologia",
+      "otorrinolaringologia"
+    ],
+    "nombre": "Cánula de traqueostomía con balón",
+    "otrosNombres": [
+      "Tubo de traqueostomía",
+      "Tracheostomy tube"
+    ],
+    "resumen": "Tubo curvo y corto que entra a la tráquea por el cuello.",
+    "medidas": "Se elige por el diámetro externo: cerca de 10 mm en la mayoría de las mujeres y 11 mm en la mayoría de los hombres.",
+    "partes": [
+      {
+        "ancla": "obturador",
+        "nombre": "Obturador",
+        "descripcion": "Punta roma que guía la entrada. Se retira de inmediato."
+      },
+      {
+        "ancla": "conector",
+        "nombre": "Conector",
+        "descripcion": "De 15 mm: se une a la bolsa o al ventilador."
+      },
+      {
+        "ancla": "placa",
+        "nombre": "Placa del cuello",
+        "descripcion": "Aquí se atan las cintas."
+      },
+      {
+        "ancla": "tubo",
+        "nombre": "Tubo",
+        "descripcion": "Sigue la curva hacia la tráquea."
+      },
+      {
+        "ancla": "balon",
+        "nombre": "Balón",
+        "descripcion": "Cierra el espacio entre el tubo y la tráquea."
+      },
+      {
+        "ancla": "piloto",
+        "nombre": "Balón piloto",
+        "descripcion": "Muestra si el balón está inflado."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Debe quedar unos centímetros por encima de la carina."
+      }
+    ],
+    "usos": [
+      "Ventilar por tiempo prolongado.",
+      "Asegurar la vía aérea cuando la de arriba está cerrada.",
+      "Aspirar secreciones."
+    ],
+    "tomas": [
+      {
+        "id": "placa",
+        "nombre": "Toma por la placa",
+        "cuando": "Para introducirla con el obturador.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar mantiene el obturador en su lugar.",
+          "Entra siguiendo la curva y retira el obturador enseguida.",
+          "Sostén la placa hasta que las cintas estén atadas."
+        ]
+      }
+    ],
+    "errores": [
+      "Dejar el obturador puesto: no pasa el aire.",
+      "Inflar de más el balón: la presión se mantiene entre 25 y 34 cmH₂O, mejor cerca del mínimo.",
+      "Creer que el «n.º 8» de dos marcas mide lo mismo.",
+      "Dejar que el peso del ventilador tire del tubo."
+    ],
+    "notas": [
+      "Muchas tienen una cánula interna que se saca para limpiarla; el 3D no la muestra."
+    ],
+    "modelo": {
+      "tipo": "via-aerea",
+      "forma": "traqueostomia",
+      "largoMm": 75
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "stgeorges-traqueostomia",
+      "urmc-traqueostomia",
+      "fagan-traqueostomia"
+    ]
+  },
+  {
+    "id": "cuchillo-humby",
+    "grupo": "injerto",
+    "funcion": "dieresis",
+    "especialidades": [
+      "plastica"
+    ],
+    "nombre": "Cuchillo de Humby",
+    "otrosNombres": [
+      "Dermatomo manual",
+      "Humby knife"
+    ],
+    "resumen": "Cuchillo largo con un rodillo que regula el grosor, para tomar injertos de piel.",
+    "medidas": "El 3D muestra uno de 30 cm, como ejemplo. La mayoría de los injertos mide de 0,3 a 0,5 mm de grosor.",
+    "partes": [
+      {
+        "ancla": "hoja",
+        "nombre": "Hoja",
+        "descripcion": "Desechable: una por persona."
+      },
+      {
+        "ancla": "filo",
+        "nombre": "Filo",
+        "descripcion": "Avanza casi acostado sobre la piel."
+      },
+      {
+        "ancla": "rodillo",
+        "nombre": "Rodillo",
+        "descripcion": "La distancia hasta el filo es el grosor del injerto."
+      },
+      {
+        "ancla": "tornillo",
+        "nombre": "Tornillos",
+        "descripcion": "Regulan el rodillo, uno en cada extremo."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Grueso, para una toma firme."
+      }
+    ],
+    "usos": [
+      "Tomar injertos de piel parcial, por lo común del muslo."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar con índice extendido",
+        "cuando": "Para tomar el injerto.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El mango descansa en la palma.",
+          "El índice se extiende hacia el extremo de trabajo.",
+          "Comprueba la abertura con una hoja de bisturí n.º 10 antes de empezar.",
+          "Lubrica la piel con aceite mineral y pide que la estiren.",
+          "Apoya la hoja a unos 45° y avanza con un vaivén corto, como una sierra."
+        ]
+      }
+    ],
+    "errores": [
+      "Regular distinto cada extremo: el injerto sale más grueso de un lado.",
+      "Apretar en vez de deslizar.",
+      "Trabajar sobre piel floja."
+    ],
+    "notas": [
+      "También existen dermatomos eléctricos y de aire."
+    ],
+    "modelo": {
+      "tipo": "aparato",
+      "forma": "humby",
+      "largoMm": 300
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "davis-injerto"
+    ]
+  },
+  {
+    "id": "canula-liposuccion",
+    "grupo": "injerto",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "plastica"
+    ],
+    "nombre": "Cánula de liposucción",
+    "otrosNombres": [
+      "Cánula Mercedes",
+      "Liposuction cannula"
+    ],
+    "resumen": "Tubo de punta roma con tres ventanas, que aspira grasa por incisiones pequeñas.",
+    "medidas": "De 3 a 5 mm de grosor. El 3D muestra uno de 32 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Roma: aparta en vez de cortar."
+      },
+      {
+        "ancla": "ventanas",
+        "nombre": "Ventanas",
+        "descripcion": "Tres, repartidas como la estrella de Mercedes."
+      },
+      {
+        "ancla": "tubo",
+        "nombre": "Tubo",
+        "descripcion": "Las más finas dejan menos irregularidades, pero se tapan más."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Llena la mano."
+      },
+      {
+        "ancla": "conexion",
+        "nombre": "Conexión",
+        "descripcion": "Para la manguera de aspiración."
+      }
+    ],
+    "usos": [
+      "Aspirar grasa por debajo de la piel.",
+      "Obtener grasa para injertarla en otro lugar."
+    ],
+    "tomas": [
+      {
+        "id": "palmar",
+        "nombre": "Toma palmar",
+        "cuando": "Para aspirar.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "La mano que no sostiene la cánula se apoya sobre la piel y siente dónde está la punta.",
+          "Trabaja en abanico y desde dos incisiones, para que los trayectos se crucen."
+        ]
+      }
+    ],
+    "errores": [
+      "Aspirar muy cerca de la piel: deja hoyos y puede dañarla.",
+      "Perder la noción de dónde está la punta: puede perforar la pared del abdomen.",
+      "Aspirar de más: conviene quedarse corto."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "canula",
+      "forma": "liposuccion",
+      "largoMm": 320
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "beck-liposuccion-2014",
+      "cleveland-liposuccion"
+    ]
+  },
+  {
+    "id": "calibre-castroviejo",
+    "grupo": "exploracion",
+    "funcion": "exploracion",
+    "especialidades": [
+      "plastica",
+      "oftalmologia"
+    ],
+    "nombre": "Calibre de Castroviejo",
+    "otrosNombres": [
+      "Compás de Castroviejo",
+      "Castroviejo caliper"
+    ],
+    "resumen": "Compás de puntas finas con una escala de 0 a 20 mm, para medir y marcar en el campo.",
+    "medidas": "Mide de 0 a 20 mm, con marcas cada 1 mm. El 3D muestra uno de 9 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Puntas",
+        "descripcion": "Finas: también dejan una marca en el tejido."
+      },
+      {
+        "ancla": "escala",
+        "nombre": "Escala",
+        "descripcion": "En milímetros; a ojo se estima medio milímetro."
+      },
+      {
+        "ancla": "tornillo",
+        "nombre": "Tornillo",
+        "descripcion": "Fija la medida."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Une los dos brazos."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Plano y estriado."
+      }
+    ],
+    "usos": [
+      "Medir y marcar en el párpado y el ojo.",
+      "Medir colgajos y bordes pequeños."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Toma de lápiz",
+        "cuando": "Para medir.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice sostienen el mango, uno frente al otro.",
+          "El dedo medio da apoyo por debajo.",
+          "Fija la medida antes de apoyar las puntas.",
+          "Lee la escala de frente, no de costado."
+        ]
+      }
+    ],
+    "errores": [
+      "Confiar en un calibre sin comprobarlo: en un estudio, 39 % tenía errores de medio milímetro o más.",
+      "Guardarlo sin proteger las puntas."
+    ],
+    "notas": [
+      "Antes de usarlo, compáralo con una regla estándar."
+    ],
+    "modelo": {
+      "tipo": "aparato",
+      "forma": "calibre",
+      "largoMm": 90
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "alessa-calibres-2021"
+    ]
+  },
+  {
+    "id": "gancho-joseph",
+    "grupo": "disector",
+    "funcion": "separacion",
+    "especialidades": [
+      "plastica",
+      "otorrinolaringologia"
+    ],
+    "nombre": "Gancho doble de Joseph",
+    "otrosNombres": [
+      "Erina doble",
+      "Joseph double hook"
+    ],
+    "resumen": "Dos ganchos finos y paralelos, para levantar un borde de piel más grueso.",
+    "medidas": "16 cm (6 ⅜ pulgadas), con los ganchos separados 7 mm.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Puntas",
+        "descripcion": "Dos, muy agudas."
+      },
+      {
+        "ancla": "gancho",
+        "nombre": "Ganchos",
+        "descripcion": "Pequeños y curvos."
+      },
+      {
+        "ancla": "tallo",
+        "nombre": "Tallo",
+        "descripcion": "Fino."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Delgado, para guiarlo con los dedos."
+      }
+    ],
+    "usos": [
+      "Levantar y separar un borde de piel, sin aplastarlo.",
+      "Levantar la piel de la nariz."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Toma de lápiz",
+        "cuando": "Para levantar el borde con suavidad.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice sostienen el mango, uno frente al otro.",
+          "El dedo medio da apoyo por debajo.",
+          "Engancha la dermis por debajo, no la superficie.",
+          "Reparte la tracción entre los dos ganchos."
+        ]
+      }
+    ],
+    "errores": [
+      "Perder de vista las puntas: pinchan a quien opera y a quien ayuda.",
+      "Traccionar de más: desgarra."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "mango",
+      "largoMm": 162,
+      "mango": "fino",
+      "extremos": [
+        "gancho-doble"
+      ]
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "eyerounds-bandeja-oculoplastica"
+    ]
+  },
+  {
+    "id": "grapadora-piel",
+    "grupo": "grapado",
+    "funcion": "sintesis",
+    "especialidades": [
+      "basico",
+      "cirugia_general"
+    ],
+    "nombre": "Grapadora de piel",
+    "otrosNombres": [
+      "Engrapadora cutánea",
+      "Skin stapler"
+    ],
+    "resumen": "Aparato desechable que cierra la piel con grapas de metal.",
+    "medidas": "El 3D muestra uno de 15 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Cabezal",
+        "descripcion": "De aquí sale la grapa, que se dobla en la piel."
+      },
+      {
+        "ancla": "flecha",
+        "nombre": "Flecha",
+        "descripcion": "Va sobre la línea de la herida: marca el centro de la grapa."
+      },
+      {
+        "ancla": "cargador",
+        "nombre": "Cargador",
+        "descripcion": "Lleva las grapas en fila."
+      },
+      {
+        "ancla": "cuerpo",
+        "nombre": "Cuerpo",
+        "descripcion": "Descansa en la palma."
+      },
+      {
+        "ancla": "palanca",
+        "nombre": "Palanca",
+        "descripcion": "Se aprieta a fondo y se suelta."
+      }
+    ],
+    "usos": [
+      "Cerrar heridas lineales del cuero cabelludo, el tronco, los brazos y las piernas.",
+      "Cerrar la piel al final de una cirugía."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para colocar una grapa.",
+        "dedos": [
+          {
+            "dedo": "palma",
+            "ancla": "apoyo-palma"
+          },
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          }
+        ],
+        "pasos": [
+          "Alguien junta y evierte los bordes con pinzas.",
+          "Apoya el cabezal perpendicular y centrado en la herida, sin apretar.",
+          "Aprieta la palanca a fondo, suéltala y retira.",
+          "Deja de 0,5 a 1 cm entre grapas."
+        ]
+      }
+    ],
+    "errores": [
+      "Apretarla contra la piel: la grapa queda hundida y puede cortar la circulación.",
+      "Grapar con los bordes metidos hacia adentro.",
+      "Soltar la palanca a medio camino."
+    ],
+    "notas": [
+      "La barra de la grapa debe quedar unos milímetros por encima de la piel."
+    ],
+    "modelo": {
+      "tipo": "aparato",
+      "forma": "grapadora",
+      "largoMm": 150
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-grapas",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "quitagrapas",
+    "grupo": "grapado",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico",
+      "cirugia_general"
+    ],
+    "nombre": "Quitagrapas",
+    "otrosNombres": [
+      "Extractor de grapas",
+      "Staple remover"
+    ],
+    "resumen": "Pinza que dobla la grapa por el medio para que sus puntas salgan solas.",
+    "medidas": "El 3D muestra uno de 12 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Mandíbulas",
+        "descripcion": "Cortas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Puntas",
+        "descripcion": "Dos dientes van por debajo de la grapa y uno la empuja desde arriba."
+      }
+    ],
+    "usos": [
+      "Retirar grapas de piel."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para retirar una grapa.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Desliza la punta de abajo entre la grapa y la piel.",
+          "Cierra a fondo: las patas de la grapa se levantan.",
+          "Muévela apenas de lado a lado hasta ver libres las dos puntas."
+        ]
+      }
+    ],
+    "errores": [
+      "Jalar hacia arriba mientras cierras: duele y desgarra.",
+      "Retirar todas de corrido: quita primero una de cada dos y mira si la herida se abre."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 120,
+      "mandibula": "quitagrapas",
+      "largoMandibulaMm": 18,
+      "curva": false,
+      "cremallera": false
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "bccampus-retiro-suturas",
+      "msd-grapas"
+    ]
+  },
+  {
+    "id": "electrobisturi",
+    "grupo": "electrocirugia",
+    "funcion": "dieresis",
+    "especialidades": [
+      "basico",
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Lápiz de electrobisturí",
+    "otrosNombres": [
+      "Bisturí eléctrico monopolar",
+      "Electrosurgical pencil"
+    ],
+    "resumen": "Mango con un electrodo que corta y coagula con corriente.",
+    "medidas": "El 3D muestra uno de 19 cm, sin el cable, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Electrodo",
+        "descripcion": "De hoja; se cambia por otros de aguja o de bola."
+      },
+      {
+        "ancla": "aislante",
+        "nombre": "Aislante",
+        "descripcion": "Protege lo que no se quiere tocar."
+      },
+      {
+        "ancla": "corte",
+        "nombre": "Botón de corte",
+        "descripcion": "Amarillo en la mayoría de las marcas."
+      },
+      {
+        "ancla": "coagulacion",
+        "nombre": "Botón de coagulación",
+        "descripcion": "Azul en la mayoría de las marcas."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Aislado."
+      },
+      {
+        "ancla": "cable",
+        "nombre": "Cable",
+        "descripcion": "Va al generador."
+      }
+    ],
+    "usos": [
+      "Cortar tejido por debajo de la piel con poco sangrado.",
+      "Coagular vasos pequeños."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Toma de lápiz",
+        "cuando": "Para cortar y coagular.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice sostienen el mango, uno frente al otro.",
+          "El dedo medio da apoyo por debajo.",
+          "El índice maneja los botones.",
+          "Toca el tejido con el borde del electrodo y activa solo mientras lo ves."
+        ]
+      }
+    ],
+    "errores": [
+      "Dejarlo suelto sobre el campo: va siempre en su funda aislante.",
+      "Activarlo antes de que se seque el alcohol de la piel, o cerca de oxígeno: puede haber fuego.",
+      "Raspar la punta con una lija: se limpia con una esponja.",
+      "Enrollar el cable en una pinza de metal."
+    ],
+    "notas": [
+      "La placa de retorno va sobre piel seca y músculo grande, lejos de huesos, cicatrices e implantes.",
+      "Usa la potencia más baja que haga el trabajo."
+    ],
+    "modelo": {
+      "tipo": "aparato",
+      "forma": "electrobisturi",
+      "largoMm": 190
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "cordero-electrocirugia-2015",
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "canula-poole",
+    "grupo": "aspiracion",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "cirugia_general",
+      "ginecologia"
+    ],
+    "nombre": "Cánula de Poole",
+    "otrosNombres": [
+      "Poole suction"
+    ],
+    "resumen": "Cánula con muchos orificios, para aspirar mucho líquido del abdomen.",
+    "medidas": "El 3D muestra uno de 23 cm, como ejemplo.",
+    "partes": [
+      {
+        "ancla": "conexion",
+        "nombre": "Conexión",
+        "descripcion": "Para la manguera."
+      },
+      {
+        "ancla": "union",
+        "nombre": "Unión",
+        "descripcion": "La camisa se desenrosca: queda un tubo fino por dentro."
+      },
+      {
+        "ancla": "camisa",
+        "nombre": "Camisa",
+        "descripcion": "Con muchos orificios: si uno se tapa, los demás siguen."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta",
+        "descripcion": "Roma."
+      }
+    ],
+    "usos": [
+      "Aspirar grandes cantidades de sangre, líquido o suero de lavado dentro del abdomen."
+    ],
+    "tomas": [
+      {
+        "id": "lapicero",
+        "nombre": "Toma de lápiz",
+        "cuando": "Para aspirar en profundidad.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          }
+        ],
+        "pasos": [
+          "El pulgar y el índice sostienen el mango, uno frente al otro.",
+          "El dedo medio da apoyo por debajo.",
+          "Déjala apoyada en el fondo, donde se junta el líquido."
+        ]
+      }
+    ],
+    "errores": [
+      "Usarla para un punto que sangra: aspira en todos lados a la vez; para eso sirve una cánula fina."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "canula",
+      "forma": "poole",
+      "largoMm": 230
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-instrumentos-estudiantes"
+    ]
+  },
+  {
+    "id": "anoscopio",
+    "grupo": "especulo",
+    "funcion": "exploracion",
+    "especialidades": [
+      "cirugia_general"
+    ],
+    "nombre": "Anoscopio con obturador",
+    "otrosNombres": [
+      "Anoscope"
+    ],
+    "resumen": "Tubo corto con mango, para ver el conducto anal.",
+    "medidas": "En adultos, unos 7 cm de largo y 19 mm de grosor.",
+    "partes": [
+      {
+        "ancla": "obturador",
+        "nombre": "Obturador",
+        "descripcion": "Redondea la punta para entrar. Se retira una vez dentro."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Punta del obturador",
+        "descripcion": "Roma y lubricada."
+      },
+      {
+        "ancla": "tubo",
+        "nombre": "Tubo",
+        "descripcion": "Algunos tienen una ranura a lo largo."
+      },
+      {
+        "ancla": "reborde",
+        "nombre": "Reborde",
+        "descripcion": "Marca hasta dónde entra."
+      },
+      {
+        "ancla": "mango",
+        "nombre": "Mango",
+        "descripcion": "Se sostiene con el puño."
+      }
+    ],
+    "usos": [
+      "Ver hemorroides, fisuras y otras lesiones del conducto anal."
+    ],
+    "tomas": [
+      {
+        "id": "mano-llena",
+        "nombre": "Toma a mano llena",
+        "cuando": "Para introducirlo.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "apoyo-pulgar"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "apoyo-anular"
+          }
+        ],
+        "pasos": [
+          "El pulgar mantiene el obturador en su lugar.",
+          "Lubrica, entra despacio y retira el obturador.",
+          "Mira mientras lo sacas, girándolo para ver toda la vuelta."
+        ]
+      }
+    ],
+    "errores": [
+      "Volver a meter el obturador con el tubo adentro: pellizca la mucosa.",
+      "Soltar el obturador al entrar."
+    ],
+    "notas": [
+      "Los que tienen ranura no se giran: se sacan y se vuelven a introducir."
+    ],
+    "modelo": {
+      "tipo": "aparato",
+      "forma": "anoscopio",
+      "largoMm": 104
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "msd-anoscopia"
+    ]
+  },
+  {
+    "id": "tijera-lister",
+    "grupo": "tijera",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Tijera de Lister",
+    "otrosNombres": [
+      "Tijera para vendajes",
+      "Bandage scissors"
+    ],
+    "resumen": "Tijera en ángulo con un botón romo en la hoja de abajo, para cortar vendas sin tocar la piel.",
+    "medidas": "14 cm (5 ½ pulgadas); también más largas.",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "codo",
+        "nombre": "Ángulo",
+        "descripcion": "Mantiene la mano lejos de la piel."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Cortan vendas, gasas y telas."
+      },
+      {
+        "ancla": "punta",
+        "nombre": "Botón romo",
+        "descripcion": "Se desliza entre la venda y la piel."
+      }
+    ],
+    "usos": [
+      "Retirar vendajes y apósitos.",
+      "Cortar gasas y ropa."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para cortar un vendaje.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Apoya el botón romo contra la piel y deslízalo por debajo de la venda.",
+          "Avanza con cortes cortos."
+        ]
+      }
+    ],
+    "errores": [
+      "Poner la hoja aguda del lado de la piel.",
+      "Usarla en tejidos."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 140,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 46,
+      "curva": false,
+      "cremallera": false,
+      "puntas": "vendaje",
+      "anguloGrados": 32
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sklar-lister"
+    ]
+  },
+  {
+    "id": "tijera-spencer",
+    "grupo": "tijera",
+    "funcion": "auxiliar",
+    "especialidades": [
+      "basico"
+    ],
+    "nombre": "Tijera de Spencer",
+    "otrosNombres": [
+      "Tijera para retirar puntos",
+      "Stitch scissors"
+    ],
+    "resumen": "Tijera pequeña con un ganchito en una hoja, que levanta el punto antes de cortarlo.",
+    "medidas": "9 u 11,5 cm (3 ½ y 4 ½ pulgadas).",
+    "partes": [
+      {
+        "ancla": "anilla-a",
+        "nombre": "Anillas",
+        "descripcion": "Por aquí entran las puntas del pulgar y del anular."
+      },
+      {
+        "ancla": "ramas",
+        "nombre": "Ramas (mangos)",
+        "descripcion": "Unen las anillas con la articulación y dan el largo del instrumento."
+      },
+      {
+        "ancla": "articulacion",
+        "nombre": "Articulación",
+        "descripcion": "Punto donde se cruzan las dos ramas y giran."
+      },
+      {
+        "ancla": "mandibulas",
+        "nombre": "Hojas",
+        "descripcion": "Cortas y delgadas."
+      },
+      {
+        "ancla": "punta-trabajo",
+        "nombre": "Gancho",
+        "descripcion": "Levanta el hilo e impide que resbale."
+      }
+    ],
+    "usos": [
+      "Retirar puntos de piel."
+    ],
+    "tomas": [
+      {
+        "id": "tripode",
+        "nombre": "Toma en trípode (dedos en las anillas)",
+        "cuando": "Para retirar un punto.",
+        "dedos": [
+          {
+            "dedo": "pulgar",
+            "ancla": "anilla-a"
+          },
+          {
+            "dedo": "anular",
+            "ancla": "anilla-b"
+          },
+          {
+            "dedo": "medio",
+            "ancla": "apoyo-medio"
+          },
+          {
+            "dedo": "indice",
+            "ancla": "apoyo-indice"
+          }
+        ],
+        "pasos": [
+          "Introduce solo las puntas del pulgar y del anular en las anillas.",
+          "Extiende el índice hacia la articulación: estabiliza la punta.",
+          "Levanta el nudo con una pinza.",
+          "Pasa el gancho por debajo del hilo, cerca de la piel.",
+          "Corta por debajo del nudo, pegado a la piel, y jala el nudo."
+        ]
+      }
+    ],
+    "errores": [
+      "Cortar los dos lados del nudo: queda hilo adentro.",
+      "Arrastrar por dentro del tejido el hilo que estaba afuera: lleva bacterias.",
+      "Cortar tejido con ella."
+    ],
+    "notas": [],
+    "modelo": {
+      "tipo": "anillas",
+      "largoMm": 90,
+      "mandibula": "tijera",
+      "largoMandibulaMm": 22,
+      "curva": false,
+      "cremallera": false,
+      "puntas": "gancho"
+    },
+    "foto": null,
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sklar-spencer",
+      "wistech-retiro-puntos",
+      "bccampus-retiro-suturas"
+    ]
   }
 ]

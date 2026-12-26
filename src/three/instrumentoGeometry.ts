@@ -1,8 +1,10 @@
-import { BufferGeometry, CylinderGeometry, ExtrudeGeometry, Matrix4, Shape, TorusGeometry, Vector2 } from 'three'
+import { BufferGeometry, CylinderGeometry, ExtrudeGeometry, Matrix4, Shape, SphereGeometry, TorusGeometry, Vector2 } from 'three'
 import type { HojaBisturi, ModeloInstrumento } from '../content/schema'
 import { APERTURA_INICIAL, MOVIMIENTO } from '../data/instrumental'
 import { abrebocasGoma, canula, conMango, forcepsDental, jeringa, pinzaAcodada, pinzaEspecial, retractorBucal } from './instrumentoDental'
 import { bulldog, blefarostato, conoOtico, especuloNasal, especuloVaginal, forcepsObstetrico, hohmann, martillo, separadorDeMarco, sierraDeAlambre, tipoPistola } from './instrumentoEspecial'
+import { aparato, sonda, viaAerea } from './instrumentoAparatos'
+import { endoscopia, laparoscopico, liposuccion, poole } from './instrumentoEndoscopico'
 import {
   anillo,
   Armado,
@@ -35,7 +37,16 @@ export type { InstrumentoConstruido, Material } from './instrumentoPiezas'
 // un estiramiento y un desplazamiento.
 // Las piezas básicas están en instrumentoPiezas.ts y las familias dentales, en
 // instrumentoDental.ts; las de otras especialidades (espéculos, separadores de
-// marco, fórceps obstétrico…), en instrumentoEspecial.ts.
+// marco, fórceps obstétrico…), en instrumentoEspecial.ts; las laparoscópicas y
+// endoscópicas, en instrumentoEndoscopico.ts, y las sondas, la vía aérea y los
+// aparatos sueltos, en instrumentoAparatos.ts.
+
+/** Sección de las ramas: un óvalo algo aplanado, cómodo de sostener. */
+const OVALADA: V2[] = Array.from({ length: 24 }, (_, i) => {
+  const g = (i / 24) * Math.PI * 2
+  const pot = (x: number) => Math.sign(x) * Math.abs(x) ** 0.75
+  return [pot(Math.cos(g)), pot(Math.sin(g))]
+})
 
 // ─── Instrumentos con anillas ───────────────────────────────────────────────
 
@@ -58,6 +69,11 @@ const GIRO_MAXIMO: Record<Mandibula, number> = {
   reduccion: 14,
   satinsky: 11,
   'angulo-recto': 14,
+  magill: 8,
+  randall: 11,
+  anillo: 10,
+  disectora: 14,
+  quitagrapas: 13,
 }
 
 /** Cuánto se arquea hacia afuera cada mandíbula (mm), con las puntas juntas. */
@@ -67,6 +83,8 @@ const ARQUEO: Partial<Record<Mandibula, number>> = { allis: 2.2, babcock: 2.6, c
 const DOBLEZ: Partial<Record<Mandibula, V2[]>> = {
   satinsky: [[0, 0], [0.22, 0], [0.32, 0.05], [0.46, 0.27], [0.56, 0.32], [0.84, 0.32], [0.91, 0.28], [1, 0.12]],
   'angulo-recto': [[0, 0], [0.4, 0], [0.8, 0.01], [0.93, 0.06], [0.985, 0.17], [1, 0.36]],
+  magill: [[0, 0], [0.2, 0], [0.32, 0.03], [0.5, 0.13], [1, 0.5]],
+  randall: [[0, 0], [0.4, 0.01], [0.66, 0.08], [0.85, 0.27], [0.96, 0.52], [1, 0.7]],
 }
 
 function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): InstrumentoConstruido {
@@ -78,9 +96,11 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
   const t = 2.4 // espesor de cada rama
   const R = 9.5 // radio de la anilla (al centro del aro)
   const tubo = 1.9
-  const h = R + tubo + 0.8 + (auto ? 9 : 0) // separación de cada anilla al eje
   const xFin = -(L - J) // extremo de atrás
   const xR = xFin + R + tubo // centro de las anillas
+  // Separación de cada anilla al eje. En los autoestáticos, la justa para que
+  // al abrirlos del todo las anillas queden juntas y no se encimen.
+  const h = R + tubo + 0.8 + (auto ? -xR * Math.sin((GIRO_MAXIMO[m.mandibula] * Math.PI) / 180) : 0)
   const a = new Armado()
   const arqueo = ARQUEO[m.mandibula] ?? 0
 
@@ -146,33 +166,57 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
         return tramos([[0, 4.6], [0.25, 3.4], [1, 2.4]])(s) * redondeo(s, 0.94)
       case 'angulo-recto':
         return tramos([[0, 4.4], [0.5, 3], [1, 1.8]])(s) * redondeo(s, 0.94)
+      case 'magill':
+        return tramos([[0, 4.4], [0.15, 3.4], [0.86, 2.6], [0.9, 1.6], [1, 1.2]])(s)
+      case 'randall':
+        return tramos([[0, 4.4], [0.3, 3.4], [0.72, 2.6], [0.8, 1.6], [1, 1.2]])(s)
+      case 'anillo':
+        return tramos([[0, 4.4], [0.3, 3.2], [1, 2]])(s)
+      case 'disectora':
+        return lerp(4.2, 0.35, s ** 1.1)
+      case 'quitagrapas':
+        return tramos([[0, 6.4], [0.5, 5], [1, 3.4]])(s)
       case 'tijera': {
         const p = m.puntas ?? 'roma-roma'
+        // Lister: la hoja de abajo termina en un botón romo que se desliza sin lastimar la piel.
+        if (p === 'vendaje') return lado === 'a' ? tramos([[0, 7.4], [0.86, 4.2], [0.93, 4.4], [1, 5.2]])(s) * redondeo(s, 0.93) : lerp(7.4, 3, s) * redondeo(s, 0.9)
         const aguda = p === 'aguda-aguda' || (p === 'aguda-roma' && lado === 'a')
         return aguda ? lerp(6.4, 0.25, s ** 1.15) : lerp(6.4, 2.6, s) * redondeo(s, 0.88)
       }
     }
   }
   // Hasta dónde llega la mandíbula maciza (en la pinza de Foerster, el resto es el aro).
-  const finMacizo = m.mandibula === 'esponja' ? 0.72 : 1
+  const finMacizo = m.mandibula === 'esponja' ? 0.72 : m.mandibula === 'anillo' ? 0.8 : 1
 
   for (const lado of ['a', 'b'] as const) {
     const sg = lado === 'a' ? 1 : -1
     const zc = sg * (t / 2)
     const cy = (x: number) => curvaY(x, lado)
 
-    a.agregar(lado, 'acero', anillo(R, tubo, xR, sg * h, zc))
+    // Las dos anillas quedan en el mismo plano; las ramas se separan en
+    // altura recién al llegar a la articulación, donde una cruza sobre la otra.
+    const altura = (s: number) => zc * suave(Math.min(1, Math.max(0, (s - 0.45) / 0.45)))
+    const aro = anillo(R, tubo, 0, 0, 0, 0.95)
+    aro.scale(1.1, 1, 1)
+    aro.translate(xR, sg * h, 0)
+    a.agregar(lado, 'acero', aro)
 
-    // Rama: de la anilla a la articulación, en una curva suave.
+    // Rama: de la anilla a la articulación, en una curva suave y de sección ovalada.
     const dx = -xR
     const dy = -sg * h
     const dl = Math.hypot(dx, dy)
-    const inicio: V2 = [xR + (dx / dl) * R, sg * h + (dy / dl) * R]
+    const inicio: V2 = [xR + (dx / dl) * R * 1.02, sg * h + (dy / dl) * R]
     const rama = (s: number): V2 => [lerp(inicio[0], -3, s), inicio[1] * (1 - suave(Math.min(1, s * 1.15)))]
-    a.agregar(lado, 'acero', barrido(28, rama, tramos([[0, 4.2], [0.25, 3.4], [0.75, 3.6], [1, 5]]), () => t, zc))
+    const anchoRama = tramos([[0, 4.4], [0.25, 3.5], [0.75, 3.8], [1, 6]])
+    const altoRama = tramos([[0, 3.3], [0.3, 3.1], [0.7, 2.9], [0.95, t], [1, t]])
+    a.agregar(lado, 'acero', barra(
+      Array.from({ length: 49 }, (_, i): V3 => [...rama(i / 48), altura(i / 48)]),
+      (s) => [altoRama(s) / 2, anchoRama(s) / 2],
+      { perfil: OVALADA },
+    ))
 
     // Caja de la articulación.
-    a.agregar(lado, 'acero', barrido(10, (s) => [lerp(-6, 6, s), 0], (s) => 7.2 * redondeo(Math.abs(s - 0.5) * 2, 0.55), () => t, zc))
+    a.agregar(lado, 'acero', barrido(28, (s) => [lerp(-7.5, 6.5, s), 0], (s) => 8 * redondeo(Math.abs(s - 0.5) * 2, 0.3), () => t, zc))
 
     // Mandíbula u hoja, de la articulación a la punta.
     if (curvada) {
@@ -180,7 +224,7 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
         const p = perfilCurvo(i / 64)
         return [p.x, cy(p.x), zc + p.z]
       })
-      a.agregar(lado, 'acero', barra(pts, (s) => [lerp(t, t * 0.85, s) / 2, anchoMandibula(s, lado) / 2], { perfil: CUADRADA, aristas: true }))
+      a.agregar(lado, 'acero', barra(pts, (s) => [lerp(t, m.mandibula === 'disectora' ? 0.4 : t * 0.85, s) / 2, anchoMandibula(s, lado) / 2], { perfil: CUADRADA, aristas: true }))
     } else {
       a.agregar(lado, 'acero', barrido(angulo ? 60 : 24, (s) => doblar([s * J * finMacizo, cy(s * J * finMacizo)]), (s) => anchoMandibula(s * finMacizo, lado), (s) => lerp(t, t * 0.85, s), zc))
     }
@@ -188,16 +232,22 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
     // Cremallera: una lengüeta dentada en cada rama, cerca de las anillas.
     if (m.cremallera) {
       const xc = xR + R + tubo + 3
-      const largo = 11
-      const y0 = sg * 0.4
-      // Nace en la rama, a la altura que esta tiene en ese punto.
-      const y1 = rama((xc + largo / 2 - inicio[0]) / (-3 - inicio[0]))[1]
-      const alto = Math.abs(y1 - y0)
-      a.agregar(lado, 'acero', caja(largo, alto, t * 0.8, xc + largo / 2, (y0 + y1) / 2, zc))
-      for (let i = 0; i < 5; i++) {
-        a.agregar(lado, 'oscuro', caja(0.9, 0.9, t * 0.82, xc + 1.5 + i * 2, y0 - sg * 0.2, zc, Math.PI / 4))
+      const largo = 9
+      const sRama = (xc + largo / 2 - inicio[0]) / (-3 - inicio[0])
+      // Cada lengüeta nace en su rama y pasa la línea media: al cerrar, una queda sobre la otra.
+      const y0 = -sg * 3.6
+      const y1 = rama(sRama)[1]
+      const zLengueta = sg * 0.85
+      const lengueta: V3[] = Array.from({ length: 21 }, (_, i) => {
+        const s = i / 20
+        return [xc + largo / 2 + 1.1 * Math.sin(Math.PI * s), lerp(y1, y0, s), lerp(altura(sRama), zLengueta, suave(Math.min(1, s * 2.4)))]
+      })
+      a.agregar(lado, 'acero', barra(lengueta, (s) => [lerp(1.3, 0.72, Math.min(1, s * 2.4)), (lerp(largo, 6.2, suave(s)) / 2) * redondeo(s, 0.94)], { perfil: CUADRADA, aristas: true }))
+      // Dientes en la cara que mira a la otra lengüeta: tres escalones.
+      for (let i = 0; i < 3; i++) {
+        a.agregar(lado, 'oscuro', caja(5.4, 0.9, 0.5, xc + largo / 2 + 0.6, y0 + sg * (1.1 + i * 1.7), zLengueta - sg * 0.72, 0))
       }
-      if (lado === 'a') a.ancla('cremallera', 'a', xc + largo / 2, (y0 + y1) / 2, t + 0.4)
+      if (lado === 'a') a.ancla('cremallera', 'a', xc + largo / 2, (y0 + y1) / 2, t + 0.6)
     }
 
     // Portaagujas Olsen-Hegar: tijera entre la articulación y las mandíbulas.
@@ -207,6 +257,40 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
 
     // Puntas especiales.
     switch (m.mandibula) {
+      case 'magill':
+      case 'randall': {
+        // Punta en aro ovalado, que sigue la inclinación de la mandíbula.
+        const [medio, ancho] = m.mandibula === 'magill' ? [7, 3.6] : [6, 3.4]
+        const p = perfilCurvo(1)
+        const g = new TorusGeometry(ancho, 1, 14, 40)
+        g.scale(medio / ancho, 1, 0.95)
+        g.translate(-medio * 0.6, 0, 0)
+        g.rotateY(-p.giro)
+        g.translate(p.x, 0, zc + p.z)
+        a.agregar(lado, 'acero', g)
+        for (let k = -3; k <= 3; k++) {
+          const e = caja(0.35, 1.5, 0.12, k * 1.5 - medio * 0.6, -sg * (ancho * Math.sqrt(1 - ((k * 1.5) / medio) ** 2)), 0.98)
+          e.rotateY(-p.giro)
+          e.translate(p.x, 0, zc + p.z)
+          a.agregar(lado, 'oscuro', e)
+        }
+        break
+      }
+      case 'anillo': {
+        // Medio aro en cada mandíbula: al cerrar forman un anillo.
+        const g = new TorusGeometry(J * 0.1, 0.85, 14, 40, Math.PI)
+        if (sg > 0) g.rotateZ(Math.PI)
+        g.translate(J * 0.9, 0, 0)
+        a.agregar(lado, 'acero', g, barrido(10, (s) => [lerp(J * 0.74, J * 0.81, s), -sg * lerp(0.2, 0.6, s)], () => 1.6, () => 1.7, zc * lerp(1, 0.2, 0.6)))
+        break
+      }
+      case 'quitagrapas': {
+        // Una rama con dos dientes que van por debajo de la grapa; la otra, con uno que la dobla.
+        const diente = (z: number, y: number) => barra([[J - 3, y, z * 0.7], [J + 1, y * 0.8, z], [J + 7, y * 0.3, z]], (s) => [lerp(0.85, 0.5, s), lerp(1.4, 0.45, s)], { perfil: CUADRADA, aristas: true })
+        if (lado === 'a') a.agregar('a', 'filo', diente(0, -0.6))
+        else a.agregar('b', 'filo', diente(-1.9, 0.6), diente(1.9, 0.6))
+        break
+      }
       case 'babcock': {
         // Cabeza fenestrada: un aro aplanado al final de la mandíbula.
         const g = new TorusGeometry(2.6, 0.6, 8, 24)
@@ -277,6 +361,24 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
       }
     }
 
+    // Botón romo de la tijera de Lister, al final de la hoja de abajo.
+    if (m.puntas === 'vendaje' && lado === 'a') {
+      const [bx, by] = doblar([J + 1.5, 0])
+      const g = new SphereGeometry(1, 28, 20)
+      g.scale(5.5, 2.9, 1.9)
+      g.rotateZ(angulo)
+      g.translate(bx, by, zc)
+      a.agregar('a', 'acero', g)
+    }
+
+    // Muesca de la tijera de Spencer: un ganchito que levanta el punto.
+    if (m.puntas === 'gancho' && lado === 'a') {
+      const g = new TorusGeometry(1.5, 0.45, 12, 24, Math.PI * 1.15)
+      g.rotateZ(Math.PI * 0.95)
+      g.translate(J * 0.93, 0.6, zc)
+      a.agregar('a', 'acero', g)
+    }
+
     // Estrías de la mandíbula, visibles como líneas oscuras en la cara de arriba.
     if (lado === 'a') {
       if (m.mandibula === 'intestinal') {
@@ -284,7 +386,7 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
         for (const k of [-0.6, 0.6]) {
           a.agregar('a', 'oscuro', barrido(16, (s) => [lerp(J * 0.12, J * 0.95, s), cy(lerp(J * 0.12, J * 0.95, s)) + k], () => 0.25, () => 0.12, t + 0.05))
         }
-      } else if (doblez) {
+      } else if (doblez && (m.mandibula === 'satinsky' || m.mandibula === 'angulo-recto')) {
         // Estrías finas que siguen los dobleces.
         for (let s = m.mandibula === 'satinsky' ? 0.5 : 0.35; s < 0.96; s += 1.4 / J) {
           const p = perfilCurvo(s)
@@ -308,10 +410,13 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
     }
   }
 
-  // Tornillo de la articulación.
-  const tornillo = new CylinderGeometry(1.9, 1.9, t * 2 + 0.7, 20)
+  // Tornillo de la articulación, con su ranura.
+  const tornillo = new CylinderGeometry(2.1, 2.1, t * 2 + 0.7, 36)
   tornillo.rotateX(Math.PI / 2)
+  const aroTornillo = new TorusGeometry(2.25, 0.16, 8, 40)
+  aroTornillo.translate(0, 0, t + 0.02)
   a.agregar('fijo', 'acero', tornillo)
+  a.agregar('fijo', 'oscuro', aroTornillo, caja(3.4, 0.5, 0.2, 0, 0, t + 0.34, 0.5))
 
   const topeA = t + 0.4
   a.ancla('anilla-a', 'a', xR, h + R * 0.7, topeA)
@@ -324,8 +429,12 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
   const [fx, fy] = doblar([final.x, m.mandibula === 'abrebocas' ? curvaY(J) + 3 : curvaY(final.x)])
   a.ancla('mandibulas', 'a', mx, my, topeA + medio.z)
   a.ancla('punta', 'a', fx, fy, topeA + final.z)
+  if (m.mandibula === 'magill' || m.mandibula === 'randall') a.ancla('punta-trabajo', 'a', final.x, 0, topeA + final.z + 1.5)
+  if (m.mandibula === 'anillo') a.ancla('punta-trabajo', 'a', J * 0.92, J * 0.1, 2)
+  if (m.puntas === 'gancho') a.ancla('punta-trabajo', 'a', J * 0.93, -1, topeA)
   if (angulo) a.ancla('codo', 'a', x0Doblez, 0, topeA)
-  if (doblez) a.ancla('codo', 'a', perfilCurvo(m.mandibula === 'satinsky' ? 0.45 : 0.86).x, 0, topeA + perfilCurvo(m.mandibula === 'satinsky' ? 0.45 : 0.86).z)
+  const xCodo = m.mandibula === 'satinsky' || m.mandibula === 'magill' ? 0.45 : 0.86
+  if (doblez) a.ancla('codo', 'a', perfilCurvo(xCodo).x, 0, topeA + perfilCurvo(xCodo).z)
   if (m.mandibula === 'tenaculo') a.ancla('diente', 'b', J - 0.8, curvaY(J, 'b') - 2, 0.6)
   if (m.mandibula === 'abrebocas') a.ancla('gomas', 'a', J - 2.5, 5.5, -11)
   if (m.tijeraIncluida) a.ancla('tijera', 'a', J * 0.2, 0, topeA + 0.3)
@@ -794,7 +903,8 @@ export function construirInstrumento(m: ModeloInstrumento, hoja?: HojaBisturi): 
     case 'jeringa':
       return jeringa(m.largoMm)
     case 'canula':
-      return canula(m)
+      if (m.forma === 'poole') return poole(m.largoMm)
+      return m.forma === 'liposuccion' ? liposuccion(m.largoMm) : canula(m)
     case 'bloque':
       return abrebocasGoma(m.largoMm)
     case 'especulo':
@@ -813,6 +923,16 @@ export function construirInstrumento(m: ModeloInstrumento, hoja?: HojaBisturi): 
       return martillo(m.largoMm)
     case 'sierra':
       return sierraDeAlambre(m.largoMm)
+    case 'laparoscopico':
+      return laparoscopico(m)
+    case 'endoscopia':
+      return endoscopia(m)
+    case 'sonda':
+      return sonda(m)
+    case 'via-aerea':
+      return viaAerea(m)
+    case 'aparato':
+      return aparato(m)
   }
 }
 

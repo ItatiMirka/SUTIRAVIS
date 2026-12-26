@@ -6,11 +6,12 @@ import {
   TorusGeometry,
   Vector3,
 } from 'three'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Piezas básicas con las que se arma todo el instrumental en 3D (en mm).
 
-export type Material = 'acero' | 'hoja' | 'filo' | 'oscuro' | 'espejo' | 'goma' | 'plastico' | 'vidrio'
+export type Material = 'acero' | 'hoja' | 'filo' | 'oscuro' | 'espejo' | 'goma' | 'plastico' | 'vidrio' | 'negro' | 'silicona' | 'latex' | 'dorado' | 'azul' | 'amarillo' | 'luz'
 
 export interface Pieza {
   grupo: string
@@ -68,6 +69,22 @@ export function barrido(
   return barridoPuntos(pts, pts.map((_, i) => anchoN(i / n)), pts.map((_, i) => altoZ(i / n)), zCentro)
 }
 
+/**
+ * Rectángulo de semilados w y h con los cantos redondeados, en sentido
+ * antihorario desde (+w, +h). El radio crece con la pieza, hasta 0,55 mm.
+ */
+export function cantosMatados(w: number, h: number): V2[] {
+  const r = Math.min(0.55, Math.min(w, h) * 0.42)
+  const pts: V2[] = []
+  for (const [sx, sy, t0] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]] as const) {
+    for (const t of [0, 0.5, 1]) {
+      const g = ((t0 + t) * Math.PI) / 2
+      pts.push([sx * (w - r) + r * Math.cos(g), sy * (h - r) + r * Math.sin(g)])
+    }
+  }
+  return pts
+}
+
 export function barridoPuntos(pts: V2[], anchos: number[], altos: number[], zCentro = 0): BufferGeometry {
   const m = pts.length
   // Normal en el plano de cada punto: perpendicular a la tangente media.
@@ -79,37 +96,30 @@ export function barridoPuntos(pts: V2[], anchos: number[], altos: number[], zCen
     const l = Math.hypot(dx, dy) || 1
     return [-dy / l, dx / l]
   })
-  // Las cuatro esquinas de cada sección: (+n,+z) (−n,+z) (−n,−z) (+n,−z).
-  const esquinas = pts.map((p, i) => {
+  // Sección de cada punto: un rectángulo con los cantos matados, como en el acero
+  // real. Las caras chicas del canto recogen el brillo a lo largo de la pieza.
+  const secciones = pts.map((p, i) => {
     const [nx, ny] = normales[i]
     const w = Math.max(anchos[i], 1e-3) / 2
     const h = Math.max(altos[i], 1e-3) / 2
-    return [
-      [p[0] + nx * w, p[1] + ny * w, zCentro + h],
-      [p[0] - nx * w, p[1] - ny * w, zCentro + h],
-      [p[0] - nx * w, p[1] - ny * w, zCentro - h],
-      [p[0] + nx * w, p[1] + ny * w, zCentro - h],
-    ]
+    return cantosMatados(w, h).map(([u, v]): V3 => [p[0] + nx * u, p[1] + ny * u, zCentro + v])
   })
+  const k = secciones[0].length
   const pos: number[] = []
   const idx: number[] = []
-  // Cada cara lateral tiene sus propios vértices: así el sombreado queda
-  // suave a lo largo y con arista viva entre caras.
-  for (let c = 0; c < 4; c++) {
-    const c2 = (c + 1) % 4
-    const base = pos.length / 3
-    for (let i = 0; i < m; i++) pos.push(...esquinas[i][c], ...esquinas[i][c2])
-    for (let i = 0; i < m - 1; i++) {
-      const a = base + i * 2
-      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3)
+  for (const r of secciones) for (const v of r) pos.push(...v)
+  for (let i = 0; i < m - 1; i++) {
+    for (let j = 0; j < k; j++) {
+      const p = i * k + j
+      const q = i * k + ((j + 1) % k)
+      idx.push(p, q, p + k, q, q + k, p + k)
     }
   }
   // Tapas en los extremos.
   for (const [i, sentido] of [[0, -1], [m - 1, 1]] as const) {
     const base = pos.length / 3
-    for (const e of esquinas[i]) pos.push(...e)
-    if (sentido > 0) idx.push(base, base + 1, base + 2, base, base + 2, base + 3)
-    else idx.push(base, base + 2, base + 1, base, base + 3, base + 2)
+    for (const e of secciones[i]) pos.push(...e)
+    for (let j = 1; j < k - 1; j++) idx.push(base, ...(sentido > 0 ? [base + j, base + j + 1] : [base + j + 1, base + j]))
   }
   const g = new BufferGeometry()
   g.setAttribute('position', new Float32BufferAttribute(pos, 3))
@@ -142,14 +152,16 @@ export function tramos(puntos: [number, number][]): (s: number) => number {
 }
 
 export function caja(ancho: number, alto: number, prof: number, x: number, y: number, z: number, giroZ = 0): BufferGeometry {
-  const g = new BoxGeometry(ancho, alto, prof)
+  // Las piezas grandes llevan los cantos redondeados; los dientes y las estrías, no.
+  const menor = Math.min(ancho, alto, prof)
+  const g = menor > 0.9 ? new RoundedBoxGeometry(ancho, alto, prof, 2, Math.min(0.6, menor * 0.18)) : new BoxGeometry(ancho, alto, prof)
   if (giroZ) g.rotateZ(giroZ)
   g.translate(x, y, z)
   return g
 }
 
 export function anillo(radio: number, tubo: number, x: number, y: number, z: number, aplanado = 0.75): BufferGeometry {
-  const g = new TorusGeometry(radio, tubo, 12, 44)
+  const g = new TorusGeometry(radio, tubo, 18, 72)
   g.scale(1, 1, aplanado)
   g.translate(x, y, z)
   return g
@@ -295,7 +307,9 @@ interface OpcionesBarra {
 export function barra(pts: V3[], tam: (s: number) => [number, number], op: OpcionesBarra = {}): BufferGeometry {
   const { perfil = circulo(), ref = [0, 0, 1], aristas = false, torsion } = op
   const m = pts.length
-  const k = perfil.length
+  // Los rectángulos se dibujan con los cantos matados y sombreado suave.
+  const rectangulo = aristas && perfil === CUADRADA
+  const k = rectangulo ? 12 : perfil.length
   const P = pts.map((p) => new Vector3(...p))
   const N = new Vector3(...ref)
   const anillos = P.map((p, i) => {
@@ -307,7 +321,8 @@ export function barra(pts: V3[], tam: (s: number) => [number, number], op: Opcio
     const [w, h] = tam(s).map((x) => Math.max(x, 5e-3))
     const giro = torsion?.(s) ?? 0
     const [c, sn] = [Math.cos(giro), Math.sin(giro)]
-    return perfil.map(([u, v]) => {
+    const seccion: V2[] = rectangulo ? cantosMatados(w, h).map(([u, v]) => [u / w, v / h]) : perfil
+    return seccion.map(([u, v]) => {
       const a = (u * c - v * sn) * w
       const b = (u * sn + v * c) * h
       return p.clone().addScaledVector(N, a).addScaledVector(B, b)
@@ -316,7 +331,7 @@ export function barra(pts: V3[], tam: (s: number) => [number, number], op: Opcio
 
   const pos: number[] = []
   const idx: number[] = []
-  if (aristas) {
+  if (aristas && !rectangulo) {
     for (let j = 0; j < k; j++) {
       const base = pos.length / 3
       for (const r of anillos) pos.push(...r[j].toArray(), ...r[(j + 1) % k].toArray())
