@@ -23,7 +23,16 @@
         "ocho-alveolo": "cargar",
         "suspensorio": "cargar",
         "lembert": "cargar",
-        "bolsa-tabaco": "cargar"
+        "bolsa-tabaco": "cargar",
+        "allgower-donati": "cargar",
+        "punto-esquina": "cargar",
+        "colchonero-interno": "cargar",
+        "interdental": "cargar",
+        "halsted": "cargar",
+        "cushing": "anclaje",
+        "connell": "anclaje",
+        "continua-aponeurosis": "anclaje",
+        "kessler-modificado": "cargar"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -67,7 +76,16 @@
         "ocho-alveolo": "vestibular-1",
         "suspensorio": "primera-papila",
         "lembert": "primer-lado",
-        "bolsa-tabaco": "primera-mordida"
+        "bolsa-tabaco": "primera-mordida",
+        "allgower-donati": "entrada-lejos",
+        "punto-esquina": "entrada-piel",
+        "colchonero-interno": "primer-borde",
+        "interdental": "papila-vestibular",
+        "halsted": "ida-cerca",
+        "cushing": "primera-mordida",
+        "connell": "primera-mordida",
+        "continua-aponeurosis": "segunda-pasada",
+        "kessler-modificado": "cabo-1-ida"
       },
       "fuentes": [
         "uspal-osats-2019",
@@ -124,7 +142,10 @@
         "continua-simple": "resultado",
         "continua-bloqueada": "resultado",
         "colchonero-continuo": "resultado",
-        "lembert": "resultado"
+        "lembert": "resultado",
+        "cushing": "resultado",
+        "connell": "resultado",
+        "continua-aponeurosis": "resultado"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -138,7 +159,10 @@
       "pasos": {
         "continua-simple": "pasada-4",
         "continua-bloqueada": "pasada-4",
-        "colchonero-continuo": "pasada-4"
+        "colchonero-continuo": "pasada-4",
+        "cushing": "mordidas",
+        "connell": "mordidas",
+        "continua-aponeurosis": "pasadas"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -191,7 +215,10 @@
       "pasos": {
         "mano-dos-manos": "lazada-1-asa",
         "mano-una-mano": "lazada-1-asa",
-        "mano-cirujano": "lazada-1-asa"
+        "mano-cirujano": "lazada-1-asa",
+        "mano-una-izquierda": "lazada-1-asa",
+        "mano-ligadura-pinza": "lazada-1-asa",
+        "mano-profundidad": "lazada-1-asa"
       }
     },
     {
@@ -204,7 +231,10 @@
       "pasos": {
         "mano-dos-manos": "lazada-1-pasar",
         "mano-una-mano": "lazada-1-pasar",
-        "mano-cirujano": "lazada-1-pasar"
+        "mano-cirujano": "lazada-1-pasar",
+        "mano-una-izquierda": "lazada-1-pasar",
+        "mano-ligadura-pinza": "lazada-1-pasar",
+        "mano-profundidad": "lazada-1-pasar"
       }
     },
     {
@@ -219,7 +249,10 @@
       "pasos": {
         "mano-dos-manos": "lazada-1-ajustar",
         "mano-una-mano": "lazada-1-ajustar",
-        "mano-cirujano": "lazada-1-ajustar"
+        "mano-cirujano": "lazada-1-ajustar",
+        "mano-una-izquierda": "lazada-1-ajustar",
+        "mano-ligadura-pinza": "lazada-1-ajustar",
+        "mano-profundidad": "lazada-1-ajustar"
       }
     },
     {
@@ -239,7 +272,14 @@
         "ocho-alveolo": "lazada-1",
         "suspensorio": "lazada-1",
         "bolsa-tabaco": "lazada-1",
-        "mano-cirujano": "lazada-1-ajustar"
+        "mano-cirujano": "lazada-1-ajustar",
+        "nudo-monofilamento": "lazada-1",
+        "nudo-final-asa": "lazada-1",
+        "allgower-donati": "lazada-1",
+        "punto-esquina": "lazada-1",
+        "interdental": "lazada-1",
+        "continua-aponeurosis": "nudo-inicial-1",
+        "kessler-modificado": "lazada-1"
       },
       "fuentes": [
         "usask-nudos",
@@ -269,7 +309,21 @@
         "bolsa-tabaco": "lazada-2",
         "mano-dos-manos": "lazada-2-ajustar",
         "mano-una-mano": "lazada-2-ajustar",
-        "mano-cirujano": "lazada-2-ajustar"
+        "mano-cirujano": "lazada-2-ajustar",
+        "mano-una-izquierda": "lazada-2-ajustar",
+        "mano-ligadura-pinza": "lazada-2-ajustar",
+        "mano-profundidad": "lazada-2-ajustar",
+        "nudo-monofilamento": "lazada-2",
+        "nudo-final-asa": "lazada-2",
+        "allgower-donati": "lazada-2",
+        "punto-esquina": "lazada-2",
+        "colchonero-interno": "lazada-2",
+        "interdental": "lazada-2",
+        "halsted": "lazada-2",
+        "cushing": "nudo-inicial-2",
+        "connell": "nudo-inicial-2",
+        "continua-aponeurosis": "nudo-inicial-2",
+        "kessler-modificado": "lazada-2"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -300,7 +354,21 @@
         "bolsa-tabaco": "lazada-3",
         "mano-dos-manos": "lazada-3",
         "mano-una-mano": "lazada-3",
-        "mano-cirujano": "lazada-3"
+        "mano-cirujano": "lazada-3",
+        "mano-una-izquierda": "lazada-3",
+        "mano-ligadura-pinza": "lazada-3",
+        "mano-profundidad": "lazada-3",
+        "nudo-monofilamento": "lazada-5",
+        "nudo-final-asa": "lazada-4",
+        "allgower-donati": "lazada-3",
+        "punto-esquina": "lazada-3",
+        "colchonero-interno": "lazada-3",
+        "interdental": "lazada-3",
+        "halsted": "lazada-3",
+        "cushing": "nudo-final-3",
+        "connell": "nudo-final-3",
+        "continua-aponeurosis": "nudo-final-4",
+        "kessler-modificado": "lazada-4"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -320,7 +388,11 @@
         "colchonero-horizontal": "resultado",
         "nudo-corredizo": "resultado",
         "colchonero-semienterrado": "resultado",
-        "lejos-cerca-cerca-lejos": "resultado"
+        "lejos-cerca-cerca-lejos": "resultado",
+        "nudo-monofilamento": "resultado",
+        "nudo-final-asa": "resultado",
+        "allgower-donati": "resultado",
+        "punto-esquina": "resultado"
       },
       "fuentes": [
         "msd-punto-simple"
@@ -341,7 +413,11 @@
         "nudo-corredizo": "cortar",
         "colchonero-semienterrado": "cortar",
         "colchonero-continuo": "cortar",
-        "lejos-cerca-cerca-lejos": "cortar"
+        "lejos-cerca-cerca-lejos": "cortar",
+        "nudo-monofilamento": "cortar",
+        "nudo-final-asa": "cortar",
+        "allgower-donati": "cortar",
+        "punto-esquina": "cortar"
       },
       "fuentes": [
         "usask-nudos",
@@ -362,7 +438,11 @@
         "dermico-invertido": "resultado",
         "colchonero-semienterrado": "resultado",
         "colchonero-continuo": "resultado",
-        "lejos-cerca-cerca-lejos": "resultado"
+        "lejos-cerca-cerca-lejos": "resultado",
+        "allgower-donati": "resultado",
+        "punto-esquina": "resultado",
+        "colchonero-interno": "resultado",
+        "nudo-final-asa": "resultado"
       },
       "fuentes": [
         "uspal-osats-2019",
@@ -385,6 +465,145 @@
         "sundhagen-suturas-2017",
         "uspal-osats-2019",
         "uw-simple-continua"
+      ]
+    },
+    {
+      "id": "lazadas-suficientes",
+      "nombre": "Conté las lazadas y puse las que pide el hilo",
+      "ayuda": "Con monofilamento, de 4 a 6 bien asentadas. Más allá de eso solo suman volumen.",
+      "pasos": {
+        "nudo-monofilamento": "lazada-5",
+        "nudo-final-asa": "lazada-4",
+        "continua-aponeurosis": "nudo-final-4"
+      },
+      "fuentes": [
+        "acs-ase-nudos-2019"
+      ]
+    },
+    {
+      "id": "asa-final",
+      "nombre": "Dejé un asa larga en la última pasada y la usé como cabo corto",
+      "ayuda": "El asa tiene que entrar cómoda en la punta del portaagujas, con las dos hebras juntas.",
+      "pasos": {
+        "nudo-final-asa": "dejar-asa",
+        "cushing": "ultima-pasada",
+        "connell": "ultima-pasada",
+        "continua-aponeurosis": "ultima-pasada"
+      },
+      "fuentes": [
+        "uw-simple-continua"
+      ]
+    },
+    {
+      "id": "dermis-oculta",
+      "nombre": "Del lado que cuido, la aguja no salió a la piel",
+      "ayuda": "Mira ese borde al terminar: no tiene que haber ningún orificio ni hilo por fuera.",
+      "pasos": {
+        "allgower-donati": "mordida-dermica",
+        "punto-esquina": "mordida-dermica",
+        "colchonero-interno": "segundo-borde"
+      },
+      "fuentes": [
+        "aafp-colchoneros",
+        "adams-tecnicas-2003"
+      ]
+    },
+    {
+      "id": "misma-altura",
+      "nombre": "Tomé los dos bordes a la misma profundidad",
+      "ayuda": "Si uno queda más alto que el otro, la diferencia estuvo en la mordida.",
+      "pasos": {
+        "allgower-donati": "salida-cerca",
+        "punto-esquina": "salida-piel",
+        "colchonero-interno": "segundo-borde",
+        "interdental": "papila-lingual"
+      },
+      "fuentes": [
+        "aafp-colchoneros",
+        "adams-tecnicas-2003"
+      ]
+    },
+    {
+      "id": "mordida-enfrente",
+      "nombre": "Empecé cada mordida justo enfrente de donde salió la anterior",
+      "ayuda": "El hilo tiene que cruzar la incisión en ángulo recto, no en diagonal.",
+      "pasos": {
+        "cushing": "segunda-mordida",
+        "connell": "segunda-mordida"
+      },
+      "fuentes": [
+        "usask-patrones-continuos"
+      ]
+    },
+    {
+      "id": "capa-correcta",
+      "nombre": "Tomé las capas que corresponden y ninguna más",
+      "ayuda": "En Cushing y Halsted no se entra en la luz. En Connell sí, en cada mordida. En la aponeurosis, solo aponeurosis.",
+      "pasos": {
+        "cushing": "primera-mordida",
+        "connell": "primera-mordida",
+        "halsted": "ida-lejos",
+        "continua-aponeurosis": "pasadas"
+      },
+      "fuentes": [
+        "usask-patrones-continuos",
+        "velez-tecnicas-2023",
+        "ehs-ahs-pared-abdominal"
+      ]
+    },
+    {
+      "id": "relacion-hilo",
+      "nombre": "Usé al menos cuatro veces más hilo que el largo de la herida",
+      "ayuda": "Mide el hilo antes de empezar y lo que sobró al terminar. Divide la diferencia por el largo de la herida.",
+      "pasos": {
+        "continua-aponeurosis": "resultado"
+      },
+      "fuentes": [
+        "ehs-ahs-pared-abdominal"
+      ]
+    },
+    {
+      "id": "toma-tendon",
+      "nombre": "Salí a unos 10 mm del corte en los dos cabos",
+      "ayuda": "Mide con una regla la salida de cada lado antes de cruzar.",
+      "pasos": {
+        "kessler-modificado": "cabo-2-ida"
+      },
+      "fuentes": [
+        "calfee-tendon-2015"
+      ]
+    },
+    {
+      "id": "nudo-dentro",
+      "nombre": "El nudo quedó escondido entre los dos cabos",
+      "ayuda": "Los extremos se tocan, no se abomban y no se ve hilo suelto por fuera.",
+      "pasos": {
+        "kessler-modificado": "resultado"
+      },
+      "fuentes": [
+        "sebastin-kessler-2013"
+      ]
+    },
+    {
+      "id": "pinza-a-tiempo",
+      "nombre": "La pinza se abrió recién con la primera lazada apretada",
+      "ayuda": "Practica avisar en voz alta cuándo soltar, y no aflojes los cabos hasta la segunda lazada.",
+      "pasos": {
+        "mano-ligadura-pinza": "soltar-pinza"
+      },
+      "fuentes": [
+        "ethicon-nudos"
+      ]
+    },
+    {
+      "id": "indice-baja",
+      "nombre": "Bajé la lazada con la yema del índice, sin tirar hacia arriba",
+      "ayuda": "El tubo no tiene que levantarse. La yema pasa un poco más allá del nudo.",
+      "pasos": {
+        "mano-profundidad": "lazada-1-ajustar"
+      },
+      "fuentes": [
+        "ethicon-nudos"
       ]
     }
   ]

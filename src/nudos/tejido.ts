@@ -32,6 +32,23 @@ export const CAPAS: Record<Tejido, Capa[]> = {
     { hasta: -2.8, color: '#ecc9b0' }, // submucosa
     { hasta: -4, color: '#cf6a61' }, // mucosa
   ],
+  aponeurosis: [
+    { hasta: -1.9, color: '#e4dcc4' }, // línea alba
+    { hasta: -9.3, color: '#e3b04b' }, // grasa preperitoneal
+    { hasta: -10, color: '#c98a80' }, // peritoneo
+  ],
+  tendon: [{ hasta: -4.6, color: '#e6dcc6' }],
+}
+
+/** Sección del tendón: una elipse con lo más alto en y = 0. */
+export const TENDON = { rx: 3.7, ry: 2.3 }
+
+/** Cuánto se corre en Z la línea de una herida en esquina: recta que se quiebra en V, con la punta en x = 0. */
+export function quiebre(h: Herida, x: number, z: number): number {
+  if (h.forma !== 'esquina') return 0
+  const s = Math.sqrt(x * x + 1.4) - Math.sqrt(1.4)
+  // Se atenúa hacia los costados: el borde del bloque no se deforma.
+  return -1.05 * 9 * Math.tanh(s / 9) * Math.max(0, 1 - (z / ANCHO_Z) ** 2)
 }
 
 export const fondo = (h: Herida) => CAPAS[h.tejido ?? 'piel'][CAPAS[h.tejido ?? 'piel'].length - 1].hasta
@@ -40,6 +57,7 @@ const redonda = (h: Herida) => h.forma === 'ovalada' || h.forma === 'circular'
 
 /** Forma de la herida a lo largo de X: 1 = apertura completa, 0 = fuera de la herida. */
 export function envolvente(h: Herida, x: number): number {
+  if (h.forma === 'transversal') return 1
   if (redonda(h)) {
     const c = (h.desde + h.hasta) / 2
     const r = (h.hasta - h.desde) / 2
@@ -58,6 +76,7 @@ export function cerrado(cierre: Cierre[], x: number): number {
 
 /** Qué parte de la separación queda a la profundidad y: la herida se angosta hacia el fondo. */
 function perfil(h: Herida, y: number): number {
+  if (h.forma === 'transversal') return 1
   const f = h.fondoHerida ?? fondo(h)
   const t = Math.min(1, Math.max(0, (y - f) / 3))
   return y <= f ? 0 : t * t * (3 - 2 * t)
@@ -65,7 +84,8 @@ function perfil(h: Herida, y: number): number {
 
 /** Media separación de los bordes en (x, y), con la herida en el estado `cierre`. */
 export function mediaApertura(h: Herida, cierre: Cierre[], x: number, y: number): number {
-  const c = h.forma === 'circular' ? 0 : cerrado(cierre, x)
+  // Un tendón se une entero: no hay una parte de la herida que se cierre antes.
+  const c = h.forma === 'circular' ? 0 : h.forma === 'transversal' ? Math.max(0, ...cierre.map((k) => k.f)) : cerrado(cierre, x)
   return (h.apertura / 2) * envolvente(h, x) * (1 - c) * perfil(h, y)
 }
 
@@ -117,11 +137,21 @@ function fruncir(h: Herida, cierre: Cierre[], p: Vector3): Vector3 {
 export function deformar(h: Herida, cierre: Cierre[], empuje: Empuje[], x: number, y: number, z0: number, lado: 1 | -1, destino: Vector3): Vector3 {
   const g = mediaApertura(h, cierre, x, y)
   const z = lado * (z0 + g * (1 - z0 / ANCHO_Z))
+  if (h.forma === 'transversal') {
+    // El borde cortado es apenas romo; lejos del corte el tendón se hunde bajo el campo.
+    const romo = 1 - 0.1 * Math.exp(-z0 / 0.25)
+    const baja = Math.max(0, (Math.abs(z) - 13) / 7) ** 2 * 3.5
+    destino.set(x * romo, -TENDON.ry + (y + TENDON.ry) * romo - baja, z)
+    destino.y += empujar(empuje, x, y, z)
+    return destino
+  }
   // El filo del borde es redondeado.
   const filo = y > -0.4 ? -0.22 * envolvente(h, x) * (1 - cerrado(cierre, x)) * Math.exp(-z0 / 0.3) : 0
   destino.set(x, y + relieve(h, cierre, x, y, z0) + filo, z)
   destino.y += empujar(empuje, x, y, z)
-  return fruncir(h, cierre, destino)
+  fruncir(h, cierre, destino)
+  destino.z += quiebre(h, x, destino.z)
+  return destino
 }
 
 const lerpN = (a: number, b: number, t: number) => a + (b - a) * t
@@ -151,7 +181,8 @@ export function moverHilo(h: Herida, cierre: Cierre[], p: Vector3): Vector3 {
   const y0 = p.y
   const zf = p.z
   p.z = lado * z1
-  p.y += relieve(h, cierre, p.x, y, z0)
+  if (h.forma !== 'transversal') p.y += relieve(h, cierre, p.x, y, z0)
+  if (h.entierra && y0 > 0 && z < 3.8) p.y -= 1.2 * cerrado(cierre, x0) * envolvente(h, x0)
   fruncir(h, cierre, p)
   p.x = x0 + (p.x - x0) * peso
   p.y = y0 + (p.y - y0) * peso

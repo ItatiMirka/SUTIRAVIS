@@ -2376,5 +2376,1644 @@
         }
       ]
     }
+  },
+  {
+    "id": "nudo-monofilamento",
+    "nombre": "Nudo para monofilamento",
+    "otrosNombres": [
+      "Nudo con lazadas extra",
+      "Nudo de cirujano con cinco lazadas"
+    ],
+    "tipo": "nudo",
+    "nivel": "basico",
+    "resumen": "El monofilamento es liso y tiene memoria: tiende a volver a su forma y a aflojar el nudo. Por eso se empieza con una lazada doble y se suman lazadas simples, siempre alternadas. En la animación son cinco en total.",
+    "indicaciones": [
+      "Cerrar piel con nylon o polipropileno.",
+      "Cualquier punto hecho con un hilo monofilamento."
+    ],
+    "ventajas": [
+      "La primera lazada doble aguanta mientras se hace la segunda.",
+      "Las lazadas de más compensan que el hilo resbala."
+    ],
+    "desventajas": [
+      "El nudo queda más grande que con un hilo trenzado.",
+      "Pasado el número necesario, más lazadas solo suman volumen."
+    ],
+    "material": "En la animación: monofilamento con aguja de 3/8 de círculo de 13 mm. El curso del American College of Surgeons enseña de 4 a 6 lazadas con monofilamento y de 3 a 4 con trenzado.",
+    "hilos": [
+      "nylon",
+      "polipropileno",
+      "poliglecaprona-25",
+      "polidioxanona"
+    ],
+    "pasos": [
+      {
+        "id": "preparar",
+        "titulo": "Punto ya pasado",
+        "texto": "Se parte de un punto simple con el cabo corto a la derecha. El monofilamento se manipula sin aplastarlo con las mandíbulas: se marca y pierde fuerza."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "Dos vueltas del cabo largo alrededor del portaagujas. La fricción extra evita que se abra."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple, en sentido contrario. Se asienta sobre la primera, sin dejar aire entre las dos."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Cambia otra vez el sentido. Con un hilo trenzado muchas veces alcanza aquí."
+      },
+      {
+        "id": "lazada-4",
+        "titulo": "Cuarta lazada",
+        "texto": "Otra vez en sentido contrario. Con monofilamento se sigue porque el hilo resbala."
+      },
+      {
+        "id": "lazada-5",
+        "titulo": "Quinta lazada",
+        "texto": "La última, también alternada y con tensión pareja en los dos cabos."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Se dejan cabos algo más largos que con un trenzado: unos 5 a 10 mm en piel."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Una columna corta de lazadas planas, a un lado de la herida."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Usar las mismas tres lazadas que con un hilo trenzado.",
+        "consecuencia": "El monofilamento resbala y el nudo se puede soltar.",
+        "prevencion": "Contar las lazadas y consultar lo que indica el fabricante del hilo."
+      },
+      {
+        "error": "Repetir el sentido en alguna lazada.",
+        "consecuencia": "Aparecen medias vueltas que se deslizan, y sumar más lazadas no lo arregla.",
+        "prevencion": "Alternar siempre, también en la cuarta y la quinta."
+      },
+      {
+        "error": "Sumar lazadas sin límite, por las dudas.",
+        "consecuencia": "Queda un bulto de material que molesta e irrita.",
+        "prevencion": "Pocas lazadas bien asentadas valen más que muchas flojas."
+      },
+      {
+        "error": "Aplastar el hilo con el portaagujas.",
+        "consecuencia": "Se marca y puede romperse en ese punto.",
+        "prevencion": "Tomar solo el extremo del cabo corto, que después se corta."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "acs-ase-nudos-2019",
+      "ethicon-nudos",
+      "wu-nudos-2017",
+      "usask-nudos-consejos"
+    ]
+  },
+  {
+    "id": "nudo-final-asa",
+    "nombre": "Nudo final con asa",
+    "otrosNombres": [
+      "Nudo para terminar una sutura continua",
+      "Looped tie"
+    ],
+    "tipo": "nudo",
+    "nivel": "basico",
+    "resumen": "Es la forma habitual de terminar una sutura continua. Al llegar al final no hay un cabo corto libre, así que en la última pasada se deja un asa sin ajustar y se anuda contra ella como si fuera el cabo corto.",
+    "indicaciones": [
+      "Terminar una continua simple, bloqueada o un colchonero continuo."
+    ],
+    "ventajas": [
+      "No hace falta otro hilo ni otro nudo de anclaje.",
+      "Se hace con los mismos gestos que cualquier nudo con portaagujas."
+    ],
+    "desventajas": [
+      "Queda más voluminoso: de un lado hay dos hebras.",
+      "Si el asa es muy corta, no se la puede tomar bien."
+    ],
+    "material": "En la animación: nylon con aguja de 3/8 de círculo de 13 mm. Se muestran las dos últimas pasadas de una continua.",
+    "hilos": [
+      "nylon",
+      "polipropileno",
+      "poliglecaprona-25"
+    ],
+    "pasos": [
+      {
+        "id": "preparar",
+        "titulo": "Penúltima pasada",
+        "texto": "La sutura viene avanzando de izquierda a derecha y el hilo ya está ajustado."
+      },
+      {
+        "id": "dejar-asa",
+        "titulo": "Última pasada, sin ajustar",
+        "texto": "Se pasa la aguja como siempre, pero no se tira del todo: del lado de la entrada queda un asa de unos centímetros."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "El cabo largo, el de la aguja, se enrolla en el portaagujas. Con la punta se toma el asa y se la pasa por las vueltas."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple y en sentido contrario, otra vez con el asa como cabo corto."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Se alterna de nuevo el sentido, con tensión pareja entre el asa y el cabo largo."
+      },
+      {
+        "id": "lazada-4",
+        "titulo": "Cuarta lazada",
+        "texto": "Una más, porque el hilo de la animación es monofilamento."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Se corta el asa y el cabo de la aguja: quedan tres puntas."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "El nudo queda a un lado de la herida y la última pasada tiene la misma tensión que las demás."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Ajustar del todo la última pasada.",
+        "consecuencia": "No queda asa y no hay con qué anudar.",
+        "prevencion": "Frenar antes y mantener el asa sujeta con el dedo o con la pinza."
+      },
+      {
+        "error": "No ajustar la sutura antes de anudar.",
+        "consecuencia": "Las últimas pasadas quedan flojas y la herida se abre ahí.",
+        "prevencion": "Repartir la tensión desde el comienzo y recién entonces hacer el nudo."
+      },
+      {
+        "error": "Tomar una sola de las dos hebras del asa.",
+        "consecuencia": "El nudo queda torcido y una hebra se afloja.",
+        "prevencion": "Pasar por las vueltas las dos hebras juntas."
+      }
+    ],
+    "videoReal": {
+      "youtube": "xnm5s5iN1V4",
+      "titulo": "Continua simple completa: el nudo con asa está al final",
+      "fuente": "uw-simple-continua",
+      "nota": "Video en inglés. No se pudo comparar cuadro a cuadro con la animación: puede variar en el orden o en el material.",
+      "errores": []
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "uw-simple-continua",
+      "ethicon-nudos",
+      "usask-nudos"
+    ]
+  },
+  {
+    "id": "mano-una-izquierda",
+    "nombre": "Nudo cuadrado con la mano izquierda",
+    "otrosNombres": [
+      "Nudo a una mano con la izquierda",
+      "Left-handed one-handed tie"
+    ],
+    "tipo": "mano",
+    "nivel": "avanzado",
+    "resumen": "Es el nudo a una mano visto en un espejo: la mano derecha sostiene el cabo largo, casi siempre con el portaagujas todavía en la palma, y la izquierda hace las lazadas con el índice y el dedo medio. Quien es diestro suele aprender este para no soltar el instrumento.",
+    "indicaciones": [
+      "Anudar sin soltar el portaagujas que está en la mano derecha.",
+      "Quien es zurdo, como su técnica principal a una mano.",
+      "Ligaduras en las que la derecha sostiene el hilo o el instrumento."
+    ],
+    "ventajas": [
+      "Es rápido y ahorra hilo: la mano derecha casi no se mueve.",
+      "Permite elegir la mano según el ángulo del campo."
+    ],
+    "desventajas": [
+      "La mano no dominante tarda más en controlar la tensión.",
+      "Es fácil repetir la misma lazada y terminar con un nudo de abuela."
+    ],
+    "material": "En la animación: un cordón de práctica alrededor de un tubo, con el cabo corto en azul y el largo en naranja para seguirlos. La derecha aparece sin el portaagujas para que se vea el hilo.",
+    "hilos": [
+      "seda",
+      "poliglactina-910"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "Posición de las manos",
+        "texto": "La mano izquierda toma el cabo corto (azul) entre el pulgar y el medio, y deja el índice libre. La derecha sostiene el cabo largo (naranja), tenso."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa",
+        "texto": "La mano izquierda lleva el cabo corto por encima del largo, hacia quien opera. Al cruzarse los dos cabos se forma el asa, y el índice se estira frente a ella."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: el índice lo saca por el asa",
+        "texto": "El índice entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta la punta, el índice la saca por dentro del asa y el pulgar la vuelve a tomar."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: ajustar",
+        "texto": "Las manos se cruzan: el cabo corto viene hacia quien opera y el largo se aleja. Se tira de los dos con la misma fuerza, en horizontal y con las manos cerca del nudo, hasta que la lazada se apoye plana. Se aproxima, no se estrangula."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: preparar el dedo medio",
+        "texto": "El cabo corto quedó cerca de quien opera. Se lo toma entre el pulgar y el índice, la palma se vuelve hacia arriba y los dos cabos se cruzan para formar el asa nueva. El medio queda estirado frente a ella."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: el medio lo saca por el asa",
+        "texto": "El dedo medio entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta, el medio lo saca por dentro del asa y el pulgar lo vuelve a tomar contra él."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: ajustar",
+        "texto": "Ahora los cabos van al revés que en la primera: el corto se aleja y el largo viene hacia quien opera. Con tensión pareja, las dos lazadas se asientan como un nudo cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez con el índice, como la primera. Índice, medio, índice: mientras se alternen los dos gestos, el nudo queda cuadrado."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Nudo cuadrado con tres lazadas alternadas. Se agregan más según el hilo (los monofilamentos necesitan más que los trenzados) y recién entonces se cortan los cabos."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Repetir la misma lazada en vez de alternarla.",
+        "consecuencia": "Nudo de abuela: se corre y puede aflojarse.",
+        "prevencion": "Alternar siempre: una lazada con cada gesto, y los cabos hacia el lado contrario en cada una."
+      },
+      {
+        "error": "Tirar más de un cabo que del otro, o hacia arriba.",
+        "consecuencia": "El nudo se convierte en medias vueltas sobre un cabo recto y se desliza.",
+        "prevencion": "Tensión igual en los dos cabos, en horizontal y en direcciones opuestas."
+      },
+      {
+        "error": "Poca tensión, o soltar la primera lazada antes de asentar la segunda.",
+        "consecuencia": "Queda aire entre las lazadas y el nudo no sujeta.",
+        "prevencion": "Asentar cada lazada antes de empezar la siguiente y mantener los cabos tensos."
+      },
+      {
+        "error": "Hacer todas las lazadas con el mismo dedo, sin cambiar los cabos de lado.",
+        "consecuencia": "Las lazadas quedan iguales y el nudo se corre.",
+        "prevencion": "Alternar índice y medio, y contar las lazadas en voz alta al practicar."
+      },
+      {
+        "error": "Soltar la punta antes de tener el hilo enganchado.",
+        "consecuencia": "El cabo se escapa del asa y hay que empezar de nuevo.",
+        "prevencion": "El pulgar suelta recién cuando el hilo está enganchado; apenas sale del asa, lo vuelve a tomar."
+      }
+    ],
+    "videoReal": {
+      "youtube": "TDWwIthM6o0",
+      "titulo": "Nudo a una mano, con la mano izquierda",
+      "fuente": "uw-nudo-una-mano",
+      "nota": "Video en inglés. El orden de las lazadas puede variar respecto de la animación; lo que no cambia es que cada lazada sea la contraria de la anterior.",
+      "errores": [
+        {
+          "youtube": "wUs_37GkUUI",
+          "titulo": "Error: no cruzar las manos"
+        }
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "bu-una-mano",
+      "uw-nudo-una-mano",
+      "acs-ase-nudos-2019",
+      "bristol-una-mano"
+    ]
+  },
+  {
+    "id": "mano-ligadura-pinza",
+    "nombre": "Ligadura de un vaso pinzado",
+    "otrosNombres": [
+      "Ligadura alrededor de una pinza hemostática",
+      "Tie around a clamp"
+    ],
+    "tipo": "mano",
+    "nivel": "avanzado",
+    "resumen": "Un vaso cortado queda cerrado por una pinza hemostática. El hilo se pasa por detrás de la pinza, se hace la primera lazada más allá de la punta y, cuando se aprieta, quien ayuda abre la pinza despacio. Después se completa el nudo cuadrado.",
+    "indicaciones": [
+      "Ligar un vaso que se pinzó antes de cortarlo.",
+      "Ligar un pedículo chico sostenido con una pinza."
+    ],
+    "ventajas": [
+      "La pinza mantiene el campo seco mientras se anuda.",
+      "Al abrirla, la primera lazada termina de comprimir el tejido que estaba aplastado."
+    ],
+    "desventajas": [
+      "Hacen falta dos personas coordinadas: quien anuda y quien maneja la pinza.",
+      "Si la ligadura queda muy cerca del extremo, se puede salir."
+    ],
+    "material": "En la animación: un cordón de práctica, con el cabo corto en azul y el largo en naranja. En la realidad los dos cabos son del mismo hilo, mucho más fino. El vaso está muy aumentado y no se dibuja la mano de quien ayuda.",
+    "hilos": [
+      "seda",
+      "poliglactina-910"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "El hilo ya rodea el vaso",
+        "texto": "La pinza hemostática cierra el extremo del vaso. El hilo se pasó por detrás de la pinza y quedó alrededor del vaso, más allá de la punta. La derecha toma el cabo corto (azul) y la izquierda guarda el largo (naranja)."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: pasar el cabo por el asa",
+        "texto": "La izquierda sale del asa y recibe el cabo corto entre las yemas del pulgar y el índice. La derecha lo suelta, la izquierda entra en el asa con la punta por delante, y la derecha la toma del otro lado."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: ajustar por debajo de la pinza",
+        "texto": "Las manos se cruzan y la lazada baja hasta el vaso, del lado sano y sin tocar la punta de la pinza. Se aprieta en horizontal: el vaso se estrecha."
+      },
+      {
+        "id": "soltar-pinza",
+        "titulo": "Quien ayuda suelta la pinza",
+        "texto": "Con la primera lazada apretada y los dos cabos todavía tensos, se pide abrir la pinza. Se abre despacio y se retira sin tirar del vaso. Se mira que no sangre."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: pasar el cabo por el asa",
+        "texto": "El cabo corto espera ahora del lado alejado. El pulgar y el índice izquierdos lo pinzan, lo pasan por dentro del asa y la derecha lo retoma."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: ajustar",
+        "texto": "Ahora los cabos van al revés que en la primera: el corto se aleja y el largo viene hacia quien opera. Con tensión pareja, las dos lazadas se asientan como un nudo cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "El vaso queda cerrado por un nudo cuadrado de tres lazadas, con un muñón suficiente por delante para que la ligadura no se salga."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Abrir la pinza antes de que la primera lazada esté apretada.",
+        "consecuencia": "El vaso se retrae y sangra.",
+        "prevencion": "Quien anuda avisa en voz alta cuándo soltar."
+      },
+      {
+        "error": "Aflojar los cabos mientras se retira la pinza.",
+        "consecuencia": "La primera lazada se abre y la ligadura queda floja.",
+        "prevencion": "Mantener tensión pareja hasta asentar la segunda lazada."
+      },
+      {
+        "error": "Atrapar la punta de la pinza con el hilo.",
+        "consecuencia": "La pinza no sale o arranca la ligadura.",
+        "prevencion": "Bajar la lazada por debajo de la punta y verla completa antes de apretar."
+      },
+      {
+        "error": "Tirar hacia arriba al ajustar.",
+        "consecuencia": "Se arranca el vaso.",
+        "prevencion": "Tirar en horizontal, con los dedos cerca del nudo."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ethicon-nudos",
+      "bu-dos-manos",
+      "bristol-dos-manos"
+    ]
+  },
+  {
+    "id": "mano-profundidad",
+    "nombre": "Nudo en profundidad",
+    "otrosNombres": [
+      "Nudo en una cavidad",
+      "Deep tie"
+    ],
+    "tipo": "mano",
+    "nivel": "avanzado",
+    "resumen": "Cuando el vaso está en el fondo de una cavidad, las manos no llegan. La lazada se arma arriba y se la baja con la yema del índice, que empuja un cabo mientras la otra mano mantiene tenso el otro. Se practica con un tubo en el fondo de un vaso transparente.",
+    "indicaciones": [
+      "Ligaduras en la pelvis, el abdomen o el tórax.",
+      "Cualquier campo angosto en el que no entran las dos manos."
+    ],
+    "ventajas": [
+      "Permite apretar en el fondo sin levantar el tejido.",
+      "Usa las mismas lazadas del nudo a dos manos."
+    ],
+    "desventajas": [
+      "No se ve bien el nudo: hay que sentir cuándo se asienta.",
+      "Si se tira desde arriba, el tejido se desgarra."
+    ],
+    "material": "En la animación: un cordón de práctica, con el cabo corto en azul y el largo en naranja. En la realidad los dos cabos son del mismo hilo, mucho más fino. El vaso transparente hace de cavidad.",
+    "hilos": [
+      "seda",
+      "poliglactina-910"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "Las manos quedan afuera",
+        "texto": "El hilo rodea el tubo en el fondo y los dos cabos salen por la boca. La derecha toma el corto (azul) y la izquierda guarda el largo (naranja) en el puño, con el índice libre."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: pasar el cabo por el asa",
+        "texto": "La izquierda sale del asa y recibe el cabo corto entre las yemas del pulgar y el índice. La derecha lo suelta, la izquierda entra en el asa con la punta por delante, y la derecha la toma del otro lado."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: bajarla con el índice",
+        "texto": "La lazada se achica arriba. El índice izquierdo se apoya sobre el cabo largo, junto al nudo, y lo acompaña hasta el fondo mientras la derecha mantiene tenso el corto. La yema pasa un poco más allá del nudo, para que la tensión sea casi horizontal."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: pasar el cabo por el asa",
+        "texto": "El cabo corto espera ahora del lado alejado. El pulgar y el índice izquierdos lo pinzan, lo pasan por dentro del asa y la derecha lo retoma."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: bajarla del otro lado",
+        "texto": "Los cabos cambiaron de lado, así que el índice baja por el lado contrario. Sin soltar la tensión, la segunda lazada se asienta sobre la primera."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Nudo cuadrado apoyado sobre el tubo, sin haberlo levantado. Antes de cortar conviene comprobar que no sangra."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Tirar de los dos cabos hacia arriba.",
+        "consecuencia": "Se arranca o se desgarra el tejido.",
+        "prevencion": "El índice empuja hacia abajo y pasa más allá del nudo; la fuerza queda casi horizontal."
+      },
+      {
+        "error": "Soltar el cabo tenso mientras baja el índice.",
+        "consecuencia": "La lazada anterior se abre antes de asentar la siguiente.",
+        "prevencion": "La otra mano mantiene una tensión suave y constante."
+      },
+      {
+        "error": "Empujar el nudo con la uña o con un instrumento.",
+        "consecuencia": "Se puede dañar el hilo.",
+        "prevencion": "Usar la yema, apoyada sobre el cabo."
+      },
+      {
+        "error": "Bajar siempre por el mismo lado.",
+        "consecuencia": "Las lazadas no quedan cuadradas y el nudo se corre.",
+        "prevencion": "Alternar el lado en cada lazada."
+      }
+    ],
+    "videoReal": {
+      "youtube": "GJOhcAybtSo",
+      "titulo": "Nudo en profundidad",
+      "fuente": "teachmesurgery-profundidad",
+      "nota": "Video en inglés. No se pudo comparar cuadro a cuadro con la animación: puede variar en el orden o en el material.",
+      "errores": []
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ethicon-nudos",
+      "bu-dos-manos",
+      "teachmesurgery-profundidad"
+    ]
+  },
+  {
+    "id": "allgower-donati",
+    "nombre": "Allgöwer-Donati",
+    "otrosNombres": [
+      "Colchonero vertical semienterrado",
+      "Donati modificado"
+    ],
+    "tipo": "sutura",
+    "nivel": "avanzado",
+    "resumen": "Es un colchonero vertical en el que uno de los dos bordes no se perfora por fuera. En ese lado, la aguja solo toma la dermis desde adentro. Se eligió para cuidar la irrigación de un borde frágil.",
+    "indicaciones": [
+      "Heridas de tobillo y pierna, o bordes con poca irrigación.",
+      "Cuando un borde está contundido y conviene no comprimirlo."
+    ],
+    "ventajas": [
+      "Aproxima el plano profundo y el superficial con un solo punto.",
+      "En un modelo en cerdos, redujo menos el flujo de sangre del borde que el punto simple y los colchoneros clásicos."
+    ],
+    "desventajas": [
+      "Lleva más tiempo que un punto simple.",
+      "La mordida dérmica se hace a ciegas y cuesta que quede a la misma altura."
+    ],
+    "material": "En la animación: nylon con aguja de 1/2 círculo de 11 mm. En un estudio de tobillo se usó nylon 3-0 con un punto cada 1 cm.",
+    "hilos": [
+      "nylon",
+      "polipropileno"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "A 1/3 del engarce. Se empieza por el borde sano: del otro lado no va a quedar hilo por fuera."
+      },
+      {
+        "id": "entrada-lejos",
+        "titulo": "Entrar lejos del borde",
+        "texto": "Entra a unos 6 mm, baja hasta el tejido subcutáneo y sale por la pared de la herida."
+      },
+      {
+        "id": "mordida-dermica",
+        "titulo": "Mordida dérmica en el otro borde",
+        "texto": "Entra por la pared de enfrente, profundo, y sale por la misma pared en la dermis. La aguja no asoma a la piel."
+      },
+      {
+        "id": "salida-cerca",
+        "titulo": "Volver y salir cerca",
+        "texto": "Entra en la dermis del primer borde, a la misma altura, y sale por la piel a unos 2 mm del borde, en línea con la entrada."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "Lazada doble, apoyada sin apretar: solo junta los bordes."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple y en sentido contrario a la primera: así el nudo queda cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario, para asegurar. Con monofilamento suelen hacer falta más."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos de 5 a 10 mm, del lado de los nudos."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Por fuera solo hay hilo de un lado. En el corte se ve el recorrido completo y los bordes a la misma altura."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Sacar la aguja por la piel del lado que se quería cuidar.",
+        "consecuencia": "Se convierte en un colchonero vertical común.",
+        "prevencion": "La mordida de ese lado entra y sale por la pared de la herida."
+      },
+      {
+        "error": "Tomar la dermis a distinta altura en cada borde.",
+        "consecuencia": "Queda un escalón.",
+        "prevencion": "Comparar la salida de un lado con la entrada del otro antes de seguir."
+      },
+      {
+        "error": "Apretar demasiado.",
+        "consecuencia": "Los bordes se pliegan y pierden irrigación.",
+        "prevencion": "Ajustar solo hasta que se toquen."
+      },
+      {
+        "error": "Empezar por el borde frágil.",
+        "consecuencia": "Los nudos y el hilo quedan justo de ese lado.",
+        "prevencion": "Decidir antes qué borde se protege y entrar por el otro."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sagi-perfusion-2008",
+      "thamyongkit-allgower-2021"
+    ]
+  },
+  {
+    "id": "punto-esquina",
+    "nombre": "Punto de esquina",
+    "otrosNombres": [
+      "Punto en la punta de un colgajo",
+      "Corner stitch",
+      "Tip stitch"
+    ],
+    "tipo": "sutura",
+    "nivel": "avanzado",
+    "resumen": "Fija la punta de un colgajo triangular en su ángulo. El hilo entra por la piel firme, cruza la punta por dentro de la dermis y vuelve a salir por la piel firme. Así la punta no queda apretada por ninguna asa.",
+    "indicaciones": [
+      "Colgajos o heridas en V, con una esquina de unos 90°.",
+      "El centro de heridas en Y o en X."
+    ],
+    "ventajas": [
+      "No pasa hilo por fuera sobre la punta, que es la zona con menos sangre.",
+      "Reemplaza varios puntos chicos cerca de la punta."
+    ],
+    "desventajas": [
+      "Si las tres mordidas no están a la misma altura, la punta queda hundida o levantada.",
+      "No está claro que mejore la supervivencia de la punta frente a puntos simples."
+    ],
+    "material": "En la animación: nylon con aguja de 1/2 círculo de 11 mm, en una herida en V. Los dos brazos de la V se cierran después con otros puntos.",
+    "hilos": [
+      "nylon",
+      "polipropileno"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "Se empieza por la piel firme, frente a la esquina. Ayuda imaginar una línea que corta el ángulo al medio."
+      },
+      {
+        "id": "entrada-piel",
+        "titulo": "Entrar al costado de esa línea",
+        "texto": "Entra por la piel firme a unos milímetros del ángulo y sale por la pared, en la dermis profunda."
+      },
+      {
+        "id": "mordida-dermica",
+        "titulo": "Cruzar la punta por la dermis",
+        "texto": "Se levanta la punta con la pinza, sin aplastarla, y se la atraviesa de un lado al otro dentro de la dermis. La aguja no sale a la piel."
+      },
+      {
+        "id": "salida-piel",
+        "titulo": "Volver a la piel firme",
+        "texto": "Entra en la dermis del otro lado del ángulo, a la misma altura, y sale por la piel al otro lado de la línea."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "Se ajusta con suavidad: la punta baja sola hasta calzar en el ángulo."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple y en sentido contrario a la primera: así el nudo queda cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario, para asegurar. Con monofilamento suelen hacer falta más."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos de 5 a 10 mm, sobre la piel firme."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "La punta queda en su lugar sin hilo encima. Con la piel traslúcida se ve el asa que la sostiene por dentro."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Apretar de más.",
+        "consecuencia": "La esquina se abomba y la punta puede perder irrigación.",
+        "prevencion": "Parar cuando la punta calza sin tensión."
+      },
+      {
+        "error": "Dar un punto simple que atraviese la punta.",
+        "consecuencia": "La estrangula en su parte más fina.",
+        "prevencion": "Cruzarla siempre por la dermis, con entrada y salida en la piel firme."
+      },
+      {
+        "error": "Entrar y salir a distancias distintas de la línea media.",
+        "consecuencia": "La punta queda corrida hacia un lado.",
+        "prevencion": "Medir las dos distancias antes de anudar."
+      },
+      {
+        "error": "Pellizcar la punta con la pinza.",
+        "consecuencia": "Se daña el tejido que se quería cuidar.",
+        "prevencion": "Sostenerla desde la dermis, con apenas presión."
+      }
+    ],
+    "videoReal": {
+      "youtube": "Apv-tD8wgEU",
+      "titulo": "Puntos dérmicos profundos y punto de esquina",
+      "fuente": "chop-esquina",
+      "nota": "Video en inglés. No se pudo comparar cuadro a cuadro con la animación: puede variar en el orden o en el material. El punto de esquina es solo una parte del video.",
+      "errores": []
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "aafp-colchoneros",
+      "adams-tecnicas-2003",
+      "chop-esquina"
+    ]
+  },
+  {
+    "id": "colchonero-interno",
+    "nombre": "Colchonero horizontal interno",
+    "otrosNombres": [
+      "Colchonero horizontal enterrado",
+      "Punto en mariposa",
+      "Buried horizontal mattress"
+    ],
+    "tipo": "sutura",
+    "nivel": "avanzado",
+    "resumen": "Un asa horizontal que queda entera dentro de la dermis: toma un borde a lo largo, cruza y toma el otro de vuelta. El nudo queda enterrado. Junta los bordes sin dejar marcas en la piel.",
+    "indicaciones": [
+      "Heridas angostas y poco profundas que necesitan un plano interno.",
+      "Descargar la tensión antes de cerrar la piel."
+    ],
+    "ventajas": [
+      "Aproxima un tramo largo con un solo nudo.",
+      "Ayuda a evertir los bordes."
+    ],
+    "desventajas": [
+      "Encierra bastante tejido: si se aprieta, lo estrangula.",
+      "El nudo queda cerca de la superficie y puede asomar."
+    ],
+    "material": "En la animación: absorbible con aguja de 1/2 círculo de 11 mm. El arco se dibuja plano; en la descripción original sube un poco hacia la piel y vuelve a bajar.",
+    "hilos": [
+      "poliglactina-910",
+      "poliglecaprona-25",
+      "acido-poliglicolico"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "Hilo absorbible, porque no se retira. Se levanta el borde para ver la dermis."
+      },
+      {
+        "id": "primer-borde",
+        "titulo": "Primer borde, a lo largo",
+        "texto": "Entra por la pared de la herida y avanza paralelo al borde, siempre dentro de la dermis. Sale unos milímetros más allá, por la misma pared."
+      },
+      {
+        "id": "segundo-borde",
+        "titulo": "Segundo borde, de vuelta",
+        "texto": "Cruza al borde de enfrente, a la misma altura, y vuelve en sentido contrario. Los dos cabos quedan juntos, dentro de la herida."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada",
+        "texto": "Se tira de los cabos a lo largo de la herida, no hacia afuera."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "En sentido contrario a la primera."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario. El nudo se hunde solo."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar al ras",
+        "texto": "Cabos muy cortos, de 2 a 3 mm, para que no asomen."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "No se ve hilo por fuera. Con la piel traslúcida aparece el asa completa dentro de la dermis."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Apretar demasiado.",
+        "consecuencia": "El tejido encerrado pierde irrigación.",
+        "prevencion": "Ajustar solo hasta que los bordes se toquen."
+      },
+      {
+        "error": "Tomar cada borde a distinta profundidad.",
+        "consecuencia": "Un borde queda más alto que el otro.",
+        "prevencion": "Entrar en el segundo a la altura en que salió el primero."
+      },
+      {
+        "error": "Pasar demasiado cerca de la epidermis.",
+        "consecuencia": "Se marca un hoyuelo o el hilo asoma.",
+        "prevencion": "Quedarse en la dermis profunda."
+      },
+      {
+        "error": "Dejar cabos largos.",
+        "consecuencia": "Empujan la piel y salen semanas después.",
+        "prevencion": "Cortar casi al ras del nudo."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "adams-tecnicas-2003"
+    ]
+  },
+  {
+    "id": "interdental",
+    "nombre": "Punto interdental simple",
+    "otrosNombres": [
+      "Asa directa",
+      "Direct loop"
+    ],
+    "tipo": "boca",
+    "nivel": "basico",
+    "resumen": "Une la papila vestibular con la lingual en el espacio entre dos dientes. La aguja atraviesa una papila de afuera hacia adentro, la otra de adentro hacia afuera, y el hilo vuelve por debajo del punto de contacto para anudarse por vestibular.",
+    "indicaciones": [
+      "Reposicionar un colgajo levantado por los dos lados.",
+      "Incisiones verticales de descarga y rebordes sin dientes."
+    ],
+    "ventajas": [
+      "Es el punto más sencillo de la boca.",
+      "Junta las dos papilas a la misma altura."
+    ],
+    "desventajas": [
+      "No sirve si los dos colgajos necesitan distinta tensión: para eso está el suspensorio.",
+      "Puede cortar una papila fina."
+    ],
+    "material": "En la animación: aguja de 1/2 círculo de 11 mm. La encía se ve traslúcida mientras pasa la aguja.",
+    "hilos": [
+      "seda",
+      "poliglactina-910",
+      "catgut-cromico"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "La aguja llega desde arriba, sin apoyar el portaagujas en los dientes."
+      },
+      {
+        "id": "papila-vestibular",
+        "titulo": "Atravesar la papila vestibular",
+        "texto": "Entra a unos 3 mm del borde, en la base de la papila, y sale por debajo del colgajo."
+      },
+      {
+        "id": "papila-lingual",
+        "titulo": "Atravesar la papila lingual",
+        "texto": "Toma la otra papila desde adentro y sale por su cara externa, a la misma distancia."
+      },
+      {
+        "id": "volver",
+        "titulo": "Volver por debajo del contacto",
+        "texto": "El hilo pasa entre los dos dientes, por debajo del punto de contacto, y regresa a vestibular."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "Las papilas se acercan hasta tocarse, sin blanquearse."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple y en sentido contrario a la primera: así el nudo queda cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos cortos, de 3 a 4 mm, para que no molesten en la mejilla."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "El nudo queda por vestibular, fuera de la incisión, y las papilas llenan el espacio."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Entrar muy cerca del borde de la papila.",
+        "consecuencia": "El hilo la corta y se suelta.",
+        "prevencion": "Dejar unos 3 mm de tejido y tomar la base."
+      },
+      {
+        "error": "Apretar hasta que la encía se pone blanca.",
+        "consecuencia": "La papila pierde irrigación y puede quedar un espacio negro.",
+        "prevencion": "Ajustar solo hasta que el tejido apoye."
+      },
+      {
+        "error": "Dejar el nudo sobre la incisión.",
+        "consecuencia": "Junta placa y retrasa la cicatrización.",
+        "prevencion": "Correrlo hacia vestibular."
+      },
+      {
+        "error": "Forzar el hilo a través del punto de contacto.",
+        "consecuencia": "Se deshilacha o se corta.",
+        "prevencion": "Pasarlo por debajo del contacto."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "kurtzman-suturas-2005",
+      "reznick-colgajos"
+    ]
+  },
+  {
+    "id": "cushing",
+    "nombre": "Sutura de Cushing",
+    "otrosNombres": [
+      "Continua invaginante seromuscular"
+    ],
+    "tipo": "intestino",
+    "nivel": "avanzado",
+    "resumen": "Es una continua que mete los bordes hacia adentro. Las mordidas corren paralelas a la incisión, una de cada lado, y toman la pared sin entrar en la luz. Al ajustar, el hilo queda escondido entre las dos serosas.",
+    "indicaciones": [
+      "Segundo plano, sobre una línea ya cerrada.",
+      "Cierre de órganos huecos como vejiga, útero o estómago en cirugía veterinaria."
+    ],
+    "ventajas": [
+      "Es rápida y deja poco hilo a la vista.",
+      "El hilo no comunica con la luz."
+    ],
+    "desventajas": [
+      "Reduce algo la luz, porque invagina tejido.",
+      "Afecta más la irrigación del borde que una continua simple."
+    ],
+    "material": "En la animación: aguja de 1/2 círculo de 10 mm, punta cónica. Se muestra un segmento aplanado de pared, muy aumentado.",
+    "hilos": [
+      "poliglactina-910",
+      "polidioxanona"
+    ],
+    "pasos": [
+      {
+        "id": "anclaje",
+        "titulo": "Anclaje",
+        "texto": "El primer punto va apenas por fuera de la incisión, para que el extremo no filtre."
+      },
+      {
+        "id": "nudo-inicial-1",
+        "titulo": "Nudo de anclaje: primera lazada",
+        "texto": "Se anuda por fuera del extremo de la incisión."
+      },
+      {
+        "id": "nudo-inicial-2",
+        "titulo": "Nudo de anclaje: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-inicial-3",
+        "titulo": "Nudo de anclaje: tercera lazada",
+        "texto": "Se corta solo el cabo corto; el de la aguja sigue."
+      },
+      {
+        "id": "primera-mordida",
+        "titulo": "Primera mordida, sin entrar en la luz",
+        "texto": "Paralela al borde y a unos 3 mm. Toma serosa, muscular y submucosa, pero no atraviesa la mucosa."
+      },
+      {
+        "id": "segunda-mordida",
+        "titulo": "Cruzar y tomar el otro lado",
+        "texto": "El hilo cruza la incisión en ángulo recto y la mordida empieza enfrente de donde salió la anterior."
+      },
+      {
+        "id": "mordidas",
+        "titulo": "Seguir, un lado cada vez",
+        "texto": "Cada mordida avanza lo mismo y va a la misma distancia del borde. Se ajusta después de cada una: los bordes se meten solos."
+      },
+      {
+        "id": "ultima-pasada",
+        "titulo": "Última pasada, con asa",
+        "texto": "Más allá del otro extremo, se pasa la aguja y se deja un asa para anudar."
+      },
+      {
+        "id": "nudo-final-1",
+        "titulo": "Nudo final: primera lazada",
+        "texto": "El asa hace de cabo corto."
+      },
+      {
+        "id": "nudo-final-2",
+        "titulo": "Nudo final: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-final-3",
+        "titulo": "Nudo final: tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos cortos, de unos 3 mm."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Por fuera casi no se ve hilo entre los dos nudos. Con la pared traslúcida se ven las mordidas alternadas, sin llegar a la luz."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Atravesar la mucosa.",
+        "consecuencia": "Pasa a ser una sutura de Connell, y el hilo comunica con la luz.",
+        "prevencion": "Mordida superficial: la aguja se adivina a través de la serosa."
+      },
+      {
+        "error": "Empezar la mordida más atrás o más adelante de donde salió la anterior.",
+        "consecuencia": "El hilo cruza en diagonal y los bordes se fruncen.",
+        "prevencion": "Entrar justo enfrente de la salida anterior."
+      },
+      {
+        "error": "Alejarse demasiado del borde.",
+        "consecuencia": "Se invagina mucho tejido y la luz se estrecha.",
+        "prevencion": "Mantener la misma distancia corta en todas las mordidas."
+      },
+      {
+        "error": "No ajustar en cada paso.",
+        "consecuencia": "El hilo queda a la vista y la línea puede filtrar.",
+        "prevencion": "Tirar con suavidad después de cada mordida hasta que el hilo desaparezca."
+      }
+    ],
+    "videoReal": {
+      "youtube": "Anp6-wwEBcc",
+      "titulo": "Patrones de Connell y Cushing",
+      "fuente": "uacj-connell-cushing",
+      "nota": "Video en español, de docencia veterinaria. No se pudo comparar cuadro a cuadro con la animación.",
+      "errores": [],
+      "idioma": "es"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-patrones-continuos",
+      "velez-tecnicas-2023",
+      "uacj-connell-cushing"
+    ]
+  },
+  {
+    "id": "connell",
+    "nombre": "Sutura de Connell",
+    "otrosNombres": [
+      "Continua invaginante de espesor total"
+    ],
+    "tipo": "intestino",
+    "nivel": "avanzado",
+    "resumen": "Tiene el mismo dibujo que la de Cushing, pero cada mordida atraviesa toda la pared: entra a la luz, avanza por dentro y vuelve a salir del mismo lado. Después cruza y repite enfrente.",
+    "indicaciones": [
+      "Primer plano de un cierre intestinal, sobre todo en la cara anterior.",
+      "Cierre de órganos huecos en los que conviene invertir los bordes."
+    ],
+    "ventajas": [
+      "Toma la submucosa, que es la capa más resistente.",
+      "Invierte los bordes a medida que avanza."
+    ],
+    "desventajas": [
+      "El hilo pasa por la luz, así que suele cubrirse con un segundo plano.",
+      "Si se toma mucho tejido, estrecha la luz."
+    ],
+    "material": "En la animación: aguja de 1/2 círculo de 10 mm, punta cónica. Se muestra un segmento aplanado de pared, muy aumentado.",
+    "hilos": [
+      "poliglactina-910",
+      "polidioxanona"
+    ],
+    "pasos": [
+      {
+        "id": "anclaje",
+        "titulo": "Anclaje",
+        "texto": "El primer punto va apenas por fuera de la incisión, para que el extremo no filtre."
+      },
+      {
+        "id": "nudo-inicial-1",
+        "titulo": "Nudo de anclaje: primera lazada",
+        "texto": "Se anuda por fuera del extremo de la incisión."
+      },
+      {
+        "id": "nudo-inicial-2",
+        "titulo": "Nudo de anclaje: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-inicial-3",
+        "titulo": "Nudo de anclaje: tercera lazada",
+        "texto": "Se corta solo el cabo corto; el de la aguja sigue."
+      },
+      {
+        "id": "primera-mordida",
+        "titulo": "Primera mordida, entrando en la luz",
+        "texto": "Paralela al borde y a unos 3 mm, pero de espesor total: la aguja entra a la luz, avanza y sale del mismo lado. La regla para recordarla: entrar, salir y recién entonces cruzar."
+      },
+      {
+        "id": "segunda-mordida",
+        "titulo": "Cruzar y tomar el otro lado",
+        "texto": "El hilo cruza la incisión por fuera, en ángulo recto, y la aguja vuelve a entrar en la luz enfrente de donde salió."
+      },
+      {
+        "id": "mordidas",
+        "titulo": "Seguir, un lado cada vez",
+        "texto": "Cada mordida avanza lo mismo y va a la misma distancia del borde. Se ajusta después de cada una: los bordes se meten solos."
+      },
+      {
+        "id": "ultima-pasada",
+        "titulo": "Última pasada, con asa",
+        "texto": "Más allá del otro extremo, se pasa la aguja y se deja un asa para anudar."
+      },
+      {
+        "id": "nudo-final-1",
+        "titulo": "Nudo final: primera lazada",
+        "texto": "El asa hace de cabo corto."
+      },
+      {
+        "id": "nudo-final-2",
+        "titulo": "Nudo final: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-final-3",
+        "titulo": "Nudo final: tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos cortos, de unos 3 mm."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Por fuera se ve igual que la de Cushing. Con la pared traslúcida se nota la diferencia: el hilo asoma en la luz."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Tomar solo la capa de afuera.",
+        "consecuencia": "La submucosa queda sin sostén y la línea es más débil.",
+        "prevencion": "Ver o sentir que la aguja entró en la luz antes de avanzar."
+      },
+      {
+        "error": "Empezar la mordida más atrás o más adelante de donde salió la anterior.",
+        "consecuencia": "El hilo cruza en diagonal y los bordes se fruncen.",
+        "prevencion": "Entrar justo enfrente de la salida anterior."
+      },
+      {
+        "error": "Alejarse demasiado del borde.",
+        "consecuencia": "Se invagina mucho tejido y la luz se estrecha.",
+        "prevencion": "Mantener la misma distancia corta en todas las mordidas."
+      },
+      {
+        "error": "No ajustar en cada paso.",
+        "consecuencia": "El hilo queda a la vista y la línea puede filtrar.",
+        "prevencion": "Tirar con suavidad después de cada mordida hasta que el hilo desaparezca."
+      }
+    ],
+    "videoReal": {
+      "youtube": "Anp6-wwEBcc",
+      "titulo": "Patrones de Connell y Cushing",
+      "fuente": "uacj-connell-cushing",
+      "nota": "Video en español, de docencia veterinaria. No se pudo comparar cuadro a cuadro con la animación.",
+      "errores": [],
+      "idioma": "es"
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "usask-patrones-continuos",
+      "velez-tecnicas-2023",
+      "uacj-connell-cushing"
+    ]
+  },
+  {
+    "id": "halsted",
+    "nombre": "Punto de Halsted",
+    "otrosNombres": [
+      "Lembert en colchonero",
+      "Interrupted quilt"
+    ],
+    "tipo": "intestino",
+    "nivel": "avanzado",
+    "resumen": "Son dos puntos de Lembert paralelos hechos con el mismo hilo. Va de un lado al otro, avanza unos milímetros y vuelve. Con un solo nudo invagina un tramo más largo que el Lembert simple.",
+    "indicaciones": [
+      "Segundo plano de un cierre intestinal.",
+      "Pared fina o frágil, en la que conviene repartir la tensión."
+    ],
+    "ventajas": [
+      "Reparte la fuerza entre dos mordidas de cada lado.",
+      "Hacen falta menos nudos."
+    ],
+    "desventajas": [
+      "El tejido que queda dentro del asa puede perder irrigación si se aprieta.",
+      "Son cuatro mordidas por punto."
+    ],
+    "material": "En la animación: aguja de 1/2 círculo de 10 mm, punta cónica. Se muestra un segmento aplanado de pared, muy aumentado. La línea interna ya está hecha.",
+    "hilos": [
+      "poliglactina-910",
+      "polidioxanona",
+      "seda"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "Aguja de punta cónica, que separa las fibras en vez de cortarlas."
+      },
+      {
+        "id": "ida-cerca",
+        "titulo": "Ida: primer lado",
+        "texto": "Entra a unos 5 mm de la línea y sale cerca de ella. Toma la pared sin llegar a la luz."
+      },
+      {
+        "id": "ida-lejos",
+        "titulo": "Ida: segundo lado",
+        "texto": "Cruza, entra cerca de la línea y sale a unos 5 mm."
+      },
+      {
+        "id": "vuelta-lejos",
+        "titulo": "Vuelta: el mismo lado, más allá",
+        "texto": "Avanza unos 4 mm en paralelo y vuelve: entra lejos y sale cerca."
+      },
+      {
+        "id": "vuelta-cerca",
+        "titulo": "Vuelta: hasta el primer lado",
+        "texto": "Cruza de nuevo, entra cerca y sale lejos, al lado de donde empezó."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada",
+        "texto": "Los bordes se hunden y las serosas se tocan. Se aprieta lo justo."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos cortos, de unos 3 mm."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Un solo nudo, paralelo a la línea, y del otro lado un tramo de hilo por fuera."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Atravesar toda la pared.",
+        "consecuencia": "El hilo queda en contacto con la luz.",
+        "prevencion": "Mordidas superficiales, sin mucosa."
+      },
+      {
+        "error": "Apretar demasiado.",
+        "consecuencia": "El tejido dentro del asa se pone pálido.",
+        "prevencion": "Parar cuando las serosas se tocan."
+      },
+      {
+        "error": "Hacer la vuelta torcida.",
+        "consecuencia": "El asa frunce la pared.",
+        "prevencion": "Mantener la vuelta paralela a la ida."
+      },
+      {
+        "error": "Separar mucho la ida y la vuelta.",
+        "consecuencia": "Quedan pliegues entre las dos mordidas.",
+        "prevencion": "Avanzar pocos milímetros."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "velez-tecnicas-2023",
+      "davis-anastomosis"
+    ]
+  },
+  {
+    "id": "continua-aponeurosis",
+    "nombre": "Cierre de aponeurosis con mordidas pequeñas",
+    "otrosNombres": [
+      "Cierre de laparotomía media",
+      "Small bites"
+    ],
+    "tipo": "pared",
+    "nivel": "avanzado",
+    "resumen": "Es la forma en que las guías europeas y americanas de hernia sugieren cerrar una laparotomía media programada: una continua con hilo de absorción lenta, mordidas de 5 a 9 mm que toman solo la aponeurosis y una pasada cada 5 mm. El hilo usado debe medir al menos cuatro veces el largo de la herida.",
+    "indicaciones": [
+      "Cierre de una laparotomía media programada."
+    ],
+    "ventajas": [
+      "Reparte la tensión en muchas pasadas.",
+      "Toma solo aponeurosis, sin grasa ni músculo que después se aflojen."
+    ],
+    "desventajas": [
+      "Lleva más tiempo que las mordidas grandes.",
+      "La evidencia es de certeza baja y casi toda viene de cirugía programada: en urgencias y en obesidad se extrapola."
+    ],
+    "material": "En la animación: aguja de 1/2 círculo de 22 mm, punta cónica, sobre un tramo de unos 3 cm de línea alba. La guía describe un monofilamento 2/0 de absorción lenta con aguja pequeña.",
+    "hilos": [
+      "polidioxanona",
+      "poligliconato"
+    ],
+    "pasos": [
+      {
+        "id": "anclaje",
+        "titulo": "Punto de anclaje",
+        "texto": "Empieza en el extremo de la incisión, a 5 mm del borde. Se toma solo la aponeurosis, con el intestino protegido."
+      },
+      {
+        "id": "nudo-inicial-1",
+        "titulo": "Nudo inicial: primera lazada (doble)",
+        "texto": "Doble, para que no se abra mientras se hace la siguiente."
+      },
+      {
+        "id": "nudo-inicial-2",
+        "titulo": "Nudo inicial: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-inicial-3",
+        "titulo": "Nudo inicial: tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "nudo-inicial-4",
+        "titulo": "Nudo inicial: cuarta lazada",
+        "texto": "Una más, porque el hilo es monofilamento."
+      },
+      {
+        "id": "segunda-pasada",
+        "titulo": "Segunda pasada, a 5 mm",
+        "texto": "A 5 mm del borde y a 5 mm de la anterior. El hilo se ajusta hasta que los bordes se tocan."
+      },
+      {
+        "id": "pasadas",
+        "titulo": "Seguir cada 5 mm",
+        "texto": "Siempre las mismas medidas. Quien ayuda mantiene el hilo tenso, pero no aprieta."
+      },
+      {
+        "id": "ultima-pasada",
+        "titulo": "Última pasada, con asa",
+        "texto": "En el otro extremo queda un asa para anudar."
+      },
+      {
+        "id": "nudo-final-1",
+        "titulo": "Nudo final: primera lazada (doble)",
+        "texto": "Doble, para que no se abra mientras se hace la siguiente."
+      },
+      {
+        "id": "nudo-final-2",
+        "titulo": "Nudo final: segunda lazada",
+        "texto": "En sentido contrario."
+      },
+      {
+        "id": "nudo-final-3",
+        "titulo": "Nudo final: tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "nudo-final-4",
+        "titulo": "Nudo final: cuarta lazada",
+        "texto": "Una más, porque el hilo es monofilamento."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar",
+        "texto": "Cabos cortos. Se mide el hilo que sobró para calcular cuánto se usó."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Bordes juntos, sin fruncir. Se divide el hilo usado por el largo de la herida: tiene que dar 4 o más."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Apretar cada pasada.",
+        "consecuencia": "La aponeurosis se corta con el hilo y se forma una eventración.",
+        "prevencion": "Aproximar sin estrangular: los bordes solo se tocan."
+      },
+      {
+        "error": "Tomar grasa o músculo.",
+        "consecuencia": "Con los días ese tejido cede y la sutura se afloja.",
+        "prevencion": "Limpiar y ver el borde de la aponeurosis en cada mordida."
+      },
+      {
+        "error": "Separar las pasadas para terminar antes.",
+        "consecuencia": "La relación entre hilo y herida baja de 4 a 1.",
+        "prevencion": "Medir cada 5 mm y calcular la relación al final."
+      },
+      {
+        "error": "Usar un hilo de absorción rápida.",
+        "consecuencia": "Pierde fuerza antes de que la aponeurosis cicatrice.",
+        "prevencion": "Elegir uno de absorción lenta."
+      },
+      {
+        "error": "No ver la punta de la aguja.",
+        "consecuencia": "Se puede tomar un asa intestinal.",
+        "prevencion": "Proteger el contenido y seguir la punta en cada pasada."
+      }
+    ],
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "ehs-ahs-pared-abdominal"
+    ]
+  },
+  {
+    "id": "kessler-modificado",
+    "nombre": "Kessler modificado (tendón)",
+    "otrosNombres": [
+      "Kirchmayr-Kessler",
+      "Sutura central de tendón"
+    ],
+    "tipo": "pared",
+    "nivel": "avanzado",
+    "resumen": "Une los dos cabos de un tendón cortado con un solo hilo que corre por dentro. En cada cabo hace un recorrido en U: entra por la cara del corte, sale por la superficie, cruza y vuelve. El nudo queda enterrado entre los dos extremos.",
+    "indicaciones": [
+      "Reparar tendones redondeados, como los flexores de la mano.",
+      "Aprender el recorrido básico antes de pasar a técnicas de cuatro o más hebras."
+    ],
+    "ventajas": [
+      "El nudo queda dentro de la unión y no roza al deslizarse.",
+      "Casi todo el hilo corre por dentro del tendón."
+    ],
+    "desventajas": [
+      "Con dos hebras es una reparación básica: en la mano suelen sumarse más hebras y una sutura fina alrededor.",
+      "«Kessler modificado» nombra a varias técnicas parecidas; esta es la de un solo hilo y un nudo."
+    ],
+    "material": "En la animación: aguja de 3/8 de círculo de 16 mm, punta cónica, sobre un tendón aumentado. No se dibuja la sutura epitendinosa.",
+    "hilos": [
+      "poliester-trenzado",
+      "polipropileno"
+    ],
+    "pasos": [
+      {
+        "id": "cargar",
+        "titulo": "Cargar la aguja",
+        "texto": "El tendón se toma solo por la cara del corte, con pinza fina. La lámina azul de atrás ayuda a verlo."
+      },
+      {
+        "id": "cabo-1-ida",
+        "titulo": "Primer cabo: entrar por el corte",
+        "texto": "La aguja entra por la cara del corte, corre a lo largo del tendón y sale por la superficie a unos 10 mm."
+      },
+      {
+        "id": "cabo-1-cruzar",
+        "titulo": "Primer cabo: cruzar",
+        "texto": "Entra por el costado, un poco más cerca del corte, y atraviesa el tendón hasta el otro lado."
+      },
+      {
+        "id": "cabo-1-vuelta",
+        "titulo": "Primer cabo: volver",
+        "texto": "Entra por la superficie, a la altura de la primera salida, y vuelve por dentro hasta la cara del corte."
+      },
+      {
+        "id": "cabo-2-ida",
+        "titulo": "Segundo cabo: entrar por el corte",
+        "texto": "Pasa al otro cabo y repite el recorrido, a la misma distancia."
+      },
+      {
+        "id": "cabo-2-cruzar",
+        "titulo": "Segundo cabo: cruzar",
+        "texto": "Otra vez de lado a lado, por dentro."
+      },
+      {
+        "id": "cabo-2-vuelta",
+        "titulo": "Segundo cabo: volver",
+        "texto": "Sale por la cara del corte. Los dos extremos del hilo quedan en el espacio entre los cabos."
+      },
+      {
+        "id": "lazada-1",
+        "titulo": "Primera lazada (doble)",
+        "texto": "Antes de apretar se reparte la tensión en las dos hebras. Los cabos se acercan hasta tocarse, sin abombarse."
+      },
+      {
+        "id": "lazada-2",
+        "titulo": "Segunda lazada",
+        "texto": "Simple y en sentido contrario a la primera: así el nudo queda cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez en sentido contrario."
+      },
+      {
+        "id": "lazada-4",
+        "titulo": "Cuarta lazada",
+        "texto": "Una más, siempre alternada."
+      },
+      {
+        "id": "cortar",
+        "titulo": "Cortar al ras",
+        "texto": "El nudo tiene que caber entre los dos cabos: se corta muy cerca."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Los extremos quedan en contacto y el nudo, escondido. Con el tendón traslúcido se ve el rectángulo que forma el hilo."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Tomar poco tendón, muy cerca del corte.",
+        "consecuencia": "El hilo se sale como si cortara manteca.",
+        "prevencion": "Salir a unos 10 mm del extremo en los dos cabos."
+      },
+      {
+        "error": "Dejar una hebra más floja que la otra.",
+        "consecuencia": "Aparece una separación entre los cabos.",
+        "prevencion": "Tirar de las dos hebras antes de la primera lazada."
+      },
+      {
+        "error": "Apretar hasta que el tendón se abomba.",
+        "consecuencia": "Queda más grueso y no desliza.",
+        "prevencion": "Parar cuando los extremos se tocan."
+      },
+      {
+        "error": "Pellizcar la superficie del tendón.",
+        "consecuencia": "Se forman adherencias.",
+        "prevencion": "Tomarlo solo por la cara del corte."
+      }
+    ],
+    "videoReal": {
+      "youtube": "ExO6uM6p34s",
+      "titulo": "Kessler modificado de dos hebras",
+      "fuente": "hsi-kessler",
+      "nota": "Video en inglés. No se pudo comparar cuadro a cuadro con la animación: puede variar en el orden o en el material.",
+      "errores": []
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "sebastin-kessler-2013",
+      "calfee-tendon-2015",
+      "hsi-kessler"
+    ]
   }
 ]

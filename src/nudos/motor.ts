@@ -122,7 +122,7 @@ export interface Critico {
   unidad: string
 }
 
-export type Tejido = 'piel' | 'encia' | 'intestino'
+export type Tejido = 'piel' | 'encia' | 'intestino' | 'aponeurosis' | 'tendon'
 
 /** Corona de un diente, apoyada en la encía (mm). */
 export interface Diente {
@@ -141,10 +141,16 @@ export interface Herida {
   /** Separación de los bordes antes de suturar (mm). */
   apertura: number
   tejido?: Tejido
-  /** Lineal (por defecto), ovalada (un alvéolo) o circular (bolsa de tabaco: se frunce hacia el centro). */
-  forma?: 'lineal' | 'ovalada' | 'circular'
+  /**
+   * Lineal (por defecto), ovalada (un alvéolo), circular (bolsa de tabaco: se
+   * frunce hacia el centro), en esquina (la herida se quiebra en V y el lado
+   * lejano es la punta de un colgajo) o transversal (un tendón cortado, a lo largo de Z).
+   */
+  forma?: 'lineal' | 'ovalada' | 'circular' | 'esquina' | 'transversal'
   /** Altura de los bordes al cerrar: > 0 se evierten, < 0 se invierten (mm). */
   relieve?: number
+  /** Al ajustar, los bordes invertidos tapan el hilo que cruza la herida. */
+  entierra?: boolean
   /** Profundidad a la que los bordes ya están juntos (mm, negativa). */
   fondoHerida?: number
   dientes?: Diente[]
@@ -168,6 +174,8 @@ export interface Animacion {
   aguja: ParametrosAguja
   /** Se anuda a mano sobre un tubo de práctica, sin aguja ni tejido. */
   aMano?: boolean
+  /** En los nudos a mano, sobre qué se anuda: un tubo (por defecto), un vaso cortado con su pinza o un tubo en el fondo de una caja. */
+  escenario?: 'tubo' | 'vaso' | 'profundo'
 }
 
 export class Guion {
@@ -418,6 +426,8 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   }
   const pref = o.preferencia ?? cx.preferencia
   const boca = Boolean(cx.herida.dientes)
+  // En la boca y en el tendón un corte escondería lo que importa: se ve a través.
+  const traslucido = boca || cx.herida.tejido === 'tendon'
   const vertical = esVertical(P)
   const normalEntrada = vertical ? ARRIBA : V(0, 0, Math.sign(P.entrada.z) || 1)
   const borde = mediaApertura(cx.herida, [], P.entrada.x, 0)
@@ -492,7 +502,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
 
   // El corte de la piel acompaña a la pasada: quieto si cruza la herida, o detrás de la punta si corre a lo largo.
   const aLoLargo = Math.abs(P.salida.x - P.entrada.x) > 1
-  const corteEn = (phi: number): Corte => ({ x: aLoLargo ? puntoPasada(P, Math.min(P.barrido, Math.max(0, phi))).x : P.entrada.x, f: aLoLargo || boca ? 0 : 1, tenue: aLoLargo || boca ? 1 : 0 })
+  const corteEn = (phi: number): Corte => ({ x: aLoLargo ? puntoPasada(P, Math.min(P.barrido, Math.max(0, phi))).x : P.entrada.x, f: aLoLargo || traslucido ? 0 : 1, tenue: aLoLargo || traslucido ? 1 : 0 })
   const corte0 = cx.mundo.corte
   const cortePrevio = (u: number): Corte => {
     const c = corteEn(0)

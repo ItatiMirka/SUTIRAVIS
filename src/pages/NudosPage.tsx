@@ -77,7 +77,7 @@ function PanelVideoReal({ v }: { v: VideoReal }) {
           <a href={fuente.url} target="_blank" rel="noreferrer" className="text-quirofano-600 underline">
             {fuente.autoria}
           </a>
-          , en inglés, publicado en YouTube. Se muestra incrustado, sin copiarlo.
+          , en {v.idioma === 'es' ? 'español' : 'inglés'}, publicado en YouTube. Se muestra incrustado, sin copiarlo.
         </p>
       )}
       {v.errores.length > 0 && (

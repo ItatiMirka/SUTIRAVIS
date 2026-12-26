@@ -2,11 +2,11 @@ import { CatmullRomCurve3, Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
 import { apoyar, capsulas, type Capsula } from './contacto'
 import { lerp, lerpV, recortar, suave, V, vueltasEntre } from './geometria'
-import { haciaMano, manoEn, mezclaMano, puntoMano, type Flexion, type Gesto, type Lado, type Mano, type NombrePunto } from './mano'
-import { Guion, type Animacion, type Escena, type Marca } from './motor'
+import { haciaMano, manoEn, orientar, mezclaMano, puntoMano, type Flexion, type Gesto, type Lado, type Mano, type NombrePunto } from './mano'
+import { Guion, orientacion, type Porta, type Animacion, type Escena, type Marca } from './motor'
 
 // Nudos a mano, vistos por quien anuda: X a su derecha, Y hacia arriba y Z
-// hacia su cuerpo. El hilo rodea un tubo de práctica acostado de izquierda a
+// hacia su cuerpo. El hilo rodea un tubo de práctica adeFrente de izquierda a
 // derecha; un cabo sale por delante (cerca de quien opera) y el otro por detrás.
 //
 // Una lazada es siempre lo mismo, con una o con dos manos: el cabo corto pasa
@@ -166,7 +166,7 @@ function enLazada(a: Apretada, cabo: 'corto' | 'largo', m: 1 | -1, cuartos: numb
 const lazadaEntera = (a: Apretada, cabo: 'corto' | 'largo', m: 1 | -1, cuartos: number) =>
   Array.from({ length: cuartos + 1 }, (_, i) => enLazada(a, cabo, m, cuartos, i / cuartos))
 
-/** Del fondo del tubo al costado por donde sale el cabo. */
+/** Del fondo del tubo al deFrente por donde sale el cabo. */
 function alrededor(m: 1 | -1): Vector3[] {
   const r = TUBO.radio + RADIO_CORDON
   return [0, 0.2, 0.4, 0.6].map((f) => {
@@ -202,8 +202,12 @@ class Coreografia {
   actual: Cuadro
   /** Lo que ya está anudado, desde el fondo del tubo. */
   hecho: { corto: Vector3[]; largo: Vector3[] } = { corto: alrededor(1), largo: alrededor(-1) }
+  /** Altura extra a la que trabajan las manos y se arma el asa (nudo en profundidad). */
+  alza = 0
   /** Hacia dónde se enrolló cada lazada ya ajustada, medido sobre el hilo. */
   sentidos: number[] = []
+  /** La lazada se arma arriba y el índice la baja hasta el fondo. */
+  bajar = false
 
   constructor(inicio: Cuadro) {
     this.actual = inicio
@@ -212,13 +216,14 @@ class Coreografia {
   /** Mueve las manos y el hilo hasta el cuadro dado. Lo que no se indica sigue igual. */
   a(dur: number, c: Partial<Omit<Cuadro, 'manos'>> & { izq?: Mano; der?: Mano }, o: { desvio?: Partial<Record<Lado, Vector3>>; marcas?: Marca[] } = {}) {
     const A = this.actual
+    const sube = (l?: Fijable[]) => l?.map((s) => this.subir(s))
     const B: Cuadro = {
-      manos: { izq: c.izq ?? A.manos.izq, der: c.der ?? A.manos.der },
-      corto: c.corto ?? A.corto, largo: c.largo ?? A.largo,
+      manos: { izq: c.izq ? this.subirMano(c.izq) : A.manos.izq, der: c.der ? this.subirMano(c.der) : A.manos.der },
+      corto: sube(c.corto) ?? A.corto, largo: sube(c.largo) ?? A.largo,
       colaCorto: c.colaCorto ?? A.colaCorto, colaLargo: c.colaLargo ?? A.colaLargo,
     }
     const hecho = this.hecho
-    const marcas = o.marcas ?? []
+    const marcas = (o.marcas ?? []).map((m) => (m.tipo === 'nota' ? { ...m, en: m.en.clone().add(V(0, this.alza, 0)) } : m))
     const cuadro = (u: number): Escena => {
       const k = suave(u)
       const manos: Manos = {
@@ -265,6 +270,13 @@ class Coreografia {
     }
     this.g.clip(dur, cuadro)
     this.actual = B
+  }
+
+  subir(s: Fijable): Fijable {
+    return esAncla(s) || !this.alza ? s : s.clone().add(V(0, this.alza, 0))
+  }
+  subirMano(m: Mano): Mano {
+    return this.alza ? { ...m, p: m.p.clone().add(V(0, this.alza, 0)) } : m
   }
 
   espera(dur: number, marcas?: Marca[]) {
@@ -331,7 +343,7 @@ const RUTA: Record<1 | -1, Fijable[]> = {
   1: [sobre([0.4, 2.4, 1.4]), sobre([2.5, -2.4, 2.4]), sobre([5, -3.6, 0.9]), sobre([4.7, -5.1, -1.6]), ...enPuno],
   [-1]: [sobre([1.4, -0.8, 3]), sobre([-2.6, -1, 3.1]), sobre([-4, 0, -0.4]), sobre([-2, -1.8, -1.2]), ...enPuno],
 }
-/** Lo mismo cuando el nudo queda detrás o al costado de la mano: el hilo baja directo al puño, sin pasar por encima de las yemas. */
+/** Lo mismo cuando el nudo queda detrás o al deFrente de la mano: el hilo baja directo al puño, sin pasar por encima de las yemas. */
 const RUTA_LADO: Record<1 | -1, Fijable[]> = {
   1: [sobre([5.4, -4.2, 2.2]), ...RUTA[1].slice(3)],
   [-1]: [sobre([-3.4, -4.2, 3.6]), sobre([-6, -3, 0.8]), sobre([-3, -1.5, -1.4]), ...enPuno],
@@ -458,8 +470,9 @@ function lazadaDosManos(c: Coreografia, o: OpcionesLazada) {
 }
 
 /** Nudo cuadrado (o de cirujano) a dos manos. La aguja no se dibuja, pero toda animación lleva una. */
-export function dosManos(id: string, cirujano: boolean, aguja: ParametrosAguja): Animacion {
-  const c = comenzar(listas(1), LLEGA.der, RUTA[1], { largo: 3.5, firme: 0.75 })
+export function dosManos(id: string, cirujano: boolean, aguja: ParametrosAguja, escenario: 'tubo' | 'vaso' | 'profundo' = 'tubo'): Animacion {
+  const c = comenzar(listas(1), LLEGA.der, RUTA[1], { largo: 3.5, firme: 0.75 }, escenario === 'profundo' ? HONDURA : 0)
+  if (escenario === 'profundo') c.bajar = true
   // El cabo largo cambia de lado de las yemas izquierdas sin soltarse del puño.
   const entre = (m: 1 | -1, r: number) => {
     const otro = -m as 1 | -1
@@ -473,6 +486,11 @@ export function dosManos(id: string, cirujano: boolean, aguja: ParametrosAguja):
   }
   const ruta = (m: 1 | -1) => RUTA[m]
   lazadaDosManos(c, { i: 0, m: 1, veces: cirujano ? 2 : 1, pasos: pasosDe(1), ritmo: 1 })
+  if (escenario === 'vaso') {
+    // Con la primera lazada ya apretada, quien ayuda afloja la pinza y la retira.
+    c.g.empezar('soltar-pinza')
+    c.espera(4.2, [nota(P(7, 3.5, 3), 'la pinza se abre despacio')])
+  }
   c.g.empezar('lazada-2-asa')
   entre(-1, 1)
   lazadaDosManos(c, { i: 1, m: -1, pasos: pasosDe(2), ritmo: 1 })
@@ -481,7 +499,12 @@ export function dosManos(id: string, cirujano: boolean, aguja: ParametrosAguja):
   entre(1, 0.8)
   lazadaDosManos(c, { i: 2, m: 1, pasos: TERCERA, ritmo: 0.7 })
   alternancia(c, 2)
-  return terminar(c, id, aguja, G.abierta, 'pinza')
+  const a = terminar(c, id, aguja, G.abierta, 'pinza')
+  if (escenario === 'vaso') return ligarVaso(a)
+  if (escenario === 'tubo') return a
+  // Más de frente que desde los ojos de quien opera, para ver el índice dentro de la caja.
+  const deFrente = V(0.15, 0.4, 0.9).normalize()
+  return { ...a, escenario, herida: { ...a.herida, vistas: { 'lazada-1-ajustar': deFrente, 'lazada-2-ajustar': deFrente } } }
 }
 
 // ─── A una mano ─────────────────────────────────────────────────────────────
@@ -489,7 +512,7 @@ export function dosManos(id: string, cirujano: boolean, aguja: ParametrosAguja):
 /** La izquierda solo sostiene el cabo largo, tenso y quieto. */
 const sostener = (m: 1 | -1) => pinzaEn('izq', G.pinza, -11, 16, m * 2)
 
-/** La derecha entra de costado: con el índice, la palma mira a quien opera; con el medio, mira hacia arriba. */
+/** La derecha entra de deFrente: con el índice, la palma mira a quien opera; con el medio, mira hacia arriba. */
 const DEDOS_UNA = D(-1, -0.08, 0.1)
 const PALMA_UNA = { 1: D(0, -0.25, -1), [-1]: D(0, 0.75, 0.65) }
 const UNA = {
@@ -550,7 +573,7 @@ function lazadaUnaMano(c: Coreografia, o: OpcionesLazada) {
   c.a(T(1), { der: m === 1 ? saca(9, 9.6, 0.8) : saca(9, 10, 3), corto: [...pasado, ...engancha], colaCorto: { largo: 4.5, firme: 0.3 } })
   // El pulgar vuelve a tomar la punta contra el mismo dedo, y la mano gira para tirar.
   const frente = [en('der', f.retoma, [1, 0.8, 1.8 * m]), en('der', f.retoma)]
-  // El hilo tiene que llegar por el costado libre del dedo, sin cruzarle la punta.
+  // El hilo tiene que llegar por el deFrente libre del dedo, sin cruzarle la punta.
   const [alto, lado] = m === 1 ? [8.8, 0.8] : [12, 4]
   const retoma = (g: Gesto) => manoEn('der', g, f.retoma, P(9, alto, lado), DEDOS_UNA, PALMA_UNA[m])
   c.a(T(0.7), { der: retoma(f.casi), corto: [...pasado, frente[0], en('der', f.retoma, [0, 0.001, 0])], colaCorto: CUELGA })
@@ -596,14 +619,20 @@ function ajustar(c: Coreografia, o: OpcionesLazada, cuartos: number, a: Agarre) 
   const veces = o.veces ?? 1
   const fin = APRETADA(i)
   tirar(1.6, enAsa(m, veces, 0.8, 0), 10, 12, ALTO)
-  tirar(1.1, enAsa(m, veces, 0.3, cima(i).y - P(0, 0, 0).y), 13, 8)
+  tirar(1.1, enAsa(m, veces, 0.3, cima(i).y - P(0, 0, 0).y), c.bajar ? 9 : 13, 8)
+  if (c.bajar) {
+    bajarConIndice(c, o, cuartos, a)
+    return
+  }
   tirar(1.3, { corto: lazadaEntera(fin, 'corto', m, cuartos), largo: lazadaEntera(fin, 'largo', m, cuartos) }, 16, 6)
   c.espera(T(0.8))
   c.fijar(i, m, cuartos)
 }
 
-function comenzar(manos: Manos, corto: Fijable[], largo: Fijable[], colaLargo = CUELGA): Coreografia {
+function comenzar(manos: Manos, corto: Fijable[], largo: Fijable[], colaLargo = CUELGA, alza = 0): Coreografia {
   const c = new Coreografia({ manos, corto, largo, colaCorto: CUELGA, colaLargo })
+  c.alza = alza
+  c.actual = { ...c.actual, manos: { izq: c.subirMano(manos.izq), der: c.subirMano(manos.der) } }
   c.g.empezar('posicion')
   c.espera(2.6, [nota(P(5.4, 5, 5), 'cabo corto'), nota(P(-6, 4, -4), 'cabo largo')])
   return c
@@ -612,6 +641,7 @@ function comenzar(manos: Manos, corto: Fijable[], largo: Fijable[], colaLargo = 
 /** Abre los dedos, retira las manos y deja los cabos sobre el campo. */
 function terminar(c: Coreografia, id: string, aguja: ParametrosAguja, der: Gesto, punto: NombrePunto): Animacion {
   c.g.empezar('resultado')
+  c.alza = 0
   const s = Math.sign(donde(c.actual.corto[0], c.actual.manos).z) as 1 | -1
   const { manos } = c.actual
   const suelta = (lado: Lado, g: Gesto, x: number): Mano => {
@@ -629,7 +659,7 @@ function terminar(c: Coreografia, id: string, aguja: ParametrosAguja, der: Gesto
   c.a(1.5, {
     der: suelta('der', der, 9), izq: suelta('izq', G.palma, -9),
     corto: [P(0.6, 0.9, -s * 4.2), P(1.2, -2, -s * 6)], largo: [P(-0.6, 0.9, s * 4.2), P(-1.2, -2, s * 6)],
-    colaCorto: CUELGA, colaLargo: CUELGA,
+    ...(c.bajar ? { colaCorto: CORTITA, colaLargo: CORTITA } : { colaCorto: CUELGA, colaLargo: CUELGA }),
   })
   c.a(1.2, { der: pinzaEn('der', G.abierta, 24, 6, -8), izq: pinzaEn('izq', G.palma, -24, 6, -8) })
   c.espera(2.5)
@@ -646,3 +676,111 @@ function alternancia(c: Coreografia, i: number) {
 const pasosDe = (k: number) => ({ asa: `lazada-${k}-asa`, pasar: `lazada-${k}-pasar`, ajustar: `lazada-${k}-ajustar` })
 const TERCERA = { asa: 'lazada-3', pasar: 'lazada-3', ajustar: 'lazada-3' }
 
+
+// ─── Nudo en profundidad ────────────────────────────────────────────────────
+
+/** Cuánto más arriba que el vaso trabajan las manos. */
+export const HONDURA = 9
+const CORTITA: Cola = { largo: 2.5, firme: 0 }
+const EMPUJA: Gesto = { ...G.abiertaPuno, indice: ESTIRADO }
+
+/**
+ * El asa se achica arriba y el índice izquierdo la acompaña hasta el fondo: la
+ * yema va sobre el cabo largo, junto al nudo, y sigue de largo para apretar. La
+ * derecha solo mantiene tenso el cabo corto.
+ */
+function bajarConIndice(c: Coreografia, o: OpcionesLazada, cuartos: number, a: Agarre) {
+  const { i, m } = o
+  const T = (s: number) => s * o.ritmo
+  const H = c.alza
+  c.alza = 0
+  const agarre = llega('der', a.punto, [0.2, 2.2, 0])
+  const izq = (z: number, alto: number) => manoEn('izq', EMPUJA, 'yemaIndice', P(-0.4, alto, m * z), D(0.35, -1, 0.75), D(0.8, 0.3, m === 1 ? -0.6 : 0.5))
+  const por: Fijable[] = [en('izq', 'yemaIndice', [1.2, 0.2, 0]), en('izq', 'yemaIndice', [-0.6, 0.6, 0]), en('izq', 'yemaIndice', [-4, 1.4, 0]), ...enPuno]
+  const der = (alto: number) => pinzaEn('der', a.der, 5, alto, -m * 10, a.punto)
+  const achicada = (alto: number) => enAsa(m, o.veces ?? 1, 0.3, alto)
+  const fin = APRETADA(i)
+  const base = cima(i).y - P(0, 0, 0).y
+  // Primero el hilo resbala por delante de las yemas y queda del lado de la palma.
+  const arriba = achicada(H + base)
+  c.a(T(0.7), { largo: [...arriba.largo, ...POR_LA_PUNTA[m]] })
+  c.a(T(0.7), { largo: [...arriba.largo, ...DELANTE[m]] })
+  c.a(T(1.6), { izq: izq(2.2, H + base + 1.4), der: der(H + 9), corto: [...arriba.corto, ...agarre], largo: [...arriba.largo, ...por] })
+  c.a(T(2), { izq: izq(2.4, base + 1.6), der: der(H + 8), corto: [...achicada(base + 0.6).corto, ...agarre], largo: [...achicada(base + 0.6).largo, ...por] })
+  c.a(T(1.2), { izq: izq(3.6, base + 0.2), corto: [...lazadaEntera(fin, 'corto', m, cuartos), ...agarre], largo: [...lazadaEntera(fin, 'largo', m, cuartos), ...por] })
+  c.espera(T(0.8), i === 0 ? [nota(P(-3, 5, 0), 'el índice pasa el nudo')] : [])
+  c.fijar(i, m, cuartos)
+  c.a(T(1), { izq: izq(5, H + 5) })
+  c.alza = H
+  c.a(T(1.2), { izq: pinzaEn('izq', a.izq, -5, 9, m * 6), largo: DELANTE[m] })
+  c.a(T(0.6), { largo: POR_LA_PUNTA[m] })
+}
+
+// ─── Ligadura de un vaso pinzado ────────────────────────────────────────────
+
+/** Adónde llega el muñón del vaso y desde dónde lo toma la pinza. */
+export const VASO = { fin: 4.2, pinza: 2.6 }
+
+/** La pinza hemostática que cierra el vaso: apoyada sobre el campo, hacia la derecha y adelante. */
+function pinzaVaso(sale: number, apertura: number): Porta {
+  const x = V(-1, 0.2, 0.42).normalize()
+  return { p: V(VASO.pinza - 0.9, TUBO.y, 0.3).addScaledVector(x, -30 * sale), q: orientacion(x, V(0, 1, 0)), apertura }
+}
+
+/** Suma la pinza a la escena y estrecha el vaso (y el hilo con él) cuando se aprieta la primera lazada. */
+function ligarVaso(a: Animacion): Animacion {
+  const aprieta = a.pasos.find((p) => p.id === 'lazada-1-ajustar')!
+  const suelta = a.pasos.find((p) => p.id === 'soltar-pinza')!
+  const clips = a.clips.map((c) => ({
+    ...c,
+    f: (u: number): Escena => {
+      const e = c.f(u)
+      const t = c.inicio + u * c.dur
+      const k = suave((t - (aprieta.fin - 2.4)) / 1.6)
+      const abre = suave((t - suelta.inicio - 0.6) / 1.6)
+      const sale = suave((t - suelta.inicio - 2.4) / 1.6)
+      return {
+        ...e,
+        porta: sale < 1 ? pinzaVaso(sale, 0.55 * abre) : null,
+        cierre: [{ x: 0, f: k }],
+        hilo: e.hilo.map((h) => ({ ...h, p: k > 0 ? h.p.map((q) => estrechar(q, k)) : h.p })),
+      }
+    },
+  }))
+  return { ...a, clips, escenario: 'vaso' }
+}
+
+/** Cuánto se estrecha el vaso bajo la ligadura. */
+export const ESTRECHA = 0.85
+function estrechar(q: Vector3, k: number): Vector3 {
+  const y = q.y - TUBO.y
+  const r = Math.hypot(y, q.z)
+  const f = k * ESTRECHA * (1 - suave((r - TUBO.radio - 1.6) / 4))
+  return f > 0 && r > 0.1 ? V(q.x, TUBO.y + (y * (r - f)) / r, (q.z * (r - f)) / r) : q
+}
+
+// ─── Con la otra mano ───────────────────────────────────────────────────────
+
+/** La misma técnica vista en un espejo: lo que hacía la derecha lo hace la izquierda. */
+export function enEspejo(a: Animacion): Animacion {
+  const punto = (p: Vector3) => V(-p.x, p.y, p.z)
+  const mano = (m: Mano): Mano => ({
+    gesto: m.gesto, p: punto(m.p),
+    q: orientar(punto(V(1, 0, 0).applyQuaternion(m.q)), punto(V(0, 1, 0).applyQuaternion(m.q))),
+  })
+  return {
+    ...a,
+    clips: a.clips.map((c) => ({
+      ...c,
+      f: (u: number): Escena => {
+        const e = c.f(u)
+        return {
+          ...e,
+          hilo: e.hilo.map((h) => ({ ...h, p: h.p.map(punto) })),
+          marcas: e.marcas.map((m) => (m.tipo === 'nota' ? { ...m, en: punto(m.en) } : m)),
+          manos: e.manos && { izq: mano(e.manos.der), der: mano(e.manos.izq) },
+        }
+      },
+    })),
+  }
+}

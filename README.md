@@ -44,8 +44,8 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   prácticas. No hay cuentas: todo queda en el navegador del estudiante (`localStorage`, clave `suturavis:progreso`) y
   se puede borrar desde la misma página. Los datos se validan con Zod (`src/progreso/registros.ts`); la práctica con
   cámara guarda su resumen con `registrarPractica()` (`src/progreso/almacen.ts`), sin video ni fotos.
-- **Nudos y suturas** (`/nudos-y-suturas`): 21 técnicas animadas (4 nudos con portaagujas, contando el de abuela como error
-  para reconocer; 3 nudos a mano; 10 suturas de piel; 2 de boca y encía; 2 de intestino), paso a paso, con velocidad, cuadro a cuadro y cámara
+- **Nudos y suturas** (`/nudos-y-suturas`): 35 técnicas animadas (6 nudos con portaagujas, contando el de abuela como error
+  para reconocer; 6 nudos a mano; 13 suturas de piel; 3 de boca y encía; 5 de intestino; 2 de aponeurosis y tendón), paso a paso, con velocidad, cuadro a cuadro y cámara
   libre. Se generan por código en `src/nudos/`: `motor.ts` (la aguja sigue su curva), `anudar.ts` (cada lazada con su
   sentido real), `tejido.ts` (capas, eversión, inversión y fruncido) y `guiones.ts` (una función por técnica). Los nudos a mano están en
   `manual.ts` (coreografía de las dos manos y del cordón) y `mano.ts` (mano articulada: gestos y puntos de contacto); el
