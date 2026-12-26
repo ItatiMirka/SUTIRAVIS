@@ -5,8 +5,8 @@ import { GRUPOS_INSTRUMENTO } from './schema'
 import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
 
 describe('instrumental', () => {
-  it('hay al menos 100 instrumentos con id único y de todos los grupos', () => {
-    expect(instrumentos.length).toBeGreaterThanOrEqual(100)
+  it('hay al menos 130 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBeGreaterThanOrEqual(130)
     expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
     expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
   })
@@ -111,6 +111,12 @@ describe('instrumental', () => {
       'blefarostato-barraquer': ['asas', 'punta-trabajo'],
       'pinza-kerrison': ['gatillo', 'mango'],
       'pinza-blakesley': ['anilla-pulgar', 'anilla-dedos'],
+      'disector-maryland': ['anilla-pulgar', 'anilla-dedos'],
+      'portaagujas-laparoscopico': ['palanca', 'mango'],
+      'trocar': ['obturador', 'canula'],
+      'canula-traqueostomia': ['obturador', 'placa'],
+      'anoscopio': ['obturador', 'tubo'],
+      'grapadora-piel': ['palanca', 'cuerpo'],
     }
     for (const [id, [x, y]] of Object.entries(pares)) {
       const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
@@ -122,6 +128,29 @@ describe('instrumental', () => {
       if (id === 'clamp-bulldog') expect(distancia(1), id).toBeLessThan(distancia(0))
       else expect(distancia(1), id).toBeGreaterThan(distancia(0) + 0.5)
     }
+  })
+
+  it('el calibre abre las puntas hasta 20 mm, lo que marca su escala', () => {
+    const m = construirInstrumento(instrumentos.find((i) => i.id === 'calibre-castroviejo')!.modelo)
+    const punta = new Vector3(...m.anclas['punta-trabajo'].pos)
+    const en = (ap: number) => punta.clone().applyMatrix4(matrizPose(m.pose(ap).movil))
+    expect(en(1).y - en(0).y).toBeCloseTo(20, 0)
+  })
+
+  it('las anillas de un separador autoestático no se enciman al abrirlo del todo', () => {
+    for (const id of ['separador-weitlaner', 'separador-gelpi', 'abrebocas-molt']) {
+      const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
+      const y = (g: 'a' | 'b') => new Vector3(...m.anclas[`anilla-${g}`].pos).applyMatrix4(matrizPose(m.pose(1)[g])).y
+      // Las anclas van en el borde de afuera: dos anillas de 11 mm de radio necesitan esa distancia.
+      expect(y('a') - y('b'), id).toBeGreaterThan(30)
+    }
+  })
+
+  it('el estilete de la aguja de Veress asoma en reposo y se esconde al empujarlo', () => {
+    const m = construirInstrumento(instrumentos.find((i) => i.id === 'aguja-veress')!.modelo)
+    const x = (ap: number) => new Vector3(...m.anclas.estilete.pos).applyMatrix4(matrizPose(m.pose(ap).estilete)).x
+    expect(x(0)).toBeGreaterThan(m.anclas['punta-trabajo'].pos[0])
+    expect(x(1)).toBeLessThan(m.anclas['punta-trabajo'].pos[0])
   })
 
   it('cada ficha tiene una especialidad y no repite ninguna', () => {

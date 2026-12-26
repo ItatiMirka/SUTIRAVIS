@@ -1110,5 +1110,277 @@
     "tipo": "guia",
     "fecha": "2025-04",
     "url": "https://www.rch.org.au/uploadedFiles/Main/Content/trauma-service/Resuscitative%20Thoracotomy%20-April%202025.pdf"
+  },
+  {
+    "id": "ogmag-laparoscopia",
+    "titulo": "Laparoscopic surgical tools: a review. O&G Magazine. 2015;17(4)",
+    "autoria": "Yadav V, O’Shea R, Behnia-Willison F. RANZCOG",
+    "tipo": "revision",
+    "fecha": "2015",
+    "url": "https://www.ogmagazine.org.au/17/4-17/laparoscopic-surgical-tools-review/"
+  },
+  {
+    "id": "jomi-laparoscopia",
+    "titulo": "Laparoscopic Instruments",
+    "autoria": "Buckner B. Journal of Medical Insight",
+    "tipo": "docencia",
+    "fecha": "2024-03-22",
+    "url": "https://jomi.com/article/300.6/laparoscopic-instruments/transcript"
+  },
+  {
+    "id": "tvasurg-entrada",
+    "titulo": "Gynecology: Abdominal Entry (TVASurg)",
+    "autoria": "Lin J. University of Toronto",
+    "tipo": "docencia",
+    "fecha": "2020-08-17",
+    "url": "https://pie.med.utoronto.ca/TVASurg/project/gyn-abdominal-entry/"
+  },
+  {
+    "id": "krishnakumar-entrada-2009",
+    "titulo": "Entry complications in laparoscopic surgery. J Gynecol Endosc Surg. 2009;1(1):4-11",
+    "autoria": "Krishnakumar S, Tambe P",
+    "tipo": "revision",
+    "fecha": "2009",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3304260"
+  },
+  {
+    "id": "sages-hemostasia",
+    "titulo": "Principles of Laparoscopic Hemostasis",
+    "autoria": "SAGES (Society of American Gastrointestinal and Endoscopic Surgeons)",
+    "tipo": "asociacion",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://sages.org/wiki/principles-laparoscopic-hemostasis"
+  },
+  {
+    "id": "majumder-colecistectomia-2020",
+    "titulo": "How do I do it: laparoscopic cholecystectomy. Ann Laparosc Endosc Surg. 2020",
+    "autoria": "Majumder A, Altieri MS, Brunt LM",
+    "tipo": "revision",
+    "fecha": "2020-04-20",
+    "url": "https://ales.amegroups.org/article/view/5766/html"
+  },
+  {
+    "id": "msd-cateterismo",
+    "titulo": "Sondaje vesical (Bladder Catheterization)",
+    "autoria": "Chung PH. Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2026-02",
+    "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/genitourinary-tests-and-procedures/bladder-catheterization"
+  },
+  {
+    "id": "msf-foley",
+    "titulo": "URINARY CATHETER, FOLEY 2 way, balloon, sterile, s.u., CH18",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://unicat.msf.org/cat/product/18296"
+  },
+  {
+    "id": "aua-drenaje-vesical",
+    "titulo": "Bladder Drainage (Medical Student Curriculum)",
+    "autoria": "American Urological Association",
+    "tipo": "asociacion",
+    "fecha": "2024-09",
+    "url": "https://www.auanet.org/meetings-and-education/for-medical-students/medical-students-curriculum/bladder-drainage"
+  },
+  {
+    "id": "msf-van-buren",
+    "titulo": "SOUND, URETHRAL, VAN BUREN, set of 12",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://unicat.msf.org/cat/product/14295?page=620"
+  },
+  {
+    "id": "furr-estenosis-2020",
+    "titulo": "Endoscopic Management of Urethral Stricture Disease and Bladder Neck Contractures. J Endourol. 2020;34(S1)",
+    "autoria": "Furr J, Gelman J",
+    "tipo": "revision",
+    "fecha": "2020-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7249473"
+  },
+  {
+    "id": "sklar-randall",
+    "titulo": "Randall Stone Forceps (33-1001)",
+    "autoria": "Sklar, en McKesson",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://mms.mckesson.com/product/378149/Sklar-33-1001"
+  },
+  {
+    "id": "statpearls-cistoscopia",
+    "titulo": "Cistoscopia (actividad de educación continua)",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://statpearls.com/sp/cns/71/20226/"
+  },
+  {
+    "id": "engenderhealth-vasectomia",
+    "titulo": "No-Scalpel Vasectomy Curriculum, 2.ª ed.",
+    "autoria": "EngenderHealth",
+    "tipo": "guia",
+    "fecha": "2007",
+    "url": "https://pdf.usaid.gov/pdf_docs/Pnadk753.pdf"
+  },
+  {
+    "id": "aafp-vasectomia",
+    "titulo": "Vasectomy Techniques. Am Fam Physician. 1999;60(1):137-146",
+    "autoria": "Clenney TL, Higgins JC",
+    "tipo": "revision",
+    "fecha": "1999-07-01",
+    "url": "https://www.aafp.org/pubs/afp/issues/1999/0701/p137.html"
+  },
+  {
+    "id": "litfl-laringoscopia",
+    "titulo": "Direct Laryngoscopy",
+    "autoria": "Nickson C. Life in the Fast Lane",
+    "tipo": "docencia",
+    "fecha": "2019",
+    "url": "https://litfl.com/direct-laryngoscopy/"
+  },
+  {
+    "id": "qas-laringoscopia",
+    "titulo": "Clinical Practice Procedures: Airway management, Direct laryngoscopy",
+    "autoria": "Queensland Ambulance Service",
+    "tipo": "guia",
+    "fecha": "2021-02",
+    "url": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0025/219166/cpp_direct-laryngoscopy.pdf"
+  },
+  {
+    "id": "litfl-magill",
+    "titulo": "Magill Forceps",
+    "autoria": "Jones S, Nickson C. Life in the Fast Lane",
+    "tipo": "docencia",
+    "fecha": "2026-04-09",
+    "url": "https://litfl.com/ccc/magill-forceps/"
+  },
+  {
+    "id": "qas-magill",
+    "titulo": "Clinical Practice Procedures: Airway management, Magill forceps",
+    "autoria": "Queensland Ambulance Service",
+    "tipo": "guia",
+    "fecha": "2020-01",
+    "url": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0027/219168/cpp_magill-forceps.pdf"
+  },
+  {
+    "id": "msf-magill",
+    "titulo": "FORCEPS, MAGILL, adult, 24 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://unicat.msf.org/cat/product/12500?category=22628"
+  },
+  {
+    "id": "msd-orofaringea",
+    "titulo": "Cómo insertar una cánula orofaríngea (How To Insert an Oropharyngeal Airway)",
+    "autoria": "Habrat D. Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2025-07",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-basic-airway-procedures/how-to-insert-an-oropharyngeal-airway"
+  },
+  {
+    "id": "stgeorges-traqueostomia",
+    "titulo": "Tracheostomy guidelines: Tracheostomy tubes",
+    "autoria": "St George’s University Hospitals NHS Foundation Trust",
+    "tipo": "guia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/clinical-resources/tracheostomy-guidelines/tracheostomy-tubes/"
+  },
+  {
+    "id": "urmc-traqueostomia",
+    "titulo": "Parts of a Tracheostomy",
+    "autoria": "University of Rochester Medical Center",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.urmc.rochester.edu/childrens-hospital/tracheostomy-ventilator-program/tracheostomy/parts-of-a-tracheostomy.aspx"
+  },
+  {
+    "id": "davis-injerto",
+    "titulo": "Split Thickness Skin Graft (Open Manual of Surgery in Resource-Limited Settings)",
+    "autoria": "Davis R, Logedi. Vanderbilt University Medical Center",
+    "tipo": "libro",
+    "fecha": "2022-04",
+    "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Split%20thickness%20skin%20graft.pdf"
+  },
+  {
+    "id": "beck-liposuccion-2014",
+    "titulo": "Enhancing Lipoaspirate Efficiency by Altering Liposuction Cannula Design. Plast Reconstr Surg Glob Open. 2014;2(10):e222",
+    "autoria": "Beck DO, Davis K, Rohrich RJ",
+    "tipo": "revision",
+    "fecha": "2014-11-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4236367"
+  },
+  {
+    "id": "cleveland-liposuccion",
+    "titulo": "Liposuction: Common Techniques and Complications",
+    "autoria": "Wu S, Coombs DM, Gurunian R. Cleveland Clinic",
+    "tipo": "docencia",
+    "fecha": "2020-11-12",
+    "url": "https://consultqd.clevelandclinic.org/liposuction-common-techniques-and-complications"
+  },
+  {
+    "id": "alessa-calibres-2021",
+    "titulo": "The Precision of Ophthalmic Calipers: A Potential Reason for Clinical and Surgical Errors. Cureus. 2021",
+    "autoria": "Al-Essa RS, Alkharashi MS",
+    "tipo": "revision",
+    "fecha": "2021-08-25",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8462390/"
+  },
+  {
+    "id": "msd-grapas",
+    "titulo": "Cómo reparar una laceración con grapas (How To Repair a Laceration With Stapling)",
+    "autoria": "Streitz MJ. Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2026-01",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-care-for-wounds-and-lacerations/how-to-repair-a-laceration-with-stapling"
+  },
+  {
+    "id": "bccampus-retiro-suturas",
+    "titulo": "Clinical Procedures for Safer Patient Care: 4.4 Suture Care and Removal",
+    "autoria": "BCcampus Open Education",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/4-4-suture-care-and-removal/"
+  },
+  {
+    "id": "wistech-retiro-puntos",
+    "titulo": "Nursing Skills 2e, 20.10: Checklist for Intermittent Suture Removal",
+    "autoria": "WisTech Open",
+    "tipo": "libro",
+    "fecha": "2023",
+    "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/20-10-checklist-for-intermittent-suture-removal/"
+  },
+  {
+    "id": "cordero-electrocirugia-2015",
+    "titulo": "Electrosurgical units: how they work and how to use them safely. Community Eye Health. 2015;28(89):15-16",
+    "autoria": "Cordero I",
+    "tipo": "revision",
+    "fecha": "2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4579996/"
+  },
+  {
+    "id": "msd-anoscopia",
+    "titulo": "Cómo realizar una anoscopia (How To Do Anoscopy)",
+    "autoria": "Malik A. Manual Merck/MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "2025-04",
+    "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/how-to-do-gastrointestinal-procedures/how-to-do-anoscopy"
+  },
+  {
+    "id": "sklar-lister",
+    "titulo": "Lister Bandage Scissors (16-2805)",
+    "autoria": "Sklar, en McKesson",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://mms.mckesson.com/product/1292515/Sklar-16-2805"
+  },
+  {
+    "id": "sklar-spencer",
+    "titulo": "Spencer Stitch Scissors",
+    "autoria": "Sklar, en Fisher Scientific",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-26",
+    "url": "https://www.fishersci.com/shop/products/spencer-stitch-scissors-1/501109759"
   }
 ]
