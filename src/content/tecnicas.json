@@ -1123,6 +1123,397 @@
     "esError": true
   },
   {
+    "id": "mano-dos-manos",
+    "nombre": "Nudo cuadrado a dos manos",
+    "otrosNombres": [
+      "Nudo manual a dos manos",
+      "Two-handed tie",
+      "Square knot"
+    ],
+    "tipo": "mano",
+    "nivel": "basico",
+    "resumen": "El nudo de base para anudar sin instrumentos. La mano izquierda guarda el cabo largo en el puño y trabaja con el pulgar y el índice; la derecha lleva el cabo corto y lo vuelve a tomar. La primera lazada se hace con el índice y la segunda, con el pulgar: por ser espejo una de otra, el nudo queda cuadrado.",
+    "indicaciones": [
+      "Ligaduras y puntos en los que se dispone de hilo largo y lugar para las dos manos.",
+      "Primer nudo manual que conviene dominar, antes del nudo a una mano."
+    ],
+    "ventajas": [
+      "Mantiene la tensión de los dos cabos durante todo el nudo.",
+      "Es el más fácil de controlar, y en general se prefiere al nudo a una mano."
+    ],
+    "desventajas": [
+      "Necesita más espacio y más movimientos que el nudo a una mano.",
+      "Gasta más hilo que el nudo con portaagujas."
+    ],
+    "material": "En la animación: un cordón de práctica alrededor de un tubo, con el cabo corto en azul y el largo en naranja para seguirlos. En la realidad los dos cabos son del mismo hilo, mucho más fino.",
+    "hilos": [
+      "seda",
+      "poliglactina-910",
+      "poliester-trenzado"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "Posición de las manos",
+        "texto": "El hilo rodea el tubo. La mano derecha toma el cabo corto (azul), que sale del lado alejado. La izquierda sostiene el largo (naranja) con el medio, el anular y el meñique, y deja libres el pulgar y el índice en forma de «C»."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: pasar el cabo por el asa",
+        "texto": "La izquierda sale del asa y recibe el cabo corto entre las yemas del pulgar y el índice. La derecha lo suelta, la izquierda entra en el asa con la punta por delante, y la derecha la toma del otro lado."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: ajustar",
+        "texto": "Las manos se cruzan: el cabo corto viene hacia quien opera y el largo se aleja. Se tira de los dos con la misma fuerza, en horizontal y con las manos cerca del nudo, hasta que la lazada se apoye plana. Se aproxima, no se estrangula."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: pasar el cabo por el asa",
+        "texto": "El cabo corto espera ahora del lado alejado. El pulgar y el índice izquierdos lo pinzan, lo pasan por dentro del asa y la derecha lo retoma."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: ajustar",
+        "texto": "Ahora los cabos van al revés que en la primera: el corto se aleja y el largo viene hacia quien opera. Con tensión pareja, las dos lazadas se asientan como un nudo cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Nudo cuadrado con tres lazadas alternadas. Se agregan más según el hilo (los monofilamentos necesitan más que los trenzados) y recién entonces se cortan los cabos."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Repetir la misma lazada en vez de alternarla.",
+        "consecuencia": "Nudo de abuela: se corre y puede aflojarse.",
+        "prevencion": "Alternar siempre: una lazada con cada gesto, y los cabos hacia el lado contrario en cada una."
+      },
+      {
+        "error": "Tirar más de un cabo que del otro, o hacia arriba.",
+        "consecuencia": "El nudo se convierte en medias vueltas sobre un cabo recto y se desliza.",
+        "prevencion": "Tensión igual en los dos cabos, en horizontal y en direcciones opuestas."
+      },
+      {
+        "error": "Poca tensión, o soltar la primera lazada antes de asentar la segunda.",
+        "consecuencia": "Queda aire entre las lazadas y el nudo no sujeta.",
+        "prevencion": "Asentar cada lazada antes de empezar la siguiente y mantener los cabos tensos."
+      },
+      {
+        "error": "Enganchar el cabo con los dedos en vez de pinzarlo con las yemas.",
+        "consecuencia": "Se pierde el control del hilo y la lazada se tuerce.",
+        "prevencion": "Tomar siempre el cabo entre las yemas del pulgar y el índice."
+      },
+      {
+        "error": "No cruzar las manos al ajustar.",
+        "consecuencia": "La lazada no se apoya plana.",
+        "prevencion": "En cada lazada, llevar cada cabo al lado contrario del que empezó."
+      }
+    ],
+    "videoReal": {
+      "youtube": "trfZX9aUrYw",
+      "titulo": "Nudo cuadrado a dos manos",
+      "fuente": "uw-nudo-dos-manos",
+      "nota": "Video en inglés. El orden de los dedos o la mano que lleva el cabo corto pueden variar respecto de la animación; lo que no cambia es que cada lazada sea la contraria de la anterior.",
+      "errores": [
+        {
+          "youtube": "OB3_dvZU4p0",
+          "titulo": "Error: nudo de abuela"
+        },
+        {
+          "youtube": "8X2YQQCn3tA",
+          "titulo": "Error: no cruzar las manos"
+        },
+        {
+          "youtube": "PKsZHmEYrio",
+          "titulo": "Error: tensión insuficiente"
+        }
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "bu-dos-manos",
+      "acs-ase-nudos-2019",
+      "uw-nudo-dos-manos",
+      "bristol-dos-manos"
+    ]
+  },
+  {
+    "id": "mano-una-mano",
+    "nombre": "Nudo cuadrado a una mano",
+    "otrosNombres": [
+      "Nudo manual a una mano",
+      "One-handed tie"
+    ],
+    "tipo": "mano",
+    "nivel": "avanzado",
+    "resumen": "La mano izquierda solo sostiene el cabo largo, y la derecha hace todo el nudo con el cabo corto. La primera lazada se hace con el índice y la segunda, con el dedo medio. Si se alternan, el resultado es el mismo nudo cuadrado que a dos manos. Aquí se muestra con la derecha; muchos cirujanos lo hacen con la mano no dominante.",
+    "indicaciones": [
+      "Ligaduras cuando la otra mano está ocupada o sostiene el hilo largo.",
+      "Quien ya domina el nudo a dos manos."
+    ],
+    "ventajas": [
+      "Es rápido, necesita poco espacio y se puede hacer sin soltar el portaagujas.",
+      "Dominarlo con cualquiera de las dos manos ayuda en campos profundos o ángulos incómodos.",
+      "La mano que sostiene el cabo largo casi no se mueve."
+    ],
+    "desventajas": [
+      "Cuesta más controlar la tensión y lograr un nudo plano que a dos manos.",
+      "Es fácil repetir la misma lazada y terminar con un nudo de abuela."
+    ],
+    "material": "En la animación: un cordón de práctica alrededor de un tubo, con el cabo corto en azul y el largo en naranja para seguirlos. En la realidad los dos cabos son del mismo hilo, mucho más fino.",
+    "hilos": [
+      "seda",
+      "poliglactina-910"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "Posición de las manos",
+        "texto": "La mano derecha toma el cabo corto (azul) entre el pulgar y el medio, y deja el índice libre. La izquierda sostiene el cabo largo (naranja), tenso."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa",
+        "texto": "La mano derecha lleva el cabo corto por encima del largo, hacia quien opera. Al cruzarse los dos cabos se forma el asa, y el índice se estira frente a ella."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: el índice lo saca por el asa",
+        "texto": "El índice entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta la punta, el índice la saca por dentro del asa y el pulgar la vuelve a tomar."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: ajustar",
+        "texto": "Las manos se cruzan: el cabo corto viene hacia quien opera y el largo se aleja. Se tira de los dos con la misma fuerza, en horizontal y con las manos cerca del nudo, hasta que la lazada se apoye plana. Se aproxima, no se estrangula."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: preparar el dedo medio",
+        "texto": "El cabo corto quedó cerca de quien opera. Se lo toma entre el pulgar y el índice, la palma se vuelve hacia arriba y los dos cabos se cruzan para formar el asa nueva. El medio queda estirado frente a ella."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: el medio lo saca por el asa",
+        "texto": "El dedo medio entra en el asa, pasa por detrás del cabo corto y se flexiona para engancharlo. El pulgar suelta, el medio lo saca por dentro del asa y el pulgar lo vuelve a tomar contra él."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: ajustar",
+        "texto": "Ahora los cabos van al revés que en la primera: el corto se aleja y el largo viene hacia quien opera. Con tensión pareja, las dos lazadas se asientan como un nudo cuadrado."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Otra vez con el índice, como la primera. Índice, medio, índice: mientras se alternen los dos gestos, el nudo queda cuadrado."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "Nudo cuadrado con tres lazadas alternadas. Se agregan más según el hilo (los monofilamentos necesitan más que los trenzados) y recién entonces se cortan los cabos."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Repetir la misma lazada en vez de alternarla.",
+        "consecuencia": "Nudo de abuela: se corre y puede aflojarse.",
+        "prevencion": "Alternar siempre: una lazada con cada gesto, y los cabos hacia el lado contrario en cada una."
+      },
+      {
+        "error": "Tirar más de un cabo que del otro, o hacia arriba.",
+        "consecuencia": "El nudo se convierte en medias vueltas sobre un cabo recto y se desliza.",
+        "prevencion": "Tensión igual en los dos cabos, en horizontal y en direcciones opuestas."
+      },
+      {
+        "error": "Poca tensión, o soltar la primera lazada antes de asentar la segunda.",
+        "consecuencia": "Queda aire entre las lazadas y el nudo no sujeta.",
+        "prevencion": "Asentar cada lazada antes de empezar la siguiente y mantener los cabos tensos."
+      },
+      {
+        "error": "Hacer todas las lazadas con el mismo dedo, sin cambiar los cabos de lado.",
+        "consecuencia": "Las lazadas quedan iguales y el nudo se corre.",
+        "prevencion": "Alternar índice y medio, y contar las lazadas en voz alta al practicar."
+      },
+      {
+        "error": "Soltar la punta antes de tener el hilo enganchado.",
+        "consecuencia": "El cabo se escapa del asa y hay que empezar de nuevo.",
+        "prevencion": "El pulgar suelta recién cuando el hilo está enganchado; apenas sale del asa, lo vuelve a tomar."
+      }
+    ],
+    "videoReal": {
+      "youtube": "0xc2n52zej0",
+      "titulo": "Nudo a una mano, con la mano derecha",
+      "fuente": "uw-nudo-una-mano",
+      "nota": "Video en inglés. El orden de las lazadas o la mano que sostiene el hilo pueden variar respecto de la animación; lo que no cambia es que cada lazada sea la contraria de la anterior.",
+      "errores": [
+        {
+          "youtube": "wUs_37GkUUI",
+          "titulo": "Error: no cruzar las manos"
+        },
+        {
+          "youtube": "TDWwIthM6o0",
+          "titulo": "El mismo nudo con la mano izquierda"
+        }
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "bu-una-mano",
+      "uw-nudo-una-mano",
+      "acs-ase-nudos-2019",
+      "bristol-una-mano"
+    ]
+  },
+  {
+    "id": "mano-cirujano",
+    "nombre": "Nudo de cirujano a dos manos",
+    "otrosNombres": [
+      "Nudo de cirujano manual",
+      "Surgeon's knot"
+    ],
+    "tipo": "mano",
+    "nivel": "basico",
+    "resumen": "Es el nudo a dos manos con una diferencia: en la primera lazada el cabo corto pasa dos veces por el asa antes de ajustar. El roce de la doble vuelta la sostiene mientras se hace la segunda, que ya es simple.",
+    "indicaciones": [
+      "Bordes con algo de tensión, donde una primera lazada simple se abriría.",
+      "Hilos que se deslizan con facilidad."
+    ],
+    "ventajas": [
+      "La primera lazada se mantiene mientras se prepara la segunda.",
+      "Usa los mismos gestos del nudo a dos manos."
+    ],
+    "desventajas": [
+      "El nudo queda más voluminoso.",
+      "No remplaza a un buen cierre por planos cuando la tensión es excesiva."
+    ],
+    "material": "En la animación: un cordón de práctica alrededor de un tubo, con el cabo corto en azul y el largo en naranja para seguirlos. En la realidad los dos cabos son del mismo hilo, mucho más fino.",
+    "hilos": [
+      "nylon",
+      "polipropileno",
+      "poliglactina-910"
+    ],
+    "pasos": [
+      {
+        "id": "posicion",
+        "titulo": "Posición de las manos",
+        "texto": "El hilo rodea el tubo. La mano derecha toma el cabo corto (azul), que sale del lado alejado. La izquierda sostiene el largo (naranja) con el medio, el anular y el meñique, y deja libres el pulgar y el índice en forma de «C»."
+      },
+      {
+        "id": "lazada-1-asa",
+        "titulo": "Primera lazada: formar el asa con el índice",
+        "texto": "El índice izquierdo, con el pulgar al lado, se mete por debajo del cabo largo y lo empuja hacia la derecha. La mano derecha trae el cabo corto hacia quien opera, por encima del largo: donde se cruzan queda formada un asa."
+      },
+      {
+        "id": "lazada-1-pasar",
+        "titulo": "Primera lazada: pasar el cabo dos veces",
+        "texto": "El pulgar y el índice izquierdos pasan el cabo corto por dentro del asa y la derecha lo retoma. Sin ajustar, la derecha lo cruza otra vez por encima del largo y la izquierda lo pasa por segunda vez por la misma asa."
+      },
+      {
+        "id": "lazada-1-ajustar",
+        "titulo": "Primera lazada: ajustar",
+        "texto": "Las manos se cruzan y se tira de los dos cabos por igual. La lazada doble se apoya plana y queda sostenida por el roce: alcanza con que los bordes se toquen."
+      },
+      {
+        "id": "lazada-2-asa",
+        "titulo": "Segunda lazada: formar el asa con el pulgar",
+        "texto": "Ahora el cabo largo pasa por fuera del pulgar izquierdo, y es el pulgar, con el índice al lado, el que lo empuja hacia la derecha. La mano derecha lleva el corto por encima del largo, alejándolo de quien opera."
+      },
+      {
+        "id": "lazada-2-pasar",
+        "titulo": "Segunda lazada: una sola pasada",
+        "texto": "Desde aquí las lazadas son simples: el cabo corto pasa una sola vez, y se lo recoge del lado contrario al de la primera."
+      },
+      {
+        "id": "lazada-2-ajustar",
+        "titulo": "Segunda lazada: ajustar",
+        "texto": "El cabo corto se aleja y el largo viene hacia quien opera. Con tensión pareja, la segunda lazada asienta sobre la doble y la fija."
+      },
+      {
+        "id": "lazada-3",
+        "titulo": "Tercera lazada",
+        "texto": "Se repite el gesto de la primera, con el índice. Cada lazada nueva es siempre la contraria de la anterior."
+      },
+      {
+        "id": "resultado",
+        "titulo": "Resultado",
+        "texto": "La base del nudo muestra las dos vueltas de la primera lazada, y encima van las simples, alternadas. Se agregan más según el hilo antes de cortar los cabos."
+      }
+    ],
+    "errores": [
+      {
+        "error": "Repetir la misma lazada en vez de alternarla.",
+        "consecuencia": "Nudo de abuela: se corre y puede aflojarse.",
+        "prevencion": "Alternar siempre: una lazada con cada gesto, y los cabos hacia el lado contrario en cada una."
+      },
+      {
+        "error": "Tirar más de un cabo que del otro, o hacia arriba.",
+        "consecuencia": "El nudo se convierte en medias vueltas sobre un cabo recto y se desliza.",
+        "prevencion": "Tensión igual en los dos cabos, en horizontal y en direcciones opuestas."
+      },
+      {
+        "error": "Poca tensión, o soltar la primera lazada antes de asentar la segunda.",
+        "consecuencia": "Queda aire entre las lazadas y el nudo no sujeta.",
+        "prevencion": "Asentar cada lazada antes de empezar la siguiente y mantener los cabos tensos."
+      },
+      {
+        "error": "Apretar fuerte la lazada doble.",
+        "consecuencia": "El tejido queda estrangulado, y esa lazada ya no se afloja con facilidad.",
+        "prevencion": "Ajustar solo hasta que los bordes se toquen."
+      },
+      {
+        "error": "Hacer también doble la segunda lazada.",
+        "consecuencia": "Un nudo grueso que no asienta bien.",
+        "prevencion": "Solo la primera es doble; las siguientes son simples y alternadas."
+      }
+    ],
+    "videoReal": {
+      "youtube": "70HyUHNT7y4",
+      "titulo": "Nudo de cirujano a dos manos",
+      "fuente": "uw-nudo-dos-manos",
+      "nota": "Video en inglés. El orden de los dedos puede variar respecto de la animación; la primera lazada doble es la misma.",
+      "errores": [
+        {
+          "youtube": "5yXlnZqoqkM",
+          "titulo": "Error frecuente en el nudo de cirujano"
+        }
+      ]
+    },
+    "revision": {
+      "estado": "borrador",
+      "revisadoPor": null,
+      "fecha": null
+    },
+    "fuentes": [
+      "bu-nudo-cirujano",
+      "bu-dos-manos",
+      "uw-nudo-dos-manos",
+      "bristol-dos-manos"
+    ]
+  },
+  {
     "id": "dermico-invertido",
     "nombre": "Punto dérmico invertido",
     "otrosNombres": [

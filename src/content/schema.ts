@@ -664,7 +664,7 @@ export const FichaTecnica = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   nombre: z.string().min(1),
   otrosNombres: z.array(z.string()).default([]),
-  tipo: z.enum(['nudo', 'sutura', 'boca', 'intestino']),
+  tipo: z.enum(['nudo', 'mano', 'sutura', 'boca', 'intestino']),
   nivel: z.enum(['basico', 'avanzado']),
   /** Es un error que se muestra para reconocerlo: no se practica. */
   esError: z.boolean().default(false),
@@ -685,7 +685,8 @@ export const FichaTecnica = z.object({
 export type FichaTecnica = z.infer<typeof FichaTecnica>
 
 export const NOMBRE_TIPO_TECNICA: Record<FichaTecnica['tipo'], string> = {
-  nudo: 'Nudos',
+  nudo: 'Nudos con portaagujas',
+  mano: 'Nudos a mano',
   sutura: 'Suturas de piel',
   boca: 'Boca y encía',
   intestino: 'Intestino',

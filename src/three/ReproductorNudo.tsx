@@ -6,20 +6,41 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import type { FichaTecnica } from '../content/schema'
 import { animacion as obtenerAnimacion } from '../nudos/guiones'
 import { camaraQueSigue } from '../nudos/camara'
-import { FPS, NOMBRE_CRITICO, pasoEn, type Animacion, type Herida } from '../nudos/motor'
+import { FPS, NOMBRE_CRITICO, pasoEn, type Animacion } from '../nudos/motor'
 import SuturaEscena, { type OpcionesVista, type Reloj } from './SuturaEscena'
 
-export type NombreCamara = 'sigue' | 'cirujano' | 'lateral' | 'arriba'
+export type NombreCamara = 'sigue' | 'cirujano' | 'lateral' | 'arriba' | 'frente'
 
 export const NOMBRE_CAMARA: Record<NombreCamara, string> = {
   sigue: 'Sigue el paso',
   cirujano: 'Como quien sutura',
   lateral: 'De costado',
   arriba: 'Desde arriba',
+  frente: 'Desde enfrente',
 }
 
-/** Posición y punto de mira de cada cámara para una herida (mm). */
-export function camara(nombre: NombreCamara, h: Herida): { pos: Vector3; mira: Vector3 } {
+const CAMARAS: NombreCamara[] = ['sigue', 'cirujano', 'lateral', 'arriba']
+
+/** En los nudos a mano: el tubo va de izquierda a derecha y quien opera está del lado +Z. */
+function camaraManos(nombre: NombreCamara): { pos: Vector3; mira: Vector3 } {
+  const mira = new Vector3(0, 17, 0)
+  switch (nombre) {
+    case 'sigue':
+    case 'cirujano':
+      return { pos: new Vector3(0, 61, 37), mira }
+    case 'lateral':
+      return { pos: new Vector3(-54, 30, 12), mira }
+    case 'arriba':
+      return { pos: new Vector3(0, 80, 0.01), mira }
+    case 'frente':
+      return { pos: new Vector3(-16, 40, -46), mira }
+  }
+}
+
+/** Posición y punto de mira de cada cámara (mm). */
+export function camara(nombre: NombreCamara, a: Animacion): { pos: Vector3; mira: Vector3 } {
+  if (a.aMano) return camaraManos(nombre)
+  const h = a.herida
   const cx = (h.desde + h.hasta) / 2
   const largo = h.hasta - h.desde
   switch (nombre) {
@@ -29,6 +50,8 @@ export function camara(nombre: NombreCamara, h: Herida): { pos: Vector3; mira: V
       return { pos: new Vector3(cx + 30 + largo * 0.5, 32 + largo * 0.45, 24 + largo * 0.4), mira: new Vector3(cx, -1, 0) }
     case 'lateral':
       return { pos: new Vector3(cx + 52, 3, 0.01), mira: new Vector3(cx, -2.5, 0) }
+    case 'frente':
+      return { pos: new Vector3(cx - 30 - largo * 0.5, 32 + largo * 0.45, -24 - largo * 0.4), mira: new Vector3(cx, -1, 0) }
     case 'arriba':
       return { pos: new Vector3(cx, 46 + largo * 1.15, 0.01), mira: new Vector3(cx, 0, 0) }
   }
@@ -53,7 +76,6 @@ type PedidoCamara = { nombre: NombreCamara | 'libre'; n: number }
 function Camaras({ pedido, animacion, reloj }: { pedido: PedidoCamara; animacion: Animacion; reloj: React.RefObject<Reloj> }) {
   const controls = useThree((s) => s.controls) as OrbitControlsImpl | null
   const cam = useThree((s) => s.camera)
-  const herida = animacion.herida
   useFrame(() => {
     if (pedido.nombre !== 'sigue') return
     const c = camaraQueSigue(animacion, reloj.current.t)
@@ -63,7 +85,7 @@ function Camaras({ pedido, animacion, reloj }: { pedido: PedidoCamara; animacion
   })
   useEffect(() => {
     if (pedido.nombre === 'libre' || pedido.nombre === 'sigue') return
-    const c = camara(pedido.nombre, herida)
+    const c = camara(pedido.nombre, animacion)
     cam.position.copy(c.pos)
     if (controls) {
       controls.target.copy(c.mira)
@@ -71,7 +93,7 @@ function Camaras({ pedido, animacion, reloj }: { pedido: PedidoCamara; animacion
     } else {
       cam.lookAt(c.mira)
     }
-  }, [pedido, controls, cam, herida])
+  }, [pedido, controls, cam, animacion])
   return null
 }
 
@@ -182,7 +204,7 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
   }
 
   const criticosAqui = a.criticos.filter((c) => c.paso === paso.id)
-  const c0 = camara(camaraInicial, a.herida)
+  const c0 = camara(camaraInicial, a)
 
   return (
     <div className="space-y-3" onKeyDown={teclas}>
@@ -288,7 +310,7 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
 
         <div className="flex flex-wrap items-center gap-2 border-t border-quirofano-50 pt-2 text-sm">
           <span className="text-acero">Cámara:</span>
-          {(Object.keys(NOMBRE_CAMARA) as NombreCamara[]).map((c) => (
+          {(a.aMano ? [...CAMARAS, 'frente' as const] : CAMARAS).map((c) => (
             <button
               key={c}
               type="button"
@@ -298,17 +320,19 @@ export default function ReproductorNudo({ ficha, tInicial = 0, camaraInicial = '
               {NOMBRE_CAMARA[c]}
             </button>
           ))}
-          <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-700">
-            <input type="checkbox" checked={vista.corte} onChange={(e) => setVista((v) => ({ ...v, corte: e.target.checked }))} />
-            Corte de la piel
-          </label>
+          {!a.aMano && (
+            <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-700">
+              <input type="checkbox" checked={vista.corte} onChange={(e) => setVista((v) => ({ ...v, corte: e.target.checked }))} />
+              Corte de la piel
+            </label>
+          )}
           <label className="flex items-center gap-1.5 text-xs text-slate-700">
             <input type="checkbox" checked={vista.transparente} onChange={(e) => setVista((v) => ({ ...v, transparente: e.target.checked }))} />
-            Piel transparente
+            {a.aMano ? 'Guantes transparentes' : 'Piel transparente'}
           </label>
           <label className="flex items-center gap-1.5 text-xs text-slate-700">
             <input type="checkbox" checked={vista.marcas} onChange={(e) => setVista((v) => ({ ...v, marcas: e.target.checked }))} />
-            Medidas
+            {a.aMano ? 'Rótulos' : 'Medidas'}
           </label>
         </div>
       </div>
