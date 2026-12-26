@@ -13,5 +13,8 @@ export default defineConfig({
   build: { assetsInlineLimit: (archivo) => (archivo.endsWith('.glb') ? true : undefined) },
   test: {
     environment: 'node',
+    // Las pruebas de fotos y de nudos calculan varios segundos y comparten procesador:
+    // con el límite normal (5 s) fallaban a veces en GitHub por tiempo, no por un error.
+    testTimeout: 20_000,
   },
 })
