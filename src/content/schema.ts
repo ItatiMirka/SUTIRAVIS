@@ -707,3 +707,28 @@ export type CriterioRubrica = z.infer<typeof CriterioRubrica>
 
 export const Rubrica = z.object({ revision: Revision, criterios: z.array(CriterioRubrica).min(1) })
 export type Rubrica = z.infer<typeof Rubrica>
+
+// ─── Lectura del envase por foto ───────────────────────────────────────────
+
+/** Palabras con las que se reconoce el hilo en el texto de un envase, en mayúsculas y sin tildes. */
+const TextosEnvase = z.array(z.string().regex(/^[A-Z0-9 .&-]+$/)).min(1)
+export const LexicoEnvases = z.object({
+  revision: Revision,
+  /** Van primero las marcas más específicas: «VICRYL RAPIDE» antes que «VICRYL». */
+  marcas: z.array(
+    z
+      .object({
+        nombre: z.string().min(1),
+        textos: TextosEnvase,
+        /** Ficha de hilos.json; null si todavía no hay ficha, y entonces se describe en `material`. */
+        hilo: z.string().nullable(),
+        material: z.string().min(1).optional(),
+      })
+      .refine((m) => (m.hilo === null) === (m.material !== undefined), {
+        message: 'Una marca lleva la ficha del hilo o, si no existe, su material.',
+      }),
+  ),
+  materiales: z.array(z.object({ textos: TextosEnvase, hilo: z.string() })),
+  fabricantes: z.array(z.object({ nombre: z.string().min(1), textos: TextosEnvase })),
+})
+export type LexicoEnvases = z.infer<typeof LexicoEnvases>

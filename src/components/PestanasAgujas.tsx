@@ -9,7 +9,8 @@ export default function PestanasAgujas() {
   return (
     <nav aria-label="Secciones del módulo" className="flex flex-wrap gap-2">
       <NavLink to="/agujas" end className={clase}>Tipos de agujas</NavLink>
-      <NavLink to="/agujas/envases" className={clase}>Leer el envase</NavLink>
+      <NavLink to="/agujas/envases" end className={clase}>Leer el envase</NavLink>
+      <NavLink to="/agujas/envases/foto" className={clase}>Leer con foto</NavLink>
     </nav>
   )
 }
