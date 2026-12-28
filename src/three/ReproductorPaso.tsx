@@ -13,24 +13,28 @@ interface Props {
   reproduciendo: boolean
   /** Como en un espejo, para quien sutura con la mano izquierda. */
   invertida: boolean
+  /** Repetir solo una parte del paso (fracciones de 0 a 1). */
+  tramo?: [number, number]
 }
 
 /** Repite en bucle un solo paso de la animación, para practicar con las manos ocupadas. */
-export default function ReproductorPaso({ tecnica, nombre, iPaso, velocidad, reproduciendo, invertida }: Props) {
+export default function ReproductorPaso({ tecnica, nombre, iPaso, velocidad, reproduciendo, invertida, tramo }: Props) {
   const a = useMemo(() => obtenerAnimacion(tecnica), [tecnica])
   const paso = a.pasos[Math.min(iPaso, a.pasos.length - 1)]
-  const reloj = useRef<Reloj>({ t: paso.inicio, reproduciendo: false, velocidad })
+  const inicio = paso.inicio + (paso.fin - paso.inicio) * (tramo?.[0] ?? 0)
+  const fin = paso.inicio + (paso.fin - paso.inicio) * (tramo?.[1] ?? 1)
+  const reloj = useRef<Reloj>({ t: inicio, reproduciendo: false, velocidad })
   const pausaFinal = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => {
-    reloj.current = { t: paso.inicio + 1e-3, reproduciendo, velocidad }
+    reloj.current = { t: inicio + 1e-3, reproduciendo, velocidad }
     return () => {
       clearTimeout(pausaFinal.current)
       pausaFinal.current = undefined
     }
     // La velocidad y la pausa se cambian abajo sin volver al principio del paso.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paso])
+  }, [inicio, fin])
   useEffect(() => {
     reloj.current.velocidad = velocidad
     if (pausaFinal.current === undefined) reloj.current.reproduciendo = reproduciendo
@@ -43,17 +47,17 @@ export default function ReproductorPaso({ tecnica, nombre, iPaso, velocidad, rep
 
   const alTiempo = useCallback(
     (t: number) => {
-      if (t < paso.fin - 0.05 || pausaFinal.current !== undefined || !quiere.current) return
+      if (t < fin - 0.05 || pausaFinal.current !== undefined || !quiere.current) return
       // Se detiene un momento en el resultado del paso y lo repite.
-      reloj.current.t = paso.fin - 1e-3
+      reloj.current.t = fin - 1e-3
       reloj.current.reproduciendo = false
       pausaFinal.current = setTimeout(() => {
         pausaFinal.current = undefined
-        reloj.current.t = paso.inicio + 1e-3
+        reloj.current.t = inicio + 1e-3
         reloj.current.reproduciendo = quiere.current
       }, 900)
     },
-    [paso],
+    [inicio, fin],
   )
 
   const c0 = camara('cirujano', a)
