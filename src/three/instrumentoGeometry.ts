@@ -168,9 +168,14 @@ function conAnillas(m: Extract<ModeloInstrumento, { tipo: 'anillas' }>): Instrum
   const perfilCurvo = (s: number): { x: number; z: number; giro: number } => {
     const x = s * J
     if (ejeDoblez && s > 0) {
-      const i = Math.min(64, Math.round(s * 64))
-      const [p, q, r] = [ejeDoblez[Math.max(0, i - 1)], ejeDoblez[i], ejeDoblez[Math.min(64, i + 1)]]
-      return { x: q[0], z: q[2], giro: Math.atan2(r[2] - p[2], r[0] - p[0]) }
+      // Se interpola entre puntos: si dos cortes cayeran en el mismo, la punta saldría escalonada.
+      const en = (t: number) => {
+        const k = Math.min(1, Math.max(0, t)) * 64
+        const i = Math.min(63, Math.floor(k))
+        return [lerp(ejeDoblez[i][0], ejeDoblez[i + 1][0], k - i), lerp(ejeDoblez[i][2], ejeDoblez[i + 1][2], k - i)]
+      }
+      const [p, q, r] = [en(s - 1 / 64), en(s), en(s + 1 / 64)]
+      return { x: q[0], z: q[1], giro: Math.atan2(r[1] - p[1], r[0] - p[0]) }
     }
     if (m.curva && s > 0) return { x, z: J * 0.2 * s * s, giro: Math.atan(0.4 * s) }
     return { x, z: 0, giro: 0 }

@@ -23,8 +23,8 @@ import type { ControlApertura } from '../three/InstrumentoMesh'
 const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number]> = {
   anillas: [0, 42, 26],
   bisturi: [0, 42, 26],
-  pinza: [5, 27, 25],
-  resorte: [5, 27, 25],
+  pinza: [50, 270, 250],
+  resorte: [50, 270, 250],
   separador: [100, 260, 300],
   mango: [6, 20, 32],
   // Los fórceps se reconocen por el ángulo de sus picos: se miran más de costado.

@@ -38,7 +38,8 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   medidas. Las dentales (con mango, fórceps, jeringa, cánula, bloque de goma) están en `src/three/instrumentoDental.ts`, las de otras
   especialidades (espéculos, tipo pistola, fórceps obstétrico, separadores de marco) en `src/three/instrumentoEspecial.ts`,
   las laparoscópicas y ópticas en `src/three/instrumentoEndoscopico.ts`, las sondas, la vía aérea y los aparatos en
-  `src/three/instrumentoAparatos.ts` y las piezas básicas en `src/three/instrumentoPiezas.ts`. No se descarga ningún modelo. La luz de
+  `src/three/instrumentoAparatos.ts`, los tubos y drenajes en `src/three/instrumentoTubos.ts`, las
+  piezas de forma propia en `src/three/instrumentoVarios.ts` y las piezas básicas en `src/three/instrumentoPiezas.ts`. No se descarga ningún modelo. La luz de
   estudio con sombras está en `src/three/Estudio.tsx`. Las pruebas exigen que cada parte
   y cada dedo de la ficha señalen un punto que existe en el 3D.
 - **Reconócelo** (`/instrumental/reconocer`): rondas de 10 instrumentos en 3D, con cuatro nombres para elegir, de toda
