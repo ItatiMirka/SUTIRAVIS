@@ -38,10 +38,20 @@ export const CAPAS: Record<Tejido, Capa[]> = {
     { hasta: -10, color: '#c98a80' }, // peritoneo
   ],
   tendon: [{ hasta: -4.6, color: '#e6dcc6' }],
+  higado: [
+    { hasta: -0.3, color: '#a35f52' }, // cápsula de Glisson
+    { hasta: -10, color: '#7a2c25' }, // parénquima
+  ],
+  vaso: [{ hasta: -8.4, color: '#d99a8c' }],
 }
 
 /** Sección del tendón: una elipse con lo más alto en y = 0. */
 export const TENDON = { rx: 3.7, ry: 2.3 }
+/** Sección de un vaso: un círculo hueco, con el espesor de su pared. */
+export const VASO_SECCION = { rx: 4.2, ry: 4.2, pared: 0.9 }
+
+/** Medidas de lo que se cose en las heridas transversales. */
+export const seccion = (h: Herida): { rx: number; ry: number; pared?: number } => (h.tejido === 'vaso' ? VASO_SECCION : TENDON)
 
 /** Cuánto se corre en Z la línea de una herida en esquina: recta que se quiebra en V, con la punta en x = 0. */
 export function quiebre(h: Herida, x: number, z: number): number {
@@ -141,7 +151,7 @@ export function deformar(h: Herida, cierre: Cierre[], empuje: Empuje[], x: numbe
     // El borde cortado es apenas romo; lejos del corte el tendón se hunde bajo el campo.
     const romo = 1 - 0.1 * Math.exp(-z0 / 0.25)
     const baja = Math.max(0, (Math.abs(z) - 13) / 7) ** 2 * 3.5
-    destino.set(x * romo, -TENDON.ry + (y + TENDON.ry) * romo - baja, z)
+    destino.set(x * romo, -seccion(h).ry + (y + seccion(h).ry) * romo - baja, z)
     destino.y += empujar(empuje, x, y, z)
     return destino
   }

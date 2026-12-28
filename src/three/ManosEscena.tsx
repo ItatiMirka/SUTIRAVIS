@@ -7,7 +7,7 @@ import { articular, matrizMano, type Lado, type Mano } from '../nudos/mano'
 import { REPOSO } from '../nudos/manoReposo'
 import { remuestrear } from '../nudos/geometria'
 import { RADIO_CORDON } from '../nudos/manual'
-import { CajaProfunda, TuboPractica, VasoCortado } from './SoporteNudo'
+import { CajaProfunda, TuboPractica, VasoContinuo, VasoCortado } from './SoporteNudo'
 import { evaluar, type Animacion, type Escena, type Marca } from '../nudos/motor'
 import DibujoMarca from './DibujoMarca'
 import type { OpcionesVista, Reloj } from './SuturaEscena'
@@ -156,7 +156,7 @@ export default function ManosEscena({ animacion, reloj, vista, onTiempo }: Props
       <mesh geometry={campo.geometria} position={[0, -1.2, 0]} receiveShadow>
         <meshPhongMaterial map={campo.color} normalMap={campo.relieve} shininess={8} specular="#1c2b2b" />
       </mesh>
-      {animacion.escenario === 'vaso' ? <VasoCortado mover={moverVaso} /> : animacion.escenario === 'profundo' ? <CajaProfunda /> : <TuboPractica />}
+      {animacion.escenario === 'vaso' ? <VasoCortado mover={moverVaso} /> : animacion.escenario === 'continuo' ? <VasoContinuo mover={moverVaso} /> : animacion.escenario === 'profundo' ? <CajaProfunda /> : <TuboPractica />}
       <primitive object={manos.izq.objeto} />
       <primitive object={manos.der.objeto} />
       {tubos.map((g, k) => (

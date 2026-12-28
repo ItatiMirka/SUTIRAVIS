@@ -30,7 +30,7 @@ const MATERIALES: Record<Material, MeshStandardMaterialParameters> = {
  * el brillo, como el cepillado del acero quirúrgico. Se calculan en el
  * dibujo, sin imágenes.
  */
-function satinar(shader: WebGLProgramParametersWithUniforms) {
+export function satinar(shader: WebGLProgramParametersWithUniforms) {
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nvarying vec3 vPieza;')
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPieza = position;')

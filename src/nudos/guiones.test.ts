@@ -51,7 +51,7 @@ describe.each(ids)('animación %s', (id) => {
     for (let t = 1 / 30; t <= a.duracion; t += 1 / 30) {
       const e = evaluar(a, t)
       const paso = a.pasos[pasoEn(a, t)].id
-      if (e.hilo.length === previo.hilo.length && paso !== 'cortar' && paso !== 'siguientes' && !(id === 'intradermica' && paso === 'resultado') && !paso.endsWith('nudo-inicial-3')) {
+      if (e.hilo.length === previo.hilo.length && !paso.startsWith('cortar') && paso !== 'siguientes' && !(id === 'intradermica' && paso === 'resultado') && !paso.endsWith('nudo-inicial-3')) {
         const fin = e.hilo[e.hilo.length - 1].p
         const finPrevio = previo.hilo[previo.hilo.length - 1].p
         expect(fin[fin.length - 1].distanceTo(finPrevio[finPrevio.length - 1]), `t = ${t.toFixed(2)} (${paso})`).toBeLessThan(6)

@@ -759,6 +759,65 @@ function estrechar(q: Vector3, k: number): Vector3 {
   return f > 0 && r > 0.1 ? V(q.x, TUBO.y + (y * (r - f)) / r, (q.z * (r - f)) / r) : q
 }
 
+// ─── Ligadura en continuidad ────────────────────────────────────────────────
+
+/** Punta de una pinza en ángulo recto que asoma por debajo del vaso y trae el hilo. */
+export const PASAHILO = { dur: 7 }
+
+/**
+ * Antes de anudar, una pinza en ángulo recto pasa por detrás del vaso entero y
+ * trae el cabo; las manos esperan. Con la primera lazada el vaso se estrecha.
+ */
+export function enContinuidad(a: Animacion): Animacion {
+  const D0 = PASAHILO.dur
+  const inicial = a.clips[0].f(0)
+  const aprieta = a.pasos.find((p) => p.id === 'lazada-1-ajustar')!
+  const quieta = inicial.manos!.der
+  // La mano derecha llega abierta, desde donde apuntan sus dedos hacia atrás, y toma la punta.
+  const abierta = pinzaEn('der', G.abierta, 11, 12, 4)
+  const lejos = { ...abierta, p: abierta.p.clone().add(haciaMano(abierta, 'der', [-22, 0, 0])) }
+  const corto = inicial.hilo[0].p
+  const total = corto.reduce((s, p, i) => (i ? s + p.distanceTo(corto[i - 1]) : 0), 0)
+  const yemas = puntoMano(quieta, 'der', 'pinza')
+  const hastaYemas = corto.reduce((m, p, i) => (p.distanceTo(yemas) < corto[m].distanceTo(yemas) ? i : m), 0)
+  const justo = corto.slice(1, hastaYemas + 1).reduce((s, p, i) => s + p.distanceTo(corto[i]), 0)
+  // La pinza viene desde atrás, con la punta doblada hacia abajo: así pasa por debajo del vaso.
+  const cuerpo = V(-0.12, -0.42, 0.9).normalize()
+  const qp = orientacion(cuerpo, V(0, -0.9, -0.42))
+  const pasar = (u: number): Escena => {
+    const k = suave((u - 0.26) / 0.42)
+    const trae = recortar(corto, Math.max(0.6, lerp(justo * lerp(0.03, 1, k), total, suave((u - 0.93) / 0.07))))
+    const punta = trae[trae.length - 1]
+    const entra = suave(u / 0.3)
+    const sale = suave((u - 0.93) / 0.07)
+    const p = punta.clone().addScaledVector(cuerpo, -34 * (1 - entra) - 30 * sale)
+    return {
+      ...inicial,
+      hilo: [{ p: trae, r: trae.map(() => 0) }, inicial.hilo[1]],
+      manos: { ...inicial.manos!, der: u < 0.88 ? mezclaMano(lejos, abierta, suave((u - 0.6) / 0.26), 'der') : mezclaMano(abierta, quieta, suave((u - 0.88) / 0.05), 'der') },
+      porta: { p, q: qp, apertura: 0.4 * suave((u - 0.92) / 0.03) },
+      marcas: [{ tipo: 'nota', en: P(7, 3, 4), texto: 'la pinza trae el hilo por detrás' }],
+    }
+  }
+  const clips = a.clips.map((c) => ({
+    ...c,
+    inicio: c.inicio + D0,
+    f: (u: number): Escena => {
+      const e = c.f(u)
+      const k = suave((c.inicio + u * c.dur - (aprieta.fin - 2.4)) / 1.6)
+      return { ...e, cierre: [{ x: 0, f: k }], hilo: e.hilo.map((h) => ({ ...h, p: k > 0 ? h.p.map((q) => estrechar(q, k)) : h.p })) }
+    },
+  }))
+  return {
+    ...a,
+    escenario: 'continuo',
+    duracion: a.duracion + D0,
+    clips: [{ inicio: 0, dur: D0, paso: 'pasar-hilo', f: pasar }, ...clips],
+    pasos: [{ id: 'pasar-hilo', inicio: 0, fin: D0 }, ...a.pasos.map((p) => ({ ...p, inicio: p.inicio + D0, fin: p.fin + D0 }))],
+    criticos: a.criticos.map((c) => ({ ...c, t: c.t + D0 })),
+  }
+}
+
 // ─── Con la otra mano ───────────────────────────────────────────────────────
 
 /** La misma técnica vista en un espejo: lo que hacía la derecha lo hace la izquierda. */

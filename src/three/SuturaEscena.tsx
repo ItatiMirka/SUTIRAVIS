@@ -3,11 +3,12 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Plane, Vector3, type Group, type Material, type Mesh } from 'three'
 import { remuestrear, suavizar } from '../nudos/geometria'
 import { evaluar, type Animacion, type Cierre, type Diente, type Escena, type Herida, type Marca, type Porta } from '../nudos/motor'
-import { moverHilo, quiebre } from '../nudos/tejido'
+import { moverHilo, quiebre, seccion } from '../nudos/tejido'
 import DibujoMarca from './DibujoMarca'
-import { escribirTubo, geometriaTubo, materialHilo, N_HILO, soltarHilo } from './tuboHilo'
+import { aspectoDe, escribirTubo, geometriaTubo, materialHilo, N_HILO, soltarHilo } from './tuboHilo'
 import ManosEscena from './ManosEscena'
-import { hacerPinza, hacerPortaagujas, hacerTijera } from './herramientas'
+import { hacerPinza, hacerPortaagujas, hacerTijera, herramientasLaparoscopicas } from './herramientas'
+import { Punciones, TubosTejido, type Movible } from './DetallesTejido'
 import Instrumento from './Instrumento'
 import { geometriaAguja } from './needleGeometry'
 import { construirCampo, construirCorona, construirRodete, construirTejido, deformarMalla, moverCorte, texturaCapas, texturaSuperficie } from './tejidoGeometry'
@@ -83,17 +84,20 @@ function TejidoEscena({ animacion, reloj, vista, onTiempo }: Props) {
   useEffect(() => () => [tex.capas, tex.sup.color, tex.sup.relieve].forEach((x) => x.dispose()), [tex])
   const campo = useMemo(() => ({ geometria: construirCampo(tejido.x0, tejido.x1, 10.2), ...texturaTela() }), [tejido])
   useEffect(() => () => [campo.geometria, campo.color, campo.relieve].forEach((x) => x.dispose()), [campo])
-  const hilo = useMemo(materialHilo, [])
+  const aspecto = useMemo(() => aspectoDe(animacion.id), [animacion.id])
+  const hilo = useMemo(() => materialHilo(aspecto.trenzado), [aspecto])
   useEffect(() => () => soltarHilo(hilo), [hilo])
   const aguja = useMemo(() => geometriaAguja(animacion.aguja), [animacion.aguja])
   useEffect(() => () => aguja.dispose(), [aguja])
   const tubos = useMemo(() => Array.from({ length: MAX_TROZOS }, geometriaTubo), [])
   useEffect(() => () => tubos.forEach((t) => t.dispose()), [tubos])
-  const herramientas = useMemo(() => ({ porta: hacerPortaagujas(), pinza: hacerPinza(), tijera: hacerTijera() }), [])
+  const herramientas = useMemo(() => (animacion.laparoscopia ? herramientasLaparoscopicas() : { porta: hacerPortaagujas(), pinza: hacerPinza(), tijera: hacerTijera() }), [animacion.laparoscopia])
   const moverPorta = useRef<((p: Porta | null) => void) | null>(null)
   const moverPinza = useRef<((p: Porta | null) => void) | null>(null)
   const moverTijera = useRef<((p: Porta | null) => void) | null>(null)
 
+  const punciones = useRef<Movible>(null)
+  const tubosTejido = useRef<Movible>(null)
   const refAguja = useRef<Group>(null)
   const refTubos = useRef<(Mesh | null)[]>([])
   const refCorte = useRef<Group>(null)
@@ -121,7 +125,10 @@ function TejidoEscena({ animacion, reloj, vista, onTiempo }: Props) {
       r.t = Math.min(animacion.duracion, r.t + Math.min(dt, 0.1) * r.velocidad)
       if (r.t >= animacion.duracion) r.reproduciendo = false
     }
-    aplicar(evaluar(animacion, r.t))
+    const e = evaluar(animacion, r.t)
+    aplicar(e)
+    punciones.current?.(e, r.t)
+    tubosTejido.current?.(e, r.t)
     const ahora = performance.now()
     if (onTiempo && ahora - ultimoAviso.current > 90) {
       ultimoAviso.current = ahora
@@ -205,7 +212,7 @@ function TejidoEscena({ animacion, reloj, vista, onTiempo }: Props) {
       const liso = suavizar(trozo.p, trozo.r)
       remuestrear(liso.p, liso.r, N_HILO, buffers.pts, buffers.marcas)
       cerrarHilo(buffers.pts, herida, e.cierre)
-      escribirTubo(tubos[k], buffers.pts, buffers.marcas)
+      escribirTubo(tubos[k], buffers.pts, buffers.marcas, undefined, aspecto.color)
     }
 
     // Las marcas se vuelven a dibujar solo cuando cambian.
@@ -218,29 +225,31 @@ function TejidoEscena({ animacion, reloj, vista, onTiempo }: Props) {
 
   const { x0, x1 } = tejido
   const humedo = tipo !== 'piel'
-  const tendon = tipo === 'tendon'
+  // Un tendón o un vaso queda en alto, sobre una lámina de fondo.
+  const suelto = herida.forma === 'transversal'
+  const alto = suelto ? seccion(herida).ry * 2 - 4.6 : 0
 
   return (
     <>
       {/* Campo quirúrgico: una tela con ventana, apoyada sobre el tejido. */}
-      <mesh geometry={campo.geometria} position-y={tendon ? -4.4 : 0} receiveShadow>
+      {!animacion.laparoscopia && <mesh geometry={campo.geometria} position-y={suelto ? -4.4 - alto : 0} receiveShadow>
         <meshPhongMaterial map={campo.color} normalMap={campo.relieve} shininess={8} specular="#1c2b2b" side={DoubleSide} />
-      </mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[(x0 + x1) / 2, tendon ? -16 : -11.6, 0]}>
+      </mesh>}
+      <mesh rotation-x={-Math.PI / 2} position={[(x0 + x1) / 2, suelto ? -16 - alto : -11.6, 0]}>
         <planeGeometry args={[700, 700]} />
-        <meshLambertMaterial color="#17605f" />
+        <meshLambertMaterial color={animacion.laparoscopia ? '#8a3f38' : '#2c6267'} />
       </mesh>
       {/* Lo que hay más abajo: se ve en el fondo de la herida y a través de la superficie traslúcida. */}
-      {tendon ? (
+      {suelto ? (
         // Lámina de fondo, como la que se pone debajo del tendón para verlo mejor.
-        <mesh rotation-x={-Math.PI / 2} position-y={-4.9} receiveShadow>
+        <mesh rotation-x={-Math.PI / 2} position-y={-4.9 - alto} receiveShadow>
           <planeGeometry args={[34, 44]} />
           <meshLambertMaterial color="#4f8199" />
         </mesh>
       ) : (
       <mesh position={[(x0 + x1) / 2, tipo === 'intestino' ? -7.1 : -8.6, 0]} receiveShadow>
         <boxGeometry args={[x1 - x0 - 0.1, tipo === 'intestino' ? 5.8 : 2.8, 43.8]} />
-        <meshLambertMaterial color={tipo === 'intestino' ? '#7f2f2c' : tipo === 'encia' ? '#d9c79c' : '#c9973a'} clippingPlanes={tipo === 'intestino' ? null : planos} clipIntersection />
+        <meshLambertMaterial color={tipo === 'intestino' ? '#7f2f2c' : tipo === 'encia' ? '#d9c79c' : tipo === 'higado' ? '#6d251f' : '#c9973a'} clippingPlanes={tipo === 'intestino' ? null : planos} clipIntersection />
       </mesh>
       )}
 
@@ -281,6 +290,8 @@ function TejidoEscena({ animacion, reloj, vista, onTiempo }: Props) {
           <meshPhongMaterial color="#6d0f16" specular="#8a4a4a" shininess={70} />
         </mesh>
       )}
+      <Punciones animacion={animacion} mover={punciones} planos={planos} />
+      {herida.tubos && <TubosTejido herida={herida} mover={tubosTejido} />}
       {herida.dientes?.map((d, i) => <Corona key={i} d={d} encia={tex.sup} />)}
 
       <group ref={refAguja}>

@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Vector3, type CanvasTexture } from 'three'
 import type { Cierre, Empuje, Herida, Tejido } from '../nudos/motor'
-import { ANCHO_Z, CAPAS, deformar, fondo, TENDON } from '../nudos/tejido'
+import { ANCHO_Z, CAPAS, deformar, fondo, seccion as seccionDe } from '../nudos/tejido'
 import { azar, celdas, lienzo, mapaColor, mapaNormales, nubes, ruido, texturaDe, type Campo, type Textura } from './texturas'
 
 // Mallas del tejido: la superficie de cada lado con la pared de la herida, y
@@ -85,25 +85,28 @@ export interface MallasTejido {
   x1: number
 }
 
-/** Los dos cabos de un tendón cortado: un cilindro ovalado de cada lado, con su cara de corte. */
-function construirTendon(h: Herida): MallasTejido {
+/** Los dos cabos de un tendón o de un vaso cortado: un cilindro de cada lado, macizo o hueco, con su cara de corte. */
+function construirCabos(h: Herida): MallasTejido {
   const nu = 49
   const superficies: Malla[] = []
   const paredes: Malla[] = []
-  const { rx, ry } = TENDON
+  const { rx, ry, pared } = seccionDe(h)
+  // En un vaso la cara de corte es un anillo y se ve la íntima por dentro.
+  const luz = pared ? 1 - pared / rx : 0
   const en = (i: number, r: number): [number, number] => {
     const a = (i / (nu - 1)) * Math.PI * 2
     return [Math.cos(a) * rx * r, -ry + Math.sin(a) * ry * r]
   }
   for (const lado of [1, -1] as const) {
     superficies.push(rejilla(nu, FILAS_Z.length, lado, lado === 1, (i, j) => [...en(i, 1), FILAS_Z[j]], (p) => [Math.atan2(p[1] + ry, p[0]) / 2.1, (lado * p[2]) / 18], (p) => irritado(h, p[0] * 0.2, p[2])))
-    paredes.push(rejilla(nu, 8, lado, lado === -1, (i, j) => [...en(i, j / 7), 0], (p) => [0.5 + p[0] / 9, 0.5 + (p[1] + ry) / 9]))
+    paredes.push(rejilla(nu, 8, lado, lado === -1, (i, j) => [...en(i, luz + ((1 - luz) * j) / 7), 0], (p) => [0.5 + p[0] / 9, 0.5 + (p[1] + ry) / 9]))
+    if (pared) paredes.push(rejilla(nu, FILAS_Z.length, lado, lado === -1, (i, j) => [...en(i, luz), FILAS_Z[j]], (p) => [Math.atan2(p[1] + ry, p[0]) / 6.2, (lado * p[2]) / 18]))
   }
   return { superficies, paredes, corte: [], x0: -17, x1: 17 }
 }
 
 export function construirTejido(h: Herida): MallasTejido {
-  if (h.forma === 'transversal') return construirTendon(h)
+  if (h.forma === 'transversal') return construirCabos(h)
   const x0 = h.desde - MARGEN
   const x1 = h.hasta + MARGEN
   const f = fondo(h)
@@ -149,6 +152,16 @@ export function texturaCapas(tejido: Tejido): CanvasTexture {
   const total = capas[capas.length - 1].hasta
   const r = azar(7)
   let y0 = 0
+  if (tejido === 'vaso') {
+    // La íntima: lisa, rosada, con vetas apenas visibles a lo largo.
+    ctx.fillStyle = '#e2a596'
+    ctx.fillRect(0, 0, W, H)
+    for (let k = 0; k < 300; k++) {
+      ctx.fillStyle = r() > 0.5 ? 'rgba(255,235,225,0.16)' : 'rgba(170,60,50,0.1)'
+      ctx.fillRect(r() * W, 0, 2 + r() * 10, H)
+    }
+    return texturaDe(c)
+  }
   if (tejido === 'tendon') {
     // De frente, el tendón es un haz de fascículos.
     ctx.fillStyle = '#c9b48e'
@@ -198,6 +211,24 @@ export function texturaCapas(tejido: Tejido): CanvasTexture {
         ctx.fillStyle = 'rgba(150,75,50,0.35)'
         ctx.fill()
       }
+    } else if (tejido === 'higado' && ultima) {
+      // Lobulillos: un mosaico fino, con espacios porta más claros.
+      for (let k = 0; k < 2600; k++) {
+        const R = 6 + r() * 7
+        ctx.beginPath()
+        ctx.ellipse(r() * W, y0 + r() * (y1 - y0), R, R * 0.85, r() * 3, 0, Math.PI * 2)
+        ctx.fillStyle = ['#7d2f27', '#8a382e', '#6f261f', '#833229'][Math.floor(r() * 4)]
+        ctx.fill()
+        ctx.strokeStyle = 'rgba(190,110,90,0.22)'
+        ctx.lineWidth = 1.2
+        ctx.stroke()
+      }
+      for (let k = 0; k < 36; k++) {
+        ctx.beginPath()
+        ctx.ellipse(r() * W, y0 + r() * (y1 - y0), 3 + r() * 6, 3 + r() * 4, r() * 3, 0, Math.PI * 2)
+        ctx.fillStyle = r() > 0.4 ? '#3f0d10' : '#c9a08a'
+        ctx.fill()
+      }
     } else {
       // Fibras y vasos.
       for (let k = 0; k < 260; k++) {
@@ -229,6 +260,8 @@ const TONO: Record<Tejido, { base: number[]; mancha: number[]; surco: number }> 
   intestino: { base: [198, 112, 98], mancha: [172, 78, 70], surco: 0.03 },
   aponeurosis: { base: [206, 194, 168], mancha: [196, 160, 134], surco: 0.3 },
   tendon: { base: [214, 202, 174], mancha: [206, 178, 146], surco: 0.22 },
+  higado: { base: [118, 62, 50], mancha: [98, 44, 37], surco: 0.05 },
+  vaso: { base: [206, 128, 112], mancha: [186, 92, 82], surco: 0.04 },
 }
 
 const N_SUP = 512
@@ -312,13 +345,13 @@ export function texturaSuperficie(tejido: Tejido): Textura {
   const h = alturas(tejido)
   const { base, mancha, surco } = TONO[tejido]
   const n = nubes(N, 4, 5, 12)
-  const v = tejido === 'intestino' ? vasos(N, 9, 5) : null
+  const v = tejido === 'intestino' ? vasos(N, 9, 5) : tejido === 'vaso' ? vasos(N, 4, 5) : null
   return {
     relieve: mapaNormales(h, N, tejido === 'piel' ? 1.05 : tejido === 'encia' ? 1 : 1.8),
     color: mapaColor(N, (i) => {
       const m = Math.min(1, Math.max(0, (n[i] - 0.36) * 2.6))
       const s = 1 - surco + surco * Math.min(1, h[i])
-      const w = v ? v[i] * 0.8 : 0
+      const w = v ? v[i] * (tejido === 'vaso' ? 0.45 : 0.8) : 0
       return [0, 1, 2].map((c) => ((base[c] + (mancha[c] - base[c]) * m * 0.7) * (1 - w) + [140, 22, 30][c] * w) * s) as [number, number, number]
     }),
   }

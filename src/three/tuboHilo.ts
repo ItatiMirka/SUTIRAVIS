@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, Color, MeshPhongMaterial, Vector2, Vector3 } from 'three'
+import { hilos, tecnicas } from '../content'
 import { texturaTrenza } from './texturas'
 
 export const N_HILO = 900
@@ -86,8 +87,36 @@ export function escribirTubo(g: BufferGeometry, pts: Float32Array, marcas: Uint8
   g.computeBoundingSphere()
 }
 
-/** El hilo trenzado, con las hebras a la vista. */
-export function materialHilo(): MeshPhongMaterial {
+/** Cómo se ve un hilo: su color y si es trenzado o de una sola hebra lisa. */
+export interface AspectoHilo {
+  color: Color
+  trenzado: boolean
+}
+
+/** Tonos algo más vivos que los del envase: sobre el tejido, un hilo casi negro no deja ver el nudo. */
+const COLOR_EN_ESCENA: Record<string, string> = {
+  nylon: '#4a7ff5',
+  polipropileno: '#3f9cf5',
+  seda: '#4b4d59',
+  'poliglactina-910': '#a274ee',
+  'acido-poliglicolico': '#a987e6',
+  polidioxanona: '#8d6cf0',
+  'poliglecaprona-25': '#bda2f2',
+  poligliconato: '#3fc278',
+  'poliester-trenzado': '#3fc489',
+}
+
+/** El hilo de la animación es el primero que recomienda la ficha. */
+export function aspectoDe(idTecnica: string): AspectoHilo {
+  const id = tecnicas.find((t) => t.id === idTecnica)?.hilos[0]
+  const h = hilos.find((x) => x.id === id)
+  if (!h) return { color: COLOR_HILO, trenzado: true }
+  return { color: new Color(COLOR_EN_ESCENA[h.id] ?? h.color.hex), trenzado: h.estructura !== 'monofilamento' }
+}
+
+/** Trenzado, con las hebras a la vista; o monofilamento, liso y brillante. */
+export function materialHilo(trenzado = true): MeshPhongMaterial {
+  if (!trenzado) return new MeshPhongMaterial({ vertexColors: true, shininess: 130, specular: '#c4cce0' })
   const t = texturaTrenza()
   return new MeshPhongMaterial({ vertexColors: true, map: t.color, normalMap: t.relieve, normalScale: new Vector2(0.8, 0.8), shininess: 45, specular: '#556' })
 }

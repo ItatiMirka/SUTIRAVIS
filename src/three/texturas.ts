@@ -191,7 +191,7 @@ export function texturaTela(): Textura {
     relieve: mapaNormales(h, N, 1.4),
     color: mapaColor(N, (i) => {
       const k = 0.78 + 0.22 * h[i] + (n[i] - 0.5) * 0.2
-      return [24 * k, 98 * k, 98 * k]
+      return [62 * k, 108 * k, 114 * k]
     }),
   }
 }
