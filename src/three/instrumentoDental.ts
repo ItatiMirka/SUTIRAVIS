@@ -543,6 +543,30 @@ function extremo(id: ExtremoMango, r: number, largoTallo: number): Extremo {
         alcance: 41,
       }
     }
+    case 'sinskey': {
+      // Varilla finísima, doblada, con un ganchito en la punta.
+      return {
+        piezas: [['acero', tallo([[0, 0, 0], [5, 0, 0], [10, 0, 0], [14, 1.2, 0], [21, 6.6, 0], [21.4, 6.8, 0]], r * 0.55, 0.24, 60)], ['acero', barra([[21.3, 6.75, 0], [21.5, 6.6, 0], [21.65, 6.2, 0]], () => [0.2, 0.2])]],
+        anclas: { tallo: [7, 2, 0], codo: [13, 2.4, 0], 'punta-trabajo': [21.8, 7.6, 0] },
+        alcance: 21.8,
+      }
+    }
+    case 'cureta-adenoides': {
+      // Marco rectangular con una hoja afilada en el borde de adelante, que mira hacia el mango.
+      const x = 96
+      const mitad = 9
+      const marcoAsa = (z: number): V3[] => camino([[x - 6, 1.6, 0], [x, 3, z * 0.8], [x + 8, 7, z], [x + 15, 14, z], [x + 17, 21, z]], 40)
+      return {
+        piezas: [
+          ['acero', tallo([[0, 0, 0], [20, 0, 0], [60, 0, 0], [x - 14, 0.4, 0], [x - 4, 2, 0]], 2.6, 2.2, 60)],
+          ...[-mitad, mitad].map((z): [Material, BufferGeometry] => ['acero', barra(marcoAsa(z), (s) => [lerp(2, 1.1, s), lerp(1.8, 1.3, s)])]),
+          ['filo', lamina((u, v) => { const w = v * 2 - 1; return [x + 17.4 - 5.4 * u, 20 + 2.4 * Math.sin(u * Math.PI * 0.55), w * (mitad + 0.6)] }, 12, 10, 0.55)],
+          ['acero', barra([[x + 17, 20.4, -mitad], [x + 17, 20.4, 0], [x + 17, 20.4, mitad]], () => [1.2, 1.5], { ref: [1, 0, 0] })],
+        ],
+        anclas: { tallo: [50, 3, 0], asa: [x + 11, 11, mitad + 1.4], hoja: [x + 17, 23.6, 3], 'punta-trabajo': [x + 11.8, 23.6, -3] },
+        alcance: x + 18.4,
+      }
+    }
     case 'espejo-laringeo': {
       const radio = 11
       const giro = 0.85
@@ -926,8 +950,8 @@ function dobleAccion(L: number, cizalla: boolean): InstrumentoConstruido {
 
 // ─── Pinzas con las ramas fuera del plano ───────────────────────────────────
 
-/** Pinza en bayoneta: las puntas corren paralelas al mango, en otro nivel. Colibrí: puntas curvas y cortas, como un pico. */
-export function pinzaEspecial(estilo: 'bayoneta' | 'colibri', L: number, dientes: boolean): InstrumentoConstruido {
+/** Pinza en bayoneta: las puntas corren paralelas al mango, en otro nivel. Colibrí: puntas curvas y cortas, como un pico. McPherson: puntas en ángulo con una plataforma lisa para el hilo. Utrata: puntas largas y finas, con un ganchito cada una. */
+export function pinzaEspecial(estilo: 'bayoneta' | 'colibri' | 'mcpherson' | 'utrata', L: number, dientes: boolean): InstrumentoConstruido {
   const a = new Armado()
   const x0 = -L / 2
   const x1 = L / 2
@@ -936,18 +960,35 @@ export function pinzaEspecial(estilo: 'bayoneta' | 'colibri', L: number, dientes
   const n = 80
   const eje = bayoneta
     ? camino([en(0, 0), en(0.25, 0), en(0.5, 0), en(0.555, 3), en(0.6, 11), en(0.65, 14), en(0.8, 14), en(1, 14)], n)
-    : camino([en(0, 0), en(0.4, 0), en(0.78, 0), en(0.88, 1.2), en(0.95, 4.6), en(1, 9.5)], n)
+    : camino(
+        estilo === 'mcpherson'
+          ? [en(0, 0), en(0.4, 0), en(0.8, 0), en(0.865, 0.4), en(0.89, 1.6), en(0.94, 5.6), en(1, 10.4)]
+          : estilo === 'utrata'
+            ? [en(0, 0), en(0.4, 0), en(0.7, 0), en(0.79, 0.8), en(0.86, 4), en(0.93, 7.4), en(1, 9.4)]
+            : [en(0, 0), en(0.4, 0), en(0.78, 0), en(0.88, 1.2), en(0.95, 4.6), en(1, 9.5)],
+        n,
+      )
   const sep = (s: number) => 0.7 + (bayoneta ? 1.1 : 1.5) * (1 - s) ** 1.6
   const ancho = bayoneta
     ? tramos([[0, 3], [0.15, 3.8], [0.42, 4.4], [0.56, 2.6], [0.75, 1.6], [1, 0.9]])
-    : tramos([[0, 2.4], [0.2, 4.2], [0.55, 4.6], [0.78, 1.5], [0.9, 0.7], [1, 0.3]])
+    : tramos([[0, 2.4], [0.2, 4.2], [0.55, 4.6], [0.78, 1.5], [0.9, estilo === 'mcpherson' ? 0.95 : 0.7], [1, estilo === 'mcpherson' ? 0.5 : 0.3]])
   for (const lado of ['a', 'b'] as const) {
     const sg = lado === 'a' ? 1 : -1
     const pts = eje.map(([x, , z], i): V3 => [x, sg * sep(i / n), z])
     a.agregar(lado, 'acero', barra(pts, (s) => [ancho(s), lerp(0.7, bayoneta ? 0.55 : 0.32, s)], { perfil: CUADRADA, aristas: true }))
     for (let i = Math.round(n * 0.22); i < n * (bayoneta ? 0.44 : 0.58); i += 1.5) {
       const k = Math.round(i)
-      a.agregar(lado, 'oscuro', caja(0.5, 0.2, ancho(k / n) * 1.6, pts[k][0], pts[k][1] + sg * 0.66, pts[k][2]))
+      a.agregar(lado, 'acero', caja(0.7, 0.34, ancho(k / n) * 1.6, pts[k][0], pts[k][1] + sg * 0.72, pts[k][2]))
+    }
+    if (estilo === 'mcpherson') {
+      // Plataforma lisa que toma el hilo sin aplastarlo.
+      const [p, q] = [pts[Math.round(n * 0.9)], pts[n]]
+      a.agregar(lado, 'acero', barra([p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], q], () => [0.85, 0.42], { perfil: CUADRADA, aristas: true }))
+    }
+    if (estilo === 'utrata') {
+      // Ganchito de cada punta, que mira hacia abajo.
+      const [x, y, z] = pts[n]
+      a.agregar(lado, 'filo', barra([[x - 0.2, y, z], [x + 0.25, y, z - 0.3], [x + 0.3, y, z - 1]], (s) => [lerp(0.3, 0.06, s), lerp(0.28, 0.06, s)]))
     }
     if (dientes) {
       const [x, , z] = pts[n]

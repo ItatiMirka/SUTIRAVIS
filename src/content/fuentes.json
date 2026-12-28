@@ -1470,5 +1470,229 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-26",
     "url": "https://www.youtube.com/watch?v=ExO6uM6p34s"
+  },
+  {
+    "id": "msf-rochester-pean",
+    "titulo": "FORCEPS, HAEMOSTATIC, ROCHESTER-PEAN, curved",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://unicat.msf.org/cat/product/14060"
+  },
+  {
+    "id": "openexam-separadores",
+    "titulo": "Retracting Instruments (NCCT TS-C study guide)",
+    "autoria": "Open Exam Prep",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://open-exam-prep.com/study-guides/ncct-tsc/instruments-equipment-counts/retracting-instruments"
+  },
+  {
+    "id": "hospitalist-drenajes",
+    "titulo": "What Should Hospitalists Know about Surgical Tubes and Drains?",
+    "autoria": "The Hospitalist (Society of Hospital Medicine)",
+    "tipo": "revision",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://the-hospitalist.org/hospitalist/article/121953/what-should-hospitalists-know-about-surgical-tubes-and-drains/2"
+  },
+  {
+    "id": "statpearls-tubo-endotraqueal",
+    "titulo": "Endotracheal Tube Intubation Techniques",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560730/"
+  },
+  {
+    "id": "msd-nasofaringea",
+    "titulo": "Cómo insertar una cánula nasofaríngea (How To Insert a Nasopharyngeal Airway)",
+    "autoria": "Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-basic-airway-procedures/how-to-insert-a-nasopharyngeal-airway"
+  },
+  {
+    "id": "msd-mascarilla-laringea",
+    "titulo": "Cómo insertar una mascarilla laríngea (How To Insert a Laryngeal Mask Airway)",
+    "autoria": "Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-other-airway-procedures/how-to-insert-a-laryngeal-mask-airway"
+  },
+  {
+    "id": "litfl-hojas",
+    "titulo": "Laryngoscope and Blades",
+    "autoria": "Life in the Fast Lane",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://litfl.com/laryngoscope-and-blades/"
+  },
+  {
+    "id": "statpearls-tubo-torax",
+    "titulo": "Tube Thoracostomy",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://ncbi.nlm.nih.gov/books/NBK459199"
+  },
+  {
+    "id": "msd-toracostomia",
+    "titulo": "Cómo realizar una toracostomía con tubo (How To Do Tube and Catheter Thoracostomy)",
+    "autoria": "Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/how-to-do-pulmonary-procedures/how-to-do-tube-and-catheter-thoracostomy"
+  },
+  {
+    "id": "msd-nasogastrica",
+    "titulo": "Cómo colocar una sonda nasogástrica (How To Insert a Nasogastric Tube)",
+    "autoria": "Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/how-to-do-gastrointestinal-procedures/how-to-insert-a-nasogastric-tube"
+  },
+  {
+    "id": "msf-ameu",
+    "titulo": "Essential obstetric and newborn care: 9.5 Manual vacuum aspiration (MVA)",
+    "autoria": "Médecins Sans Frontières",
+    "tipo": "guia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://medicalguidelines.msf.org/en/viewport/ONC/english/9-5-manual-vacuum-aspiration-mva-51417954.html"
+  },
+  {
+    "id": "msf-pinard",
+    "titulo": "STETHOSCOPE, FOETAL, Pinard",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://unicat.msf.org/cat/product/13663?category=21606"
+  },
+  {
+    "id": "openlearn-pinard",
+    "titulo": "Antenatal Care: Using a fetal stethoscope",
+    "autoria": "OpenLearn Create, The Open University",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=41&section=11.5"
+  },
+  {
+    "id": "npeu-listen2baby",
+    "titulo": "Listen2Baby toolkit: Equipment to support intermittent auscultation",
+    "autoria": "NPEU, University of Oxford",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://listen2babytoolkit.npeu.ox.ac.uk/toolkit-resources/implementing-the-listen2baby-toolkit/equipment-to-support-ia"
+  },
+  {
+    "id": "msf-clamp-umbilical",
+    "titulo": "CLAMP, UMBILICAL, sterile, s.u.",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://unicat.msf.org/cat/product/18527"
+  },
+  {
+    "id": "statpearls-amniotomia",
+    "titulo": "Amniotomía (Amniotomy)",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.statpearls.com/point-of-care/17472"
+  },
+  {
+    "id": "msd-sondaje-hombre",
+    "titulo": "Cómo realizar un sondaje uretral en el hombre (How To Do Urethral Catheterization in a Male)",
+    "autoria": "Manual MSD, versión para profesionales",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/how-to-do-genitourinary-procedures/how-to-do-urethral-catheterization-in-a-male"
+  },
+  {
+    "id": "statpearls-doble-j",
+    "titulo": "Double J Placement Methods Comparative Analysis",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK482453/"
+  },
+  {
+    "id": "vanderbilt-doble-j",
+    "titulo": "Endoscopic Placement of Ureteral Stents (Open Manual of Surgery in Resource-Limited Settings)",
+    "autoria": "Vanderbilt University Medical Center",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Endoscopic%20Placement%20of%20Ureteral%20Stents.pdf"
+  },
+  {
+    "id": "patientinfo-ginecologia",
+    "titulo": "Gynaecological History and Examination",
+    "autoria": "Patient.info",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://patient.info/doctor/history-examination/gynaecological-history-and-examination"
+  },
+  {
+    "id": "libretexts-adenoidectomia",
+    "titulo": "Pediatric Adenoidectomy Technique (Atlas of Otolaryngology, Head and Neck Operative Surgery)",
+    "autoria": "LibreTexts",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Atlas_of_Otolaryngology_Head_and_Neck_Operative_Surgery/03%3A_Pediatric_Otolaryngology/3.09%3A_Pediatric_Adenoidectomy_Technique"
+  },
+  {
+    "id": "msf-verbrugge",
+    "titulo": "FORCEPS, BONE HOLDING, VERBRUGGE, 24 cm",
+    "autoria": "Médecins Sans Frontières (UniCat)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://unicat.msf.org/cat/product/14078"
+  },
+  {
+    "id": "vanderbilt-trepano",
+    "titulo": "Burrhole Craniotomy (Open Manual of Surgery in Resource-Limited Settings)",
+    "autoria": "Vanderbilt University Medical Center",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Burrhole%20craniotomy%20(Complete).pdf"
+  },
+  {
+    "id": "statpearls-diapason",
+    "titulo": "Pruebas con diapasón (Tuning Fork Tests)",
+    "autoria": "StatPearls",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.statpearls.com/point-of-care/34009"
+  },
+  {
+    "id": "edwards-fogarty",
+    "titulo": "Fogarty Arterial Embolectomy Catheter: Instructions for Use",
+    "autoria": "Edwards Lifesciences",
+    "tipo": "fabricante",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://eifu.edwards.com/eifu/5970f1b346e0fb00015e5f4d/10020464001.pdf"
+  },
+  {
+    "id": "citytech-dique",
+    "titulo": "Rubber Dam (DEN 2318, Lab Session 1)",
+    "autoria": "New York City College of Technology",
+    "tipo": "docencia",
+    "fecha": "2024-08",
+    "url": "https://openlab.citytech.cuny.edu/den2318fall24/files/2024/08/Lab-Session-1-Rubber-Dam-Power-Point.pdf"
+  },
+  {
+    "id": "mhcc-restauradora",
+    "titulo": "Restorative Dentistry",
+    "autoria": "Mt. Hood Community College Pressbooks",
+    "tipo": "libro",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://mhcc.pressbooks.pub/restorativedentistry/?p=5"
+  },
+  {
+    "id": "eyerounds-trasplante-cornea",
+    "titulo": "Cornea Transplant Instrument Tray",
+    "autoria": "EyeRounds, University of Iowa",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://eyerounds.org/tutorials/instruments/CorneaTransplant/index.htm"
   }
 ]

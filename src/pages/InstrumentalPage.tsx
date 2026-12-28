@@ -19,12 +19,12 @@ import { anclaDeCerca, aperturaInicialDe, movimientoDe } from '../data/instrumen
 import { PESTANAS_INSTRUMENTAL } from '../data/secciones'
 import type { ControlApertura } from '../three/InstrumentoMesh'
 
-/** Los instrumentos planos se miran desde arriba; las pinzas, más de costado para ver cómo se abren. */
+/** Los instrumentos planos se miran desde arriba; las pinzas, en diagonal para ver la cara de las ramas y cómo se abren. */
 const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number]> = {
   anillas: [0, 42, 26],
   bisturi: [0, 42, 26],
-  pinza: [0, 16, 32],
-  resorte: [0, 16, 32],
+  pinza: [50, 270, 250],
+  resorte: [50, 270, 250],
   separador: [100, 260, 300],
   mango: [6, 20, 32],
   // Los fórceps se reconocen por el ángulo de sus picos: se miran más de costado.
@@ -46,6 +46,8 @@ const CAMARA: Record<FichaInstrumento['modelo']['tipo'], [number, number, number
   sonda: [0, 380, 220],
   'via-aerea': [120, 200, 320],
   aparato: [40, 260, 280],
+  tubo: [0, 360, 240],
+  pieza: [40, 300, 260],
 }
 
 // El motor 3D se descarga solo al abrir un visor.
@@ -79,6 +81,14 @@ interface VisorProps {
 /** El espéculo nasal se abre hacia los lados: se mira desde arriba. */
 function camaraDe({ modelo }: FichaInstrumento): [number, number, number] {
   if (modelo.tipo === 'aparato' && modelo.forma === 'grapadora') return [60, 90, 340]
+  if (modelo.tipo === 'tubo' && modelo.forma === 'mascarilla-laringea') return [130, 250, 260]
+  if (modelo.tipo === 'pieza') {
+    if (modelo.forma === 'pinard') return [240, 140, 260]
+    if (modelo.forma === 'sims') return [190, 150, 300]
+    if (modelo.forma === 'grapa-dique') return [200, 220, 260]
+    if (modelo.forma === 'perforador-dique') return [70, 150, 340]
+    if (modelo.forma === 'amniotomo' || modelo.forma === 'ameu') return [50, 140, 340]
+  }
   if (modelo.tipo === 'via-aerea' && modelo.forma === 'traqueostomia') return [150, 110, 320]
   return modelo.tipo === 'especulo' && modelo.forma === 'nasal' ? [90, 300, 180] : CAMARA[modelo.tipo]
 }
@@ -91,6 +101,10 @@ function margenDe({ modelo }: FichaInstrumento): number {
     case 'especulo':
     case 'via-aerea':
       return 1.1
+    case 'tubo':
+      return modelo.forma === 'mascarilla-laringea' ? 1.05 : 0.6
+    case 'pieza':
+      return ['amniotomo', 'ameu', 'mathieu', 'portagrapas'].includes(modelo.forma) ? 0.68 : modelo.forma === 'grapa-dique' || modelo.forma === 'sims' ? 1.05 : 0.85
     case 'aparato':
       return modelo.forma === 'anoscopio' ? 1.15 : 0.7
     case 'laparoscopico':
