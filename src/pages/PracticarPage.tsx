@@ -1,16 +1,21 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
 import { porTipo, practicables } from '../content'
 import { NOMBRE_TIPO_TECNICA, type FichaTecnica } from '../content/schema'
 import { usePantallaEncendida, useCamara } from '../practica/camara'
 import type { Practica } from '../practica/datos'
+import { PanelGuia, SenalSobreVideo } from '../practica/Guia'
+import { guiaDe } from '../practica/guiaDosManos'
+import { useGuiaViva } from '../practica/guiaViva'
 import { MAX_SEGUNDOS, mmss, puedeGrabar, useGrabadora, type Grabacion } from '../practica/grabadora'
 import { TEXTO_ENCUADRE, useEncuadre } from '../practica/manos'
 import RevisionVideo, { type VideoPractica } from '../practica/RevisionVideo'
+import { useVoz } from '../practica/voz'
 import { nuevoId, registrarPractica } from '../progreso/almacen'
 import { CabeceraNudos } from './NudosPage'
 
 const ReproductorPaso = lazy(() => import('../three/ReproductorPaso'))
+const SIN_GUIA = () => () => undefined
 const VELOCIDADES = [0.25, 0.5, 1]
 const boton = 'rounded-lg px-3 py-2 text-sm ring-1 ring-quirofano-200 hover:bg-quirofano-50 disabled:opacity-40'
 
@@ -19,12 +24,24 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
   const [video, setVideo] = useState<HTMLVideoElement | null>(null)
   const [comoEspejo, setComoEspejo] = useState(true)
   const [verEncuadre, setVerEncuadre] = useState(false)
-  const [iPaso, setIPaso] = useState(0)
+  const [pasoElegido, setPasoElegido] = useState(0)
   const [reproduciendo, setReproduciendo] = useState(true)
   const [velocidad, setVelocidad] = useState(0.5)
   const [zurda, setZurda] = useState(false)
   const activa = camara.estado === 'activa'
-  const encuadre = useEncuadre(video, verEncuadre && activa)
+  const hitos = useMemo(() => guiaDe(ficha.id, zurda), [ficha.id, zurda])
+  const [conGuia, setConGuia] = useState(false)
+  const guiaViva = useGuiaViva(video, conGuia && activa ? hitos : null, zurda)
+  const suscribir = guiaViva?.suscribir ?? SIN_GUIA
+  const guiaFallo = useSyncExternalStore(suscribir, () => guiaViva?.fase === 'error')
+  const guia = guiaFallo ? null : guiaViva
+  const hito = useSyncExternalStore(suscribir, () => guiaViva?.estado.i ?? 0)
+  // Con la guía, el paso lo lleva la cámara: la animación muestra el momento que se está pidiendo.
+  const momento = guia?.hitos[hito] ?? null
+  const iPaso = momento ? ficha.pasos.findIndex((p) => p.id === momento.paso) : pasoElegido
+  const voz = useVoz()
+  const [hablar, setHablar] = useState(false)
+  const encuadre = useEncuadre(video, verEncuadre && activa && !conGuia)
   usePantallaEncendida(activa)
   const visores = useRef<HTMLDivElement>(null)
 
@@ -57,18 +74,26 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
 
   const irPaso = (i: number) => {
     if (i < 0 || i >= ficha.pasos.length) return
-    setIPaso(i)
+    setPasoElegido(i)
     setReproduciendo(true)
     grabadora.marcar(ficha.pasos[i].id)
   }
+
+  const { marcar } = grabadora
+  const pasoGuia = momento?.paso
+  useEffect(() => {
+    if (pasoGuia) marcar(pasoGuia)
+  }, [pasoGuia, marcar])
 
   // Las flechas funcionan sin tocar la pantalla, también con un pedal pasapáginas.
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input, select, textarea, video')) return
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') irPaso(iPaso + 1)
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') irPaso(iPaso - 1)
-      else return
+      const adelante = e.key === 'ArrowRight' || e.key === 'PageDown'
+      if (!adelante && e.key !== 'ArrowLeft' && e.key !== 'PageUp') return
+      if (guia && adelante) guia.seguir()
+      else if (guia) guia.volver()
+      else irPaso(iPaso + (adelante ? 1 : -1))
       e.preventDefault()
     }
     window.addEventListener('keydown', tecla)
@@ -83,17 +108,30 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
       <div ref={visores} className="grid scroll-mt-28 gap-2 md:grid-cols-2 md:gap-3">
         <div className="relative h-[27vh] min-h-[170px] overflow-hidden rounded-2xl border border-quirofano-100 bg-[#eef3f1] md:h-[52vh]">
           <Suspense fallback={<p className="flex h-full items-center justify-center text-sm text-acero">Cargando 3D…</p>}>
-            <ReproductorPaso key={ficha.id} tecnica={ficha.id} nombre={ficha.nombre} iPaso={iPaso} velocidad={velocidad} reproduciendo={reproduciendo} invertida={zurda} />
+            <ReproductorPaso key={ficha.id} tecnica={ficha.id} nombre={ficha.nombre} iPaso={iPaso} velocidad={velocidad} reproduciendo={reproduciendo || guia !== null} invertida={zurda} tramo={momento?.tramo} />
           </Suspense>
         </div>
         <div className="relative h-[27vh] min-h-[170px] overflow-hidden rounded-2xl bg-slate-900 md:h-[52vh]">
           {activa ? (
-            <video ref={setVideo} muted playsInline autoPlay aria-label="Tu cámara" className={`h-full w-full object-contain ${comoEspejo ? '-scale-x-100' : ''}`} />
+            <>
+              <video ref={setVideo} muted playsInline autoPlay aria-label="Tu cámara" className={`h-full w-full object-contain ${comoEspejo ? '-scale-x-100' : ''}`} />
+              {guia && <SenalSobreVideo guia={guia} zurda={zurda} espejo={comoEspejo} />}
+            </>
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-white">
               {camara.error && <p role="alert" className="max-w-sm">{camara.error}</p>}
-              <button type="button" disabled={camara.estado === 'pidiendo'} onClick={() => void camara.encender()} className="rounded-full bg-white px-5 py-2.5 font-medium text-quirofano-900 hover:bg-quirofano-100 disabled:opacity-60">
-                {camara.estado === 'pidiendo' ? 'Esperando el permiso…' : camara.error ? 'Volver a intentar' : 'Encender la cámara'}
+              {hitos && camara.estado !== 'pidiendo' && (
+                <button type="button" onClick={() => { setConGuia(true); void camara.encender() }} className="rounded-full bg-white px-5 py-2.5 font-medium text-quirofano-900 hover:bg-quirofano-100">
+                  Practicar con guía
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={camara.estado === 'pidiendo'}
+                onClick={() => { setConGuia(false); void camara.encender() }}
+                className={hitos && camara.estado !== 'pidiendo' ? 'underline underline-offset-4' : 'rounded-full bg-white px-5 py-2.5 font-medium text-quirofano-900 hover:bg-quirofano-100 disabled:opacity-60'}
+              >
+                {camara.estado === 'pidiendo' ? 'Esperando el permiso…' : hitos ? 'Solo encender la cámara' : camara.error ? 'Volver a intentar' : 'Encender la cámara'}
               </button>
               <p className="max-w-sm text-xs text-slate-300">La imagen se queda en tu dispositivo: no se envía ni se guarda en internet.</p>
             </div>
@@ -110,11 +148,16 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
       </div>
 
       <div className="space-y-3 rounded-2xl border border-quirofano-100 bg-white p-4">
-        <p aria-live="polite" className="font-semibold text-quirofano-900">{iPaso + 1} de {ficha.pasos.length}: {paso.titulo}</p>
+        {guiaFallo && <p role="alert" className="text-sm text-rose-700">No se pudo cargar el reconocimiento de manos en este dispositivo. Puedes practicar igual, sin la guía.</p>}
+        {guia ? <PanelGuia guia={guia} ficha={ficha} voz={hablar ? voz : null} /> : <p aria-live="polite" className="font-semibold text-quirofano-900">{iPaso + 1} de {ficha.pasos.length}: {paso.titulo}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className={boton} disabled={iPaso === 0} onClick={() => irPaso(iPaso - 1)}>Paso anterior</button>
-          <button type="button" className={boton} onClick={() => setReproduciendo((r) => !r)}>{reproduciendo ? 'Pausar' : 'Reproducir'}</button>
-          <button type="button" className="rounded-lg bg-quirofano-600 px-4 py-2 text-sm font-semibold text-white hover:bg-quirofano-800 disabled:opacity-40" disabled={iPaso === ficha.pasos.length - 1} onClick={() => irPaso(iPaso + 1)}>Paso siguiente</button>
+          {!guia && (
+            <>
+              <button type="button" className={boton} disabled={iPaso === 0} onClick={() => irPaso(iPaso - 1)}>Paso anterior</button>
+              <button type="button" className={boton} onClick={() => setReproduciendo((r) => !r)}>{reproduciendo ? 'Pausar' : 'Reproducir'}</button>
+              <button type="button" className="rounded-lg bg-quirofano-600 px-4 py-2 text-sm font-semibold text-white hover:bg-quirofano-800 disabled:opacity-40" disabled={iPaso === ficha.pasos.length - 1} onClick={() => irPaso(iPaso + 1)}>Paso siguiente</button>
+            </>
+          )}
           {activa && puedeGrabar() && (
             <button
               type="button"
@@ -125,7 +168,7 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
             </button>
           )}
         </div>
-        <p className="text-sm text-slate-700">{paso.texto}</p>
+        {!guia && <p className="text-sm text-slate-700">{paso.texto}</p>}
         {grabadora.error && <p role="alert" className="text-sm text-rose-700">{grabadora.error}</p>}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-quirofano-50 pt-3 text-xs text-slate-700">
           <label className="flex items-center gap-1.5">
@@ -144,10 +187,24 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
                 <input type="checkbox" checked={comoEspejo} onChange={(e) => setComoEspejo(e.target.checked)} />
                 Ver mi cámara como espejo
               </label>
-              <label className="flex items-center gap-1.5">
-                <input type="checkbox" checked={verEncuadre} onChange={(e) => setVerEncuadre(e.target.checked)} />
-                Avisar si las manos se salen (descarga unos 20 MB; con guantes puede fallar)
-              </label>
+              {hitos && (
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" checked={conGuia} onChange={(e) => setConGuia(e.target.checked)} />
+                  Guiarme con la cámara
+                </label>
+              )}
+              {conGuia && voz && (
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" checked={hablar} onChange={(e) => setHablar(e.target.checked)} />
+                  Decir las indicaciones en voz alta
+                </label>
+              )}
+              {!conGuia && (
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" checked={verEncuadre} onChange={(e) => setVerEncuadre(e.target.checked)} />
+                  Avisar si las manos se salen (descarga unos 20 MB; con guantes puede fallar)
+                </label>
+              )}
               {camara.camaras.length > 1 && !grabadora.grabando && (
                 <label className="flex items-center gap-1.5">
                   Cámara
@@ -165,6 +222,11 @@ function Espejo({ ficha, onVideo }: { ficha: FichaTecnica; onVideo: (v: VideoPra
       <div className="grid gap-4 text-sm text-slate-700 md:grid-cols-2">
         <div>
           <h2 className="font-semibold text-quirofano-900">Cómo acomodarte</h2>
+          {hitos && (
+            <p className="mt-1">
+              Para la guía, pon la cámara frente a ti, un poco más alta que tus manos y apuntando hacia ellas, con buena luz y sin nadie más en la imagen. La guía mira tus manos, no el hilo: orienta, pero no pone nota. Con guantes puede fallar.
+            </p>
+          )}
           <ul className="mt-1 list-disc space-y-1 pl-5">
             <li>Apoya el celular o la laptop frente a ti, con la cámara apuntando hacia la piel de práctica.</li>
             <li>Cada paso se repite solo. Avanza cuando lo tengas; con teclado sirven las flechas.</li>

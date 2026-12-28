@@ -2,7 +2,10 @@ import {
   BoxGeometry,
   BufferGeometry,
   CatmullRomCurve3,
+  ExtrudeGeometry,
   Float32BufferAttribute,
+  Path,
+  Shape,
   TorusGeometry,
   Vector3,
 } from 'three'
@@ -11,7 +14,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 // Piezas básicas con las que se arma todo el instrumental en 3D (en mm).
 
-export type Material = 'acero' | 'hoja' | 'filo' | 'oscuro' | 'espejo' | 'goma' | 'plastico' | 'vidrio' | 'negro' | 'silicona' | 'latex' | 'dorado' | 'azul' | 'amarillo' | 'luz'
+export type Material = 'acero' | 'hoja' | 'filo' | 'oscuro' | 'espejo' | 'goma' | 'plastico' | 'vidrio' | 'negro' | 'silicona' | 'pvc' | 'globo' | 'latex' | 'dorado' | 'azul' | 'amarillo' | 'luz'
 
 export interface Pieza {
   grupo: string
@@ -361,3 +364,106 @@ export function barra(pts: V3[], tam: (s: number) => [number, number], op: Opcio
   g.computeVertexNormals()
   return g
 }
+
+// ─── Cuerpos con una cara labrada ───────────────────────────────────────────
+
+/** Un corte del cuerpo: el centro de la cara labrada, hacia dónde va su ancho y hacia dónde queda el lomo. */
+export interface Corte {
+  p: V3
+  lado: V3
+  lomo: V3
+  /** Mitad del ancho de la cara. */
+  semi: number
+  /** Distancia de la cara al lomo. */
+  alto: number
+}
+
+/**
+ * Cuerpo de lomo redondeado con una cara plana en la que se tallan dientes,
+ * estrías o surcos. `fondo` da la profundidad del tallado (mm hacia adentro)
+ * para u de −1 a 1 y el número de corte. `cuadrado` acerca el lomo a un
+ * rectángulo (0,2) o a media caña (1).
+ */
+export function cuerpoLabrado(cortes: Corte[], fondo: (u: number, i: number) => number, nu = 1, cuadrado = 0.6): BufferGeometry {
+  const m = cortes.length
+  const k = 17
+  const punto = (c: Corte, u: number, v: number): V3 => [0, 1, 2].map((j) => c.p[j] + c.lado[j] * c.semi * u + c.lomo[j] * v) as V3
+  const pot = (x: number) => Math.sign(x) * Math.abs(x) ** cuadrado
+  const pos: number[] = []
+  const idx: number[] = []
+  // Lomo y costados, con sombreado suave.
+  cortes.forEach((c, i) => {
+    for (let j = 0; j < k; j++) {
+      const t = (j / (k - 1)) * Math.PI
+      const borde = j === 0 || j === k - 1
+      const u = borde ? (j ? -1 : 1) : pot(Math.cos(t))
+      pos.push(...punto(c, u, borde ? fondo(u, i) : Math.max(fondo(u, i), c.alto * pot(Math.sin(t)))))
+    }
+  })
+  for (let i = 0; i < m - 1; i++) {
+    for (let j = 0; j < k - 1; j++) {
+      const a = i * k + j
+      idx.push(a, a + 1, a + k, a + 1, a + k + 1, a + k)
+    }
+  }
+  // Cara labrada: cada tramo lleva sus propios vértices, para que las aristas se vean vivas.
+  for (let i = 0; i < m - 1; i++) {
+    for (let j = 0; j < nu; j++) {
+      const [u0, u1] = [1 - (2 * j) / nu, 1 - (2 * (j + 1)) / nu]
+      const b = pos.length / 3
+      for (const [q, u] of [[i, u0], [i, u1], [i + 1, u0], [i + 1, u1]] as const) pos.push(...punto(cortes[q], u, fondo(u, q)))
+      idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3)
+    }
+  }
+  for (const [i, final] of [[0, false], [m - 1, true]] as const) {
+    const b = pos.length / 3
+    pos.push(...pos.slice(i * k * 3, (i + 1) * k * 3))
+    for (let j = 1; j < k - 1; j++) idx.push(b, ...(final ? [b + j, b + j + 1] : [b + j + 1, b + j]))
+  }
+  // Según cómo queden la cara y el lomo, el recorrido puede salir al revés.
+  const c = cortes[Math.floor(m / 2)]
+  const avance = new Vector3(...cortes[m - 1].p).sub(new Vector3(...cortes[0].p))
+  if (new Vector3(...c.lado).cross(new Vector3(...c.lomo)).dot(avance) < 0) for (let i = 0; i < idx.length; i += 3) [idx[i + 1], idx[i + 2]] = [idx[i + 2], idx[i + 1]]
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}
+
+/** Ventana alargada de una placa, centrada en z = 0. */
+export interface Ventana { x0: number; x1: number; ancho: number }
+
+/**
+ * Placa acostada (el espesor va en Y) con ventanas de verdad y cantos
+ * redondeados. `ancho` da la medida en Z para cada x.
+ */
+export function placaCalada(x0: number, x1: number, y: number, espesor: number, ancho: (x: number) => number, ventanas: Ventana[] = []): BufferGeometry {
+  const b = Math.min(0.35, espesor * 0.25)
+  const n = 40
+  const forma = new Shape()
+  for (let i = 0; i <= n; i++) {
+    const x = lerp(x0, x1, i / n)
+    if (i) forma.lineTo(x, -ancho(x) / 2 + b)
+    else forma.moveTo(x, -ancho(x) / 2 + b)
+  }
+  for (let i = n; i >= 0; i--) forma.lineTo(lerp(x0, x1, i / n), ancho(lerp(x0, x1, i / n)) / 2 - b)
+  forma.closePath()
+  for (const v of ventanas) {
+    const r = v.ancho / 2 + b
+    const hueco = new Path()
+    hueco.moveTo(v.x0 + r, -r)
+    hueco.lineTo(v.x1 - r, -r)
+    hueco.absarc(v.x1 - r, 0, r, -Math.PI / 2, Math.PI / 2, false)
+    hueco.lineTo(v.x0 + r, r)
+    hueco.absarc(v.x0 + r, 0, r, Math.PI / 2, Math.PI * 1.5, false)
+    forma.holes.push(hueco)
+  }
+  const g = new ExtrudeGeometry(forma, { depth: espesor - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 16 })
+  g.rotateX(Math.PI / 2)
+  g.translate(0, y + espesor / 2 - b, 0)
+  return g
+}
+
+/** Diente de sierra de paso 1: 0 en la cresta y 1 en el fondo. */
+export const sierra = (x: number) => Math.abs(((x % 1) + 1) % 1 - 0.5) * 2

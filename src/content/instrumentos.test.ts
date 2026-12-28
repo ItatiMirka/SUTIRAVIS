@@ -5,8 +5,8 @@ import { GRUPOS_INSTRUMENTO } from './schema'
 import { construirInstrumento, matrizPose } from '../three/instrumentoGeometry'
 
 describe('instrumental', () => {
-  it('hay al menos 130 instrumentos con id único y de todos los grupos', () => {
-    expect(instrumentos.length).toBeGreaterThanOrEqual(130)
+  it('hay al menos 170 instrumentos con id único y de todos los grupos', () => {
+    expect(instrumentos.length).toBeGreaterThanOrEqual(170)
     expect(new Set(instrumentos.map((i) => i.id)).size).toBe(instrumentos.length)
     expect(new Set(instrumentos.map((i) => i.grupo))).toEqual(new Set(GRUPOS_INSTRUMENTO))
   })
@@ -117,6 +117,11 @@ describe('instrumental', () => {
       'canula-traqueostomia': ['obturador', 'placa'],
       'anoscopio': ['obturador', 'tubo'],
       'grapadora-piel': ['palanca', 'cuerpo'],
+      'clamp-umbilical': ['traba', 'apoyo-indice'],
+      'aspirador-ameu': ['embolo', 'cilindro'],
+      'perforador-dique': ['punzon', 'rueda'],
+      'pinza-cocodrilo': ['anilla-pulgar', 'anilla-dedos'],
+      'laringoscopio-miller': ['punta-trabajo', 'mango'],
     }
     for (const [id, [x, y]] of Object.entries(pares)) {
       const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
@@ -127,6 +132,30 @@ describe('instrumental', () => {
       // En el bulldog se aprietan las aletas para abrir las mandíbulas.
       if (id === 'clamp-bulldog') expect(distancia(1), id).toBeLessThan(distancia(0))
       else expect(distancia(1), id).toBeGreaterThan(distancia(0) + 0.5)
+    }
+  })
+
+  it('las mandíbulas que agarran se enfrentan: cada una queda de su lado del plano de cierre', () => {
+    for (const id of ['portaagujas-mayo-hegar', 'pinza-kelly', 'pinza-rochester-carmalt', 'clamp-doyen']) {
+      const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
+      for (const [grupo, sg] of [['a', -1], ['b', 1]] as const) {
+        const adentro = m.piezas.filter((p) => p.grupo === grupo && p.material === 'acero').flatMap((p) => {
+          const pos = p.geometria.getAttribute('position')
+          return Array.from({ length: pos.count }, (_, i) => [pos.getX(i), pos.getY(i)]).filter(([x]) => x > 12)
+        })
+        expect(adentro.length).toBeGreaterThan(100)
+        for (const [, y] of adentro) if (y * sg < -0.01) throw new Error(`${id}: la rama ${grupo} cruza al otro lado`)
+      }
+    }
+  })
+
+  it('al apretar el portagrapas los picos se separan, y al inflar un globo este crece', () => {
+    const p = construirInstrumento(instrumentos.find((i) => i.id === 'portagrapas')!.modelo)
+    const y = (ap: number, ancla: string) => new Vector3(...p.anclas[ancla].pos).applyMatrix4(matrizPose(p.pose(ap).a)).y
+    expect((y(1, 'punta-trabajo') - y(0, 'punta-trabajo')) * (y(1, 'mangos') - y(0, 'mangos'))).toBeLessThan(0)
+    for (const [id, grupo] of [['tubo-endotraqueal', 'balon'], ['cateter-fogarty', 'globo'], ['sonda-foley', 'globo']]) {
+      const m = construirInstrumento(instrumentos.find((i) => i.id === id)!.modelo)
+      expect(m.pose(1)[grupo].escala![1]).toBeGreaterThan(m.pose(0)[grupo].escala![1])
     }
   })
 

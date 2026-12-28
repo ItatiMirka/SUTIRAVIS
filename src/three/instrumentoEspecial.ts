@@ -8,11 +8,13 @@ import {
   camino,
   circulo,
   CUADRADA,
+  cuerpoLabrado,
   lamina,
   lerp,
   redondeo,
   suave,
   tramos,
+  type Corte,
   type InstrumentoConstruido,
   type Pose,
   type V3,
@@ -145,8 +147,8 @@ export function conoOtico(L: number): InstrumentoConstruido {
 
 // ─── Instrumentos de vástago ────────────────────────────────────────────────
 
-export function tipoPistola(forma: 'kerrison' | 'blakesley', L: number): InstrumentoConstruido {
-  return forma === 'kerrison' ? kerrison(L) : blakesley(L)
+export function tipoPistola(forma: 'kerrison' | 'blakesley' | 'cocodrilo', L: number): InstrumentoConstruido {
+  return forma === 'kerrison' ? kerrison(L) : blakesley(L, forma === 'cocodrilo')
 }
 
 /** Pinza de Kerrison: la corredera avanza sobre el vástago y corta contra el pie. */
@@ -195,15 +197,24 @@ function kerrison(L: number): InstrumentoConstruido {
   })
 }
 
-/** Pinza de Blakesley: vástago fino, dos bocados en cuchara y anillas en ángulo. */
-function blakesley(L: number): InstrumentoConstruido {
+/** Pinza de Blakesley: vástago fino, dos bocados en cuchara y anillas en ángulo. La de cocodrilo es más fina, con mandíbulas cortas y dentadas. */
+function blakesley(L: number, cocodrilo: boolean): InstrumentoConstruido {
   const a = new Armado()
   const atras = 52
   const x1 = L - atras
-  const xB = x1 - 13 // donde gira el bocado de arriba
-  a.agregar('fijo', 'acero', barra([[-3, 0, 0], [xB / 2, 0, 0], [xB, 0, 0]], () => [1.7, 1.2]), tallo([[-3, 2.4, 0], [xB / 2, 2.4, 0], [xB - 2, 2.2, 0]], 1.4, 1.2))
+  const J = cocodrilo ? 8 : 13
+  const xB = x1 - J // donde gira el bocado de arriba
+  if (cocodrilo) a.agregar('fijo', 'acero', barra([[-3, 0.6, 0], [xB / 2, 0.6, 0], [xB + 0.6, 0.6, 0]], (s) => [lerp(1.3, 0.95, s), lerp(1, 0.6, s)]), tallo([[-3, 2.3, 0], [xB / 2, 2, 0], [xB - 1, 1.7, 0]], 0.9, 0.55))
+  else a.agregar('fijo', 'acero', barra([[-3, 0, 0], [xB / 2, 0, 0], [xB, 0, 0]], () => [1.7, 1.2]), tallo([[-3, 2.4, 0], [xB / 2, 2.4, 0], [xB - 2, 2.2, 0]], 1.4, 1.2))
   // Bocados: dos cucharas alargadas con ventana.
   for (const [grupo, sg] of [['fijo', -1], ['bocado', 1]] as const) {
+    if (cocodrilo) {
+      // Mandíbula angosta con dientes tallados, como la boca de un cocodrilo.
+      const n = 24
+      const cortes: Corte[] = Array.from({ length: n + 1 }, (_, i) => ({ p: [xB + (i / n) * J, 1.2, 0], lado: [0, 0, 1], lomo: [0, sg, 0], semi: lerp(1, 0.7, i / n) * redondeo(i / n, 0.85), alto: lerp(1.15, 0.65, i / n) * redondeo(i / n, 0.9) }))
+      a.agregar(grupo, 'acero', cuerpoLabrado(cortes, (_, i) => (i > 3 && i < n && (i + (sg > 0 ? 1 : 0)) % 2 ? 0.28 : 0), 1))
+      continue
+    }
     a.agregar(grupo, 'filo', lamina((u, v) => {
       const w = v * 2 - 1
       const mitad = lerp(1.4, 2.5, suave(Math.min(1, u * 1.6))) * redondeo(u, 0.6)
@@ -451,6 +462,40 @@ export function bulldog(L: number): InstrumentoConstruido {
     pose: (ap) => ({ fijo: QUIETO, a: { pivote: [0, 0], angulo: 12 * GRADO * ap }, b: { pivote: [0, 0], angulo: -12 * GRADO * ap } }),
   })
   return { ...r, elevacion: r.elevacion + 3 }
+}
+
+/** Separador de O'Sullivan-O'Connor: aro ovalado con dos valvas laterales fijas y dos que se cambian. */
+export function marcoOvalado(L: number): InstrumentoConstruido {
+  const a = new Armado()
+  const [rx, ry] = [L / 2 - 4, L * 0.38]
+  const aro: V3[] = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * Math.PI * 2; return [rx * Math.cos(t), ry * Math.sin(t), 0] })
+  a.agregar('fijo', 'acero', barra(aro, () => [2.6, 5], { perfil: CUADRADA, aristas: true }))
+  // Valva: baja desde el aro y abre hacia afuera para sostener la pared.
+  const valva = (t: number, ancho: number, hondo: number) => lamina((u, v) => {
+    const w = v * 2 - 1
+    const [c, s] = [Math.cos(t), Math.sin(t)]
+    const r = Math.hypot(rx * c, ry * s) - 3
+    const fuera = 12 * Math.max(0, (u - 0.55) / 0.45) ** 1.6 + (1 - 4 * (0.5 - Math.abs(w * 0.5)) * (0.5 + Math.abs(w * 0.5))) * -3
+    const lado = w * ancho * lerp(0.7, 1, suave(Math.min(1, u * 2))) * redondeo(u, 0.85)
+    return [(r + fuera) * c - lado * s, (r + fuera) * s + lado * c, 3 - u * hondo]
+  }, 34, 20, 1.8)
+  a.agregar('fijo', 'acero', valva(0, 26, 52), valva(Math.PI, 26, 52), valva(Math.PI / 2, 21, 62), valva(-Math.PI / 2, 21, 62))
+  // Las que se cambian entran en el aro con un gancho y se fijan con una tuerca.
+  for (const sg of [1, -1]) {
+    a.agregar('fijo', 'acero', caja(16, 13, 3, 0, sg * (ry - 1), 4.2))
+    const tuerca = new CylinderGeometry(4.6, 4.6, 6, 6)
+    tuerca.rotateX(Math.PI / 2)
+    tuerca.translate(0, sg * ry, 8)
+    a.agregar('fijo', 'oscuro', tuerca)
+  }
+  a.ancla('barra', 'fijo', rx * 0.72, ry * 0.7, 4)
+  a.ancla('valva-lateral', 'fijo', rx, 0, -26)
+  a.ancla('valva-central', 'fijo', 6, ry - 4, -26)
+  a.ancla('tuerca', 'fijo', 0, -ry, 12)
+  a.ancla('apoyo-pulgar', 'fijo', -rx * 0.72, ry * 0.7, 5)
+  a.ancla('apoyo-indice', 'fijo', -rx * 0.86, ry * 0.52, 5)
+  a.ancla('apoyo-palma', 'fijo', -rx, 0, 6)
+  return terminar(a, 'marco', { acostado: true })
 }
 
 // ─── Hueso ──────────────────────────────────────────────────────────────────
