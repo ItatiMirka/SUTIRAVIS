@@ -1,4 +1,4 @@
-import type { HandLandmarker } from '@mediapipe/tasks-vision'
+import type { HandLandmarker, HandLandmarkerResult } from '@mediapipe/tasks-vision'
 import cargadorUrl from '@mediapipe/tasks-vision/vision_wasm_internal.js?url'
 import wasmUrl from '@mediapipe/tasks-vision/vision_wasm_internal.wasm?url'
 import { useEffect, useState } from 'react'
@@ -46,37 +46,51 @@ function cargarDetector(): Promise<HandLandmarker> {
   return detector
 }
 
-/** Dice si las manos entran en la imagen. No guarda ni envía sus posiciones. */
+/**
+ * Mira el video cada tanto y avisa qué manos ve. No guarda ni envía nada. Devuelve cómo parar.
+ */
+export function mirarManos(video: HTMLVideoElement, cadaMs: number, alVer: (r: HandLandmarkerResult, ahora: number) => void, alFallar: () => void): () => void {
+  let fin = false
+  let espera: ReturnType<typeof setTimeout>
+  cargarDetector().then(
+    (d) => {
+      const mirar = () => {
+        if (fin) return
+        const ahora = performance.now()
+        if (video.readyState >= 2 && video.videoWidth > 0) {
+          let r: HandLandmarkerResult
+          try {
+            r = d.detectForVideo(video, ahora)
+          } catch {
+            alFallar()
+            return
+          }
+          alVer(r, ahora)
+        }
+        // Siempre queda un respiro entre cuadros, para no trabar la pantalla en equipos lentos.
+        espera = setTimeout(mirar, Math.max(20, cadaMs - (performance.now() - ahora)))
+      }
+      mirar()
+    },
+    () => {
+      if (!fin) alFallar()
+    },
+  )
+  return () => {
+    fin = true
+    clearTimeout(espera)
+  }
+}
+
+/** Dice si las manos entran en la imagen. */
 export function useEncuadre(video: HTMLVideoElement | null, activo: boolean): Encuadre | null {
   const [encuadre, setEncuadre] = useState<Encuadre>('cargando')
   useEffect(() => {
     if (!activo || !video) return
-    let fin = false
-    let espera: ReturnType<typeof setTimeout>
-    cargarDetector().then(
-      (d) => {
-        const mirar = () => {
-          if (fin) return
-          if (video.readyState >= 2 && video.videoWidth > 0) {
-            try {
-              setEncuadre(juzgarEncuadre(d.detectForVideo(video, performance.now()).landmarks))
-            } catch {
-              setEncuadre('error')
-              return
-            }
-          }
-          // Cuatro veces por segundo alcanza para el encuadre y no frena la grabación.
-          espera = setTimeout(mirar, 250)
-        }
-        mirar()
-      },
-      () => {
-        if (!fin) setEncuadre('error')
-      },
-    )
+    // Cuatro veces por segundo alcanza para el encuadre y no frena la grabación.
+    const parar = mirarManos(video, 250, (r) => setEncuadre(juzgarEncuadre(r.landmarks)), () => setEncuadre('error'))
     return () => {
-      fin = true
-      clearTimeout(espera)
+      parar()
       setEncuadre('cargando')
     }
   }, [video, activo])
