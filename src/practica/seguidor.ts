@@ -106,14 +106,15 @@ export class Seguidor {
       return this.estado
     }
 
-    // Si ya está haciendo lo siguiente, no se la retiene.
-    const proximo = this.hitos[e.i + 1]
-    if (e.i > 0 && proximo?.prueba) {
+    // Si ya está más adelante, no se la retiene: en un equipo lento la cámara puede perderse un momento corto.
+    const k = this.proximaPrueba(e.i)
+    const proximo = this.hitos[k]
+    if (proximo) {
       const p = proximo.condiciones.map((c) => c.cumple(r))
       if (p.every((c) => c === true)) this.proximoDesde ??= ahora
       else if (p.includes(false)) this.proximoDesde = null
       if (this.proximoDesde !== null && p.every((c) => c === true) && ahora - this.proximoDesde >= SOSTENER) {
-        this.avanzar('sin-ver', ahora)
+        while (this.estado.i < k) this.avanzar('sin-ver', ahora)
         return this.estado
       }
     }
@@ -135,6 +136,11 @@ export class Seguidor {
       correcciones: correcciones.map((c, k) => (k < i ? c : [])),
     }
     this.reiniciarMomento(ahora)
+  }
+
+  /** El siguiente momento de la misma lazada que demuestra que los anteriores ya se hicieron, o −1. */
+  private proximaPrueba(i: number): number {
+    return this.hitos.findIndex((h, k) => k > i && h.prueba && h.lazada === this.hitos[i].lazada)
   }
 
   private avanzar(r: Resultado, ahora: number) {

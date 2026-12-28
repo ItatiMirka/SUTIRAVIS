@@ -22,6 +22,8 @@ export interface Condicion {
 
 export interface Hito {
   id: string
+  /** A qué lazada pertenece; 0 es la posición inicial. */
+  lazada: number
   /** Paso de la ficha y qué parte de su animación lo muestra (fracciones del paso). */
   paso: string
   tramo: [number, number]
@@ -29,7 +31,7 @@ export interface Hito {
   /** Lo que la cámara no puede comprobar y la persona tiene que mirar. */
   mira?: string
   condiciones: Condicion[]
-  /** Cumplirlo demuestra que el anterior ya se hizo, aunque la cámara no lo haya visto. */
+  /** Cumplirlo demuestra que los anteriores de su lazada ya se hicieron, aunque la cámara no los haya visto. */
   prueba?: boolean
 }
 
@@ -105,10 +107,10 @@ function lazada(n: 1 | 2 | 3): Hito[] {
   const dedo = n === 2 ? 'pulgar' : 'índice'
   const id = (s: string) => `l${n}-${s}`
   // Fracción de cada parte: en la tercera se cuentan desde el comienzo del paso entero.
-  const en = (parte: 'asa' | 'pasar' | 'ajustar', a: number, b: number): Pick<Hito, 'paso' | 'tramo'> => {
-    if (n !== 3) return { paso: `lazada-${n}-${parte}`, tramo: [a, b] }
+  const en = (parte: 'asa' | 'pasar' | 'ajustar', a: number, b: number): Pick<Hito, 'lazada' | 'paso' | 'tramo'> => {
+    if (n !== 3) return { lazada: n, paso: `lazada-${n}-${parte}`, tramo: [a, b] }
     const [x, y] = { asa: [0, 0.38], pasar: [0.38, 0.79], ajustar: [0.79, 1] }[parte]
-    return { paso: 'lazada-3', tramo: [x + (y - x) * a, x + (y - x) * b] }
+    return { lazada: n, paso: 'lazada-3', tramo: [x + (y - x) * a, x + (y - x) * b] }
   }
   // Desde la segunda, el asa empieza por descruzar las manos.
   const [desc, entra] = n === 1 ? [0, 0.4] : [0.5, 0.75]
@@ -178,6 +180,7 @@ function lazada(n: 1 | 2 | 3): Hito[] {
 export const HITOS_DOS_MANOS: Hito[] = [
   {
     id: 'posicion',
+    lazada: 0,
     paso: 'posicion',
     tramo: [0, 1],
     indicacion: 'Toma el cabo corto con la derecha y guarda el largo en el puño izquierdo.',

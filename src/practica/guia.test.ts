@@ -157,6 +157,18 @@ describe('guía con cámara del nudo a dos manos', () => {
     expect(s.estado.aviso).toMatchObject({ tipo: 'no-se-ve', texto: expect.stringContaining('izquierda') })
   })
 
+  it('no se queda trabada si la cámara se pierde un momento corto', () => {
+    const s = new Seguidor(hitos)
+    // Un equipo lento: no llega ningún cuadro mientras el corto cruza en la segunda lazada.
+    const [x, y] = [paso('lazada-2-asa').fin - 1.5, paso('lazada-2-pasar').inicio + 2]
+    let ahora = recorrer(s, 0, x)
+    expect(hitos[s.estado.i].id).toBe('l2-cruza')
+    ahora = recorrer(s, y, paso('resultado').inicio, { ahora: ahora + 1000 })
+    expect(s.estado.terminada).toBe(true)
+    const sinVer = hitos.filter((_, k) => s.estado.resultados[k] === 'sin-ver').map((h) => h.id)
+    expect(sinVer).toEqual(['l2-cruza', 'l2-abre', 'l2-recibe'])
+  })
+
   it('no confunde las manos cuando el detector dice que las dos son la misma', () => {
     const [izq, der] = vistas(1)
     const antes = { izq: izq.puntos, der: der.puntos }
