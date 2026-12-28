@@ -18,6 +18,8 @@ const MATERIALES: Record<Material, MeshStandardMaterialParameters> = {
   vidrio: { color: '#d8ecf5', metalness: 0, roughness: 0.08, envMapIntensity: 1.2, transparent: true, opacity: 0.4, depthWrite: false },
   negro: { color: '#23282d', metalness: 0, roughness: 0.42, envMapIntensity: 0.7 },
   silicona: { color: '#eef1ee', metalness: 0, roughness: 0.38, envMapIntensity: 0.6 },
+  pvc: { color: '#d3e2e6', metalness: 0, roughness: 0.16, envMapIntensity: 1.1, transparent: true, opacity: 0.72 },
+  globo: { color: '#8fc4dd', metalness: 0, roughness: 0.12, envMapIntensity: 1.2, transparent: true, opacity: 0.55, depthWrite: false },
   latex: { color: '#d9a05b', metalness: 0, roughness: 0.36, envMapIntensity: 0.6 },
   dorado: { color: '#d8b25a', metalness: 1, roughness: 0.28, envMapIntensity: 1.1 },
   azul: { color: '#2f6fc4', metalness: 0, roughness: 0.4, envMapIntensity: 0.7 },

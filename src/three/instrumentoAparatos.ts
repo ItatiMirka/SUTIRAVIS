@@ -127,14 +127,15 @@ function vanBuren(m: ModeloInstrumento): InstrumentoConstruido {
 
 export function viaAerea(m: Extract<ModeloInstrumento, { tipo: 'via-aerea' }>): InstrumentoConstruido {
   switch (m.forma) {
-    case 'macintosh': return macintosh(m)
+    case 'macintosh': return laringoscopio(m, false)
+    case 'miller': return laringoscopio(m, true)
     case 'guedel': return guedel(m)
     case 'traqueostomia': return traqueostomia(m)
   }
 }
 
-/** Laringoscopio de Macintosh: hoja curva que se despliega sobre el mango y enciende la luz. */
-function macintosh(m: ModeloInstrumento): InstrumentoConstruido {
+/** Laringoscopio: la hoja, curva (Macintosh) o recta (Miller), se despliega sobre el mango y enciende la luz. */
+function laringoscopio(m: ModeloInstrumento, miller: boolean): InstrumentoConstruido {
   const a = new Armado()
   const k = m.largoMm / 145
   const eje: V2 = [15, -3] // donde gira la hoja
@@ -145,7 +146,7 @@ function macintosh(m: ModeloInstrumento): InstrumentoConstruido {
   a.agregar('fijo', 'acero', caja(22, 12, 15, 5, 0, 0), cilindroZ(2.2, 17, eje[0], eje[1]))
 
   // Hoja: espátula ancha y curva, con un ala a un costado que aparta la lengua.
-  const linea = camino([[14, -6, 0], [34, -10, 0], [62, -11, 0], [92, -6, 0], [116, 5, 0], [129, 15, 0]].map(([x, y]): V3 => [14 + (x - 14) * k, y, 0]), 70)
+  const linea = camino((miller ? [[14, -6, 0], [34, -7, 0], [62, -7, 0], [96, -7, 0], [118, -6, 0], [130, -1, 0]] : [[14, -6, 0], [34, -10, 0], [62, -11, 0], [92, -6, 0], [116, 5, 0], [129, 15, 0]]).map(([x, y]): V3 => [14 + (x - 14) * k, y, 0]), 70)
   const en = (u: number): V3 => {
     const i = Math.min(69, Math.floor(u * 70))
     const t = u * 70 - i
@@ -154,14 +155,16 @@ function macintosh(m: ModeloInstrumento): InstrumentoConstruido {
   a.agregar('pala', 'acero', lamina((u, v) => {
     const [x, y] = en(u)
     const w = v * 2 - 1
-    return [x, y + 0.9 * w * w, w * 7.6 * tramos([[0, 1], [0.82, 1], [1, 0.62]])(u)]
+    // La de Miller es angosta y acanalada.
+    return [x, y + (miller ? -3 * (1 - suave(Math.max(0, (u - 0.75) / 0.25))) : 0.9) * w * w, w * (miller ? 5.6 : 7.6) * tramos([[0, 1], [0.82, 1], [1, 0.62]])(u)]
   }, 70, 14, 1.5))
   // La punta termina en un reborde redondo, que no lastima.
   const [bx, by] = en(1)
-  a.agregar('pala', 'acero', barra([[bx, by + 0.5, -4.6], [bx, by, 0], [bx, by + 0.5, 4.6]], () => [1.5, 1.5], { ref: [1, 0, 0] }), bola(1.5, bx, by + 0.5, -4.6), bola(1.5, bx, by + 0.5, 4.6))
-  const alto = tramos([[0, 15], [0.45, 14], [0.86, 3], [0.94, 0.4], [1, 0.2]])
-  a.agregar('pala', 'acero', lamina((u, v) => { const [x, y] = en(u * 0.94); return [x, y - v * alto(u), -6.6 + 0.8 * v] }, 60, 8, 1.3))
-  a.agregar('pala', 'acero', lamina((u, v) => { const [x, y] = en(u * 0.88); return [x, y - alto(u), -6 - v * 7 * redondeo(u, 0.8)] }, 60, 8, 1.3))
+  const mb = miller ? 3 : 4.6
+  a.agregar('pala', 'acero', barra([[bx, by + 0.5, -mb], [bx, by, 0], [bx, by + 0.5, mb]], () => [1.5, 1.5], { ref: [1, 0, 0] }), bola(1.5, bx, by + 0.5, -mb), bola(1.5, bx, by + 0.5, mb))
+  const alto = miller ? tramos([[0, 13], [0.2, 9.5], [0.8, 8], [0.93, 1.6], [1, 0.4]]) : tramos([[0, 15], [0.45, 14], [0.86, 3], [0.94, 0.4], [1, 0.2]])
+  a.agregar('pala', 'acero', lamina((u, v) => { const [x, y] = en(u * 0.94); return [x, y - v * alto(u), miller ? -5 - 1.6 * Math.sin(Math.PI * v) : -6.6 + 0.8 * v] }, 60, 8, 1.3))
+  a.agregar('pala', 'acero', lamina((u, v) => { const [x, y] = en(u * 0.88); return [x, y - alto(u), miller ? -5 + v * 5.5 * redondeo(u, 0.8) : -6 - v * 7 * redondeo(u, 0.8)] }, 60, 8, 1.3))
   a.agregar('pala', 'acero', caja(17, 12, 13, 21, -5, 0))
   const foco = new CylinderGeometry(1.5, 1.9, 7, 20)
   foco.rotateZ(-Math.PI / 2)

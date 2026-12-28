@@ -25,6 +25,8 @@ export const MOVIMIENTO: Record<ModeloInstrumento['tipo'], string | null> = {
   sonda: null,
   'via-aerea': null,
   aparato: null,
+  tubo: null,
+  pieza: null,
 }
 
 /** Apertura con la que se muestra cada familia al abrir la ficha (0 cerrado, 1 abierto). */
@@ -52,6 +54,8 @@ export const APERTURA_INICIAL: Record<ModeloInstrumento['tipo'], number> = {
   sonda: 0,
   'via-aerea': 0,
   aparato: 0,
+  tubo: 0,
+  pieza: 0,
 }
 
 /** Formas que se mueven de otra manera que el resto de su familia: qué hace el control y dónde arranca. */
@@ -66,6 +70,19 @@ const POR_FORMA: Record<string, [string | null, number]> = {
   'aparato:grapadora': ['Apretar y soltar', 1],
   'aparato:anoscopio': ['Retirar el obturador', 0],
   'aparato:humby': ['Separar el rodillo de la hoja', 0.3],
+  'marco:osullivan': [null, 0],
+  'via-aerea:miller': ['Desplegar la hoja', 1],
+  'tubo:jackson-pratt': ['Comprimir la pera', 0],
+  'tubo:endotraqueal': ['Inflar el balón', 1],
+  'tubo:mascarilla-laringea': ['Inflar el borde', 1],
+  'tubo:fogarty': ['Inflar el globo', 1],
+  'pieza:mathieu': ['Abrir y cerrar', 0.6],
+  'pieza:clamp-umbilical': ['Abrir y cerrar', 0.7],
+  'pieza:ameu': ['Tirar del émbolo', 0.45],
+  'pieza:grapa-dique': ['Tensar la grapa', 0],
+  'pieza:portagrapas': ['Apretar y soltar', 0.3],
+  'pieza:perforador-dique': ['Abrir y cerrar', 0.8],
+  'pieza:tofflemire': ['Ajustar la banda', 0],
   'aparato:calibre': ['Abrir y cerrar', 0.5],
 }
 const claveDe = (m: ModeloInstrumento) => `${m.tipo}:${'forma' in m ? m.forma : 'punta' in m ? m.punta : ''}`
@@ -82,7 +99,7 @@ export function aperturaInicialDe(m: ModeloInstrumento): number {
 }
 
 /** Partes que conviene ver de cerca, de la más a la menos característica. */
-const PARTES_DE_CERCA = ['punta-trabajo', 'espejo', 'cuchara', 'cabeza', 'bola', 'filos', 'extremo-punta', 'oliva', 'hoja', 'puntas', 'punta', 'diente', 'extremo-romo', 'mandibulas']
+const PARTES_DE_CERCA = ['punta-trabajo', 'espejo', 'cuchara', 'cabeza', 'bola', 'filos', 'extremo-punta', 'oliva', 'hoja', 'puntas', 'punta', 'diente', 'extremo-romo', 'mandibulas', 'bocados', 'dientes', 'ventana']
 
 /** Ancla de la punta de trabajo de un instrumento, para acercar la cámara; null si no tiene. */
 export function anclaDeCerca(ficha: FichaInstrumento): string | null {
