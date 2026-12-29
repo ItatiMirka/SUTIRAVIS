@@ -1,7 +1,10 @@
-import { dosManos, enEspejo, unaMano } from './manual'
+import { dosManos, enContinuidad, enEspejo, unaMano } from './manual'
 import type { Vector3 } from 'three'
 import { largo, modeloAguja, pasada, recortar, V } from './geometria'
 import { continuaAponeurosis, connell, cushing, halsted, kessler } from './guionesProfundos'
+import {
+  anastomosisVascular, colchoneroCapitones, epitendinosa, fijacionDrenaje, gambee, interdentalOcho, lembertContinua, nudoAberdeen, nudoIntracorporeo, puntoCruzado, puntoHepatico, smeadJones,
+} from './guionesCuartoLote'
 import {
   ABAJO, AGUJA_COLCHONERO, AGUJA_CORTA, AGUJA_INTESTINO, AGUJA_MEDIANA, AGUJA_PIEL, APERTURA, arcoDe, BORDE, deBordeABorde,
   HERIDA_CORTA, HERIDA_LARGA, lazadas, porEncima, RITMO_CORTO,
@@ -1041,6 +1044,19 @@ export const GUIONES: Record<string, () => Animacion> = {
   halsted,
   'continua-aponeurosis': continuaAponeurosis,
   'kessler-modificado': kessler,
+  'punto-cruzado': puntoCruzado,
+  'colchonero-capitones': colchoneroCapitones,
+  'fijacion-drenaje': fijacionDrenaje,
+  'interdental-ocho': interdentalOcho,
+  gambee,
+  'lembert-continua': lembertContinua,
+  'punto-hepatico': puntoHepatico,
+  'smead-jones': smeadJones,
+  epitendinosa,
+  'anastomosis-vascular': anastomosisVascular,
+  'nudo-aberdeen': nudoAberdeen,
+  'nudo-intracorporeo': nudoIntracorporeo,
+  'mano-continuidad': () => enContinuidad(dosManos('mano-continuidad', false, AGUJA_PIEL)),
   'mano-dos-manos': () => dosManos('mano-dos-manos', false, AGUJA_PIEL),
   'mano-una-mano': () => unaMano('mano-una-mano', AGUJA_PIEL),
   'mano-cirujano': () => dosManos('mano-cirujano', true, AGUJA_PIEL),

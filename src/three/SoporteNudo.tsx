@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { BufferAttribute, DoubleSide, PlaneGeometry } from 'three'
 import { ESTRECHA, HONDURA, TUBO, VASO } from '../nudos/manual'
 import type { Escena, Porta } from '../nudos/motor'
-import { hacerHemostatica } from './herramientas'
+import { hacerHemostatica, hacerMixter } from './herramientas'
 import Instrumento from './Instrumento'
 
 // Sobre qué se anuda a mano: un tubo de práctica, un vaso cortado con su pinza
@@ -130,6 +130,56 @@ export function VasoCortado({ mover }: { mover: React.RefObject<((e: Escena) => 
       <RoundedBox args={[1.6, TUBO.y, 7]} radius={0.5} smoothness={3} position={[-14.5, TUBO.y / 2 - 0.6, 0]} castShadow receiveShadow>
         <meshPhongMaterial color="#7f8d97" shininess={30} specular="#445" />
       </RoundedBox>
+      <Instrumento h={pinza} mover={moverPinza} />
+    </>
+  )
+}
+
+/** Vaso entero: el hilo lo rodea y lo estrecha al apretar la primera lazada. */
+export function VasoContinuo({ mover }: { mover: React.RefObject<((e: Escena) => void) | null> }) {
+  const g = useMemo(() => new PlaneGeometry(1, 1, VUELTA, LARGO), [])
+  useEffect(() => () => g.dispose(), [g])
+  const pinza = useMemo(hacerMixter, [])
+  const moverPinza = useRef<((p: Porta | null) => void) | null>(null)
+  useEffect(() => {
+    let antes = -1
+    mover.current = (e) => {
+      moverPinza.current?.(e.porta)
+      const ligado = e.cierre[0]?.f ?? 0
+      if (ligado === antes) return
+      antes = ligado
+      const p = g.attributes.position as BufferAttribute
+      for (let j = 0; j <= LARGO; j++) {
+        // Más anillos cerca de la ligadura.
+        const s = (j / LARGO) * 2 - 1
+        const x = 24 * Math.sign(s) * Math.abs(s) ** 1.7
+        const cuello = ligado * ESTRECHA * Math.exp(-((x / 1.1) ** 2))
+        // Más allá de la ligadura llega menos sangre: el vaso queda algo más fino.
+        const vacio = 0.16 * ligado * Math.min(1, Math.max(0, x / 3))
+        const r = (TUBO.radio - cuello) * (1 - vacio) * (1 + 0.025 * Math.sin(x * 0.7))
+        for (let i = 0; i <= VUELTA; i++) {
+          const a = (i / VUELTA) * Math.PI * 2
+          p.setXYZ(j * (VUELTA + 1) + i, x, TUBO.y + Math.cos(a) * r, Math.sin(a) * r)
+        }
+      }
+      p.needsUpdate = true
+      g.computeVertexNormals()
+    }
+    return () => {
+      mover.current = null
+    }
+  }, [g, mover])
+  return (
+    <>
+      <Base />
+      <mesh geometry={g} castShadow receiveShadow frustumCulled={false}>
+        <meshPhysicalMaterial color="#b5403c" roughness={0.34} clearcoat={0.6} clearcoatRoughness={0.25} envMapIntensity={0.6} side={DoubleSide} />
+      </mesh>
+      {[-14.5, 14.5].map((x) => (
+        <RoundedBox key={x} args={[1.6, TUBO.y, 7]} radius={0.5} smoothness={3} position={[x, TUBO.y / 2 - 0.6, 0]} castShadow receiveShadow>
+          <meshPhongMaterial color="#7f8d97" shininess={30} specular="#445" />
+        </RoundedBox>
+      ))}
       <Instrumento h={pinza} mover={moverPinza} />
     </>
   )

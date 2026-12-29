@@ -1694,5 +1694,189 @@
     "tipo": "docencia",
     "fecha": "consultado 2026-12-28",
     "url": "https://eyerounds.org/tutorials/instruments/CorneaTransplant/index.htm"
+  },
+  {
+    "id": "bristol-punto-cruzado",
+    "titulo": "Clinical Skills: Cruciate Sutures (CSL_S14)",
+    "autoria": "Bristol Veterinary School, University of Bristol",
+    "tipo": "docencia",
+    "fecha": "2018",
+    "url": "https://www.bristol.ac.uk/media-library/sites/vetscience/documents/clinical-skills/Cruciate%20Suture.pdf"
+  },
+  {
+    "id": "umn-suturar-piel",
+    "titulo": "Large Animal Surgery, Supplemental Notes: Suturing skin",
+    "autoria": "Malone E. University of Minnesota",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://open.lib.umn.edu/largeanimalsurgery/chapter/suturing-skin/"
+  },
+  {
+    "id": "umn-nudos",
+    "titulo": "Large Animal Surgery, Supplemental Notes: Knots",
+    "autoria": "Malone E. University of Minnesota",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://open.lib.umn.edu/largeanimalsurgery/chapter/knots/"
+  },
+  {
+    "id": "alsherawi-drenaje-2023",
+    "titulo": "A new simple and innovative technique for surgical drains fixation. J Surg Case Rep. 2023;2023(12):rjad687",
+    "autoria": "Alsherawi A, Al-Mohannadi FS, Ahmed MB.",
+    "tipo": "revision",
+    "fecha": "2023-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10755090"
+  },
+  {
+    "id": "maritz-drenaje-2014",
+    "titulo": "A novel way to secure a chest drain. Ann R Coll Surg Engl. 2014;96(1):82",
+    "autoria": "Maritz D, McLauchlan C.",
+    "tipo": "revision",
+    "fecha": "2014-01",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5137673/"
+  },
+  {
+    "id": "ringel-drenaje-2020",
+    "titulo": "Intercostal chest drain fixation strength: comparison of techniques and sutures. BMJ Military Health",
+    "autoria": "Ringel Y, et al.",
+    "tipo": "revision",
+    "fecha": "2020-10-22",
+    "url": "https://militaryhealth.bmj.com/content/early/2020/10/22/bmjmilitary-2020-001555"
+  },
+  {
+    "id": "aci-drenaje-pleural",
+    "titulo": "Pleural Drains in Adults: Secure the drain and connections",
+    "autoria": "Agency for Clinical Innovation, New South Wales",
+    "tipo": "guia",
+    "fecha": "2016",
+    "url": "https://aci.health.nsw.gov.au/networks/respiratory/resources/pleural-drains-in-adults/section-2-insertion/secure-the-drain-and-connections"
+  },
+  {
+    "id": "cjst-drenaje",
+    "titulo": "Drain Suture (Roman Sandal) (video)",
+    "autoria": "Canadian Journal of Surgical Techniques",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.youtube.com/watch?v=aNZtPdhvpmY"
+  },
+  {
+    "id": "kieves-gambee-2018",
+    "titulo": "A Comparison of Ex Vivo Leak Pressures for Four Enterotomy Closures in a Canine Model. J Am Anim Hosp Assoc. 2018;54(2):71-76",
+    "autoria": "Kieves NR, Krebs AI, et al.",
+    "tipo": "revision",
+    "fecha": "2018",
+    "url": "https://jaaha.kglmeridian.com/view/journals/aaha/54/2/article-p71.xml"
+  },
+  {
+    "id": "anatolitou-gambee-2025",
+    "titulo": "Comparative efficacy of gambee and single interrupted suture patterns in reducing complications after canine enterotomy. Veterinary Evidence. 2025;10(3)",
+    "autoria": "Anatolitou A, Markou M.",
+    "tipo": "revision",
+    "fecha": "2025",
+    "url": "https://doi.org/10.18849/ve.v10i3.714"
+  },
+  {
+    "id": "fruehwald-gambee-2022",
+    "titulo": "Comparison of surgeon experience using simple interrupted and simple continuous suture patterns in intestinal resection and anastomosis. Can J Vet Res. 2022;86(3):165-171",
+    "autoria": "Fruehwald CM, Regier PJ, Mullen KM, Waln M, McNamara KL, Colee J.",
+    "tipo": "revision",
+    "fecha": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9251800"
+  },
+  {
+    "id": "ball-anastomosis-2009",
+    "titulo": "A simple and rapid vascular anastomosis for emergency surgery: a technical case report. World J Emerg Surg. 2009;4:30",
+    "autoria": "Ball CG, Feliciano DV.",
+    "tipo": "revision",
+    "fecha": "2009",
+    "url": "https://wjes.biomedcentral.com/articles/10.1186/1749-7922-4-30"
+  },
+  {
+    "id": "pafitanis-anastomosis-2020",
+    "titulo": "The “Needle-splint” Technique: A Method of Accurate Apposition and Eversion during Microvascular Anastomosis. Plast Reconstr Surg Glob Open. 2020;8(1):e2611",
+    "autoria": "Pafitanis G, Pahal GS, Myers S, Ramakrishnan V.",
+    "tipo": "revision",
+    "fecha": "2020-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7015602"
+  },
+  {
+    "id": "globalsurgbox-anastomosis",
+    "titulo": "How To: End to End Vascular Anastomosis (video)",
+    "autoria": "Global Surg Box",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.youtube.com/watch?v=6EHkwuHdhcY"
+  },
+  {
+    "id": "farinas-epitendinosa-2018",
+    "titulo": "Improving Strength and Quality of Epitendinous Repairs. Hand (N Y). 2018;15(4):495-501",
+    "autoria": "Farinas A, et al.",
+    "tipo": "revision",
+    "fecha": "2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7370385"
+  },
+  {
+    "id": "hu-higado-2021",
+    "titulo": "Accident-related hepatic trauma in a medical clinical center in eastern China: a cross-sectional study. BMC Surg. 2021;21:16",
+    "autoria": "Hu W, et al.",
+    "tipo": "revision",
+    "fecha": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789588"
+  },
+  {
+    "id": "yu-higado-2016",
+    "titulo": "Treatment strategy for hepatic trauma. Chin J Traumatol. 2016;19(3):168-171",
+    "autoria": "Yu WY, Li QJ, Gong JP.",
+    "tipo": "revision",
+    "fecha": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4908222"
+  },
+  {
+    "id": "koguchi-higado-2021",
+    "titulo": "Perihepatic Abscess due to a Liver Suture with Pledgets Used to Treat a Penetrating Liver Injury. 2021. doi 10.1155/2021/6817617",
+    "autoria": "Koguchi H, Kusashio K, Fujita A, Yamamoto N.",
+    "tipo": "revision",
+    "fecha": "2021",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8514939/"
+  },
+  {
+    "id": "hindawi-smead-jones-2025",
+    "titulo": "Modified Smead-Jones suture for closure of emergency midline laparotomy incision: systematic review and meta-analysis. Updates Surg. 2025;77(8):2571-2577",
+    "autoria": "Hindawi MD, et al.",
+    "tipo": "revision",
+    "fecha": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12630183"
+  },
+  {
+    "id": "tiho-aberdeen",
+    "titulo": "CSL: Aberdeen Knot (video)",
+    "autoria": "Stiftung Tierärztliche Hochschule Hannover (TiHo), Clinical Skills Lab",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.youtube.com/watch?v=CK74z9N9I6g"
+  },
+  {
+    "id": "thiyagarajan-intracorporeo-2016",
+    "titulo": "A Comparative Study in Learning Curves of Two Different Intracorporeal Knot Tying Techniques. Minim Invasive Surg. 2016;2016:3059434",
+    "autoria": "Thiyagarajan M, Ravindrakumar C.",
+    "tipo": "revision",
+    "fecha": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4789041"
+  },
+  {
+    "id": "cansage-intracorporeo",
+    "titulo": "\"Over the Rainbow\": A Simplified Method for Intracorporeal Knot-Tying (video)",
+    "autoria": "CanSAGE (Canadian Society for the Advancement of Gynecologic Excellence)",
+    "tipo": "docencia",
+    "fecha": "consultado 2026-12-28",
+    "url": "https://www.youtube.com/watch?v=V4M4eOJENgU"
+  },
+  {
+    "id": "wayne-hemostasia",
+    "titulo": "Hemostasis Module Syllabus",
+    "autoria": "Wayne State University, Department of Surgery",
+    "tipo": "docencia",
+    "fecha": "2022-08",
+    "url": "https://wsusurgery.com/wp-content/uploads/2022/08/Hemostasis-Module-Syllabus.pdf"
   }
 ]

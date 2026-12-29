@@ -3,9 +3,11 @@ import { Matrix4, type Group } from 'three'
 import type { Porta } from '../nudos/motor'
 import type { Herramienta } from './herramientas'
 import { matrizPose } from './instrumentoGeometry'
+import { satinar } from './InstrumentoMesh'
 
-const ACERO = { color: '#d3d9de', metalness: 0.55, roughness: 0.33, envMapIntensity: 1.5 }
-const OSCURO = { color: '#7d868e', metalness: 0.6, roughness: 0.45, envMapIntensity: 1 }
+// El mismo acero cepillado de la biblioteca de instrumentos.
+const ACERO = { color: '#c9d0d5', metalness: 0.85, roughness: 0.3, envMapIntensity: 1.25, onBeforeCompile: satinar }
+const OSCURO = { color: '#6f7a82', metalness: 0.9, roughness: 0.5, envMapIntensity: 0.9 }
 
 /** Un instrumento que sigue la pose que le da la escena en cada cuadro. */
 export default function Instrumento({ h, mover }: { h: Herramienta; mover: React.RefObject<((p: Porta | null) => void) | null> }) {

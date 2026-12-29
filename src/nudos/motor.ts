@@ -1,7 +1,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { ParametrosAguja } from '../content/schema'
 import type { Mano } from './mano'
-import { mediaApertura } from './tejido'
+import { mediaApertura, seccion } from './tejido'
 import {
   ARRIBA,
   arcoPasada,
@@ -122,7 +122,24 @@ export interface Critico {
   unidad: string
 }
 
-export type Tejido = 'piel' | 'encia' | 'intestino' | 'aponeurosis' | 'tendon'
+export type Tejido = 'piel' | 'encia' | 'intestino' | 'aponeurosis' | 'tendon' | 'higado' | 'vaso'
+
+/** Por dónde perfora la superficie la aguja: queda un orificio con su punto de sangre desde el segundo `t`. */
+export interface Puncion {
+  p: Vector3
+  /** Hacia afuera de la superficie. */
+  normal: Vector3
+  t: number
+}
+
+/** Un tubo apoyado en el tejido o que sale de él: un drenaje, un capitón. */
+export interface Tubo {
+  recorrido: Vector3[]
+  radio: number
+  color: string
+  /** Se mueve con el borde cuando la herida se cierra. */
+  sigue?: boolean
+}
 
 /** Corona de un diente, apoyada en la encía (mm). */
 export interface Diente {
@@ -144,7 +161,7 @@ export interface Herida {
   /**
    * Lineal (por defecto), ovalada (un alvéolo), circular (bolsa de tabaco: se
    * frunce hacia el centro), en esquina (la herida se quiebra en V y el lado
-   * lejano es la punta de un colgajo) o transversal (un tendón cortado, a lo largo de Z).
+   * lejano es la punta de un colgajo) o transversal (un tendón o un vaso cortado, a lo largo de Z).
    */
   forma?: 'lineal' | 'ovalada' | 'circular' | 'esquina' | 'transversal'
   /** Altura de los bordes al cerrar: > 0 se evierten, < 0 se invierten (mm). */
@@ -154,6 +171,7 @@ export interface Herida {
   /** Profundidad a la que los bordes ya están juntos (mm, negativa). */
   fondoHerida?: number
   dientes?: Diente[]
+  tubos?: Tubo[]
   /** Coágulo en el fondo de la herida, a esta altura (mm, negativa). */
   coagulo?: number
   /** Desde dónde mira la cámara que sigue el paso. */
@@ -170,18 +188,22 @@ export interface Animacion {
   criticos: Critico[]
   /** Radio de cada pasada frente al de la aguja: si la pasada es más cerrada, la aguja tendría que girar de más. */
   pasadas: { paso: string; radioPasada: number; radioAguja: number }[]
+  punciones: Puncion[]
   herida: Herida
   aguja: ParametrosAguja
+  /** Con instrumentos laparoscópicos y visto por la óptica, sin campo de tela. */
+  laparoscopia?: boolean
   /** Se anuda a mano sobre un tubo de práctica, sin aguja ni tejido. */
   aMano?: boolean
   /** En los nudos a mano, sobre qué se anuda: un tubo (por defecto), un vaso cortado con su pinza o un tubo en el fondo de una caja. */
-  escenario?: 'tubo' | 'vaso' | 'profundo'
+  escenario?: 'tubo' | 'vaso' | 'continuo' | 'profundo'
 }
 
 export class Guion {
   clips: Clip[] = []
   criticos: Critico[] = []
   pasadas: Animacion['pasadas'] = []
+  punciones: Puncion[] = []
   t = 0
   private paso = 'inicio'
 
@@ -204,7 +226,7 @@ export class Guion {
       if (ultimo && ultimo.id === c.paso) ultimo.fin = c.inicio + c.dur
       else pasos.push({ id: c.paso, inicio: c.inicio, fin: c.inicio + c.dur })
     }
-    return { id, duracion: this.t, clips: this.clips, pasos, criticos: this.criticos, pasadas: this.pasadas, herida, aguja }
+    return { id, duracion: this.t, clips: this.clips, pasos, criticos: this.criticos, pasadas: this.pasadas, punciones: this.punciones, herida, aguja }
   }
 }
 
@@ -427,7 +449,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   const pref = o.preferencia ?? cx.preferencia
   const boca = Boolean(cx.herida.dientes)
   // En la boca y en el tendón un corte escondería lo que importa: se ve a través.
-  const traslucido = boca || cx.herida.tejido === 'tendon'
+  const traslucido = boca || cx.herida.forma === 'transversal'
   const vertical = esVertical(P)
   const normalEntrada = vertical ? ARRIBA : V(0, 0, Math.sign(P.entrada.z) || 1)
   const borde = mediaApertura(cx.herida, [], P.entrada.x, 0)
@@ -553,6 +575,11 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   })
   // Instante en que la punta cruza la superficie.
   const tEntrada = g.t - T('entrar') + T('entrar') * cruce(phi0, phiE, 0, 0.85)
+  const perfora = (q: Vector3, t: number) => {
+    const normal = normalEn(cx.herida, q)
+    if (normal) g.punciones.push({ p: q.clone(), normal, t })
+  }
+  perfora(P.entrada, tEntrada)
   if (o.criticos?.angulo !== undefined) {
     g.critico({
       tipo: 'angulo',
@@ -575,6 +602,7 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   }
 
   // 3. Atravesar con un giro de muñeca: la punta asoma del otro lado.
+  perfora(P.salida, g.t + T('atravesar') * cruce(phiE - P.barrido, phi1 - P.barrido, 0, 1))
   if (o.pasos.atravesar) g.empezar(o.pasos.atravesar)
   g.clip(T('atravesar'), (u) => {
     const phi = lerp(phiE, phi1, tramo(u, 0, 1))
@@ -651,6 +679,15 @@ export function pasarAguja(cx: Contexto, P: Pasada, o: OpcionesPasada): Resultad
   if (cierreFinal > 0) cx.mundo.cierre.push({ x: xCierre, f: cierreFinal })
   cx.mundo.corte = corteEn(phi2)
   return { final: trasladar(a2, delta), porta: { ...portaFin, p: portaFin.p.clone().add(delta) }, tejido }
+}
+
+/** Hacia afuera de la superficie en `q`, o null si `q` está dentro de la herida o del tejido. */
+function normalEn(h: Herida, q: Vector3): Vector3 | null {
+  if (Math.abs(q.z) < mediaApertura(h, [], q.x, 0) + 0.3) return null
+  if (h.forma !== 'transversal') return q.y > -0.3 ? ARRIBA.clone() : null
+  const { rx, ry } = seccion(h)
+  const n = V(q.x / rx, (q.y + ry) / ry, 0)
+  return n.length() > 0.93 ? V(n.x / rx, n.y / ry, 0).normalize() : null
 }
 
 /** Fracción u en la que lerp(desde, hasta, tramo(u, a, b)) cruza cero. */

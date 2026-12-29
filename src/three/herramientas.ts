@@ -50,3 +50,20 @@ export function hacerHemostatica(): Herramienta {
   const m = construirInstrumento(modelo.tipo === 'anillas' ? { ...modelo, curva: false } : modelo)
   return { m, agarre: new Vector3(m.anclas['punta'].pos[0] - 3, m.anclas['punta'].pos[1], 0), escala: 0.28 }
 }
+
+/** Pinza en ángulo recto (Mixter): pasa el hilo por detrás de un vaso. */
+export function hacerMixter(): Herramienta {
+  const m = construirInstrumento(modeloDe('pinza-mixter'))
+  const punta = m.anclas['punta'].pos
+  return { m, agarre: new Vector3(punta[0], punta[1], punta[2]), escala: 0.3 }
+}
+
+/** Portaagujas, disector y tijera de laparoscopia: vástagos largos que llegan desde los trócares. */
+export function herramientasLaparoscopicas(): { porta: Herramienta; pinza: Herramienta; tijera: Herramienta } {
+  const hacer = (id: string, atras: number): Herramienta => {
+    const m = construirInstrumento(modeloDe(id))
+    const punta = m.anclas['punta-trabajo'].pos
+    return { m, agarre: new Vector3(punta[0] - atras, 0, 0), escala: 0.62 }
+  }
+  return { porta: hacer('portaagujas-laparoscopico', 2), pinza: hacer('disector-maryland', 2), tijera: hacer('tijera-laparoscopica', 5) }
+}

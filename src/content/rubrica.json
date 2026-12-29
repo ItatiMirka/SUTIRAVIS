@@ -32,7 +32,18 @@
         "cushing": "anclaje",
         "connell": "anclaje",
         "continua-aponeurosis": "anclaje",
-        "kessler-modificado": "cargar"
+        "kessler-modificado": "cargar",
+        "punto-cruzado": "cargar",
+        "colchonero-capitones": "cargar",
+        "fijacion-drenaje": "cargar",
+        "interdental-ocho": "cargar",
+        "gambee": "cargar",
+        "punto-hepatico": "cargar",
+        "smead-jones": "cargar",
+        "anastomosis-vascular": "cargar",
+        "nudo-intracorporeo": "cargar",
+        "epitendinosa": "anclaje",
+        "lembert-continua": "anclaje"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -50,7 +61,10 @@
         "colchonero-horizontal": "primera-pasada",
         "continua-simple": "anclaje",
         "continua-bloqueada": "anclaje",
-        "colchonero-continuo": "anclaje"
+        "colchonero-continuo": "anclaje",
+        "punto-cruzado": "primera-pasada",
+        "colchonero-capitones": "primera-pasada",
+        "anastomosis-vascular": "anclaje"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -85,7 +99,18 @@
         "cushing": "primera-mordida",
         "connell": "primera-mordida",
         "continua-aponeurosis": "segunda-pasada",
-        "kessler-modificado": "cabo-1-ida"
+        "kessler-modificado": "cabo-1-ida",
+        "punto-cruzado": "primera-pasada",
+        "colchonero-capitones": "primera-pasada",
+        "fijacion-drenaje": "punto-piel",
+        "interdental-ocho": "papila-vestibular",
+        "gambee": "pared-1",
+        "punto-hepatico": "primera-pasada",
+        "smead-jones": "lejos-cerca",
+        "epitendinosa": "segunda-pasada",
+        "lembert-continua": "segunda-vuelta",
+        "anastomosis-vascular": "segunda-pasada",
+        "nudo-intracorporeo": "pasar-aguja"
       },
       "fuentes": [
         "uspal-osats-2019",
@@ -103,7 +128,10 @@
         "continua-simple": "pasada-3",
         "continua-bloqueada": "pasada-4",
         "colchonero-vertical": "extraer-lejos",
-        "colchonero-continuo": "pasada-3"
+        "colchonero-continuo": "pasada-3",
+        "punto-cruzado": "segunda-pasada",
+        "colchonero-capitones": "segunda-pasada",
+        "punto-hepatico": "primera-pasada"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -127,7 +155,10 @@
       "nombre": "La segunda pasada quedó paralela a la primera",
       "ayuda": "Las dos pasadas forman una U pareja, a la misma distancia del borde.",
       "pasos": {
-        "colchonero-horizontal": "segunda-pasada"
+        "colchonero-horizontal": "segunda-pasada",
+        "punto-cruzado": "segunda-pasada",
+        "colchonero-capitones": "segunda-pasada",
+        "punto-hepatico": "segunda-pasada"
       },
       "fuentes": [
         "aafp-colchoneros",
@@ -145,7 +176,10 @@
         "lembert": "resultado",
         "cushing": "resultado",
         "connell": "resultado",
-        "continua-aponeurosis": "resultado"
+        "continua-aponeurosis": "resultado",
+        "lembert-continua": "resultado",
+        "epitendinosa": "resultado",
+        "anastomosis-vascular": "resultado"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -162,7 +196,11 @@
         "colchonero-continuo": "pasada-4",
         "cushing": "mordidas",
         "connell": "mordidas",
-        "continua-aponeurosis": "pasadas"
+        "continua-aponeurosis": "pasadas",
+        "lembert-continua": "avanzar",
+        "epitendinosa": "pasadas",
+        "anastomosis-vascular": "pasadas",
+        "nudo-aberdeen": "preparar"
       },
       "fuentes": [
         "adams-tecnicas-2003",
@@ -218,7 +256,8 @@
         "mano-cirujano": "lazada-1-asa",
         "mano-una-izquierda": "lazada-1-asa",
         "mano-ligadura-pinza": "lazada-1-asa",
-        "mano-profundidad": "lazada-1-asa"
+        "mano-profundidad": "lazada-1-asa",
+        "mano-continuidad": "lazada-1-asa"
       }
     },
     {
@@ -234,7 +273,8 @@
         "mano-cirujano": "lazada-1-pasar",
         "mano-una-izquierda": "lazada-1-pasar",
         "mano-ligadura-pinza": "lazada-1-pasar",
-        "mano-profundidad": "lazada-1-pasar"
+        "mano-profundidad": "lazada-1-pasar",
+        "mano-continuidad": "lazada-1-pasar"
       }
     },
     {
@@ -252,7 +292,8 @@
         "mano-cirujano": "lazada-1-ajustar",
         "mano-una-izquierda": "lazada-1-ajustar",
         "mano-ligadura-pinza": "lazada-1-ajustar",
-        "mano-profundidad": "lazada-1-ajustar"
+        "mano-profundidad": "lazada-1-ajustar",
+        "mano-continuidad": "lazada-1-ajustar"
       }
     },
     {
@@ -279,7 +320,14 @@
         "punto-esquina": "lazada-1",
         "interdental": "lazada-1",
         "continua-aponeurosis": "nudo-inicial-1",
-        "kessler-modificado": "lazada-1"
+        "kessler-modificado": "lazada-1",
+        "punto-cruzado": "lazada-1",
+        "colchonero-capitones": "lazada-1",
+        "interdental-ocho": "lazada-1",
+        "punto-hepatico": "lazada-1",
+        "smead-jones": "lazada-1",
+        "nudo-intracorporeo": "lazada-1",
+        "fijacion-drenaje": "nudo-tubo-1"
       },
       "fuentes": [
         "usask-nudos",
@@ -323,7 +371,19 @@
         "cushing": "nudo-inicial-2",
         "connell": "nudo-inicial-2",
         "continua-aponeurosis": "nudo-inicial-2",
-        "kessler-modificado": "lazada-2"
+        "kessler-modificado": "lazada-2",
+        "punto-cruzado": "lazada-2",
+        "colchonero-capitones": "lazada-2",
+        "interdental-ocho": "lazada-2",
+        "punto-hepatico": "lazada-2",
+        "smead-jones": "lazada-2",
+        "nudo-intracorporeo": "lazada-2",
+        "gambee": "lazada-2",
+        "fijacion-drenaje": "nudo-piel-2",
+        "mano-continuidad": "lazada-2-ajustar",
+        "lembert-continua": "nudo-inicial-2",
+        "epitendinosa": "nudo-inicial-2",
+        "anastomosis-vascular": "nudo-inicial-2"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -368,7 +428,18 @@
         "cushing": "nudo-final-3",
         "connell": "nudo-final-3",
         "continua-aponeurosis": "nudo-final-4",
-        "kessler-modificado": "lazada-4"
+        "kessler-modificado": "lazada-4",
+        "punto-cruzado": "lazada-3",
+        "colchonero-capitones": "lazada-3",
+        "interdental-ocho": "lazada-3",
+        "punto-hepatico": "lazada-3",
+        "smead-jones": "lazada-3",
+        "nudo-intracorporeo": "lazada-3",
+        "gambee": "lazada-3",
+        "mano-continuidad": "lazada-3",
+        "lembert-continua": "nudo-inicial-3",
+        "epitendinosa": "nudo-inicial-3",
+        "anastomosis-vascular": "nudo-inicial-3"
       },
       "fuentes": [
         "sundhagen-suturas-2017",
@@ -417,7 +488,9 @@
         "nudo-monofilamento": "cortar",
         "nudo-final-asa": "cortar",
         "allgower-donati": "cortar",
-        "punto-esquina": "cortar"
+        "punto-esquina": "cortar",
+        "punto-cruzado": "cortar",
+        "colchonero-capitones": "cortar"
       },
       "fuentes": [
         "usask-nudos",
@@ -442,7 +515,10 @@
         "allgower-donati": "resultado",
         "punto-esquina": "resultado",
         "colchonero-interno": "resultado",
-        "nudo-final-asa": "resultado"
+        "nudo-final-asa": "resultado",
+        "punto-cruzado": "resultado",
+        "colchonero-capitones": "resultado",
+        "interdental-ocho": "resultado"
       },
       "fuentes": [
         "uspal-osats-2019",
@@ -474,7 +550,10 @@
       "pasos": {
         "nudo-monofilamento": "lazada-5",
         "nudo-final-asa": "lazada-4",
-        "continua-aponeurosis": "nudo-final-4"
+        "continua-aponeurosis": "nudo-final-4",
+        "punto-cruzado": "lazada-4",
+        "smead-jones": "lazada-4",
+        "anastomosis-vascular": "nudo-final-4"
       },
       "fuentes": [
         "acs-ase-nudos-2019"
@@ -488,7 +567,11 @@
         "nudo-final-asa": "dejar-asa",
         "cushing": "ultima-pasada",
         "connell": "ultima-pasada",
-        "continua-aponeurosis": "ultima-pasada"
+        "continua-aponeurosis": "ultima-pasada",
+        "lembert-continua": "ultima-vuelta",
+        "epitendinosa": "ultima-pasada",
+        "anastomosis-vascular": "ultima-pasada",
+        "nudo-aberdeen": "dejar-asa"
       },
       "fuentes": [
         "uw-simple-continua"
@@ -516,7 +599,8 @@
         "allgower-donati": "salida-cerca",
         "punto-esquina": "salida-piel",
         "colchonero-interno": "segundo-borde",
-        "interdental": "papila-lingual"
+        "interdental": "papila-lingual",
+        "gambee": "mucosa-2"
       },
       "fuentes": [
         "aafp-colchoneros",
@@ -543,7 +627,10 @@
         "cushing": "primera-mordida",
         "connell": "primera-mordida",
         "halsted": "ida-lejos",
-        "continua-aponeurosis": "pasadas"
+        "continua-aponeurosis": "pasadas",
+        "gambee": "mucosa-1",
+        "lembert-continua": "segunda-vuelta",
+        "smead-jones": "lejos-cerca"
       },
       "fuentes": [
         "usask-patrones-continuos",
@@ -604,6 +691,154 @@
       },
       "fuentes": [
         "ethicon-nudos"
+      ]
+    },
+    {
+      "id": "capiton-medida",
+      "nombre": "Los tubos apoyan sobre la piel sin hundirla",
+      "ayuda": "Mira de costado: el tubo tiene que quedar entre los dos orificios, paralelo a la herida.",
+      "pasos": {
+        "colchonero-capitones": "resultado"
+      },
+      "fuentes": [
+        "aafp-colchoneros",
+        "umn-suturar-piel"
+      ]
+    },
+    {
+      "id": "tubo-a-salvo",
+      "nombre": "Tomé suficiente piel, sin tocar el tubo con la aguja",
+      "ayuda": "La punta de la aguja tiene que verse todo el tiempo al costado del tubo.",
+      "pasos": {
+        "fijacion-drenaje": "punto-piel"
+      },
+      "fuentes": [
+        "aci-drenaje-pleural"
+      ]
+    },
+    {
+      "id": "tubo-firme",
+      "nombre": "El tubo no se desliza y su luz sigue abierta",
+      "ayuda": "Prueba con un tirón suave después del nudo sobre el tubo.",
+      "pasos": {
+        "fijacion-drenaje": "nudo-tubo-3"
+      },
+      "fuentes": [
+        "alsherawi-drenaje-2023",
+        "ringel-drenaje-2020"
+      ]
+    },
+    {
+      "id": "ocho-desde-afuera",
+      "nombre": "Perforé la papila lingual desde afuera",
+      "ayuda": "Es lo que distingue este punto del interdental simple.",
+      "pasos": {
+        "interdental-ocho": "papila-lingual"
+      },
+      "fuentes": [
+        "kurtzman-suturas-2005"
+      ]
+    },
+    {
+      "id": "ajuste-suave",
+      "nombre": "Ajusté despacio y paré cuando los bordes se tocaron",
+      "ayuda": "El hilo no debe hundirse ni cortar el tejido.",
+      "pasos": {
+        "punto-hepatico": "lazada-1",
+        "smead-jones": "lazada-1",
+        "gambee": "lazada-1"
+      },
+      "fuentes": [
+        "hu-higado-2021",
+        "ehs-ahs-pared-abdominal"
+      ]
+    },
+    {
+      "id": "lejos-y-cerca",
+      "nombre": "La mordida lejana y la cercana quedaron bien diferenciadas",
+      "ayuda": "Compara las distancias al borde: la lejana es más del doble de la cercana.",
+      "pasos": {
+        "smead-jones": "cerca-lejos"
+      },
+      "fuentes": [
+        "hindawi-smead-jones-2025"
+      ]
+    },
+    {
+      "id": "epi-superficial",
+      "nombre": "Tomé solo la capa externa del tendón",
+      "ayuda": "La aguja se ve apenas por debajo de la superficie, a unos 2 mm del corte.",
+      "pasos": {
+        "epitendinosa": "segunda-pasada"
+      },
+      "fuentes": [
+        "farinas-epitendinosa-2018"
+      ]
+    },
+    {
+      "id": "luz-a-la-vista",
+      "nombre": "Vi la punta de la aguja dentro de la luz en cada pasada",
+      "ayuda": "Así se evita tomar la pared de atrás.",
+      "pasos": {
+        "anastomosis-vascular": "pasadas"
+      },
+      "fuentes": [
+        "pafitanis-anastomosis-2020"
+      ]
+    },
+    {
+      "id": "asienta-asas",
+      "nombre": "Asenté cada asa antes de hacer la siguiente",
+      "ayuda": "La cadeneta tiene que verse pareja, sin asas sueltas.",
+      "pasos": {
+        "nudo-aberdeen": "segunda-asa"
+      },
+      "fuentes": [
+        "umn-nudos"
+      ]
+    },
+    {
+      "id": "bloquea-cabo",
+      "nombre": "Pasé el cabo entero por la última asa",
+      "ayuda": "Sin este paso, el nudo se desteje al tirar.",
+      "pasos": {
+        "nudo-aberdeen": "bloquear"
+      },
+      "fuentes": [
+        "umn-nudos"
+      ]
+    },
+    {
+      "id": "cabo-corto-2",
+      "nombre": "Dejé el cabo corto en unos 2 cm",
+      "ayuda": "Si queda más largo, no termina de salir de las vueltas.",
+      "pasos": {
+        "nudo-intracorporeo": "pasar-aguja"
+      },
+      "fuentes": [
+        "thiyagarajan-intracorporeo-2016"
+      ]
+    },
+    {
+      "id": "puntas-en-pantalla",
+      "nombre": "Mantuve las dos puntas y la aguja en pantalla",
+      "ayuda": "Revisa el video completo: ninguna punta debería salir de la imagen.",
+      "pasos": {
+        "nudo-intracorporeo": "cargar"
+      },
+      "fuentes": [
+        "thiyagarajan-intracorporeo-2016"
+      ]
+    },
+    {
+      "id": "pasahilo-visible",
+      "nombre": "Pasé la pinza por debajo con la punta a la vista, sin forzar",
+      "ayuda": "La punta aparece del otro lado antes de abrirla o de tomar el hilo.",
+      "pasos": {
+        "mano-continuidad": "pasar-hilo"
+      },
+      "fuentes": [
+        "wayne-hemostasia"
       ]
     }
   ]
