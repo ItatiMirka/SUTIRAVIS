@@ -85,7 +85,7 @@ export default function RevisionVideo({ ficha, video, onDescartar, onTerminar }:
       <section aria-label="Tu video" className="space-y-3 lg:sticky lg:top-28">
         {noAbre ? (
           <p role="alert" className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-            Este navegador no puede abrir ese video. Prueba con un archivo MP4 o graba aquí mismo.
+            No pudimos abrir este video: está dañado o este navegador no reconoce su formato. Prueba con otro, en MP4, o graba aquí mismo.
           </p>
         ) : (
           <video ref={ref} src={video.url} controls playsInline muted onError={() => setNoAbre(true)} className="max-h-[60vh] w-full rounded-2xl bg-slate-900 object-contain" />
