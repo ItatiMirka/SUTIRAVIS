@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { formatoMm } from '../content/formato'
 import { tecnicas } from '../content'
 import { detectarTarjeta, PPM, rectificarVentana, TEXTO_FALLO, type Imagen } from '../medicion/detectar'
+import { ErrorFoto } from '../medicion/archivo'
 import EditorPuntadas from '../medicion/EditorPuntadas'
 import { abrirFoto, esLineaPosible, guardarLineaControl, leerLineaControl } from '../medicion/foto'
 import type { Punto } from '../medicion/geometria'
@@ -195,8 +196,8 @@ export default function MedirPage() {
       setPuntadas([])
       setEjemplo(deEjemplo)
       setEtapa('herida')
-    } catch {
-      if (n === pedido.current) setAviso('No se pudo abrir esa imagen. Prueba con una foto JPG o PNG.')
+    } catch (e) {
+      if (n === pedido.current) setAviso(e instanceof ErrorFoto ? e.message : 'No pudimos abrir esta foto. Prueba con otra.')
     } finally {
       if (n === pedido.current) setOcupado(false)
     }

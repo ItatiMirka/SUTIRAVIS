@@ -11,6 +11,7 @@ import { GRUPOS_CAMPOS, TEXTO_CAMPO } from '../envase/campos'
 import { CALIBRES_USP, interpretar, vencido, type Campo, type Dato, type Lectura } from '../envase/interpretar'
 import { crearLector, type Avance } from '../envase/lector'
 import type { Foto, LineaLeida } from '../envase/ocr'
+import { ErrorFoto } from '../medicion/archivo'
 import { abrirFoto } from '../medicion/foto'
 
 const Viewer3D = lazy(() => import('../three/Viewer3D'))
@@ -54,8 +55,8 @@ export default function LeerFotoPage() {
     let foto: Foto
     try {
       foto = await abrirFoto(archivo)
-    } catch {
-      if (vigente()) setEstado({ fase: 'error', texto: 'No pude abrir ese archivo como foto. Prueba con una imagen JPG o PNG.' })
+    } catch (e) {
+      if (vigente()) setEstado({ fase: 'error', texto: e instanceof ErrorFoto ? e.message : 'No pudimos abrir esta foto. Prueba con otra.' })
       return
     }
     if (!vigente()) return

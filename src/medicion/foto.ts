@@ -1,11 +1,19 @@
+import { ErrorFoto, motivoDeFallo, revisarFoto } from './archivo'
 import type { Imagen } from './detectar'
 
 /** Lado mayor con que se trabaja: alcanza para 0,1 mm y no agota la memoria del celular. */
 const LADO_MAX = 3000
 
-/** Abre la foto en el dispositivo, ya girada según indica la cámara. */
+/** Abre la foto en el dispositivo, ya girada según indica la cámara. Si no se puede, lanza ErrorFoto con el aviso. */
 export async function abrirFoto(archivo: Blob): Promise<Imagen> {
-  const bmp = await createImageBitmap(archivo, { imageOrientation: 'from-image' })
+  const motivo = await revisarFoto(archivo)
+  if (motivo) throw new ErrorFoto(motivo)
+  let bmp: ImageBitmap
+  try {
+    bmp = await createImageBitmap(archivo, { imageOrientation: 'from-image' })
+  } catch {
+    throw new ErrorFoto(await motivoDeFallo(archivo))
+  }
   try {
     const k = Math.min(1, LADO_MAX / Math.max(bmp.width, bmp.height))
     const lienzo = document.createElement('canvas')
