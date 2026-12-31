@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router'
+import matraz from '../assets/logo-dra-italab-matraz.webp'
 import { MODULOS } from '../data/modulos'
 
 function Logo() {
@@ -59,9 +60,17 @@ export default function Layout() {
       </main>
 
       <footer className="border-t border-quirofano-100 bg-white">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-acero">
-          Contenido con fines educativos. No reemplaza el criterio clínico ni las indicaciones del fabricante.
-        </p>
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
+          <img src={matraz} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl" />
+          <div className="space-y-1">
+            <p className="text-sm text-quirofano-900">
+              Realizado por una doctora. Producido por: <strong className="font-semibold">Dra.ItaLab</strong>
+            </p>
+            <p className="text-xs text-acero">
+              Contenido con fines educativos. No reemplaza el criterio clínico ni las indicaciones del fabricante.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   )
