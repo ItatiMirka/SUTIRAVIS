@@ -30,8 +30,8 @@ export default function RevisionNudosPage() {
         </p>
         <p className="mt-2">
           La columna «Medido» la calcula el programa a partir de la geometría de la animación, y una prueba automática
-          falla si se sale de la tolerancia. Lo que falta es el ojo clínico: confirmar que lo que se ve es correcto y
-          enseñable. Cuando una técnica esté revisada, su ficha pasa de «Borrador» a «Revisado».
+          falla si se sale de la tolerancia. La etiqueta junto a cada técnica dice si ya pasó la revisión clínica, quién la
+          revisó y en qué fecha.
         </p>
       </CabeceraNudos>
 

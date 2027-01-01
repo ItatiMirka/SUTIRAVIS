@@ -67,7 +67,8 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
   Todo el cálculo está en `src/medicion/`, en TypeScript, sin OpenCV.
 - **Foto contra regla** (`/nudos-y-suturas/validacion`): registro de suturas de prueba para comparar la medición con la regla
   (meta: 20). Mientras no esté validada, la web muestra medidas y ningún puntaje.
-- Todo el contenido clínico está como `borrador` hasta que la revisora lo firme.
+- Las 48 técnicas de nudos y suturas están revisadas y firmadas por Dra.ItaLab (2026-12-31). El resto del contenido
+  clínico sigue como `borrador` hasta que la revisora lo firme.
 
 ### Leer un envase con foto
 
