@@ -70,6 +70,12 @@ Funciona en el navegador del celular o la laptop, sin instalar nada.
 - Las 48 técnicas de nudos y suturas están revisadas y firmadas por Dra.ItaLab (2026-12-31). El resto del contenido
   clínico sigue como `borrador` hasta que la revisora lo firme.
 
+### Privacidad y términos de uso
+
+Páginas `/privacidad` y `/terminos`, enlazadas en el pie. El correo de contacto y la fecha están en `src/data/legal.ts`.
+La política describe lo que hace el código: si un cambio guarda algo nuevo, envía datos o carga recursos de otro sitio,
+hay que actualizar el texto y la fecha en el mismo cambio.
+
 ### Leer un envase con foto
 
 - Página: `/agujas/envases/foto`. La foto se lee en el navegador, sin servidor ni claves, y no sale del dispositivo.
