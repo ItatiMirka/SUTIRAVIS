@@ -15,6 +15,7 @@ import InstrumentalPage from './pages/InstrumentalPage'
 import ReconocerInstrumentoPage from './pages/ReconocerInstrumentoPage'
 import NudosPage from './pages/NudosPage'
 import ProgresoPage from './pages/ProgresoPage'
+import ComentariosPage from './pages/ComentariosPage'
 import PrivacidadPage from './pages/PrivacidadPage'
 import TerminosPage from './pages/TerminosPage'
 
@@ -55,6 +56,7 @@ const rutas = [
           ),
         },
         { path: 'progreso', element: <ProgresoPage /> },
+        { path: 'comentarios', element: <ComentariosPage /> },
         { path: 'privacidad', element: <PrivacidadPage /> },
         { path: 'terminos', element: <TerminosPage /> },
         { path: 'nudos-y-suturas/practicar', element: <Suspense fallback={cargando}><PracticarPage /></Suspense> },

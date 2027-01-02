@@ -67,6 +67,22 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <section
+        aria-labelledby="titulo-comentarios"
+        className="flex flex-col gap-4 rounded-2xl border border-quirofano-200 bg-quirofano-100 p-6 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h2 id="titulo-comentarios" className="text-lg font-semibold text-quirofano-900">Deja tus comentarios</h2>
+          <p className="mt-1 text-slate-700">Pide una mejora, comparte una idea o avisa si viste un error.</p>
+        </div>
+        <Link
+          to="/comentarios"
+          className="shrink-0 self-start rounded-full bg-quirofano-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-quirofano-800 sm:self-auto"
+        >
+          Escribir un comentario
+        </Link>
+      </section>
     </div>
   )
 }

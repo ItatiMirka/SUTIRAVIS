@@ -94,7 +94,14 @@ export default function PrivacidadPage() {
 
       <Seccion titulo="Si nos escribes">
         <p>
-          Recibiremos tu dirección de correo y lo que nos cuentes. Lo usamos solo para responderte y no lo compartimos ni
+          El formulario de{' '}
+          <Link to="/comentarios" className="text-quirofano-600 underline">Deja tus comentarios</Link> no envía ni guarda
+          nada por su cuenta: prepara un correo que tú revisas y envías. El correo incluye lo que escribiste, la parte de la
+          web que elegiste y la página que estabas viendo. Si eliges «Abrir en Gmail», el texto pasa a Gmail (Google) antes
+          de que lo envíes.
+        </p>
+        <p>
+          Al enviarlo, recibiremos tu dirección de correo y lo que nos cuentes. Lo usamos solo para responderte y mejorar la web, y no lo compartimos ni
           lo vendemos. Puedes pedirnos que lo corrijamos o lo borremos escribiendo a la misma dirección.
         </p>
       </Seccion>
