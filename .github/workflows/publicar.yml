@@ -28,10 +28,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # La ruta sale de la configuración de Pages: vacía si la web vive en la raíz, /NOMBRE si no.
+      # No se usa el nombre del repositorio porque, al relanzar una ejecución vieja, GitHub da el nombre anterior.
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
       - name: Construir
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       # GitHub Pages no conoce las rutas de la app: 404.html la abre igual.
       - run: cp dist/index.html dist/404.html
       - if: github.event_name != 'pull_request'
