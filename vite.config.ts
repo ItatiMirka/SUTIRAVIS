@@ -20,7 +20,7 @@ const sinMetricas = (): Plugin => ({
   },
 })
 
-// BASE_PATH lo define el despliegue (por ejemplo /SUTURAVIS/ en GitHub Pages).
+// BASE_PATH lo define el despliegue según la dirección de GitHub Pages: '/' en la raíz o /SUTURAVIS/.
 // En local y en Cloudflare Pages la web vive en la raíz: '/'.
 // El motor 3D se separa solo, porque los visores se cargan con import() diferido.
 export default defineConfig({
