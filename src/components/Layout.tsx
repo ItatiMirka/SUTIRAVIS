@@ -69,6 +69,10 @@ export default function Layout() {
             <p className="text-xs text-acero">
               Contenido con fines educativos. No reemplaza el criterio clínico ni las indicaciones del fabricante.
             </p>
+            <nav aria-label="Información legal" className="flex flex-wrap gap-x-4 text-sm">
+              <Link to="/privacidad" className="py-1 text-quirofano-600 underline">Política de privacidad</Link>
+              <Link to="/terminos" className="py-1 text-quirofano-600 underline">Términos de uso</Link>
+            </nav>
           </div>
         </div>
       </footer>

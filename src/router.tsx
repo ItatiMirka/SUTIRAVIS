@@ -15,6 +15,8 @@ import InstrumentalPage from './pages/InstrumentalPage'
 import ReconocerInstrumentoPage from './pages/ReconocerInstrumentoPage'
 import NudosPage from './pages/NudosPage'
 import ProgresoPage from './pages/ProgresoPage'
+import PrivacidadPage from './pages/PrivacidadPage'
+import TerminosPage from './pages/TerminosPage'
 
 // Estas dos páginas calculan las animaciones (y la de grabación dibuja 3D): se descargan aparte.
 const RevisionNudosPage = lazy(() => import('./pages/RevisionNudosPage'))
@@ -53,6 +55,8 @@ const rutas = [
           ),
         },
         { path: 'progreso', element: <ProgresoPage /> },
+        { path: 'privacidad', element: <PrivacidadPage /> },
+        { path: 'terminos', element: <TerminosPage /> },
         { path: 'nudos-y-suturas/practicar', element: <Suspense fallback={cargando}><PracticarPage /></Suspense> },
         { path: 'nudos-y-suturas/medir', element: <Suspense fallback={cargando}><MedirPage /></Suspense> },
         { path: 'nudos-y-suturas/validacion', element: <Suspense fallback={cargando}><ValidacionPage /></Suspense> },
