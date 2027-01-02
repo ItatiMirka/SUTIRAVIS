@@ -118,6 +118,11 @@ npm run build    # versión para publicar, en dist/
 `.github/workflows/publicar.yml` prueba cada cambio y publica la rama `main` en GitHub Pages.
 También puede publicarse en Cloudflare Pages: comando `npm run build`, carpeta `dist`.
 
+La construcción deja un archivo por cada ruta escrita como `path: '…'` en `src/router.tsx`, para que GitHub Pages
+responda bien y no con «404». La imagen que sale al compartir el enlace es `public/vista-previa.jpg` (1200 × 630, menos
+de 300 KB); los textos están en `index.html`. Al cambiar la imagen conviene darle otro nombre, porque WhatsApp y
+Facebook guardan la anterior.
+
 ## Contenido clínico
 
 Todo el contenido clínico se publica como `borrador` hasta que la revisora clínica del proyecto
