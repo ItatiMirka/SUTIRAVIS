@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import matraz from '../assets/logo-dra-italab-matraz.webp'
 import { MODULOS } from '../data/modulos'
 
@@ -14,6 +14,9 @@ function Logo() {
 }
 
 export default function Layout() {
+  const { pathname, search } = useLocation()
+  // El formulario anota desde qué página se abrió: ayuda a encontrar el error del que avisan.
+  const comentarios = pathname === '/' || pathname === '/comentarios' ? '/comentarios' : `/comentarios?desde=${encodeURIComponent(pathname + search)}`
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-quirofano-100 bg-white/90 backdrop-blur">
@@ -69,7 +72,8 @@ export default function Layout() {
             <p className="text-xs text-acero">
               Contenido con fines educativos. No reemplaza el criterio clínico ni las indicaciones del fabricante.
             </p>
-            <nav aria-label="Información legal" className="flex flex-wrap gap-x-4 text-sm">
+            <nav aria-label="Comentarios e información legal" className="flex flex-wrap gap-x-4 text-sm">
+              <Link to={comentarios} className="py-1 font-medium text-quirofano-600 underline">Deja tus comentarios</Link>
               <Link to="/privacidad" className="py-1 text-quirofano-600 underline">Política de privacidad</Link>
               <Link to="/terminos" className="py-1 text-quirofano-600 underline">Términos de uso</Link>
             </nav>

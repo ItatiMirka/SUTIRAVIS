@@ -76,6 +76,12 @@ Páginas `/privacidad` y `/terminos`, enlazadas en el pie. El correo de contacto
 La política describe lo que hace el código: si un cambio guarda algo nuevo, envía datos o carga recursos de otro sitio,
 hay que actualizar el texto y la fecha en el mismo cambio.
 
+### Deja tus comentarios
+
+Página `/comentarios`, enlazada en la portada y en el pie. No hay servidor: el formulario (`src/comentarios/mensaje.ts`)
+prepara un correo para `CORREO_CONTACTO` y lo envía la propia persona desde su correo o desde Gmail. El enlace del pie
+agrega `?desde=` con la página que se estaba viendo.
+
 ### Leer un envase con foto
 
 - Página: `/agujas/envases/foto`. La foto se lee en el navegador, sin servidor ni claves, y no sale del dispositivo.
